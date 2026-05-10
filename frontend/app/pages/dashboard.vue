@@ -8,6 +8,7 @@ import {
 } from 'lucide-vue-next'
 const api = useApiStore()
 const { can } = usePermission()
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ 
   layout: 'default',
@@ -138,7 +139,7 @@ const chartOptions = computed(() => ({
          return `ເດືອນ ${val}`
       }
     },
-    y: { formatter: (val: number) => Number(val).toLocaleString() + ' ລາຍການ' },
+    y: { formatter: (val: number) => formatNumber(val) + ' ລາຍການ' },
     marker: { show: true }
   },
   markers: {
@@ -198,10 +199,10 @@ const fetchDashboardData = async (updateOnly = false) => {
     const lowStock = lowStockRes.data || lowStockRes
 
     // Map stats
-    if (stats.value[0]) stats.value[0].value = metrics.totalInventoryValue || '0'
-    if (stats.value[1]) stats.value[1].value = Number(metrics.totalMaterials || 0).toLocaleString()
-    if (stats.value[2]) stats.value[2].value = Number(metrics.lowStockItems || 0).toLocaleString()
-    if (stats.value[3]) stats.value[3].value = Number((metrics.pendingReceipts || 0) + (metrics.pendingIssues || 0)).toLocaleString()
+    if (stats.value[0]) stats.value[0].value = formatCurrency(metrics.totalInventoryValue || '0')
+    if (stats.value[1]) stats.value[1].value = formatNumber(metrics.totalMaterials || 0)
+    if (stats.value[2]) stats.value[2].value = formatNumber(metrics.lowStockItems || 0)
+    if (stats.value[3]) stats.value[3].value = formatNumber((metrics.pendingReceipts || 0) + (metrics.pendingIssues || 0))
 
     // Map activities
     recentActivities.value = (activities || []).map((a: any) => ({
@@ -209,7 +210,7 @@ const fetchDashboardData = async (updateOnly = false) => {
       type: a.transactionType?.toLowerCase().includes('in') ? 'in' : 'out',
       title: `${a.transactionType}: ${a.material?.nameLa || 'Unknown'}`,
       time: new Date(a.transactionDatetime).toLocaleString('lo-LA', { dateStyle: 'short', timeStyle: 'short' }),
-      amount: `${Number(a.quantity).toLocaleString()} ${a.material?.unit?.name || ''}`,
+      amount: `${formatNumber(a.quantity)} ${a.material?.unit?.name || ''}`,
       ref: a.referenceNumber
     }))
 
@@ -387,21 +388,21 @@ onMounted(() => fetchDashboardData(false))
                     <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">ຮັບເຂົ້າລວມ</span>
                     <div class="flex items-center gap-1.5 text-emerald-600">
                        <ArrowDownCircle class="w-3.5 h-3.5" />
-                       <span class="text-sm font-black">{{ chartSummary.totalIn.toLocaleString() }}</span>
+                       <span class="text-sm font-black">{{ formatNumber(chartSummary.totalIn) }}</span>
                     </div>
                  </div>
                  <div class="flex flex-col items-center text-center border-x border-gray-100 px-4">
                     <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">ເບີກຈ່າຍລວມ</span>
                     <div class="flex items-center gap-1.5 text-primary">
                        <ArrowUpCircle class="w-3.5 h-3.5" />
-                       <span class="text-sm font-black">{{ chartSummary.totalOut.toLocaleString() }}</span>
+                       <span class="text-sm font-black">{{ formatNumber(chartSummary.totalOut) }}</span>
                     </div>
                  </div>
                  <div class="flex flex-col items-center text-center">
                     <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">ສ່ວນຕ່າງ (Balance)</span>
                     <div :class="['flex items-center gap-1.5', chartSummary.balance >= 0 ? 'text-blue-600' : 'text-red-600']">
                        <Activity class="w-3.5 h-3.5" />
-                       <span class="text-sm font-black">{{ chartSummary.balance.toLocaleString() }}</span>
+                       <span class="text-sm font-black">{{ formatNumber(chartSummary.balance) }}</span>
                     </div>
                  </div>
               </div>
@@ -462,9 +463,9 @@ onMounted(() => fetchDashboardData(false))
               <div v-for="item in highValueItems" :key="item.materialId" class="flex justify-between items-center p-3 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
                  <div class="flex flex-col gap-1 overflow-hidden">
                     <span class="text-xs font-black text-primary truncate uppercase tracking-tight">{{ item.materialName }}</span>
-                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Stock: {{ Number(item.quantity).toLocaleString() }}</span>
+                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Stock: {{ formatNumber(item.quantity) }}</span>
                  </div>
-                 <span class="text-xs font-black text-blue-600 tracking-tighter">{{ Number(item.value).toLocaleString() }}</span>
+                 <span class="text-xs font-black text-blue-600 tracking-tighter">{{ formatCurrency(item.value) }}</span>
               </div>
               <div v-if="highValueItems.length === 0" class="flex flex-col items-center justify-center py-10 opacity-20">
                  <Package class="w-10 h-10 mb-2" />

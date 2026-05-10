@@ -24,7 +24,7 @@ router.use(authMiddleware);
 router.use('/search', searchRoutes);
 router.use('/profile', profileRoutes);
 router.use('/', masterRoutes);
-router.use('/', settingRoutes);
+router.use('/settings', settingRoutes);
 router.use('/procurement', procurementRoutes);
 router.use('/issuance', issuanceRoutes);
 router.use('/inventory', inventoryRoutes);

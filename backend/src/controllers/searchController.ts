@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import { db } from '../db';
-import { materials, purchaseOrders, goodsReceiptNotes, materialRequisitions } from '../db/schema';
+import { materials, purchaseOrders, goodsReceiptNotes, materialRequisitions, goodsIssueNotes, suppliers, customers, branches } from '../db/schema';
 import { like, or, sql } from 'drizzle-orm';
 import { success, error } from '../utils/response';
 
@@ -15,9 +15,10 @@ export class SearchController {
       // 1. Materials
       const materialsRes = await db.select({
         id: materials.id,
-        title: sql<string>`concat(${materials.nameLa}, ' (', ${materials.barcode}, ')')`,
-        type: sql<string>`'Materials'`,
-        url: sql<string>`concat('/master-data/materials?search=', ${materials.barcode})`
+        title: sql<string>`concat(IFNULL(${materials.nameLa}, 'ບໍ່ມີຊື່'), ' (', IFNULL(${materials.barcode}, '-'), ')')`,
+        searchKey: sql<string>`IFNULL(${materials.nameLa}, '')`,
+        type: sql<string>`'ວັດສະດຸ'`,
+        url: sql<string>`'/master-data/materials'`
       })
       .from(materials)
       .where(or(
@@ -27,44 +28,110 @@ export class SearchController {
       ))
       .limit(limit);
 
-      // 2. POs
+      // 2. Suppliers
+      const suppliersRes = await db.select({
+        id: suppliers.id,
+        title: sql<string>`IFNULL(${suppliers.name}, 'ບໍ່ມີຊື່')`,
+        searchKey: sql<string>`IFNULL(${suppliers.name}, '')`,
+        type: sql<string>`'ຜູ້ສະໜອງ'`,
+        url: sql<string>`'/master-data/suppliers'`
+      })
+      .from(suppliers)
+      .where(or(
+        like(suppliers.name, `%${q}%`),
+        like(suppliers.contactPerson, `%${q}%`),
+        like(suppliers.phone, `%${q}%`)
+      ))
+      .limit(limit);
+
+      // 3. Customers
+      const customersRes = await db.select({
+        id: customers.id,
+        title: sql<string>`IFNULL(${customers.name}, 'ບໍ່ມີຊື່')`,
+        searchKey: sql<string>`IFNULL(${customers.name}, '')`,
+        type: sql<string>`'ລູກຄ້າ'`,
+        url: sql<string>`'/master-data/customers'`
+      })
+      .from(customers)
+      .where(or(
+        like(customers.name, `%${q}%`),
+        like(customers.contactPerson, `%${q}%`),
+        like(customers.phone, `%${q}%`)
+      ))
+      .limit(limit);
+
+      // 4. Branches
+      const branchesRes = await db.select({
+        id: branches.id,
+        title: sql<string>`concat(IFNULL(${branches.name}, 'ບໍ່ມີຊື່'), ' (', IFNULL(${branches.code}, '-'), ')')`,
+        searchKey: sql<string>`IFNULL(${branches.name}, '')`,
+        type: sql<string>`'ສາຂາ'`,
+        url: sql<string>`'/master-data/branches'`
+      })
+      .from(branches)
+      .where(or(
+        like(branches.name, `%${q}%`),
+        like(branches.code, `%${q}%`)
+      ))
+      .limit(limit);
+
+      // 5. POs
       const posRes = await db.select({
         id: purchaseOrders.id,
-        title: sql<string>`concat('PO: ', ${purchaseOrders.poNumber})`,
-        type: sql<string>`'Purchase Orders'`,
-        url: sql<string>`concat('/procurement/purchase-orders/', ${purchaseOrders.id})`
+        title: sql<string>`concat('PO: ', IFNULL(${purchaseOrders.poNumber}, 'N/A'))`,
+        searchKey: sql<string>`IFNULL(${purchaseOrders.poNumber}, '')`,
+        type: sql<string>`'ໃບສັ່ງຊື້ (PO)'`,
+        url: sql<string>`'/procurement/purchase-orders'`
       })
       .from(purchaseOrders)
       .where(like(purchaseOrders.poNumber, `%${q}%`))
       .limit(limit);
 
-      // 3. GRNs
+      // 6. GRNs
       const grnsRes = await db.select({
         id: goodsReceiptNotes.id,
-        title: sql<string>`concat('GRN: ', ${goodsReceiptNotes.grnNumber})`,
-        type: sql<string>`'Goods Receipts'`,
-        url: sql<string>`concat('/procurement/receipts/', ${goodsReceiptNotes.id})`
+        title: sql<string>`concat('GRN: ', IFNULL(${goodsReceiptNotes.grnNumber}, 'N/A'))`,
+        searchKey: sql<string>`IFNULL(${goodsReceiptNotes.grnNumber}, '')`,
+        type: sql<string>`'ໃບຮັບເຄື່ອງ (GRN)'`,
+        url: sql<string>`'/procurement/receipts'`
       })
       .from(goodsReceiptNotes)
       .where(like(goodsReceiptNotes.grnNumber, `%${q}%`))
       .limit(limit);
 
-      // 4. MRs
+      // 7. MRs
       const mrsRes = await db.select({
         id: materialRequisitions.id,
-        title: sql<string>`concat('MR: ', ${materialRequisitions.mrfNumber})`,
-        type: sql<string>`'Requisitions'`,
-        url: sql<string>`concat('/issuance/requisitions/', ${materialRequisitions.id})`
+        title: sql<string>`concat('MR: ', IFNULL(${materialRequisitions.mrfNumber}, 'N/A'))`,
+        searchKey: sql<string>`IFNULL(${materialRequisitions.mrfNumber}, '')`,
+        type: sql<string>`'ໃບຮ້ອງຂໍ (MR)'`,
+        url: sql<string>`'/issuance/requisitions'`
       })
       .from(materialRequisitions)
       .where(like(materialRequisitions.mrfNumber, `%${q}%`))
       .limit(limit);
 
+      // 8. GINs
+      const ginsRes = await db.select({
+        id: goodsIssueNotes.id,
+        title: sql<string>`concat('GIN: ', IFNULL(${goodsIssueNotes.ginNumber}, 'N/A'))`,
+        searchKey: sql<string>`IFNULL(${goodsIssueNotes.ginNumber}, '')`,
+        type: sql<string>`'ໃບເບີກເຄື່ອງ (GIN)'`,
+        url: sql<string>`'/issuance/issues'`
+      })
+      .from(goodsIssueNotes)
+      .where(like(goodsIssueNotes.ginNumber, `%${q}%`))
+      .limit(limit);
+
       const results = [
         ...materialsRes,
+        ...suppliersRes,
+        ...customersRes,
+        ...branchesRes,
         ...posRes,
         ...grnsRes,
-        ...mrsRes
+        ...mrsRes,
+        ...ginsRes
       ];
 
       return success(res, results);

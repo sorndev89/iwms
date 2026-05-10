@@ -35,71 +35,114 @@ export class InventoryController {
 
       const where = whereClause.length > 0 ? and(...whereClause) : undefined;
 
+      const isGrouped = req.query.isGrouped === 'true';
+
       const sortMapping: any = {
         id: inventoryStock.id,
-        currentQuantity: inventoryStock.currentQuantity,
+        currentQuantity: isGrouped ? sql`SUM(${inventoryStock.currentQuantity})` : inventoryStock.currentQuantity,
         materialName: materials.nameLa,
         warehouseName: warehouses.name,
         updatedAt: inventoryStock.updatedAt,
       };
 
-      const sortColumn = sortMapping[sortBy] || inventoryStock.id;
+      const sortColumn = sortMapping[sortBy] || (isGrouped ? materials.id : inventoryStock.id);
       const order = sortDirection === 'desc' ? desc(sortColumn) : asc(sortColumn);
 
-      const results = await db.select({
-        id: inventoryStock.id,
-        materialId: inventoryStock.materialId,
-        warehouseId: inventoryStock.warehouseId,
-        locationId: inventoryStock.locationId,
-        currentQuantity: inventoryStock.currentQuantity,
-        lotNumber: inventoryStock.lotNumber,
-        expiryDate: inventoryStock.expiryDate,
-        unitCost: inventoryStock.unitCost,
-        createdAt: inventoryStock.createdAt,
-        updatedAt: inventoryStock.updatedAt,
-        materialId_inner: materials.id,
-        materialNameLa: materials.nameLa,
-        materialNameEn: materials.nameEn,
-        materialImage: materials.image,
-        materialBarcode: materials.barcode,
-        materialAvgCost: materials.avgCost,
-        materialReorderPoint: materials.reorderPoint,
-        materialCostingMethod: materials.costingMethod,
-        materialRequiresLotNumber: materials.requiresLotNumber,
-        materialTrackExpiryDate: materials.trackExpiryDate,
-        categoryId: categories.id,
-        categoryName: categories.name,
-        unitId: units.id,
-        unitName: units.name,
-        unitAbbreviation: units.abbreviation,
-        warehouseName: warehouses.name,
-        locationName: locations.name
-      })
-      .from(inventoryStock)
-      .leftJoin(materials, eq(inventoryStock.materialId, materials.id))
-      .leftJoin(categories, eq(materials.categoryId, categories.id))
-      .leftJoin(units, eq(materials.unitId, units.id))
-      .leftJoin(warehouses, eq(inventoryStock.warehouseId, warehouses.id))
-      .leftJoin(locations, eq(inventoryStock.locationId, locations.id))
-      .where(where)
-      .limit(perPage)
-      .offset(offset)
-      .orderBy(order);
+      let results;
+      let totalCount;
 
-      const [totalResult] = await db.select({ count: sql<number>`count(*)` })
+      if (isGrouped) {
+        results = await db.select({
+          materialId: inventoryStock.materialId,
+          currentQuantity: sql<number>`SUM(${inventoryStock.currentQuantity})`,
+          updatedAt: sql`MAX(${inventoryStock.updatedAt})`,
+          materialId_inner: materials.id,
+          materialNameLa: materials.nameLa,
+          materialNameEn: materials.nameEn,
+          materialImage: materials.image,
+          materialBarcode: materials.barcode,
+          materialAvgCost: materials.avgCost,
+          materialReorderPoint: materials.reorderPoint,
+          materialCostingMethod: materials.costingMethod,
+          materialRequiresLotNumber: materials.requiresLotNumber,
+          materialTrackExpiryDate: materials.trackExpiryDate,
+          categoryId: categories.id,
+          categoryName: categories.name,
+          unitId: units.id,
+          unitName: units.name,
+          unitAbbreviation: units.abbreviation,
+        })
         .from(inventoryStock)
-        .where(where);
+        .leftJoin(materials, eq(inventoryStock.materialId, materials.id))
+        .leftJoin(categories, eq(materials.categoryId, categories.id))
+        .leftJoin(units, eq(materials.unitId, units.id))
+        .where(where)
+        .groupBy(inventoryStock.materialId, materials.id, categories.id, units.id)
+        .limit(perPage)
+        .offset(offset)
+        .orderBy(order);
+
+        const [totalResult] = await db.select({ count: sql<number>`count(distinct ${inventoryStock.materialId})` })
+          .from(inventoryStock)
+          .leftJoin(materials, eq(inventoryStock.materialId, materials.id))
+          .where(where);
+        totalCount = Number(totalResult?.count || 0);
+      } else {
+        results = await db.select({
+          id: inventoryStock.id,
+          materialId: inventoryStock.materialId,
+          warehouseId: inventoryStock.warehouseId,
+          locationId: inventoryStock.locationId,
+          currentQuantity: inventoryStock.currentQuantity,
+          lotNumber: inventoryStock.lotNumber,
+          expiryDate: inventoryStock.expiryDate,
+          unitCost: inventoryStock.unitCost,
+          createdAt: inventoryStock.createdAt,
+          updatedAt: inventoryStock.updatedAt,
+          materialId_inner: materials.id,
+          materialNameLa: materials.nameLa,
+          materialNameEn: materials.nameEn,
+          materialImage: materials.image,
+          materialBarcode: materials.barcode,
+          materialAvgCost: materials.avgCost,
+          materialReorderPoint: materials.reorderPoint,
+          materialCostingMethod: materials.costingMethod,
+          materialRequiresLotNumber: materials.requiresLotNumber,
+          materialTrackExpiryDate: materials.trackExpiryDate,
+          categoryId: categories.id,
+          categoryName: categories.name,
+          unitId: units.id,
+          unitName: units.name,
+          unitAbbreviation: units.abbreviation,
+          warehouseName: warehouses.name,
+          locationName: locations.name
+        })
+        .from(inventoryStock)
+        .leftJoin(materials, eq(inventoryStock.materialId, materials.id))
+        .leftJoin(categories, eq(materials.categoryId, categories.id))
+        .leftJoin(units, eq(materials.unitId, units.id))
+        .leftJoin(warehouses, eq(inventoryStock.warehouseId, warehouses.id))
+        .leftJoin(locations, eq(inventoryStock.locationId, locations.id))
+        .where(where)
+        .limit(perPage)
+        .offset(offset)
+        .orderBy(order);
+
+        const [totalResult] = await db.select({ count: sql<number>`count(*)` })
+          .from(inventoryStock)
+          .leftJoin(materials, eq(inventoryStock.materialId, materials.id))
+          .where(where);
+        totalCount = Number(totalResult?.count || 0);
+      }
 
       const data = results.map(row => ({
-        id: row.id,
+        id: (row as any).id || row.materialId,
         materialId: row.materialId,
-        warehouseId: row.warehouseId,
-        locationId: row.locationId,
+        warehouseId: (row as any).warehouseId,
+        locationId: (row as any).locationId,
         currentQuantity: row.currentQuantity,
-        lotNumber: row.lotNumber,
-        expiryDate: row.expiryDate,
-        unitCost: row.unitCost,
-        createdAt: row.createdAt,
+        lotNumber: (row as any).lotNumber,
+        expiryDate: (row as any).expiryDate,
         updatedAt: row.updatedAt,
         material: {
           id: row.materialId_inner,
@@ -122,17 +165,17 @@ export class InventoryController {
             abbreviation: row.unitAbbreviation
           }
         },
-        warehouse: {
-          id: row.warehouseId,
-          name: row.warehouseName
-        },
-        location: {
-          id: row.locationId,
-          name: row.locationName
-        }
+        warehouse: (row as any).warehouseName ? {
+          id: (row as any).warehouseId,
+          name: (row as any).warehouseName
+        } : null,
+        location: (row as any).locationName ? {
+          id: (row as any).locationId,
+          name: (row as any).locationName
+        } : null
       }));
 
-      return paginated(res, data, Number(totalResult?.count || 0), page, perPage);
+      return paginated(res, data, totalCount, page, perPage);
     } catch (err: any) {
       return error(res, err.message);
     }

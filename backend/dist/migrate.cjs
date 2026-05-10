@@ -19329,7 +19329,7 @@ var require_package2 = __commonJS({
 // node_modules/dotenv/lib/main.js
 var require_main = __commonJS({
   "node_modules/dotenv/lib/main.js"(exports2, module2) {
-    var fs2 = require("fs");
+    var fs3 = require("fs");
     var path3 = require("path");
     var os = require("os");
     var crypto2 = require("crypto");
@@ -19438,7 +19438,7 @@ var require_main = __commonJS({
       if (options && options.path && options.path.length > 0) {
         if (Array.isArray(options.path)) {
           for (const filepath of options.path) {
-            if (fs2.existsSync(filepath)) {
+            if (fs3.existsSync(filepath)) {
               possibleVaultPath = filepath.endsWith(".vault") ? filepath : `${filepath}.vault`;
             }
           }
@@ -19448,7 +19448,7 @@ var require_main = __commonJS({
       } else {
         possibleVaultPath = path3.resolve(process.cwd(), ".env.vault");
       }
-      if (fs2.existsSync(possibleVaultPath)) {
+      if (fs3.existsSync(possibleVaultPath)) {
         return possibleVaultPath;
       }
       return null;
@@ -19497,7 +19497,7 @@ var require_main = __commonJS({
       const parsedAll = {};
       for (const path4 of optionPaths) {
         try {
-          const parsed = DotenvModule.parse(fs2.readFileSync(path4, { encoding }));
+          const parsed = DotenvModule.parse(fs3.readFileSync(path4, { encoding }));
           DotenvModule.populate(parsedAll, parsed, options);
         } catch (e) {
           if (debug) {
@@ -25121,10 +25121,21 @@ var db = drizzle(poolConnection, { schema: schema_exports, mode: "default" });
 
 // src/db/migrate.ts
 var import_path = __toESM(require("path"));
+var fs2 = __toESM(require("fs"));
 async function runMigration() {
   console.log("\u23F3 Running migrations...");
   try {
-    const migrationsFolder = process.env.NODE_ENV === "production" ? import_path.default.join(__dirname, "drizzle") : import_path.default.join(__dirname, "../../drizzle");
+    let migrationsFolder = import_path.default.join(process.cwd(), "drizzle");
+    if (!fs2.existsSync(migrationsFolder)) {
+      migrationsFolder = import_path.default.join(__dirname, "drizzle");
+    }
+    if (!fs2.existsSync(migrationsFolder)) {
+      migrationsFolder = import_path.default.join(__dirname, "../drizzle");
+    }
+    console.log(`\u{1F4C2} Using migrations from: ${migrationsFolder}`);
+    if (!fs2.existsSync(migrationsFolder)) {
+      throw new Error(`Migration folder not found: ${migrationsFolder}`);
+    }
     await migrate(db, { migrationsFolder });
     console.log("\u2705 Migrations completed successfully!");
     process.exit(0);

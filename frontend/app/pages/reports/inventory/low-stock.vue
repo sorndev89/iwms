@@ -4,6 +4,7 @@ import { Search, AlertCircle, Warehouse, ChevronUp, ChevronDown, Download, Filte
 import { useApiStore } from '~/stores/api'
 import { formatDate } from '~/utils/formatter'
 import { exportReport } from '~/utils/export'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ 
   layout: 'default',
@@ -73,14 +74,15 @@ watch(warehouseId, fetchData)
 
 const exportExcel = () => {
   exportReport(reportData.value, 'low_stock_report', [
-    { key: 'nameLa', label: 'ລາຍການສິນຄ້າ (Material)' },
+    { key: 'nameLa', label: 'ລາຍການວັດສະດຸ (Material)' },
     { key: 'barcode', label: 'SKU/Barcode' },
     { key: 'currentStock', label: 'ຈຳນວນຄົງເຫຼືອ (Current Stock)', transform: (v) => Number(v) },
     { key: 'reorderPoint', label: 'ຈຸດສັ່ງຊື້ຄືນ (Reorder Point)', transform: (v) => Number(v) },
     { key: 'status', label: 'ລະດັບຄວາມສ່ຽງ (Risk Status)' }
   ], {
     title: 'ລາຍງານສິນຄ້າຕ່ຳກວ່າເກນ (Low Stock Report)',
-    subtitle: warehouseId.value ? `ຄົ້ນຫາໃນສາງ: ${warehouses.value.find(w => w.id === warehouseId.value)?.name}` : 'ທຸກສາງ (All Warehouses)'
+    subtitle: warehouseId.value ? `ສາງ: ${warehouses.value.find(w => w.id === warehouseId.value)?.name}` : 'ທຸກສາງ (All Warehouses)',
+    footer: [`ລວມທັງໝົດ: ${reportData.value.length} ລາຍການ`, '', '', '', '']
   })
 }
 
@@ -213,12 +215,12 @@ onMounted(fetchData)
               </td>
               <td class="py-4 text-right">
                 <div class="flex flex-col items-end">
-                  <span class="font-black text-rose-600 text-[13px] leading-none tabular-nums tracking-tighter">{{ Number(item.currentStock).toLocaleString() }}</span>
+                  <span class="font-black text-rose-600 text-[13px] leading-none tabular-nums tracking-tighter">{{ formatNumber(item.currentStock) }}</span>
                   <span class="text-[10px] text-slate-300 font-black uppercase mt-1 tracking-widest opacity-40 leading-none">ITEM(S)</span>
                 </div>
               </td>
               <td class="py-4 text-right">
-                <span class="font-black text-slate-400 tabular-nums italic text-[11px]">{{ item.reorderPoint }}</span>
+                <span class="font-black text-slate-400 tabular-nums italic text-[11px]">{{ formatNumber(item.reorderPoint) }}</span>
               </td>
               <td class="py-4 text-center pr-6">
                 <span 

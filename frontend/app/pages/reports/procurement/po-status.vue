@@ -4,6 +4,7 @@ import { FileText, Search, ChevronDown, Download, ChevronUp, Clock, CheckCircle2
 import { useApiStore } from '~/stores/api'
 import { formatDate } from '~/utils/formatter'
 import { exportReport } from '~/utils/export'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ 
   layout: 'default',
@@ -84,6 +85,8 @@ watch([status, startDate, endDate], fetchData)
 onMounted(fetchData)
 
 const exportExcel = () => {
+  const totalVal = reportData.value.reduce((acc, curr) => acc + Number(curr.totalAmount || 0), 0)
+
   exportReport(reportData.value, 'po_status_report', [
     { key: 'poNumber', label: 'ເລກທີ PO (Order Number)' },
     { key: 'orderDate', label: 'ວັນທີສັ່ງຊື້ (Order Date)', transform: (v) => formatDate(v) },
@@ -93,7 +96,8 @@ const exportExcel = () => {
     { key: 'totalAmount', label: 'ມູນຄ່າລວມ (Total Amount)', transform: (v) => Number(v) }
   ], {
     title: 'ລາຍງານສະຖານະໃບສັ່ງຊື້ (Purchase Order Status Report)',
-    subtitle: `ໄລຍະເວລາ: ${formatDate(startDate.value)} ຫາ ${formatDate(endDate.value)}`
+    subtitle: `ໄລຍະເວລາ: ${formatDate(startDate.value)} ຫາ ${formatDate(endDate.value)}`,
+    footer: ['ລວມມູນຄ່າທັງໝົດ', '', '', '', '', totalVal]
   })
 }
 </script>
@@ -146,7 +150,7 @@ const exportExcel = () => {
         <div class="p-5 relative">
           <p class="text-[11px] font-black text-blue-400 uppercase tracking-widest mb-2">Total Commitments</p>
           <div class="flex items-end gap-2">
-            <p class="text-2xl font-black text-slate-900 tabular-nums">{{ Number(metrics.totalVal).toLocaleString() }}</p>
+            <p class="text-2xl font-black text-slate-900 tabular-nums">{{ formatCurrency(metrics.totalVal) }}</p>
             <span class="text-[11px] font-black text-slate-300 mb-1 uppercase tracking-widest">KIP</span>
           </div>
         </div>
@@ -256,7 +260,7 @@ const exportExcel = () => {
               </td>
               <td class="py-4 text-right pr-6">
                 <div class="flex flex-col items-end">
-                   <span class="font-black text-blue-600 text-sm tabular-nums tracking-tighter">{{ Number(row.totalAmount).toLocaleString() }}</span>
+                   <span class="font-black text-blue-600 text-sm tabular-nums tracking-tighter">{{ formatCurrency(row.totalAmount) }}</span>
                    <span class="text-[11px] font-black text-slate-300 uppercase tracking-widest mt-0.5 leading-none">KIP</span>
                 </div>
               </td>

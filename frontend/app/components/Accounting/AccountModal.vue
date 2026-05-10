@@ -20,7 +20,7 @@ interface Account {
   code: string
   nameLa: string
   nameEn: string
-  type: 'Asset' | 'Liability' | 'Equity' | 'Revenue' | 'Expense'
+  type: 'asset' | 'liability' | 'equity' | 'revenue' | 'expense'
   parentId?: number | null
 }
 
@@ -29,21 +29,21 @@ const form = ref<Partial<Account>>({
   code: '',
   nameLa: '',
   nameEn: '',
-  type: 'Asset',
+  type: 'asset',
   parentId: null
 })
 
 const accountTypes = [
-  { id: 'Asset', label: 'ຊັບສິນ (Asset)' },
-  { id: 'Liability', label: 'ໜີ້ສິນ (Liability)' },
-  { id: 'Equity', label: 'ທຶນ (Equity)' },
-  { id: 'Revenue', label: 'ລາຍຮັບ (Revenue)' },
-  { id: 'Expense', label: 'ຄ່າໃຊ້ຈ່າຍ (Expense)' }
+  { id: 'asset', label: 'ຊັບສິນ (Asset)' },
+  { id: 'liability', label: 'ໜີ້ສິນ (Liability)' },
+  { id: 'equity', label: 'ທຶນ (Equity)' },
+  { id: 'revenue', label: 'ລາຍຮັບ (Revenue)' },
+  { id: 'expense', label: 'ຄ່າໃຊ້ຈ່າຍ (Expense)' }
 ]
 
 const fetchData = async () => {
   if (!props.id) {
-    form.value = { code: '', nameLa: '', nameEn: '', type: 'Asset', parentId: null }
+    form.value = { code: '', nameLa: '', nameEn: '', type: 'asset', parentId: null }
     return
   }
 

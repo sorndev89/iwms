@@ -13,7 +13,7 @@ import {
   locations,
   projectJobs
 } from '../../db/schema';
-import { eq, desc, like, and, sql, asc, aliasedTable } from 'drizzle-orm';
+import { eq, desc, like, and, sql, asc, aliasedTable, or, gte, lte } from 'drizzle-orm';
 import { success, error, created, notFound } from '../../utils/response';
 import { InventoryService } from '../../services/inventoryService';
 
@@ -24,10 +24,37 @@ export class GoodsIssueNoteController {
   static async index(req: Request, res: Response) {
     try {
       const page = parseInt(req.query.page as string) || 1;
-      const limit = parseInt(req.query.limit as string) || 10;
+      const limit = parseInt(req.query.limit as string) || parseInt(req.query.perPage as string) || 10;
       const offset = (page - 1) * limit;
+      
+      const search = (req.query.search as string) || '';
+      const warehouseId = req.query.warehouseId ? Number(req.query.warehouseId) : undefined;
+      const startDate = req.query.startDate as string;
+      const endDate = req.query.endDate as string;
 
-      const data = await db.select({
+      const conditions: any[] = [];
+
+      if (search.trim()) {
+        const keyword = `%${search.trim()}%`;
+        conditions.push(
+          or(
+            like(goodsIssueNotes.ginNumber, keyword),
+            like(materialRequisitions.mrfNumber, keyword)
+          )
+        );
+      }
+
+      if (warehouseId) conditions.push(eq(goodsIssueNotes.warehouseId, warehouseId));
+      if (startDate) conditions.push(gte(goodsIssueNotes.issueDate, new Date(startDate)));
+      if (endDate) {
+        const end = new Date(endDate);
+        end.setHours(23, 59, 59, 999);
+        conditions.push(lte(goodsIssueNotes.issueDate, end));
+      }
+
+      const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
+      const results = await db.select({
         id: goodsIssueNotes.id,
         ginNumber: goodsIssueNotes.ginNumber,
         mrId: goodsIssueNotes.mrId,
@@ -36,26 +63,52 @@ export class GoodsIssueNoteController {
         issueDate: goodsIssueNotes.issueDate,
         status: goodsIssueNotes.status,
         createdAt: goodsIssueNotes.createdAt,
-        materialRequisition: materialRequisitions,
-        issuedBy: users,
-        warehouse: warehouses,
+        mrNumber: materialRequisitions.mrfNumber,
+        projectName: projectJobs.name,
+        warehouseName: warehouses.name,
+        issuerName: sql<string>`concat(${users.firstName}, ' ', ${users.lastName})`,
+        totalValue: sql<number>`COALESCE(
+          (select abs(sum(quantity * cost_at_time)) from inventory_transactions where reference_id = ${goodsIssueNotes.id} and reference_type = 'GIN'),
+          (select sum(gi.issued_quantity * m.avg_cost) 
+           from goods_issue_note_items gi
+           join materials m on gi.material_id = m.id
+           where gi.gin_id = ${goodsIssueNotes.id})
+        )`
       })
       .from(goodsIssueNotes)
       .leftJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id))
+      .leftJoin(projectJobs, eq(materialRequisitions.jobId, projectJobs.id))
       .leftJoin(users, eq(goodsIssueNotes.issuedById, users.id))
       .leftJoin(warehouses, eq(goodsIssueNotes.warehouseId, warehouses.id))
+      .where(whereClause)
       .orderBy(desc(goodsIssueNotes.createdAt))
       .limit(limit)
       .offset(offset);
 
-      const totalResult = await db.select({ count: sql<number>`count(*)` }).from(goodsIssueNotes);
-      const total = totalResult[0]?.count || 0;
+      const data = results.map(row => ({
+        ...row,
+        totalValue: Number(row.totalValue || 0),
+        materialRequisition: {
+          mrNumber: row.mrNumber,
+          projectJob: { name: row.projectName }
+        },
+        warehouse: { name: row.warehouseName },
+        issuedBy: { name: row.issuerName }
+      }));
+
+      const totalResult = await db.select({ count: sql<number>`count(*)` })
+        .from(goodsIssueNotes)
+        .leftJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id))
+        .where(whereClause);
+      
+      const total = Number(totalResult[0]?.count || 0);
 
       return success(res, {
         data,
         meta: { total, page, limit }
       });
     } catch (err: any) {
+      console.error('GIN Index Error:', err);
       return error(res, err.message);
     }
   }
@@ -127,8 +180,10 @@ export class GoodsIssueNoteController {
               transactionType: 'OUT',
               referenceId: ginId,
               referenceNumber: ginNumber,
+              referenceType: 'GIN',
+              unitCost: Number(stock.unitCost || 0),
               userId: userId as number,
-              lotNumber: stock.lotNumber ?? undefined // Ensure null becomes undefined
+              lotNumber: stock.lotNumber ?? undefined
             });
 
             remainingQty -= takeQty;
@@ -173,6 +228,8 @@ export class GoodsIssueNoteController {
             transactionType: 'REVERSAL_OUT',
             referenceId: id,
             referenceNumber: oldGin.ginNumber ?? '',
+            referenceType: 'GIN',
+            unitCost: 0,
             userId: userId as number
           });
         }
@@ -224,6 +281,8 @@ export class GoodsIssueNoteController {
               transactionType: 'OUT',
               referenceId: id,
               referenceNumber: oldGin.ginNumber ?? '',
+              referenceType: 'GIN',
+              unitCost: Number(stock.unitCost || 0),
               userId: userId as number,
               lotNumber: stock.lotNumber ?? undefined
             });
@@ -344,6 +403,7 @@ export class GoodsIssueNoteController {
             transactionType: 'REVERSAL_OUT',
             referenceId: gin.id,
             referenceNumber: gin.ginNumber ?? '',
+            referenceType: 'GIN',
             userId: userId as number
           });
         }

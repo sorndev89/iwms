@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>WMS News Nampapa</Author>
+  <LastAuthor>WMS System</LastAuthor>
+  <Created>2026-05-10T05:34:19.522Z</Created>
+ </DocumentProperties>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Phetsarath OT" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <Style ss:ID="Title">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Phetsarath OT" ss:Size="18" ss:Color="#0046CC" ss:Bold="1"/>
+  </Style>
+  <Style ss:ID="Subtitle">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Phetsarath OT" ss:Size="10" ss:Color="#666666" ss:Bold="0"/>
+  </Style>
+  <Style ss:ID="Header">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FFFFFF"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FFFFFF"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FFFFFF"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FFFFFF"/>
+   </Borders>
+   <Font ss:FontName="Phetsarath OT" ss:Size="11" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#0046CC" ss:Pattern="Solid"/>
+  </Style>
+  <Style ss:ID="DataCell">
+   <Alignment ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+   </Borders>
+   <Font ss:FontName="Phetsarath OT" ss:Size="10"/>
+  </Style>
+  <Style ss:ID="NumberCell">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+   </Borders>
+   <Font ss:FontName="Phetsarath OT" ss:Size="10"/>
+   <NumberFormat ss:Format="#,##0.00"/>
+  </Style>
+ </Styles>
+ 
+ <Worksheet ss:Name="Report">
+  <Table ss:ExpandedColumnCount="8" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="20">
+   <Column ss:AutoFitWidth="0" ss:Width="120"/>
+<Column ss:AutoFitWidth="0" ss:Width="120"/>
+<Column ss:AutoFitWidth="0" ss:Width="120"/>
+<Column ss:AutoFitWidth="0" ss:Width="120"/>
+<Column ss:AutoFitWidth="0" ss:Width="120"/>
+<Column ss:AutoFitWidth="0" ss:Width="120"/>
+
+   <Row ss:Height="40">
+    <Cell ss:MergeAcross="5" ss:StyleID="Title">
+      <Data ss:Type="String">ລາຍລະອຽດໃບຈ່າຍສິນຄ້າ: GIN-202605-0001</Data>
+    </Cell>
+   </Row>
+   <Row ss:Height="20">
+    <Cell ss:MergeAcross="5" ss:StyleID="Subtitle">
+      <Data ss:Type="String">ຈັດພິມເມື່ອ: 5/10/2026 12:34:19 PM | ຜູ້ຈ່າຍ: Admin WMS | ສາງ: ສາງກາງ (Main Warehouse) | ວັນທີ: 10/05/2026</Data>
+    </Cell>
+   </Row>
+   <Row ss:Height="10"></Row>
+
+   <Row ss:Height="25" ss:AutoFitHeight="0">
+    <Cell ss:StyleID="Header"><Data ss:Type="String">ຊື່ວັດສະດຸ (Material Name)</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">ບາໂຄດ (Barcode)</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">ຈຳນວນທີ່ຈ່າຍ (Qty)</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">ຫົວໜ່ວຍ (Unit)</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">ສະຖານທີ່ (Location)</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">ຈຳນວນທີ່ຂໍ (Requested Qty)</Data></Cell>
+   </Row>
+
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ທາດອີໂກລາຍ(ທາດປູກເຊື້ອ)</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">ຫຼອດ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">ໂຊນ A: ທໍ່ ແລະ ອຸປະກອນໃຫຍ່</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ທາດທອງ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">ຊອງ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">ໂຊນ A: ທໍ່ ແລະ ອຸປະກອນໃຫຍ່</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳຢາງ PVC  DN 18</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">ອັນ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">ໂຊນ A: ທໍ່ ແລະ ອຸປະກອນໃຫຍ່</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell>
+    </Row>
+   
+   
+   <Row ss:Height="20"></Row>
+
+   <Row ss:Height="25">
+     <Cell ss:MergeAcross="2" ss:StyleID="Subtitle">
+       <Data ss:Type="String">ພະແນກສາງ (Warehouse Dept)</Data>
+     </Cell>
+     <Cell ss:MergeAcross="2" ss:StyleID="Subtitle">
+       <Data ss:Type="String">ຜູ້ຈັດການສາງ (Warehouse Manager)</Data>
+     </Cell>
+   </Row>
+   <Row ss:Height="40"></Row>
+   <Row ss:Height="25">
+     <Cell ss:MergeAcross="2" ss:StyleID="Subtitle">
+       <Data ss:Type="String">_________________________</Data>
+     </Cell>
+     <Cell ss:MergeAcross="2" ss:StyleID="Subtitle">
+       <Data ss:Type="String">_________________________</Data>
+     </Cell>
+   </Row>
+  </Table>
+ </Worksheet>
+</Workbook>

@@ -1,0 +1,20 @@
+{
+  "version": "6",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1778293757575,
+      "tag": "0000_lowly_master_mold",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1778384207542,
+      "tag": "0001_modern_wilson_fisk",
+      "breakpoints": true
+    }
+  ]
+}

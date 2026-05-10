@@ -11,9 +11,10 @@ import {
   inventoryTransactions,
   materials,
   units,
-  locations
+  locations,
+  suppliers
 } from '../../db/schema';
-import { eq, and, sql, like, or, desc } from 'drizzle-orm';
+import { eq, and, sql, like, or, desc, gte, lte } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
 import { getPagination } from '../../utils/pagination';
 import { AccountingService } from '../../services/accountingService';
@@ -23,6 +24,9 @@ export class GoodsReceiptNoteController {
     try {
       const { page, perPage, offset } = getPagination(req);
       const search = (req.query.search as string) || '';
+      const warehouseId = req.query.warehouseId ? Number(req.query.warehouseId) : undefined;
+      const startDate = req.query.startDate as string;
+      const endDate = req.query.endDate as string;
 
       const conditions: any[] = [];
 
@@ -36,9 +40,13 @@ export class GoodsReceiptNoteController {
         );
       }
 
+      if (warehouseId) conditions.push(eq(goodsReceiptNotes.warehouseId, warehouseId));
+      if (startDate) conditions.push(gte(goodsReceiptNotes.receiptDate, new Date(startDate)));
+      if (endDate) conditions.push(lte(goodsReceiptNotes.receiptDate, new Date(endDate)));
+
       const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
       
-      const data = await db.select({
+      const results = await db.select({
         id: goodsReceiptNotes.id,
         grnNumber: goodsReceiptNotes.grnNumber,
         poId: goodsReceiptNotes.poId,
@@ -49,28 +57,41 @@ export class GoodsReceiptNoteController {
         receivedBy: goodsReceiptNotes.receivedBy,
         createdAt: goodsReceiptNotes.createdAt,
         updatedAt: goodsReceiptNotes.updatedAt,
-        po: {
-          id: purchaseOrders.id,
-          poNumber: purchaseOrders.poNumber,
-        },
-        warehouse: {
-          id: warehouses.id,
-          name: warehouses.name,
-          code: warehouses.code,
-        },
-        receiver: {
-          id: users.id,
-          username: users.username,
-        },
+        totalAmount: sql<number>`(select sum(quantity * unit_price) from goods_receipt_note_items where goods_receipt_note_id = ${goodsReceiptNotes.id})`,
+        poNumber: purchaseOrders.poNumber,
+        supplierName: suppliers.name,
+        warehouseName: warehouses.name,
+        warehouseCode: warehouses.code,
+        receiverUsername: users.username
       })
       .from(goodsReceiptNotes)
       .leftJoin(purchaseOrders, eq(goodsReceiptNotes.poId, purchaseOrders.id))
+      .leftJoin(suppliers, eq(purchaseOrders.supplierId, suppliers.id))
       .leftJoin(warehouses, eq(goodsReceiptNotes.warehouseId, warehouses.id))
       .leftJoin(users, eq(goodsReceiptNotes.receivedBy, users.id))
       .where(whereClause)
-      .orderBy(desc(goodsReceiptNotes.createdAt))
+      .orderBy(desc(goodsReceiptNotes.receiptDate), desc(goodsReceiptNotes.createdAt))
       .limit(perPage)
       .offset(offset);
+
+      const data = results.map(row => ({
+        ...row,
+        po: {
+          id: row.poId,
+          poNumber: row.poNumber,
+          supplier: {
+            name: row.supplierName
+          }
+        },
+        warehouse: {
+          id: row.warehouseId,
+          name: row.warehouseName,
+          code: row.warehouseCode
+        },
+        receiver: {
+          username: row.receiverUsername
+        }
+      }));
 
       const totalCountRaw = await db.select({ count: sql<number>`count(*)` })
         .from(goodsReceiptNotes)

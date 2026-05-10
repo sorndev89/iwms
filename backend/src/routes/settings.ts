@@ -6,40 +6,53 @@ import { success, error } from '../utils/response';
 import { SystemController } from '../controllers/settings/systemController';
 import { authMiddleware } from '../middleware/auth';
 import { checkPermission } from '../middleware/permission';
+import multer from 'multer';
+import path from 'path';
+import fs from 'fs';
 
 const router = Router();
+
+// Configure Multer for Logo Upload
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    const uploadDir = path.join(process.cwd(), 'public/uploads/logos');
+    if (!fs.existsSync(uploadDir)) {
+      fs.mkdirSync(uploadDir, { recursive: true });
+    }
+    cb(null, uploadDir);
+  },
+  filename: (req, file, cb) => {
+    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
+    cb(null, 'logo-' + uniqueSuffix + path.extname(file.originalname));
+  }
+});
+
+const upload = multer({ 
+  storage,
+  limits: { fileSize: 2 * 1024 * 1024 }, // 2MB
+  fileFilter: (req, file, cb) => {
+    const allowedTypes = /jpeg|jpg|png|svg/;
+    const extname = allowedTypes.test(path.extname(file.originalname).toLowerCase());
+    const mimetype = allowedTypes.test(file.mimetype);
+    if (extname && mimetype) return cb(null, true);
+    cb(new Error('Only images are allowed (jpg, png, svg)'));
+  }
+});
 
 router.use(authMiddleware);
 
 // Company / System Settings
-router.get('/company', checkPermission('system.view'), SystemController.getSettings);
-router.post('/company', checkPermission('system.view'), SystemController.updateSettings);
+router.get('/company', checkPermission('system.view'), SystemController.getCompany);
+router.post('/company', checkPermission('system.view'), SystemController.updateCompany);
+
+router.post('/upload-logo', checkPermission('system.view'), upload.single('logo'), (req, res) => {
+  if (!req.file) return error(res, 'No file uploaded');
+  const filePath = `/uploads/logos/${req.file.filename}`;
+  return success(res, { url: filePath }, 'Upload success');
+});
 
 // Generic Settings (Key-Value)
-router.get('/system', checkPermission('system.view'), async (req, res) => {
-  try {
-    const all = await db.select().from(settings);
-    const mapped = all.reduce((acc: any, curr) => {
-      acc[curr.key] = curr.value;
-      return acc;
-    }, {});
-    return success(res, mapped);
-  } catch (err) { return error(res); }
-});
-
-router.post('/system', checkPermission('system.view'), async (req, res) => {
-  try {
-    const data = req.body;
-    for (const [key, value] of Object.entries(data)) {
-      const existing = await db.query.settings.findFirst({ where: eq(settings.key, key) });
-      if (existing) {
-        await db.update(settings).set({ value: String(value) }).where(eq(settings.key, key));
-      } else {
-        await db.insert(settings).values({ key, value: String(value) });
-      }
-    }
-    return success(res, null, 'Settings saved');
-  } catch (err) { return error(res); }
-});
+router.get('/system', checkPermission('system.view'), SystemController.getSettings);
+router.post('/system', checkPermission('system.view'), SystemController.updateSettings);
 
 export default router;

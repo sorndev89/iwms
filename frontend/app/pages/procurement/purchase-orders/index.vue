@@ -30,6 +30,7 @@ import {
 } from 'lucide-vue-next'
 import PurchaseOrderPrintLayout from '~/components/Procurement/PurchaseOrderPrintLayout.vue'
 import { usePermission } from '~/composables/usePermission'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({
   layout: 'default',
@@ -139,12 +140,16 @@ watch(currentPage, () => {
   fetchData()
 })
 
-onMounted(fetchData)
+const route = useRoute()
+
+onMounted(() => {
+  if (route.query.search) {
+    search.value = String(route.query.search)
+  }
+  fetchData()
+})
 
 // ========== Formatting ==========
-const formatCurrency = (amount: any) => {
-  return new Intl.NumberFormat('lo-LA', { style: 'currency', currency: 'LAK' }).format(Number(amount))
-}
 
 const formatDate = (dateString: string) => {
   return new Date(dateString).toLocaleDateString('lo-LA')
@@ -408,8 +413,7 @@ async function handleAfterAction() {
               </td>
               <td v-if="can('dashboard.valuation')" class="px-5 py-4 text-right">
                  <div class="flex flex-col items-end">
-                   <span class="font-black text-gray-800 text-sm leading-none tabular-nums">{{ Number(item.totalAmount || 0).toLocaleString() }}</span>
-                   <span class="text-[11px] text-gray-300 font-black uppercase mt-1 tracking-widest">KIP</span>
+                   <span class="font-black text-gray-800 text-sm leading-none tabular-nums">{{ formatNumber(item.totalAmount || 0) }}</span>
                 </div>
               </td>
               <td class="px-5 py-4 text-center">

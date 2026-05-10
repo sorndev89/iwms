@@ -10,6 +10,7 @@ definePageMeta({
 })
 
 const api = useApiStore()
+const { formatNumber, formatCurrency } = useFormatter()
 const isLoading = ref(false)
 const warehouseId = ref('')
 const search = ref('')
@@ -19,19 +20,35 @@ const totalValue = ref(0)
 const categoryData = ref<any[]>([])
 const items = ref<any[]>([])
 
+// Pagination state
+const currentPage = ref(1)
+const perPage = ref(20)
+const totalItems = ref(0)
+const totalPages = ref(1)
+
 const fetchData = async () => {
   isLoading.value = true
   try {
     const [valRes, warRes] = await Promise.all([
       api.get('/reports/inventory/valuation', {
-        warehouseId: warehouseId.value
+        warehouseId: warehouseId.value,
+        search: search.value,
+        page: currentPage.value,
+        perPage: perPage.value
       }),
       api.get('/warehouses', { limit: 100 })
     ])
 
-    totalValue.value = valRes.data?.totalValue || 0
-    categoryData.value = valRes.data?.categoryValuation || []
-    items.value = valRes.data?.detailedValuation || []
+    const valData = valRes.data || {}
+    totalValue.value = valData.totalValue || 0
+    categoryData.value = valData.categoryValuation || []
+    
+    // Detailed Valuation is now paginated
+    const detailed = valData.detailedValuation || {}
+    items.value = detailed.data || []
+    totalItems.value = detailed.meta?.total || 0
+    totalPages.value = detailed.meta?.lastPage || 1
+
     warehouses.value = warRes.data?.data || warRes.data || []
   } catch (err) {
     // Error handled by store
@@ -40,32 +57,104 @@ const fetchData = async () => {
   }
 }
 
-const filteredItems = computed(() => {
-  if (!search.value) return items.value
-  const s = search.value.toLowerCase()
-  return items.value.filter(i => 
-    i.materialName?.toLowerCase().includes(s) || 
-    i.materialCode?.toLowerCase().includes(s) ||
-    i.categoryName?.toLowerCase().includes(s)
-  )
+// Search with debounce
+let searchTimeout: any = null
+watch(search, () => {
+  if (searchTimeout) clearTimeout(searchTimeout)
+  searchTimeout = setTimeout(() => {
+    currentPage.value = 1
+    fetchData()
+  }, 500)
 })
 
-watch(warehouseId, fetchData)
+watch([warehouseId, currentPage, perPage], fetchData)
 onMounted(fetchData)
 
-const exportExcel = () => {
-  exportReport(items.value, 'inventory_valuation_detailed', [
-    { key: 'materialBarcode', label: 'ບາໂຄດ (Barcode)' },
-    { key: 'materialName', label: 'ຊື່ວັດສະດຸ (Material Name)' },
-    { key: 'categoryName', label: 'ໝວດໝູ່ (Category)' },
-    { key: 'warehouseName', label: 'ສາງ (Warehouse)' },
-    { key: 'currentQuantity', label: 'ຈຳນວນ (Qty)', transform: (v) => Number(v) },
-    { key: 'unitCost', label: 'ລາຄາສະເລ່ຍ (Unit Cost)', transform: (v) => Number(v) },
-    { key: 'totalValue', label: 'ມູນຄ່າລວມ (Total Value)', transform: (v) => Number(v) }
-  ], {
-    title: 'ລາຍງານມູນຄ່າສິນຄ້າຄົງຄັງແບບລະອຽດ (Detailed Inventory Valuation)',
-    subtitle: warehouseId.value ? `ສາງ: ${warehouses.value.find(w => w.id === warehouseId.value)?.name}` : 'ລວມທຸກສາງ'
-  })
+const exportExcel = async () => {
+  isLoading.value = true
+  try {
+    // Fetch all items without pagination for export
+    const res = await api.get('/reports/inventory/valuation', {
+      warehouseId: warehouseId.value,
+      perPage: 10000 // Large limit for export
+    })
+    
+    const allItems = res.data?.detailedValuation?.data || []
+    const summaryData = res.data?.categoryValuation || []
+    const grandTotal = res.data?.totalValue || 0
+
+    // Prepare Sheets
+    const sheets: any[] = []
+
+    // 1. Summary Sheet
+    sheets.push({
+      name: 'Summary',
+      data: summaryData,
+      columns: [
+        { key: 'categoryName', label: 'ໝວດໝູ່ (Category)' },
+        { key: 'totalQuantity', label: 'ຈຳນວນທັງໝົດ (Total Qty)', transform: (v: any) => Number(v) },
+        { key: 'value', label: 'ມູນຄ່າລວມ (Total Value)', transform: (v: any) => Number(v) }
+      ],
+      options: {
+        title: 'ບົດສະຫຼຸບມູນຄ່າສິນຄ້າຄົງຄັງ (Inventory Valuation Summary)',
+        subtitle: `ຍອດລວມທັງໝົດ: ${formatCurrency(grandTotal)} KIP`,
+        footer: ['ລວມທັງໝົດ (Grand Total)', '', grandTotal]
+      }
+    })
+
+    // 2. All Items Sheet (Sorted by Category)
+    const sortedAllItems = [...allItems].sort((a, b) => (a.categoryName || '').localeCompare(b.categoryName || ''))
+    sheets.push({
+      name: 'All Items',
+      data: sortedAllItems,
+      columns: [
+        { key: 'materialName', label: 'ຊື່ວັດສະດຸ (Material Name)' },
+        { key: 'categoryName', label: 'ໝວດໝູ່ (Category)' },
+        { key: 'materialBarcode', label: 'ບາໂຄດ (Barcode)' },
+        { key: 'warehouseName', label: 'ສາງ (Warehouse)' },
+        { key: 'currentQuantity', label: 'ຈຳນວນ (Qty)', transform: (v: any) => Number(v) },
+        { key: 'unitCost', label: 'ລາຄາສະເລ່ຍ (Unit Cost)', transform: (v: any) => Number(v) },
+        { key: 'totalValue', label: 'ມູນຄ່າລວມ (Total Value)', transform: (v: any) => Number(v) }
+      ],
+      options: {
+        title: 'ລາຍການວັດສະດຸທັງໝົດ (All Inventory Items)',
+        subtitle: `ຈັດລຽງຕາມໝວດໝູ່ | ສາງ: ${warehouseId.value ? warehouses.value.find(w => w.id === warehouseId.value)?.name : 'ລວມທຸກສາງ'}`,
+        footer: ['ລວມທັງໝົດ (Grand Total)', '', '', '', '', '', grandTotal]
+      }
+    })
+
+    // 3. Group items by category (Individual sheets)
+    const categories: string[] = Array.from(new Set(allItems.map((i: any) => (i.categoryName || 'General') as string)))
+    
+    categories.forEach((catName: string) => {
+      const catItems = allItems.filter((i: any) => (i.categoryName || 'General') === catName)
+      const catTotal = catItems.reduce((acc: number, item: any) => acc + Number(item.totalValue || 0), 0)
+
+      sheets.push({
+        name: catName.substring(0, 30), // Excel sheet name limit
+        data: catItems,
+        columns: [
+          { key: 'materialBarcode', label: 'ບາໂຄດ (Barcode)' },
+          { key: 'materialName', label: 'ຊື່ວັດສະດຸ (Material Name)' },
+          { key: 'warehouseName', label: 'ສາງ (Warehouse)' },
+          { key: 'currentQuantity', label: 'ຈຳນວນ (Qty)', transform: (v: any) => Number(v) },
+          { key: 'unitCost', label: 'ລາຄາສະເລ່ຍ (Unit Cost)', transform: (v: any) => Number(v) },
+          { key: 'totalValue', label: 'ມູນຄ່າລວມ (Total Value)', transform: (v: any) => Number(v) }
+        ],
+        options: {
+          title: `ລາຍລະອຽດໝວດໝູ່: ${catName}`,
+          subtitle: `ສາງ: ${warehouseId.value ? warehouses.value.find(w => w.id === warehouseId.value)?.name : 'ລວມທຸກສາງ'}`,
+          footer: ['ລວມໝວດໝູ່ (Category Total)', '', '', '', '', catTotal]
+        }
+      })
+    })
+
+    exportMultiSheetReport(sheets, 'inventory_valuation_complete')
+  } catch (err) {
+    // Error handled by store
+  } finally {
+    isLoading.value = false
+  }
 }
 </script>
 
@@ -94,7 +183,7 @@ const exportExcel = () => {
             Grand Total Valuation
           </div>
           <div class="flex items-end gap-3">
-            <p class="text-3xl font-black tabular-nums tracking-tight text-emerald-600">{{ Number(totalValue).toLocaleString() }}</p>
+            <p class="text-3xl font-black tabular-nums tracking-tight text-emerald-600">{{ formatCurrency(totalValue) }}</p>
             <span class="text-[11px] font-black text-slate-300 mb-1.5 uppercase tracking-widest">KIP</span>
           </div>
         </div>
@@ -105,20 +194,24 @@ const exportExcel = () => {
       </div>
 
       <!-- Category Breakdown Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] col-span-1 lg:col-span-2 p-0 overflow-hidden flex flex-col">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm col-span-1 lg:col-span-2 p-0 overflow-hidden flex flex-col">
         <div class="p-5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
            <div class="flex items-center gap-2">
               <PieChart class="w-3.5 h-3.5 text-emerald-500" />
               <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-widest">Category Distribution</h3>
            </div>
+           <span class="text-[10px] font-bold text-slate-400 italic">Scroll horizontally to view more</span>
         </div>
-        <div class="p-5 grid grid-cols-2 md:grid-cols-4 gap-4 flex-1">
-           <div v-for="cat in categoryData.slice(0, 4)" :key="cat.categoryName" class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition-colors group">
-              <p class="text-[11px] font-black text-slate-400 uppercase tracking-tight mb-1 truncate">{{ cat.categoryName }}</p>
-              <p class="text-xs font-black text-slate-900 tabular-nums">{{ Number(cat.value).toLocaleString() }}</p>
-              <div class="mt-2 h-1 bg-slate-200 rounded-full overflow-hidden">
-                 <div class="h-full bg-emerald-500 transition-all duration-1000" :style="{ width: `${(cat.value / totalValue) * 100}%` }"></div>
+        <div class="p-5 flex items-center gap-4 overflow-x-auto custom-scrollbar-h pb-6">
+           <div v-for="cat in categoryData" :key="cat.categoryName" class="min-w-[180px] p-4 rounded-xl bg-slate-50 border border-slate-100 hover:border-emerald-200 transition-all group hover:bg-white hover:shadow-md active:scale-95 cursor-pointer">
+              <p class="text-[10px] font-black text-slate-400 uppercase tracking-tight mb-1 truncate">{{ cat.categoryName }}</p>
+              <p class="text-xs font-black text-slate-900 tabular-nums">{{ formatCurrency(cat.value) }}</p>
+              <div class="mt-3 h-1 bg-slate-200 rounded-full overflow-hidden">
+                 <div class="h-full bg-emerald-500 transition-all duration-1000" :style="{ width: `${Math.min(100, (cat.value / totalValue) * 100)}%` }"></div>
               </div>
+           </div>
+           <div v-if="categoryData.length === 0" class="w-full text-center py-4 text-slate-300 italic text-[11px]">
+             No category data available
            </div>
         </div>
       </div>
@@ -153,7 +246,7 @@ const exportExcel = () => {
         
         <div class="flex items-center gap-3">
            <span class="px-2.5 py-1 bg-emerald-50 text-emerald-600 rounded-lg text-[11px] font-black uppercase tracking-widest border border-emerald-100">
-              {{ filteredItems.length }} Items
+              {{ formatNumber(totalItems) }} Items
            </span>
            <button 
              @click="exportExcel" 
@@ -178,8 +271,8 @@ const exportExcel = () => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="(item, idx) in filteredItems" :key="idx" class="hover:bg-emerald-50/30 transition-colors group">
-              <td class="text-center text-[11px] font-bold text-slate-400 font-mono">{{ idx + 1 }}</td>
+            <tr v-for="(item, idx) in items" :key="idx" class="hover:bg-emerald-50/30 transition-colors group">
+              <td class="text-center text-[11px] font-bold text-slate-400 font-mono">{{ (currentPage - 1) * perPage + idx + 1 }}</td>
               <td class="py-4">
                 <div class="flex items-center gap-3">
                    <div class="w-9 h-9 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-emerald-50 group-hover:text-emerald-500 transition-colors">
@@ -202,21 +295,21 @@ const exportExcel = () => {
                 </div>
               </td>
               <td class="text-right py-4">
-                <span class="text-sm font-black text-slate-900 tabular-nums tracking-tighter">{{ Number(item.currentQuantity).toLocaleString() }}</span>
+                <span class="text-sm font-black text-slate-900 tabular-nums tracking-tighter">{{ formatNumber(item.currentQuantity) }}</span>
               </td>
               <td class="text-right py-4 text-slate-500 font-bold tabular-nums text-[11px]">
-                {{ Number(item.unitCost).toLocaleString() }}
+                {{ formatCurrency(item.unitCost) }}
               </td>
               <td class="text-right pr-6 py-4">
                 <div class="flex flex-col items-end">
                    <span class="text-sm font-black text-emerald-600 tabular-nums tracking-tighter">
-                      {{ Number(item.totalValue).toLocaleString() }}
+                      {{ formatCurrency(item.totalValue) }}
                    </span>
                    <span class="text-[11px] font-black text-slate-300 uppercase tracking-widest mt-0.5">KIP</span>
                 </div>
               </td>
             </tr>
-            <tr v-if="filteredItems.length === 0">
+            <tr v-if="items.length === 0">
                <td colspan="6" class="py-16 text-center opacity-30">
                   <Calculator class="w-10 h-10 mx-auto mb-2" />
                   <p class="text-[11px] font-black uppercase tracking-widest italic">No valuation data found</p>
@@ -226,15 +319,15 @@ const exportExcel = () => {
         </table>
       </div>
 
-      <div class="p-4 border-t border-slate-100 bg-slate-50/30 flex items-center justify-between">
-         <div class="flex items-center gap-4 text-[11px] font-black text-slate-400 uppercase tracking-widest italic opacity-60">
-            <span>Verified Financial Snapshot</span>
-            <div class="w-1 h-1 rounded-full bg-slate-300"></div>
-            <span>Calculated using WAC/FIFO Method</span>
-         </div>
-         <div class="text-[11px] font-black text-slate-900">
-            Page 1 of 1
-         </div>
+      <div v-if="totalItems > 0" class="p-4 border-t border-slate-100 bg-slate-50/30">
+        <UiPagination 
+          :current-page="currentPage" 
+          :total-pages="totalPages" 
+          :total-items="totalItems" 
+          :items-per-page="perPage" 
+          @update:currentPage="currentPage = $event"
+          @update:items-per-page="(v: number) => { perPage = v; currentPage = 1; fetchData() }"
+        />
       </div>
     </div>
   </div>

@@ -10,7 +10,7 @@ CREATE TABLE `accounts` (
 	`notes` text,
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `accounts_id` PRIMARY KEY(`id`),
 	CONSTRAINT `accounts_code_unique` UNIQUE(`code`)
 );
@@ -38,7 +38,7 @@ CREATE TABLE `branches` (
 	`is_active` boolean DEFAULT true,
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `branches_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -48,7 +48,7 @@ CREATE TABLE `categories` (
 	`account_id` bigint,
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `categories_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -75,7 +75,7 @@ CREATE TABLE `customers` (
 	`tax_id` varchar(50),
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `customers_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -266,7 +266,7 @@ CREATE TABLE `locations` (
 	`code` varchar(50),
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `locations_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -305,7 +305,7 @@ CREATE TABLE `materials` (
 	`track_expiry_date` boolean DEFAULT false,
 	`image` text,
 	`expiry_date` date,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
 	CONSTRAINT `materials_id` PRIMARY KEY(`id`),
@@ -334,7 +334,7 @@ CREATE TABLE `project_jobs` (
 	`expense_account_id` bigint,
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `project_jobs_id` PRIMARY KEY(`id`),
 	CONSTRAINT `project_jobs_job_number_unique` UNIQUE(`job_number`)
 );
@@ -374,7 +374,7 @@ CREATE TABLE `roles` (
 	`permissions` json,
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `roles_id` PRIMARY KEY(`id`),
 	CONSTRAINT `roles_name_unique` UNIQUE(`name`)
 );
@@ -427,7 +427,7 @@ CREATE TABLE `suppliers` (
 	`is_internal` boolean DEFAULT false,
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `suppliers_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -437,7 +437,7 @@ CREATE TABLE `units` (
 	`abbreviation` varchar(20),
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `units_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint
@@ -458,7 +458,7 @@ CREATE TABLE `users` (
 	`remember_token` varchar(100),
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `users_id` PRIMARY KEY(`id`),
 	CONSTRAINT `users_username_unique` UNIQUE(`username`),
 	CONSTRAINT `users_phone_number_unique` UNIQUE(`phone_number`),
@@ -473,7 +473,7 @@ CREATE TABLE `warehouses` (
 	`is_active` boolean DEFAULT true,
 	`created_at` timestamp DEFAULT (now()),
 	`updated_at` timestamp ON UPDATE CURRENT_TIMESTAMP,
-	`deleted_at` timestamp,
+	`deleted_at` datetime,
 	CONSTRAINT `warehouses_id` PRIMARY KEY(`id`)
 );
 --> statement-breakpoint

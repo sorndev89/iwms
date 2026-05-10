@@ -63,7 +63,12 @@ export class ProfileController {
 
       return success(res, null, 'ອັບເດດໂປຣໄຟລສຳເລັດ');
     } catch (err: any) {
-      return error(res, err.message);
+      console.error('Profile Update Error Detail:', err);
+      if (err.code === 'ER_DUP_ENTRY') {
+        if (err.message.includes('email')) return error(res, 'ອີເມວນີ້ມີໃນລະບົບແລ້ວ', 422);
+        if (err.message.includes('phone_number')) return error(res, 'ເບີໂທລະສັບນີ້ມີໃນລະບົບແລ້ວ', 422);
+      }
+      return error(res, 'ບໍ່ສາມາດອັບເດດຂໍ້ມູນໄດ້: ' + err.message);
     }
   }
 

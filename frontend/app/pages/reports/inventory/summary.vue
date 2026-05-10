@@ -10,6 +10,7 @@ import { useToastStore } from '~/stores/toast'
 import { exportToExcel } from '~/utils/export'
 import { nextTick } from 'vue'
 import { usePermission } from '~/composables/usePermission'
+import { useFormatter } from '~/composables/useFormatter'
 
 interface ReportItem {
   materialId: number
@@ -38,6 +39,7 @@ definePageMeta({
 
 const api = useApiStore()
 const { can } = usePermission()
+const { formatNumber, formatCurrency } = useFormatter()
 const isLoading = ref(false)
 const warehouseId = ref('')
 const search = ref('')
@@ -125,16 +127,52 @@ const filteredItems = computed(() => {
 
 const groupedItems = computed(() => {
   const groups: GroupedRow[] = []
-  let currentCategory: string | null = null
+  let currentCategoryId: number | null = null
+  let currentCategoryName: string | null = null
   let itemIndex = 1
   
+  // Grouping logic with subtotals
+  const itemsByCategory: Record<number, ReportItem[]> = {}
+  const categoryNames: Record<number, string> = {}
+  
   filteredItems.value.forEach(item => {
-    const catName = item.categoryName || 'ໝວດໝູ່ທົ່ວໄປ (General)'
-    if (catName !== currentCategory) {
-      currentCategory = catName
-      groups.push({ isHeader: true, name: currentCategory })
+    const catId = item.categoryId || 0
+    if (!itemsByCategory[catId]) {
+      itemsByCategory[catId] = []
+      categoryNames[catId] = item.categoryName || 'ໝວດໝູ່ທົ່ວໄປ (General)'
     }
-    groups.push({ ...item, isHeader: false, index: itemIndex++ })
+    itemsByCategory[catId].push(item)
+  })
+
+  Object.entries(itemsByCategory).forEach(([catIdStr, catItems]) => {
+    const catId = Number(catIdStr)
+    const catName = categoryNames[catId] || 'Unknown'
+    
+    // Header
+    groups.push({ isHeader: true, name: catName } as any)
+    
+    // Items
+    catItems.forEach(item => {
+      groups.push({ ...item, isHeader: false, index: itemIndex++ } as any)
+    })
+    
+    // Subtotal Row
+    const subBeg = catItems.reduce((acc, cur) => acc + Number(cur.beginningBalance), 0)
+    const subIn = catItems.reduce((acc, cur) => acc + Number(cur.inward), 0)
+    const subOut = catItems.reduce((acc, cur) => acc + Number(cur.outward), 0)
+    const subClose = catItems.reduce((acc, cur) => acc + Number(cur.closingBalance), 0)
+    const subVal = catItems.reduce((acc, cur) => acc + (Number(cur.closingBalance) * Number(cur.avgCost)), 0)
+    
+    groups.push({
+      isHeader: false,
+      isSubtotal: true,
+      name: `ລວມ ${catName}`,
+      beginningBalance: subBeg,
+      inward: subIn,
+      outward: subOut,
+      closingBalance: subClose,
+      totalValue: subVal // Custom field for subtotal
+    } as any)
   })
   
   return groups
@@ -294,12 +332,26 @@ const exportExcel = () => {
    </Row>
 
    <!-- Data Rows -->
-   ${groupedItems.value.map((item) => {
+   ${groupedItems.value.map((item: any) => {
      if (item.isHeader) {
        return `
     <Row ss:Height="20">
      <Cell ss:StyleID="CategoryHeader"></Cell>
      <Cell ss:MergeAcross="8" ss:StyleID="CategoryHeader"><Data ss:Type="String">${item.name}</Data></Cell>
+    </Row>`
+     } else if (item.isSubtotal) {
+       return `
+    <Row ss:Height="20">
+     <Cell ss:MergeAcross="2" ss:StyleID="TotalCell"><Data ss:Type="String">${item.name}</Data></Cell>
+     <Cell ss:StyleID="TotalCell"><Data ss:Type="Number">${Number(item.beginningBalance)}</Data></Cell>
+     <Cell ss:StyleID="TotalCell"><Data ss:Type="Number">${Number(item.inward)}</Data></Cell>
+     <Cell ss:StyleID="TotalCell"><Data ss:Type="Number">${Number(item.outward)}</Data></Cell>
+     <Cell ss:StyleID="TotalCell"><Data ss:Type="Number">${Number(item.closingBalance)}</Data></Cell>
+     ${can('dashboard.valuation') ? `
+     <Cell ss:StyleID="TotalCell"><Data ss:Type="String"></Data></Cell>
+     <Cell ss:StyleID="TotalCell"><Data ss:Type="Number">${Number(item.totalValue)}</Data></Cell>
+     ` : ''}
+     <Cell ss:StyleID="TotalCell"><Data ss:Type="String"></Data></Cell>
     </Row>`
      } else {
        return `
@@ -397,13 +449,24 @@ const getReportHtml = () => {
           </tr>
         </thead>
         <tbody>
-          ${groupedItems.value.map(item => {
+          ${groupedItems.value.map((item: any) => {
             if (item.isHeader) {
               return `
                 <tr style="background-color: #f8fafc; font-weight: bold;">
                   <td style="border: 1px solid #000; padding: 6px;"></td>
                   <td colspan="2" style="border: 1px solid #000; padding: 6px; text-transform: uppercase;">${item.name}</td>
                   <td colspan="6" style="border: 1px solid #000; padding: 6px;"></td>
+                </tr>
+              `
+            } else if (item.isSubtotal) {
+              return `
+                <tr style="background-color: #f1f5f9; font-weight: bold;">
+                  <td colspan="4" style="border: 1px solid #000; padding: 6px; text-align: right;">${item.name}</td>
+                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatNumber(item.beginningBalance)}</td>
+                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatNumber(item.inward)}</td>
+                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatNumber(item.outward)}</td>
+                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatNumber(item.closingBalance)}</td>
+                  ${can('dashboard.valuation') ? `<td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrency(item.totalValue)}</td>` : ''}
                 </tr>
               `
             } else {
@@ -413,11 +476,11 @@ const getReportHtml = () => {
                   <td style="border: 1px solid #000; padding: 6px;">${item.materialCode}</td>
                   <td style="border: 1px solid #000; padding: 6px;">${item.materialName}</td>
                   <td style="border: 1px solid #000; padding: 6px; text-align: center;">${item.unitName}</td>
-                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${Number(item.beginningBalance).toLocaleString()}</td>
-                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${Number(item.inward).toLocaleString()}</td>
-                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${Number(item.outward).toLocaleString()}</td>
-                  <td style="border: 1px solid #000; padding: 6px; text-align: right; font-weight: bold;">${Number(item.closingBalance).toLocaleString()}</td>
-                  ${can('dashboard.valuation') ? `<td style="border: 1px solid #000; padding: 6px; text-align: right;">${(Number(item.closingBalance) * Number(item.avgCost)).toLocaleString()}</td>` : ''}
+                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatNumber(item.beginningBalance)}</td>
+                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatNumber(item.inward)}</td>
+                  <td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatNumber(item.outward)}</td>
+                  <td style="border: 1px solid #000; padding: 6px; text-align: right; font-weight: bold;">${formatNumber(item.closingBalance)}</td>
+                  ${can('dashboard.valuation') ? `<td style="border: 1px solid #000; padding: 6px; text-align: right;">${formatCurrency(Number(item.closingBalance) * Number(item.avgCost))}</td>` : ''}
                 </tr>
               `
             }
@@ -426,11 +489,11 @@ const getReportHtml = () => {
         <tfoot style="background-color: #f1f5f9; font-weight: bold;">
           <tr>
             <td colspan="4" style="border: 1px solid #000; padding: 8px; text-align: right;">ລວມທັງໝົດ (Total Summary)</td>
-            <td style="border: 1px solid #000; padding: 8px; text-align: right;">${filteredItems.value.reduce((acc, cur) => acc + Number(cur.beginningBalance), 0).toLocaleString()}</td>
-            <td style="border: 1px solid #000; padding: 8px; text-align: right;">${filteredItems.value.reduce((acc, cur) => acc + Number(cur.inward), 0).toLocaleString()}</td>
-            <td style="border: 1px solid #000; padding: 8px; text-align: right;">${filteredItems.value.reduce((acc, cur) => acc + Number(cur.outward), 0).toLocaleString()}</td>
-            <td style="border: 1px solid #000; padding: 8px; text-align: right;">${filteredItems.value.reduce((acc, cur) => acc + Number(cur.closingBalance), 0).toLocaleString()}</td>
-            ${can('dashboard.valuation') ? `<td style="border: 1px solid #000; padding: 8px; text-align: right;">${filteredItems.value.reduce((acc, cur) => acc + (Number(cur.closingBalance) * Number(cur.avgCost)), 0).toLocaleString()}</td>` : ''}
+            <td style="border: 1px solid #000; padding: 8px; text-align: right;">${formatNumber(filteredItems.value.reduce((acc, cur) => acc + Number(cur.beginningBalance), 0))}</td>
+            <td style="border: 1px solid #000; padding: 8px; text-align: right;">${formatNumber(filteredItems.value.reduce((acc, cur) => acc + Number(cur.inward), 0))}</td>
+            <td style="border: 1px solid #000; padding: 8px; text-align: right;">${formatNumber(filteredItems.value.reduce((acc, cur) => acc + Number(cur.outward), 0))}</td>
+            <td style="border: 1px solid #000; padding: 8px; text-align: right;">${formatNumber(filteredItems.value.reduce((acc, cur) => acc + Number(cur.closingBalance), 0))}</td>
+            ${can('dashboard.valuation') ? `<td style="border: 1px solid #000; padding: 8px; text-align: right;">${formatCurrency(filteredItems.value.reduce((acc, cur) => acc + (Number(cur.closingBalance) * Number(cur.avgCost)), 0))}</td>` : ''}
           </tr>
         </tfoot>
       </table>
@@ -481,7 +544,7 @@ const downloadPdf = async () => {
         logging: false,
         allowTaint: false
       },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' }
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' as const }
     }
 
     await html2pdf().set(opt).from(elementHtml).save()
@@ -647,18 +710,30 @@ const printPdf = () => {
                 <td colspan="7" class="py-3 px-4"></td>
               </tr>
               
+              <!-- Subtotal Row -->
+              <tr v-else-if="(item as any).isSubtotal" class="bg-slate-50/50 font-black text-slate-900 border-b border-slate-200">
+                <td colspan="4" class="py-3 px-4 text-right border-r border-slate-100 text-[10px] uppercase tracking-widest text-slate-500 italic">{{ item.name }}</td>
+                <td class="py-3 px-4 text-right tabular-nums text-blue-600 border-r border-slate-50">{{ formatNumber(item.beginningBalance) }}</td>
+                <td class="py-3 px-4 text-right tabular-nums text-emerald-600 border-r border-slate-50">{{ formatNumber(item.inward) }}</td>
+                <td class="py-3 px-4 text-right tabular-nums text-rose-600 border-r border-slate-50">{{ formatNumber(item.outward) }}</td>
+                <td class="py-3 px-4 text-right tabular-nums text-slate-900 border-r border-slate-50">{{ formatNumber(item.closingBalance) }}</td>
+                <td v-if="can('dashboard.valuation')" class="py-3 px-4 text-right tabular-nums text-blue-800">
+                  {{ formatCurrency((item as any).totalValue) }}
+                </td>
+              </tr>
+
               <!-- Data Row -->
               <tr v-else class="hover:bg-slate-50/50 transition-colors group">
                 <td class="py-3 px-4 text-center text-[11px] font-bold text-slate-400 border-r border-slate-50 font-mono">{{ item.index }}</td>
                 <td class="py-3 px-4 font-bold text-slate-700 border-r border-slate-50">{{ item.materialCode }}</td>
                 <td class="py-3 px-4 font-bold text-slate-900 border-r border-slate-50">{{ item.materialName }}</td>
                 <td class="py-3 px-4 text-center font-bold text-slate-500 border-r border-slate-50">{{ item.unitName }}</td>
-                <td class="py-3 px-4 text-right font-black tabular-nums text-blue-600 border-r border-slate-50">{{ Number(item.beginningBalance).toLocaleString() }}</td>
-                <td class="py-3 px-4 text-right font-black tabular-nums text-emerald-600 border-r border-slate-50">{{ Number(item.inward).toLocaleString() }}</td>
-                <td class="py-3 px-4 text-right font-black tabular-nums text-rose-600 border-r border-slate-50">{{ Number(item.outward).toLocaleString() }}</td>
-                <td class="py-3 px-4 text-right font-black tabular-nums text-slate-900 border-r border-slate-50 bg-slate-50/30">{{ Number(item.closingBalance).toLocaleString() }}</td>
+                <td class="py-3 px-4 text-right font-black tabular-nums text-blue-600 border-r border-slate-50">{{ formatNumber(item.beginningBalance) }}</td>
+                <td class="py-3 px-4 text-right font-black tabular-nums text-emerald-600 border-r border-slate-50">{{ formatNumber(item.inward) }}</td>
+                <td class="py-3 px-4 text-right font-black tabular-nums text-rose-600 border-r border-slate-50">{{ formatNumber(item.outward) }}</td>
+                <td class="py-3 px-4 text-right font-black tabular-nums text-slate-900 border-r border-slate-50 bg-slate-50/30">{{ formatNumber(item.closingBalance) }}</td>
                 <td v-if="can('dashboard.valuation')" class="py-3 px-4 text-right font-black tabular-nums text-blue-800 bg-blue-50/10">
-                  {{ (Number(item.closingBalance) * Number(item.avgCost || 0)).toLocaleString() }}
+                  {{ formatCurrency(Number(item.closingBalance) * Number(item.avgCost || 0)) }}
                 </td>
               </tr>
             </template>
@@ -676,19 +751,19 @@ const printPdf = () => {
              <tr>
                 <td colspan="4" class="py-4 px-6 text-right uppercase tracking-widest text-[10px] text-slate-400">Total Summary</td>
                 <td class="py-4 px-4 text-right tabular-nums text-blue-600 border-r border-slate-200">
-                   {{ filteredItems.reduce((acc, cur) => acc + Number(cur.beginningBalance), 0).toLocaleString() }}
+                   {{ formatNumber(filteredItems.reduce((acc, cur) => acc + Number(cur.beginningBalance), 0)) }}
                 </td>
                 <td class="py-4 px-4 text-right tabular-nums text-emerald-600 border-r border-slate-200">
-                   {{ filteredItems.reduce((acc, cur) => acc + Number(cur.inward), 0).toLocaleString() }}
+                   {{ formatNumber(filteredItems.reduce((acc, cur) => acc + Number(cur.inward), 0)) }}
                 </td>
                 <td class="py-4 px-4 text-right tabular-nums text-rose-600 border-r border-slate-200">
-                   {{ filteredItems.reduce((acc, cur) => acc + Number(cur.outward), 0).toLocaleString() }}
+                   {{ formatNumber(filteredItems.reduce((acc, cur) => acc + Number(cur.outward), 0)) }}
                 </td>
                 <td class="py-4 px-4 text-right tabular-nums text-slate-900 border-r border-slate-200">
-                   {{ filteredItems.reduce((acc, cur) => acc + Number(cur.closingBalance), 0).toLocaleString() }}
+                   {{ formatNumber(filteredItems.reduce((acc, cur) => acc + Number(cur.closingBalance), 0)) }}
                 </td>
                 <td v-if="can('dashboard.valuation')" class="py-4 px-4 text-right tabular-nums text-blue-800">
-                   {{ filteredItems.reduce((acc, cur) => acc + (Number(cur.closingBalance) * Number(cur.avgCost)), 0).toLocaleString() }}
+                   {{ formatCurrency(filteredItems.reduce((acc, cur) => acc + (Number(cur.closingBalance) * Number(cur.avgCost)), 0)) }}
                 </td>
              </tr>
           </tfoot>

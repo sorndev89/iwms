@@ -10,6 +10,7 @@ definePageMeta({
 })
 
 const api = useApiStore()
+const { formatNumber, formatCurrency } = useFormatter()
 const isLoading = ref(false)
 const reportData = ref<any[]>([])
 
@@ -74,7 +75,7 @@ onMounted(fetchData)
         <div class="p-5 relative">
           <p class="text-[11px] font-black text-indigo-400 uppercase tracking-widest mb-2">Grand Total Expenses</p>
           <div class="flex items-end gap-2">
-            <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ Number(metrics.total).toLocaleString() }}</p>
+            <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ formatCurrency(metrics.total) }}</p>
             <span class="text-xs font-black text-slate-300 mb-1.5 uppercase tracking-widest">KIP</span>
           </div>
         </div>
@@ -98,7 +99,7 @@ onMounted(fetchData)
              <div v-for="(item, idx) in reportData.slice(0, 5)" :key="item.jobNumber" class="flex flex-col">
                 <div class="flex justify-between items-center mb-2">
                    <span class="text-xs font-black text-slate-700 uppercase tracking-tight truncate pr-4">{{ item.jobName }}</span>
-                   <span class="text-[11px] font-black text-indigo-600 tabular-nums">{{ Number(item.totalExpense).toLocaleString() }}</span>
+                   <span class="text-[11px] font-black text-indigo-600 tabular-nums">{{ formatCurrency(item.totalExpense) }}</span>
                 </div>
                 <div class="h-1.5 bg-slate-100 rounded-full overflow-hidden">
                    <div 
@@ -153,7 +154,7 @@ onMounted(fetchData)
                   </td>
                   <td class="px-6 py-4 text-right">
                     <div class="flex flex-col items-end">
-                       <span class="font-black text-indigo-600 text-sm tabular-nums tracking-tighter">{{ Number(row.totalExpense).toLocaleString() }}</span>
+                       <span class="font-black text-indigo-600 text-sm tabular-nums tracking-tighter">{{ formatCurrency(row.totalExpense) }}</span>
                        <span class="text-[10px] font-black text-slate-300 uppercase tracking-widest mt-0.5 leading-none">KIP</span>
                     </div>
                   </td>

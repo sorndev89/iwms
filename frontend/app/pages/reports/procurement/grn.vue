@@ -4,6 +4,7 @@ import { ShoppingCart, Search, Download, ChevronDown, ChevronUp, PackageCheck, W
 import { useApiStore } from '~/stores/api'
 import { formatDate } from '~/utils/formatter'
 import { exportReport } from '~/utils/export'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ 
   layout: 'default',
@@ -55,9 +56,42 @@ watch(search, () => {
 })
 
 watch([warehouseId, startDate, endDate], fetchData)
+const exportSingleGRN = async (row: any) => {
+  try {
+    isLoading.value = true
+    const res = await api.get(`/procurement/receipts/${row.id}`)
+    const fullData = res.data?.data || res.data
+    
+    if (fullData && fullData.items) {
+      const itemsTotal = fullData.items.reduce((acc: number, item: any) => acc + (Number(item.quantity) * Number(item.unitPrice)), 0)
+
+      exportReport(fullData.items, `GRN_${fullData.grnNumber}`, [
+        { key: 'material.nameLa', label: 'ຊື່ວັດສະດຸ (Material Name)' },
+        { key: 'material.barcode', label: 'ບາໂຄດ (Barcode)' },
+        { key: 'quantity', label: 'ຈຳນວນ (Qty)', transform: (v: any) => Number(v) },
+        { key: 'unitPrice', label: 'ລາຄາຕໍ່ໜ່ວຍ (Unit Price)', transform: (v: any) => Number(v) },
+        { key: 'total', label: 'ລວມມູນຄ່າ (Total)', transform: (_, r) => Number(r.quantity) * Number(r.unitPrice) },
+        { key: 'unit.name', label: 'ຫົວໜ່ວຍ (Unit)' },
+        { key: 'lotNumber', label: 'ລ໋ອດ (Lot No.)' },
+        { key: 'remark', label: 'ໝາຍເຫດ (Remark)' }
+      ], {
+        title: `ລາຍລະອຽດໃບຮັບ: ${fullData.grnNumber}`,
+        subtitle: `ຜູ້ສະໜອງ: ${fullData.po?.supplier?.name} | ສາງ: ${fullData.warehouse?.name} | ວັນທີ: ${formatDate(fullData.receiptDate)}`,
+        footer: ['ລວມມູນຄ່າທັງໝົດ', '', '', '', itemsTotal, '', '', '']
+      })
+    }
+  } catch (err) {
+    console.error('Export error:', err)
+  } finally {
+    isLoading.value = false
+  }
+}
+
 onMounted(fetchData)
 
 const exportExcel = () => {
+  const totalVal = reportData.value.reduce((acc, curr) => acc + Number(curr.totalAmount || 0), 0)
+
   exportReport(reportData.value, 'grn_report', [
     { key: 'receiptDate', label: 'ວັນທີຮັບ (Date)', transform: (v) => formatDate(v) },
     { key: 'grnNumber', label: 'ເລກທີ GRN (Receipt No.)' },
@@ -67,7 +101,8 @@ const exportExcel = () => {
     { key: 'totalAmount', label: 'ມູນຄ່າລວມ (Total Amount)', transform: (v) => Number(v) }
   ], {
     title: 'ລາຍງານການຮັບວັດສະດຸເຂົ້າສາງ (GRN Report)',
-    subtitle: `ໄລຍະເວລາ: ${formatDate(startDate.value)} ຫາ ${formatDate(endDate.value)}`
+    subtitle: `ໄລຍະເວລາ: ${formatDate(startDate.value)} ຫາ ${formatDate(endDate.value)}`,
+    footer: ['ລວມມູນຄ່າທັງໝົດ', '', '', '', '', totalVal]
   })
 }
 </script>
@@ -102,7 +137,7 @@ const exportExcel = () => {
         <div class="p-5 relative">
           <p class="text-[11px] font-black text-emerald-400 uppercase tracking-widest mb-2">Total Received Value</p>
           <div class="flex items-end gap-2">
-            <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ Number(metrics.totalVal).toLocaleString() }}</p>
+            <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ formatCurrency(metrics.totalVal) }}</p>
             <span class="text-xs font-black text-slate-300 mb-1.5 uppercase tracking-widest">KIP</span>
           </div>
         </div>
@@ -168,6 +203,7 @@ const exportExcel = () => {
               <th>ອ້າງອີງ PO</th>
               <th>ຜູ້ສະໜອງ / ສາງ</th>
               <th class="text-right pr-6">ມູນຄ່າລວມ</th>
+              <th class="text-center w-20">ຈັດການ</th>
             </tr>
           </thead>
           <tbody>
@@ -189,13 +225,22 @@ const exportExcel = () => {
               </td>
               <td class="py-4 text-right pr-6">
                 <div class="flex flex-col items-end">
-                   <span class="font-black text-slate-900 text-sm tabular-nums tracking-tighter">{{ Number(row.totalAmount || 0).toLocaleString() }}</span>
+                   <span class="font-black text-slate-900 text-sm tabular-nums tracking-tighter">{{ formatCurrency(row.totalAmount || 0) }}</span>
                    <span class="text-[11px] font-black text-slate-300 uppercase tracking-widest mt-0.5 leading-none">KIP</span>
                 </div>
               </td>
+              <td class="py-4 text-center">
+                <button 
+                  @click="exportSingleGRN(row)"
+                  class="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all active:scale-90"
+                  title="ສົ່ງອອກລາຍການນີ້"
+                >
+                  <Download class="w-4 h-4" />
+                </button>
+              </td>
             </tr>
             <tr v-if="reportData.length === 0 && !isLoading">
-               <td colspan="5" class="py-20 text-center opacity-30">
+               <td colspan="6" class="py-20 text-center opacity-30">
                   <PackageCheck class="w-12 h-12 mx-auto mb-3" />
                   <p class="text-[11px] font-black uppercase tracking-widest italic">No GRN data found</p>
                </td>

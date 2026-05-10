@@ -24,6 +24,8 @@ import {
 import MaterialModal from '~/components/MasterData/MaterialModal.vue'
 import MaterialImportModal from '~/components/MasterData/MaterialImportModal.vue'
 import { usePermission } from '~/composables/usePermission'
+import { useFormatter } from '~/composables/useFormatter'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ 
   layout: 'default',
@@ -277,7 +279,12 @@ const confirmDelete = async (id: number) => {
   }
 }
 
+const route = useRoute()
+
 onMounted(() => {
+  if (route.query.search) {
+    search.value = String(route.query.search)
+  }
   fetchMaterials()
   fetchDropdowns()
 })
@@ -451,7 +458,7 @@ onMounted(() => {
               </td>
               <td v-if="can('dashboard.valuation')" class="px-5 py-4 text-right">
                 <div class="flex flex-col items-end">
-                   <span class="font-black text-primary text-sm leading-none tabular-nums tracking-tighter">{{ Number(m.avg_cost || m.avgCost || 0).toLocaleString() }}</span>
+                    <span class="font-black text-primary text-sm leading-none tabular-nums tracking-tighter">{{ formatCurrency(m.avg_cost || m.avgCost || 0) }}</span>
                    <span class="text-[10px] text-slate-400 font-black uppercase mt-1 tracking-widest">ກີບ / {{ m.unit?.name || 'ຫົວໜ່ວຍ' }}</span>
                 </div>
               </td>

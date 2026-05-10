@@ -4,6 +4,7 @@ import { FileOutput, Search, Download, ChevronDown, Warehouse, FileSpreadsheet, 
 import { useApiStore } from '~/stores/api'
 import { formatDate } from '~/utils/formatter'
 import { exportReport } from '~/utils/export'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ 
   layout: 'default',
@@ -69,6 +70,45 @@ const exportExcel = () => {
   })
 }
 
+const exportSingleGIN = async (row: any) => {
+  try {
+    isLoading.value = true
+    const res = await api.get(`/issuance/issues/${row.id}`)
+    const fullData = res.data?.data || res.data
+    
+    if (fullData && fullData.items) {
+      // Calculate Total Value for this specific GIN
+      const totalVal = fullData.items.reduce((acc: number, item: any) => {
+        const cost = Number(item.material?.avgCost || 0)
+        return acc + (cost * Number(item.issuedQuantity))
+      }, 0)
+
+      exportReport(fullData.items, `GIN_${fullData.ginNumber}`, [
+        { key: 'material.nameLa', label: 'ຊື່ວັດສະດຸ (Material Name)' },
+        { key: 'material.barcode', label: 'ບາໂຄດ (Barcode)' },
+        { key: 'issuedQuantity', label: 'ຈຳນວນທີ່ຈ່າຍ (Qty)', transform: (v: any) => Number(v) },
+        { key: 'material.unit.name', label: 'ຫົວໜ່ວຍ (Unit)' },
+        { key: 'material.avgCost', label: 'ລາຄາທຶນ (Unit Cost)', transform: (v: any) => Number(v) },
+        { key: 'location.name', label: 'ສະຖານທີ່ (Location)' },
+        { key: 'requestedQty', label: 'ຈຳນວນທີ່ຂໍ (Requested Qty)', transform: (v: any) => Number(v) },
+        { 
+          key: 'subTotal', 
+          label: 'ລວມມູນຄ່າ (Sub Total)', 
+          transform: (v: any, row: any) => Number(row.material?.avgCost || 0) * Number(row.issuedQuantity) 
+        }
+      ], {
+        title: `ລາຍລະອຽດໃບຈ່າຍສິນຄ້າ: ${fullData.ginNumber}`,
+        subtitle: `ຜູ້ຈ່າຍ: ${fullData.issuedBy?.firstName} ${fullData.issuedBy?.lastName} | ສາງ: ${fullData.warehouse?.name} | ວັນທີ: ${formatDate(fullData.issueDate)}`,
+        footer: ['ລວມທັງໝົດ (Grand Total)', '', '', '', '', '', '', totalVal]
+      })
+    }
+  } catch (err) {
+    console.error('Export error:', err)
+  } finally {
+    isLoading.value = false
+  }
+}
+
 onMounted(fetchData)
 </script>
 
@@ -102,7 +142,7 @@ onMounted(fetchData)
         <div class="p-5 relative">
           <p class="text-[11px] font-black text-rose-400 uppercase tracking-widest mb-2">Total Issued Value</p>
           <div class="flex items-end gap-2">
-            <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ Number(metrics.totalVal).toLocaleString() }}</p>
+            <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ formatCurrency(metrics.totalVal) }}</p>
             <span class="text-xs font-black text-slate-300 mb-1.5 uppercase tracking-widest">KIP</span>
           </div>
         </div>
@@ -166,7 +206,8 @@ onMounted(fetchData)
               <th>ວັນທີຈ່າຍ</th>
               <th>ເລກທີໃບຈ່າຍ (GIN)</th>
               <th>ອ້າງອີງ MR / Job</th>
-              <th class="text-right pr-6 w-40">ມູນຄ່າຈ່າຍສິນຄ້າ</th>
+               <th class="text-right pr-6 w-40">ມູນຄ່າຈ່າຍສິນຄ້າ</th>
+               <th class="text-center w-20">ຈັດການ</th>
             </tr>
           </thead>
           <tbody>
@@ -185,13 +226,22 @@ onMounted(fetchData)
               </td>
               <td class="py-4 text-right pr-6">
                 <div class="flex flex-col items-end">
-                   <span class="font-black text-rose-600 text-sm tabular-nums tracking-tighter">{{ Number(row.totalValue || 0).toLocaleString() }}</span>
+                   <span class="font-black text-rose-600 text-sm tabular-nums tracking-tighter">{{ formatCurrency(row.totalValue || 0) }}</span>
                    <span class="text-[11px] font-black text-slate-300 uppercase tracking-widest mt-0.5 leading-none">KIP</span>
                 </div>
               </td>
+              <td class="py-4 text-center">
+                <button 
+                  @click="exportSingleGIN(row)"
+                  class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-all active:scale-90"
+                  title="ສົ່ງອອກລາຍການນີ້"
+                >
+                  <Download class="w-4 h-4" />
+                </button>
+              </td>
             </tr>
             <tr v-if="reportData.length === 0 && !isLoading">
-               <td colspan="4" class="py-20 text-center opacity-30">
+               <td colspan="5" class="py-20 text-center opacity-30">
                   <FileOutput class="w-12 h-12 mx-auto mb-3" />
                   <p class="text-[11px] font-black uppercase tracking-widest italic">No issuance data found</p>
                </td>

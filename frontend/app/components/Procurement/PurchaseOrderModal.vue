@@ -3,6 +3,7 @@ import { ref, watch, computed, onMounted } from 'vue'
 import { useApiStore } from '../../stores/api'
 import { useToastStore } from '../../stores/toast'
 import BaseModal from '../ui/BaseModal.vue'
+import InputNumber from '../ui/InputNumber.vue'
 import PurchaseOrderPrintLayout from './PurchaseOrderPrintLayout.vue'
 import { 
   X, 
@@ -25,6 +26,7 @@ import {
   Printer,
   Download
 } from 'lucide-vue-next'
+const { formatNumber, formatCurrency } = useFormatter()
 
 const props = defineProps<{
   show: boolean
@@ -416,9 +418,6 @@ const getMaterialBarcode = (id: number | null) => {
   return m ? m.barcode || 'N/A' : '...'
 }
 
-const formatCurrency = (amount: number) => {
-  return new Intl.NumberFormat('lo-LA').format(amount)
-}
 </script>
 
 <template>
@@ -533,7 +532,7 @@ const formatCurrency = (amount: number) => {
 
         <!-- Right Column: Items Table -->
         <div class="lg:col-span-8 space-y-4 flex flex-col min-h-[500px]">
-          <div class="bg-white rounded-xl border border-gray-300 shadow-sm overflow-hidden flex flex-col h-full relative transition-all hover:shadow-md">
+          <div class="bg-white rounded-xl border border-gray-300 shadow-sm flex flex-col h-full relative transition-all hover:shadow-md">
             
             <!-- Table Header & Smart Search -->
             <div class="p-5 border-b border-gray-100 bg-gray-50/30">
@@ -589,7 +588,7 @@ const formatCurrency = (amount: number) => {
                            </div>
                          </div>
                          <div class="text-right">
-                           <p class="text-[11px] font-black text-primary group-hover:scale-110 transition-transform">{{ formatCurrency(Number(m.avgCost || 0)) }}</p>
+                           <p class="text-[11px] font-black text-primary group-hover:scale-110 transition-transform">{{ formatCurrency(m.avgCost || 0) }}</p>
                            <p class="text-[11px] font-black text-gray-300 uppercase">ກີບ</p>
                          </div>
                        </button>
@@ -605,8 +604,8 @@ const formatCurrency = (amount: number) => {
                   <tr class="text-[11px] text-gray-400 font-black uppercase border-b border-gray-100">
                     <th class="p-4 pl-6">ເລືອກວັດສະດຸ</th>
                     <th class="p-4 text-center w-24">ສະຕັອກ</th>
-                    <th class="p-4 text-center w-24">ຈຳນວນ</th>
-                    <th class="p-4 text-right w-40">ລາຄາ</th>
+                    <th class="p-4 text-center w-36">ຈຳນວນ</th>
+                    <th class="p-4 text-center w-36">ລາຄາ</th>
                     <th class="p-4 text-right w-40">ລວມ</th>
                     <th v-if="!props.readonly" class="p-4 text-center w-16"></th>
                   </tr>
@@ -626,22 +625,32 @@ const formatCurrency = (amount: number) => {
                     </td>
                     <td class="p-3 text-center">
                       <div class="px-2 py-1.5 bg-gray-50 border border-gray-100 rounded-xl text-[11px] font-black text-gray-400 font-mono shadow-inner">
-                        {{ Number(item.currentStock || 0).toLocaleString() }}
+                        {{ formatNumber(item.currentStock || 0) }}
                       </div>
                     </td>
                     <td class="p-3">
-                      <input :disabled="props.readonly" v-model.number="item.quantity" @input="calculateSubtotal(index)" type="number" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-[11px] font-black text-center focus:bg-white focus:border-primary/20 focus:ring-4 focus:ring-primary/5 transition-all tabular-nums disabled:opacity-80 shadow-sm">
+                      <InputNumber
+                        v-model="item.quantity"
+                        :disabled="props.readonly"
+                        :is-number="true"
+                        @update:modelValue="calculateSubtotal(index)"
+                        inputClass="text-center"
+                        :options="{ numeral: true, numeralPositiveOnly: true }"
+                      />
                     </td>
                     <td class="p-3">
-                      <div class="relative">
-                        <input :disabled="props.readonly" v-model.number="item.unitPrice" @input="calculateSubtotal(index)" type="number" class="w-full pl-3 pr-8 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-[11px] font-black text-right focus:bg-white focus:border-primary/20 focus:ring-4 focus:ring-primary/5 transition-all tabular-nums disabled:opacity-80 shadow-sm">
-                        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-black text-gray-400 pointer-events-none uppercase">ກີບ</span>
-                      </div>
+                      <InputNumber
+                        v-model="item.unitPrice"
+                        :disabled="props.readonly"
+                        :is-number="true"
+                        @update:modelValue="calculateSubtotal(index)"
+                        inputClass="text-center"
+                        placeholder="0.00"
+                      />
                     </td>
                     <td class="p-3 text-right pr-6">
                       <div class="flex flex-col items-end">
-                        <span class="text-[11px] font-black text-gray-800 transition-colors group-hover:text-primary tabular-nums">{{ Number(item.subTotal).toLocaleString() }}</span>
-                        <span class="text-[11px] text-gray-300 font-bold uppercase tracking-widest mt-0.5">ກີບ</span>
+                        <span class="text-[11px] font-black text-gray-800 transition-colors group-hover:text-primary tabular-nums">{{ formatNumber(item.subTotal) }}</span>
                       </div>
                     </td>
                     <td v-if="!props.readonly" class="p-3 text-center pr-6">
@@ -675,8 +684,7 @@ const formatCurrency = (amount: number) => {
         <div class="flex flex-col">
            <span class="text-[10px] text-gray-400 font-black uppercase tracking-[0.2em] leading-none mb-1">ຢືນຢັນຍອດລວມທັງໝົດ</span>
            <div class="flex items-baseline gap-2">
-             <span class="text-2xl font-black text-gray-900 tabular-nums">{{ Number(totalAmount).toLocaleString() }}</span>
-             <span class="text-[10px] text-gray-400 font-black uppercase">ກີບ</span>
+             <span class="text-2xl font-black text-gray-900 tabular-nums">{{ formatNumber(totalAmount) }}</span>
            </div>
         </div>
         

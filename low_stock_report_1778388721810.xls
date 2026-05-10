@@ -1,0 +1,621 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+ <DocumentProperties xmlns="urn:schemas-microsoft-com:office:office">
+  <Author>WMS News Nampapa</Author>
+  <LastAuthor>WMS System</LastAuthor>
+  <Created>2026-05-10T04:52:01.809Z</Created>
+ </DocumentProperties>
+ <Styles>
+  <Style ss:ID="Default" ss:Name="Normal">
+   <Alignment ss:Vertical="Bottom"/>
+   <Borders/>
+   <Font ss:FontName="Phetsarath OT" x:Family="Swiss" ss:Size="11" ss:Color="#000000"/>
+   <Interior/>
+   <NumberFormat/>
+   <Protection/>
+  </Style>
+  <!-- Main Title Style -->
+  <Style ss:ID="Title">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Phetsarath OT" ss:Size="18" ss:Color="#0046CC" ss:Bold="1"/>
+  </Style>
+  <!-- Subtitle / Meta Style -->
+  <Style ss:ID="Subtitle">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+   <Font ss:FontName="Phetsarath OT" ss:Size="10" ss:Color="#666666" ss:Bold="0"/>
+  </Style>
+  <!-- Table Header Style -->
+  <Style ss:ID="Header">
+   <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FFFFFF"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FFFFFF"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FFFFFF"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#FFFFFF"/>
+   </Borders>
+   <Font ss:FontName="Phetsarath OT" ss:Size="11" ss:Color="#FFFFFF" ss:Bold="1"/>
+   <Interior ss:Color="#0046CC" ss:Pattern="Solid"/>
+  </Style>
+  <!-- Data Row Style -->
+  <Style ss:ID="DataCell">
+   <Alignment ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+   </Borders>
+   <Font ss:FontName="Phetsarath OT" ss:Size="10"/>
+  </Style>
+  <!-- Number Style -->
+  <Style ss:ID="NumberCell">
+   <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+   <Borders>
+    <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+    <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#E5E7EB"/>
+   </Borders>
+   <Font ss:FontName="Phetsarath OT" ss:Size="10"/>
+   <NumberFormat ss:Format="#,##0.00"/>
+  </Style>
+ </Styles>
+ <Worksheet ss:Name="Report">
+  <Table ss:ExpandedColumnCount="7" x:FullColumns="1" x:FullRows="1" ss:DefaultRowHeight="20">
+   <!-- Column Widths -->
+   <Column ss:AutoFitWidth="0" ss:Width="120"/>
+<Column ss:AutoFitWidth="0" ss:Width="120"/>
+<Column ss:AutoFitWidth="0" ss:Width="120"/>
+<Column ss:AutoFitWidth="0" ss:Width="120"/>
+<Column ss:AutoFitWidth="0" ss:Width="120"/>
+
+   <!-- 1. Header Area: Company Info & Title -->
+   <Row ss:Height="40">
+    <Cell ss:MergeAcross="4" ss:StyleID="Title">
+      <Data ss:Type="String">ລາຍງານສິນຄ້າຕ່ຳກວ່າເກນ (Low Stock Report)</Data>
+    </Cell>
+   </Row>
+   <Row ss:Height="20">
+    <Cell ss:MergeAcross="4" ss:StyleID="Subtitle">
+      <Data ss:Type="String">ຈັດພິມເມື່ອ: 5/10/2026 11:52:01 AM | ຄົ້ນຫາໃນສາງ: ສາງກາງ (Main Warehouse)</Data>
+    </Cell>
+   </Row>
+   <Row ss:Height="10"></Row> <!-- Spacer -->
+
+   <!-- 2. Table Headers -->
+   <Row ss:Height="25" ss:AutoFitHeight="0">
+    <Cell ss:StyleID="Header"><Data ss:Type="String">ລາຍການສິນຄ້າ (Material)</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">SKU/Barcode</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">ຈຳນວນຄົງເຫຼືອ (Current Stock)</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">ຈຸດສັ່ງຊື້ຄືນ (Reorder Point)</Data></Cell><Cell ss:StyleID="Header"><Data ss:Type="String">ລະດັບຄວາມສ່ຽງ (Risk Status)</Data></Cell>
+   </Row>
+
+   <!-- 3. Data Rows -->
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ທໍ່ນ້ຳເຫຼັກເຄືອບ (GSP) DN 65</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ທໍ່ນ້ຳຂາງ (DIP) DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ທໍ່ນ້ຳຂາງ (DIP) DN 250</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຊ່ວງສຳລັບ (u.PVC) DN 160</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍ 90 ເຫຼັກ DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍ90ໜ້າແປງຂາງ DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍ90ໜ້າແປງຂາງ DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍ 90 ຢາງ (PVC) DN 30</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍ 90 ຢາງ (PVC) DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍ 90 ຢາງ (PVC) DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍກຽວໃນຢາງ  (PVC) DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">9</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍໜ້າແປນຂາງ45˚ (GSP) DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍໜ້າແປນຂາງ45˚ (GSP) DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍໜ້າແປນຂາງ45˚ (GSP) DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍໜ້າແປນຂາງ45˚ (GSP) DN 200</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ງໍ 45˚ PVC DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ຊື່ເຫຼັກ DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">7</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ຊື່ເຫຼັກ DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ຊື່  (PVC) DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ຊື່  (PVC) DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">7</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ຊື່ (HDPE) DN 75</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ໜ້າແປນ (HDPE) DN 75 ຄໍຍາວ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ໜ້າແປນ (HDPE) DN 200 ຄໍຍາວ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ໜ້າແປນ (HDPE) DN 250 ຄໍຍາວ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ລວມສູນແຂ້ວທອງ DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ລວມສູນແຂ້ວທອງ DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">7</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ແຟຼງອາດັບເຕີ MP DN350</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ລົດກົມຢາງ) (PVC) DN 30/20</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ລົດກົມຢາງ) (PVC) DN 30/25</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">8</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ລົດກົມຢາງ) (PVC) DN 40/30</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ໜ້າແປນລົດ  (GSP) DN 100/50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ກຽວນອກ (GSP) Nipple  DN 75</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ກຽວນອກຢາງ (PVC) DN 35</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ກຽວນອກຢາງ (PVC) DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ກຽວນອກຢາງ (PVC) DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຂໍ້ຕໍ່ກັນສັ່ນສະເທືອນ DN  150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາລົດຢາງ (PVC) DN 30/25</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາລົດຢາງ (PVC) DN 40/20</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາລົດຢາງ (PVC) DN 75/50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາຢາງ (HDPE) DN 90x90x90</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">8</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາຢາງ (HDPE) DN  90x90x90   ແບບເຊື່ອມ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາລົດ (HDPE) DN 90x63x90</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາລົດ (HDPE) DN 90x63x63  ແບບເຊື່ອມ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາລົດເຫຼັກເຄືອບ (GSP) DN30/18</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">8</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາລົດເຫຼັກເຄືອບ (GSP) DN 30/20</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">9</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາລົດເຫຼັກເຄືອບ (GSP) DN 30/25</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາລົດເຫຼັກເຄືອບ (GSP) DN 100/50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາໜ້າແປນຂາງ (DIP) DN 40</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາໜ້າແປນຂາງ (DIP) DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາໜ້າແປນຂາງ (DIP) DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາໜ້າແປນລົດຂາງ (DIP) DN 75/40</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">7</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາໜ້າແປນລົດຂາງ (DIP) DN100/50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ສາມຕາໜ້າແປນລົດຂາງ (DIP) DN250/150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ລວມສູນເຫຼັກເຄືອບ (GSP) DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ລວມສູນເຫຼັກເຄືອບ (GSP) DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">7</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຝາອັດຢາງ (HDPE) DN 90</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">8</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໝໍ້ແທກນ້ຳ - ASAHI DN 20</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">0</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Critical</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໝໍ້ແທກນ້ຳ - ASAHI DN 20 ເຄື່ອງໂຄງການນາໝໍ້</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">7</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໝໍ້ແທກນ້ຳ ໜ້າແປນ ASAHI DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໝໍ້ແທກນ້ຳ ໜ້າແປນ SANWA DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໝໍ້ແທກນ້ຳ ໜ້າແປນ SANWA DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໝໍ້ແທກນ້ຳ ໜ້າແປນ SANWA DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໝໍ້ແທກນ້ຳ ໜ້າແປນ NWM DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໝໍ້ແທກນ້ຳ ໜ້າແປນ SANWA DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳຂາງ ( ໜ້າແປນ ) DN 65</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">0</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Critical</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳຂາງ ( ໜ້າແປນ ) DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳຂາງ ( ໜ້າແປນ ) DN 200</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳຂາງ ( ໜ້າແປນ ) DN 250</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳຂາງ ( ໜ້າແປນ ) DN 300</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳແມງກະເບື້ອ ( ໜ້າແປນ ) DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳແມງກະເບື້ອ ( ໜ້າແປນ )DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳແມງກະເບື້ອ ( ໜ້າແປນ ) DN 200</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳແມງກະເບື້ອ ( ໜ້າແປນ ) DN 250</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳແມງກະເບື້ອ ( ໜ້າແປນ ) DN 300</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ວາວລົດຄວາມດັນ  DN 200</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳຢາງ PVC  DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູລົມ DN 40</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູລົມ DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳກັນກັບ SANWA DN  80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳກັນກັບ SANWA DN  100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳກັນກັບ SANWA DN  150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳໜ້າແປນກັນກັບ SANWA DN  200</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປະຕູນ້ຳໜ້າແປນກັນກັບ SANWA DN  250</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຫົວເຈາະທອງ DN 40</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຫົວເຈາະທອງ DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 40-1&quot;´´</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 50/20</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 100/20</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 100/25</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 150/18</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">8</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 150/20</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">8</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 150/40</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 150/2&quot;´´</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">9</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 250/1&quot;´´</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 250/50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">0</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Critical</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ເຫຼັກເຄືອບ DN 250/100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ຢາງ (HDPE) DN 32x 3/4&quot;</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ຢາງ (HDPE) DN 63 - 1.1/2&quot;</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">0</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Critical</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ຢາງ (HDPE) DN 90 x 1.1.2</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ຢາງ (HDPE) DN 110x3/4&quot;</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">0</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Critical</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ຢາງ (HDPE) DN 110x1.1/2&quot;</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ຢາງ (HDPE) DN 160 x 3/4&quot;</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ຢາງ (HDPE) DN 160x1.1/2&quot;</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">9</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກຈັບທໍ່ຢາງ (HDPE) DN 250 x 1.1/2&quot;</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໜ້າແປນວົງແຫວນເຫຼັກ DN 350</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໜ້າແປນອັດເຫຼັກ DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">3</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໜ້າແປນອັດເຫຼັກ DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">9</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໜ້າແປນອັດເຫຼັກ DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">6</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໜ້າແປນອັດເຫຼັກ DN 200</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໜ້າແປນອັດເຫຼັກ DN 250</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໜ້າແປນກຽວໃນເຫຼັກ DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">9</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ໜ້າແປນກຽວໃນເຫຼັກ DN 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກສ້ອມແປງ DN 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກສ້ອມແປງ DN 80</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກສ້ອມແປງ DN 100</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">9</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ປອກສ້ອມແປງ DN 200</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຫົວໂບກປະຕູນ້ຳ Ø 110</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">5</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ເຄື່ອງເຊື່ອມທໍ່ HDPE Ø 20-50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ເກວັດແຮງດັນ 10 bar Ø 18</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">1</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຫີບປ້ອງກັນ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">7</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຢາງກັນຊຶມລວມສູນ Ø 150</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">4</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ຊ່ວງໜ້າແປນເຫຼັກ ວົງແຫວນ Ø 300</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">2</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ກີບຍຶດທໍ່ນ້ຳ Ø 50</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">8</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ທາດຄຼໍລາຍ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">0</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Critical</Data></Cell>
+    </Row>
+   
+    <Row ss:AutoFitHeight="1">
+      <Cell ss:StyleID="DataCell"><Data ss:Type="String">ທາດຊືນ</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String"></Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="NumberCell"><Data ss:Type="Number">10</Data></Cell><Cell ss:StyleID="DataCell"><Data ss:Type="String">Warning</Data></Cell>
+    </Row>
+   
+   
+   <Row ss:Height="20"></Row> <!-- Spacer bottom -->
+
+   <!-- 4. Footer / Signatures Area -->
+   <Row ss:Height="25">
+     <Cell ss:MergeAcross="1" ss:StyleID="Subtitle">
+       <Data ss:Type="String">ພະແນກສາງ (Warehouse Dept)</Data>
+     </Cell>
+     <Cell ss:MergeAcross="2" ss:StyleID="Subtitle">
+       <Data ss:Type="String">ຜູ້ຈັດການສາງ (Warehouse Manager)</Data>
+     </Cell>
+   </Row>
+   <Row ss:Height="40"></Row> <!-- Space for Signature -->
+   <Row ss:Height="25">
+     <Cell ss:MergeAcross="1" ss:StyleID="Subtitle">
+       <Data ss:Type="String">_________________________</Data>
+     </Cell>
+     <Cell ss:MergeAcross="2" ss:StyleID="Subtitle">
+       <Data ss:Type="String">_________________________</Data>
+     </Cell>
+   </Row>
+
+  </Table>
+ </Worksheet>
+</Workbook>

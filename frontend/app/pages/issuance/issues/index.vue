@@ -164,7 +164,14 @@ watch([search, perPage], () => {
   fetchData()
 })
 
-onMounted(fetchData)
+const route = useRoute()
+
+onMounted(() => {
+  if (route.query.search) {
+    search.value = String(route.query.search)
+  }
+  fetchData()
+})
 
 const formatDate = (dateString: string) => {
   return new Date(dateString).toLocaleDateString('lo-LA')

@@ -62,7 +62,14 @@ watch(currentPage, () => {
   fetchData()
 })
 
-onMounted(fetchData)
+const route = useRoute()
+
+onMounted(() => {
+  if (route.query.search) {
+    search.value = String(route.query.search)
+  }
+  fetchData()
+})
 
 const formatDate = (dateString: string) => {
   if (!dateString) return '---'

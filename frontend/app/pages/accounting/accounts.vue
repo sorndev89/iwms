@@ -15,6 +15,7 @@ import { useApiStore } from '~/stores/api'
 import { useToastStore } from '~/stores/toast'
 import { useAlertStore } from '~/stores/alert'
 import AccountModal from '~/components/Accounting/AccountModal.vue'
+const { formatNumber, formatCurrency } = useFormatter()
 
 const { can } = usePermission()
 
@@ -28,7 +29,7 @@ interface Account {
   code: string
   nameLa: string
   nameEn: string
-  type: 'Asset' | 'Liability' | 'Equity' | 'Revenue' | 'Expense'
+  type: 'asset' | 'liability' | 'equity' | 'revenue' | 'expense'
   parentId?: number | null
 }
 
@@ -236,7 +237,7 @@ const handlePageChange = (page: number) => {
                  <Landmark class="w-8 h-8 text-blue-300 opacity-30 group-hover:rotate-12 transition-transform" />
                  <span class="text-[11px] font-black uppercase tracking-[0.2em] opacity-40">Total Assets</span>
               </div>
-              <p class="text-2xl font-black mt-6 tracking-tighter">{{ Number(summaryData.totalAssets).toLocaleString() }} <span class="text-[11px] opacity-40 uppercase ml-1 font-black leading-none">KIP</span></p>
+              <p class="text-2xl font-black mt-6 tracking-tighter">{{ formatCurrency(summaryData.totalAssets) }} <span class="text-[11px] opacity-40 uppercase ml-1 font-black leading-none">KIP</span></p>
            </div>
         </div>
         
@@ -247,7 +248,7 @@ const handlePageChange = (page: number) => {
                  <TrendingDown class="w-8 h-8 text-red-100 group-hover:rotate-12 transition-transform" />
                  <span class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] leading-none">Total Liabilities</span>
               </div>
-              <p class="text-2xl font-black text-primary mt-6 tracking-tighter">{{ Number(summaryData.totalLiabilities).toLocaleString() }} <span class="text-[11px] text-gray-300 uppercase ml-1 font-black leading-none">KIP</span></p>
+              <p class="text-2xl font-black text-primary mt-6 tracking-tighter">{{ formatCurrency(summaryData.totalLiabilities) }} <span class="text-[11px] text-gray-300 uppercase ml-1 font-black leading-none">KIP</span></p>
            </div>
         </div>
  
@@ -258,7 +259,7 @@ const handlePageChange = (page: number) => {
                  <PieChart class="w-8 h-8 text-amber-100 group-hover:rotate-12 transition-transform" />
                  <span class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] leading-none">Expense Month</span>
               </div>
-              <p class="text-2xl font-black text-amber-600 mt-6 tracking-tighter">{{ Number(summaryData.expenseMonth).toLocaleString() }} <span class="text-[11px] text-gray-300 uppercase ml-1 font-black leading-none">KIP</span></p>
+              <p class="text-2xl font-black text-amber-600 mt-6 tracking-tighter">{{ formatCurrency(summaryData.expenseMonth) }} <span class="text-[11px] text-gray-300 uppercase ml-1 font-black leading-none">KIP</span></p>
            </div>
         </div>
      </div>
@@ -358,7 +359,7 @@ const handlePageChange = (page: number) => {
           :total-pages="pagination.totalPages" 
           :total-items="pagination.totalItems" 
           :items-per-page="pagination.perPage" 
-          @page-change="handlePageChange"
+          @update:current-page="handlePageChange"
         />
       </div>
     </div>

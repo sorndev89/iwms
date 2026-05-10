@@ -203,7 +203,12 @@ const confirmDelete = async (id: number) => {
   }
 }
 
+const route = useRoute()
+
 onMounted(() => {
+  if (route.query.search) {
+    search.value = String(route.query.search)
+  }
   fetchSuppliers()
 })
 </script>

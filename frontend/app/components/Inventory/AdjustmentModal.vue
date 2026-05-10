@@ -26,6 +26,7 @@ import {
 import { useApiStore } from '~/stores/api'
 import { useToastStore } from '~/stores/toast'
 import BaseModal from '../ui/BaseModal.vue'
+import InputNumber from '../ui/InputNumber.vue'
 
 const props = defineProps<{
   show: boolean
@@ -535,12 +536,13 @@ const modalTitle = computed(() => {
                           <ChevronUp v-if="item.type === 'increase'" class="w-5 h-5" />
                           <ChevronDown v-else class="w-5 h-5" />
                         </button>
-                        <input 
-                          :disabled="readonly" 
-                          v-model.number="item.quantity" 
-                          type="number" 
-                          class="w-full min-w-[4rem] px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-[12px] font-black text-center focus:bg-white focus:ring-4 focus:ring-amber-500/5 transition-all outline-none font-mono"
-                        >
+                        <InputNumber
+                          v-model="item.quantity"
+                          :disabled="readonly"
+                          :is-number="true"
+                          class="text-center"
+                          :options="{ numeral: true, numeralPositiveOnly: true }"
+                        />
                       </div>
                     </td>
                     <td class="px-6 py-5">

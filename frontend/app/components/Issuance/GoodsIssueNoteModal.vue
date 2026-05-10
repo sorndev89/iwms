@@ -3,6 +3,7 @@ import { ref, watch, computed } from 'vue'
 import { useApiStore } from '~/stores/api'
 import { useToastStore } from '~/stores/toast'
 import BaseModal from '../ui/BaseModal.vue'
+import InputNumber from '../ui/InputNumber.vue'
 import { 
   X, 
   Save, 
@@ -426,12 +427,13 @@ watch(() => props.show, (visible) => {
                     </td>
                     <td class="px-6 py-5">
                       <div class="flex justify-center">
-                        <input 
-                          v-model.number="item.issuedQuantity"
-                          type="number"
-                          :readonly="readonly"
-                          class="w-24 px-4 py-2.5 bg-emerald-50/50 border border-emerald-100 rounded-2xl text-center text-xs font-black text-emerald-700 focus:bg-white focus:border-emerald-400 transition-all outline-none font-mono shadow-sm"
-                        >
+                        <InputNumber
+                          v-model="item.issuedQuantity"
+                          :disabled="readonly"
+                          :is-number="true"
+                          class="text-center"
+                          :options="{ numeral: true, numeralPositiveOnly: true }"
+                        />
                       </div>
                     </td>
                     <td class="px-6 py-5 text-center">

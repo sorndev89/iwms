@@ -19,6 +19,7 @@ import * as XLSX from 'xlsx'
 import { useApiStore } from '~/stores/api'
 import { useToastStore } from '~/stores/toast'
 import BaseModal from '../ui/BaseModal.vue'
+import InputNumber from '../ui/InputNumber.vue'
 
 
 
@@ -458,17 +459,19 @@ const closeModal = () => {
                           </div>
                        </td>
                        <td class="px-4 py-3 text-right">
-                           <input 
-                             v-model.number="row.avgCost" 
-                             type="number" 
-                             class="w-24 px-2 py-1.5 bg-slate-50 border border-slate-100 rounded-xl text-right font-bold text-slate-700 outline-none focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all tabular-nums"
+                           <InputNumber
+                             v-model="row.avgCost"
+                             :is-number="true"
+                             class="text-right"
+                             :options="{ numeral: true, numeralPositiveOnly: true }"
                            />
                         </td>
                         <td class="px-4 py-3 text-right">
-                           <input 
-                             v-model.number="row.initialStock" 
-                             type="number" 
-                             class="w-20 px-2 py-1.5 bg-emerald-50/50 border border-emerald-100 rounded-xl text-right font-black text-emerald-700 outline-none focus:bg-white focus:ring-4 focus:ring-emerald-400/10 transition-all tabular-nums"
+                           <InputNumber
+                             v-model="row.initialStock"
+                             :is-number="true"
+                             class="text-right"
+                             :options="{ numeral: true, numeralPositiveOnly: true }"
                            />
                         </td>
                     </tr>

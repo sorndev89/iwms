@@ -83,6 +83,43 @@ const exportExcel = () => {
   })
 }
 
+const exportSingleMR = async (row: any) => {
+  try {
+    isLoading.value = true
+    const res = await api.get(`/issuance/requisitions/${row.id}`)
+    const fullData = res.data?.data || res.data
+    
+    if (fullData && fullData.items) {
+      // Calculate estimated total value
+      const totalVal = fullData.items.reduce((acc: number, item: any) => {
+        return acc + (Number(item.price || 0) * Number(item.requestedQty))
+      }, 0)
+
+      exportReport(fullData.items, `MR_${fullData.mrfNumber}`, [
+        { key: 'material.nameLa', label: 'ຊື່ວັດສະດຸ (Material Name)' },
+        { key: 'material.barcode', label: 'ບາໂຄດ (Barcode)' },
+        { key: 'requestedQty', label: 'ຈຳນວນທີ່ເບີກ (Qty)', transform: (v: any) => Number(v) },
+        { key: 'material.unit.name', label: 'ຫົວໜ່ວຍ (Unit)' },
+        { key: 'price', label: 'ລາຄາສະເລ່ຍ (Unit Cost)', transform: (v: any) => Number(v) },
+        { key: 'remark', label: 'ໝາຍເຫດ (Remark)' },
+        { 
+          key: 'subTotal', 
+          label: 'ລວມມູນຄ່າ (Sub Total)', 
+          transform: (v: any, row: any) => Number(row.price || 0) * Number(row.requestedQty)
+        }
+      ], {
+        title: `ລາຍລະອຽດໃບເບີກ: ${fullData.mrfNumber}`,
+        subtitle: `ຜູ້ຮ້ອງຂໍ: ${fullData.requesterName} | ສາງ: ${fullData.warehouseName} | ວັນທີ: ${formatDate(fullData.createdAt)}`,
+        footer: ['ລວມທັງໝົດ (Grand Total)', '', '', '', '', '', totalVal]
+      })
+    }
+  } catch (err) {
+    console.error('Export error:', err)
+  } finally {
+    isLoading.value = false
+  }
+}
+
 onMounted(fetchData)
 </script>
 
@@ -191,7 +228,7 @@ onMounted(fetchData)
         </div>
       </div>
 
-      <div class="overflow-x-auto">
+    <div class="overflow-x-auto">
         <table class="table-modern text-xs">
           <thead>
             <tr>
@@ -200,6 +237,7 @@ onMounted(fetchData)
               <th>ຂໍ້ມູນຜູ້ເບີກ / ສາງ</th>
               <th class="text-center">ສະຖານະ</th>
               <th class="text-right pr-6 w-32">ຈຳນວນລາຍການ</th>
+              <th class="text-center w-20">ຈັດການ</th>
             </tr>
           </thead>
           <tbody>
@@ -208,7 +246,7 @@ onMounted(fetchData)
                 {{ formatDate(row.mrDate) }}
               </td>
               <td class="py-4">
-                <span class="font-black text-slate-900 uppercase tracking-tighter text-[13px]">{{ row.mrNumber }}</span>
+                <span class="font-black text-slate-900 uppercase tracking-tighter text-[13px]">{{ row.mrfNumber || row.mrNumber }}</span>
               </td>
               <td class="py-4">
                 <div class="flex flex-col">
@@ -224,9 +262,18 @@ onMounted(fetchData)
               <td class="py-4 text-right pr-6 font-black text-slate-900 text-sm tabular-nums tracking-tighter">
                 {{ row.items?.length || 0 }} <span class="text-[11px] text-slate-300 uppercase ml-1">Items</span>
               </td>
+              <td class="py-4 text-center">
+                <button 
+                  @click="exportSingleMR(row)"
+                  class="p-2 text-slate-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all active:scale-90"
+                  title="ສົ່ງອອກລາຍການນີ້"
+                >
+                  <Download class="w-4 h-4" />
+                </button>
+              </td>
             </tr>
             <tr v-if="reportData.length === 0 && !isLoading">
-               <td colspan="5" class="py-20 text-center opacity-30">
+               <td colspan="6" class="py-20 text-center opacity-30">
                   <ClipboardList class="w-12 h-12 mx-auto mb-3" />
                   <p class="text-[11px] font-black uppercase tracking-widest italic">No material requests found</p>
                </td>

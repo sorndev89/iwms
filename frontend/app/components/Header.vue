@@ -1,16 +1,89 @@
 <script setup lang="ts">
-import { Search, Bell, UserCircle, LogOut, ChevronLeft, User, Settings, Shield, ChevronDown, Warehouse } from 'lucide-vue-next'
+import { Search, Bell, UserCircle, LogOut, ChevronLeft, User, Settings, Shield, ChevronDown, Warehouse, Package, FileText, Inbox, Truck, FileOutput, Loader2 } from 'lucide-vue-next'
 import { useUiStore } from '~/stores/ui'
 import { useAuthStore } from '~/stores/auth'
-import { ref } from 'vue'
+import { useApiStore } from '~/stores/api'
+import { ref, watch, computed } from 'vue'
 
 const uiStore = useUiStore()
 const authStore = useAuthStore()
+const api = useApiStore()
+const route = useRoute()
+
 const isUserMenuOpen = ref(false)
+const searchQuery = ref('')
+const searchResults = ref<any[]>([])
+const isSearching = ref(false)
+const showResults = ref(false)
+let searchTimer: any = null
 
 const handleLogout = async () => {
   await authStore.logout()
   navigateTo('/login')
+}
+
+const performSearch = async () => {
+  if (searchQuery.value.length < 2) {
+    searchResults.value = []
+    showResults.value = false
+    return
+  }
+
+  isSearching.value = true
+  showResults.value = true
+  try {
+    const res = await api.get(`/search?q=${encodeURIComponent(searchQuery.value)}`)
+    searchResults.value = res.data?.data || res.data || []
+  } catch (err) {
+    console.error('Search error:', err)
+  } finally {
+    isSearching.value = false
+  }
+}
+
+watch(searchQuery, () => {
+  if (searchTimer) clearTimeout(searchTimer)
+  searchTimer = setTimeout(performSearch, 500)
+})
+
+// Grouped results
+const groupedResults = computed(() => {
+  return searchResults.value.reduce((acc: Record<string, any[]>, item) => {
+    const type = item.type || 'ອື່ນໆ'
+    if (!acc[type]) {
+      acc[type] = []
+    }
+    acc[type]!.push(item) // Use non-null assertion or safer access
+    return acc
+  }, {})
+})
+
+const getCategoryIcon = (type: string) => {
+  switch (type) {
+    case 'ວັດສະດຸ': return Package
+    case 'ໃບສັ່ງຊື້ (PO)': return FileText
+    case 'ໃບຮັບເຄື່ອງ (GRN)': return Inbox
+    case 'ໃບຮ້ອງຂໍ (MR)': return Truck
+    case 'ໃບເບີກເຄື່ອງ (GIN)': return FileOutput
+    default: return Search
+  }
+}
+
+const handleResultClick = (result: any) => {
+  // Use the specific searchKey (name or document number) for filtering on the target page
+  const finalSearch = result.searchKey || result.title
+  let url = result.url
+
+  // Append search query to the target URL
+  if (url.includes('?')) {
+    url += `&search=${encodeURIComponent(finalSearch)}`
+  } else {
+    url += `?search=${encodeURIComponent(finalSearch)}`
+  }
+  
+  navigateTo(url)
+  showResults.value = false
+  searchQuery.value = ''
 }
 </script>
 
@@ -39,14 +112,57 @@ const handleLogout = async () => {
 
       <!-- Search Bar -->
       <div class="relative w-96 group">
-      <Search class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-accent transition-colors" />
-      <input 
-        type="text" 
-        placeholder="ຄົ້ນຫາຂໍ້ມູນ..."
-        class="w-full bg-gray-100 dark:bg-slate-800 border-none rounded-2xl py-3 pl-12 pr-4 focus:ring-2 focus:ring-accent/20 focus:bg-white dark:focus:bg-slate-700 transition-all outline-none text-sm dark:text-white"
-      >
+        <Search v-if="!isSearching" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within:text-accent transition-colors" />
+        <Loader2 v-else class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-accent animate-spin" />
+        
+        <input 
+          v-model="searchQuery"
+          @focus="showResults = searchQuery.length >= 2"
+          type="text" 
+          placeholder="ຄົ້ນຫາວັດສະດຸ, ເລກທີໃບເບີກ, ສັ່ງຊື້..."
+          class="w-full bg-gray-100 dark:bg-slate-800 border-none rounded-2xl py-3 pl-12 pr-4 focus:ring-2 focus:ring-accent/20 focus:bg-white dark:focus:bg-slate-700 transition-all outline-none text-sm dark:text-white font-lao"
+        >
+
+        <!-- Search Results Dropdown -->
+        <div 
+          v-if="showResults"
+          class="absolute top-full left-0 right-0 mt-2 bg-white dark:bg-slate-900 rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] border border-gray-100 dark:border-slate-800 overflow-hidden z-50 animate-in fade-in slide-in-from-top-2 duration-200"
+        >
+           <div v-if="searchResults.length > 0" class="max-h-[450px] overflow-y-auto p-2">
+              <div v-for="(groupItems, type) in groupedResults" :key="type" class="mb-4 last:mb-0">
+                 <!-- Category Header -->
+                 <div class="px-3 py-2 flex items-center gap-2 mb-1">
+                    <component :is="getCategoryIcon(type as string)" class="w-3 h-3 text-slate-400" />
+                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-[0.2em]">{{ type }}</span>
+                 </div>
+
+                 <div v-for="(result, idx) in groupItems" :key="idx" 
+                    @click="handleResultClick(result)"
+                    class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition-colors group/item"
+                 >
+                    <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 group-hover/item:bg-accent group-hover/item:text-slate-900 transition-all">
+                       <component :is="getCategoryIcon(result.type)" class="w-4 h-4" />
+                    </div>
+                    <div class="flex flex-col min-w-0">
+                       <span class="text-[11px] font-black text-slate-900 dark:text-white truncate uppercase tracking-tight">{{ result.title }}</span>
+                    </div>
+                 </div>
+              </div>
+           </div>
+           <div v-else-if="!isSearching" class="p-10 text-center">
+              <Search class="w-8 h-8 text-slate-200 mx-auto mb-2" />
+              <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest italic font-lao">ບໍ່ພົບຂໍ້ມູນທີ່ທ່ານຄົ້ນຫາ</p>
+           </div>
+           
+           <div v-if="searchResults.length > 0" class="p-3 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 text-center">
+              <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">ສະແດງທັງໝົດ {{ searchResults.length }} ລາຍການ</span>
+           </div>
+        </div>
+
+        <!-- Overlay to close results -->
+        <div v-if="showResults" @click="showResults = false" class="fixed inset-0 z-40"></div>
+      </div>
     </div>
-  </div>
 
     <!-- Actions -->
     <div class="flex items-center gap-6">
@@ -89,24 +205,18 @@ const handleLogout = async () => {
 
           <!-- Menu Items -->
           <div class="p-2">
-            <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors group">
+            <NuxtLink 
+              to="/profile"
+              @click="isUserMenuOpen = false"
+              class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors group"
+            >
               <div class="p-2 bg-blue-50 dark:bg-blue-900/30 text-blue-500 rounded-lg group-hover:bg-blue-500 group-hover:text-white transition-colors">
                 <User class="w-4 h-4" />
               </div>
-              <span class="text-xs font-bold text-gray-600 dark:text-gray-300">ຂໍ້ມູນສ່ວນຕົວ</span>
-            </button>
-            <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors group">
-              <div class="p-2 bg-purple-50 dark:bg-purple-900/30 text-purple-500 rounded-lg group-hover:bg-purple-500 group-hover:text-white transition-colors">
-                <Settings class="w-4 h-4" />
-              </div>
-              <span class="text-xs font-bold text-gray-600 dark:text-gray-300">ຕັ້ງຄ່າບັນຊີ</span>
-            </button>
-            <button class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors group border-b border-gray-50 dark:border-slate-800 mb-1 pb-4">
-              <div class="p-2 bg-orange-50 dark:bg-orange-900/30 text-orange-500 rounded-lg group-hover:bg-orange-500 group-hover:text-white transition-colors">
-                <Shield class="w-4 h-4" />
-              </div>
-              <span class="text-xs font-bold text-gray-600 dark:text-gray-300">ຄວາມປອດໄພ</span>
-            </button>
+              <span class="text-xs font-bold text-gray-600 dark:text-gray-300">ຂໍ້ມູນສ່ວນຕົວ (Profile)</span>
+            </NuxtLink>
+
+            <div class="my-1 border-b border-gray-50 dark:border-slate-800"></div>
 
             <!-- Logout Button -->
             <button 
@@ -116,7 +226,7 @@ const handleLogout = async () => {
               <div class="p-2 bg-red-50 text-red-500 rounded-lg group-hover:bg-red-500 group-hover:text-white transition-colors">
                 <LogOut class="w-4 h-4" />
               </div>
-              <span class="text-xs font-black uppercase tracking-widest">ອອກຈາກລະບົບ</span>
+              <span class="text-xs font-black uppercase tracking-widest">ອອກຈາກລະບົບ (Logout)</span>
             </button>
           </div>
         </div>

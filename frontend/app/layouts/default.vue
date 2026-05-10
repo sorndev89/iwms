@@ -1,9 +1,16 @@
 <script setup lang="ts">
 import { useUiStore } from '~/stores/ui'
+import { useConfigStore } from '~/stores/config'
 import { storeToRefs } from 'pinia'
+import { onMounted } from 'vue'
 
 const uiStore = useUiStore()
+const configStore = useConfigStore()
 const { themeSettings } = storeToRefs(uiStore)
+
+onMounted(() => {
+  configStore.fetchSettings()
+})
 </script>
 
 <template>

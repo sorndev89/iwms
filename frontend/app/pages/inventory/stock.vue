@@ -4,6 +4,7 @@ import { Search, Package, Warehouse, ChevronUp, ChevronDown, Eye, History } from
 import { useApiStore } from '~/stores/api'
 import StockDetailModal from '~/components/Inventory/StockDetailModal.vue'
 import { usePermission } from '~/composables/usePermission'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ 
   layout: 'default',
@@ -21,6 +22,7 @@ const categories = ref<any[]>([])
 const search = ref('')
 const warehouseId = ref('')
 const categoryId = ref('')
+const isGrouped = ref(true) // Default to Grouped
 const currentPage = ref(1)
 const perPage = ref(10)
 const totalItems = ref(0)
@@ -45,6 +47,7 @@ const fetchData = async () => {
         search: search.value,
         warehouseId: warehouseId.value,
         categoryId: categoryId.value,
+        isGrouped: isGrouped.value,
         page: currentPage.value,
         perPage: perPage.value,
         sortBy: sortBy.value,
@@ -54,9 +57,9 @@ const fetchData = async () => {
       api.get('/categories', { limit: 100 })
     ])
 
-    stockData.value = stockRes.data?.data || stockRes.data || []
-    totalItems.value = stockRes.data?.total || 0
-    totalPages.value = stockRes.data?.lastPage || 1
+    stockData.value = stockRes.data || []
+    totalItems.value = stockRes.meta?.total || 0
+    totalPages.value = stockRes.meta?.lastPage || 1
     
     warehouses.value = warRes.data || warRes
     categories.value = catRes.data || catRes
@@ -74,6 +77,12 @@ const toggleSort = (column: string) => {
     sortBy.value = column
     sortDirection.value = 'asc'
   }
+  fetchData()
+}
+
+const toggleMode = () => {
+  isGrouped.value = !isGrouped.value
+  currentPage.value = 1
   fetchData()
 }
 
@@ -127,8 +136,26 @@ onMounted(fetchData)
         </h1>
         <p class="text-gray-600 text-xs mt-1.5 font-medium italic">ຕິດຕາມຍອດຄົງເຫຼືອຂອງວັດສະດຸທັງໝົດໃນສາງແບບ Real-time</p>
       </div>
-      <div class="flex items-center gap-2 font-sans font-black uppercase tracking-widest text-[11px] text-gray-400">
-         <div class="px-3 py-1 bg-white border border-gray-100 rounded-xl shadow-sm">Total: {{ totalItems }} items</div>
+      <div class="flex items-center gap-4 font-sans font-black uppercase tracking-widest text-[11px] text-gray-400">
+         <div class="flex items-center bg-gray-100 p-1 rounded-xl border border-gray-200">
+            <button 
+              @click="isGrouped = true; currentPage = 1; fetchData()"
+              :class="[isGrouped ? 'bg-white text-primary shadow-sm' : 'text-gray-400 hover:text-gray-600']"
+              class="px-4 py-1.5 rounded-lg transition-all flex items-center gap-2"
+            >
+              <Package class="w-3.5 h-3.5" />
+              ລວມລາຍການ
+            </button>
+            <button 
+              @click="isGrouped = false; currentPage = 1; fetchData()"
+              :class="[!isGrouped ? 'bg-white text-primary shadow-sm' : 'text-gray-400 hover:text-gray-600']"
+              class="px-4 py-1.5 rounded-lg transition-all flex items-center gap-2"
+            >
+              <History class="w-3.5 h-3.5" />
+              ແຍກຕາມລ໋ອດ
+            </button>
+         </div>
+         <div class="px-3 py-1 bg-white border border-gray-100 rounded-xl shadow-sm">Total: {{ formatNumber(totalItems) }} {{ isGrouped ? 'Items' : 'Records' }}</div>
       </div>
     </div>
 
@@ -237,35 +264,37 @@ onMounted(fetchData)
                   </div>
                 </div>
               </td>
-              <td class="px-5 py-4">
-                <div class="flex flex-col max-w-[250px]">
-                  <span class="font-bold text-gray-900 tracking-tight text-xs uppercase truncate leading-none">{{ item.material?.nameLa }}</span>
+              <td class="px-5 py-4 whitespace-nowrap">
+                <div class="flex flex-col">
+                  <span class="font-bold text-gray-900 tracking-tight text-xs uppercase leading-none">{{ item.material?.nameLa }}</span>
                   <div class="flex items-center gap-2 mt-2">
-                     <span class="text-[11px] text-gray-400 font-bold italic truncate uppercase tracking-widest opacity-60">{{ item.material?.category?.name || 'ທົ່ວໄປ' }}</span>
-                     <span v-if="item.lotNumber" class="text-[11px] px-1.5 py-0.5 bg-emerald-50 text-emerald-500 rounded-lg font-black uppercase tracking-tighter border border-emerald-100/30">LOT: {{ item.lotNumber }}</span>
+                     <span class="text-[11px] text-gray-400 font-bold italic uppercase tracking-widest opacity-60">{{ item.material?.category?.name || 'ທົ່ວໄປ' }}</span>
+                     <span v-if="!isGrouped && item.lotNumber" class="text-[11px] px-1.5 py-0.5 bg-emerald-50 text-emerald-500 rounded-lg font-black uppercase tracking-tighter border border-emerald-100/30">LOT: {{ item.lotNumber }}</span>
                   </div>
                 </div>
               </td>
-              <td class="px-5 py-4 hidden sm:table-cell">
+              <td class="px-5 py-4 hidden sm:table-cell whitespace-nowrap">
                 <div class="flex flex-col">
                   <div class="flex items-center gap-1.5 text-gray-600 opacity-80 leading-none">
                     <Warehouse class="w-3 h-3 text-primary/40" />
-                    <span class="font-bold text-xs uppercase tracking-tight">{{ item.warehouse?.name }}</span>
+                    <span class="font-bold text-xs uppercase tracking-tight">
+                      {{ (isGrouped && !warehouseId) ? 'ພາບລວມທຸກສາງ' : (item.warehouse?.name || 'N/A') }}
+                    </span>
                   </div>
-                  <div v-if="item.location" class="flex items-center gap-1 mt-1.5 italic">
+                  <div v-if="!isGrouped && item.location" class="flex items-center gap-1 mt-1.5 italic">
                     <span class="text-[11px] font-black px-1.5 py-0.5 bg-gray-50 border border-gray-100 rounded text-gray-400 uppercase tracking-widest">{{ item.location?.name }}</span>
                   </div>
                 </div>
               </td>
-              <td class="px-5 py-4 text-right">
+              <td class="px-5 py-4 text-right whitespace-nowrap">
                 <div class="flex flex-col items-end">
-                  <span class="font-black text-primary text-sm leading-none tabular-nums tracking-tighter">{{ Number(item.currentQuantity).toLocaleString() }}</span>
+                  <span class="font-black text-primary text-sm leading-none tabular-nums tracking-tighter">{{ formatNumber(item.currentQuantity) }}</span>
                   <span class="text-[11px] text-gray-400 font-black uppercase mt-1 tracking-widest opacity-50">{{ item.material?.unit?.name || 'UNIT' }}</span>
                 </div>
               </td>
-              <td class="px-5 py-4 text-center">
+              <td class="px-5 py-4 text-center whitespace-nowrap">
                 <span 
-                  :class="[getStatusClass(item), 'px-2 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest border transition-all shadow-sm']"
+                  :class="[getStatusClass(item), 'px-2 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest border transition-all shadow-sm inline-block']"
                 >
                   {{ getStatusLabel(item) }}
                 </span>

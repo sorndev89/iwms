@@ -16,6 +16,7 @@ import {
 import { useApiStore } from '~/stores/api'
 import { exportReport } from '~/utils/export'
 import { formatDate } from '~/utils/formatter'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ layout: 'default' })
 
@@ -71,7 +72,7 @@ const metrics = computed(() => {
 
 const getAmount = (row: any, colId: number) => {
   const val = row.values[colId]
-  return val ? Number(val).toLocaleString() : '-'
+  return val ? formatCurrency(val) : '-'
 }
 
 const exportExcel = () => {
@@ -137,7 +138,7 @@ onMounted(fetchMatrix)
         <div class="p-5 relative">
           <p class="text-[11px] font-black text-indigo-400 uppercase tracking-widest mb-2">Grand Total Reconciliation</p>
           <div class="flex items-end gap-2">
-            <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ Number(metrics.total).toLocaleString() }}</p>
+            <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ formatCurrency(metrics.total) }}</p>
             <span class="text-xs font-black text-slate-300 mb-1.5 uppercase tracking-widest">KIP</span>
           </div>
         </div>
@@ -231,7 +232,7 @@ onMounted(fetchMatrix)
                 :key="col.id" 
                 class="px-4 py-5 text-center border-r border-white/10 text-[11px] tabular-nums tracking-tighter text-indigo-300 last:border-r-0"
               >
-                {{ Number(matrix.reduce((sum, row) => sum + (row.values[col.id] || 0), 0)).toLocaleString() }}
+                {{ formatCurrency(matrix.reduce((sum, row) => sum + (row.values[col.id] || 0), 0)) }}
               </td>
             </tr>
           </tfoot>

@@ -72,6 +72,11 @@ export const useApiStore = defineStore('api', () => {
     return response.data
   }
 
+  const putDirect = async <T = any>(endpoint: string, data: any, configObj?: AxiosRequestConfig): Promise<T> => {
+    const response = await client.put<T>(endpoint, data, configObj)
+    return response.data
+  }
+
   // 5. DELETE (ລຶບຂໍ້ມູນ)
   const remove = async <T = any>(endpoint: string, id: string | number, configObj?: AxiosRequestConfig): Promise<T> => {
     const response = await client.delete<T>(`${endpoint}/${id}`, configObj)
@@ -122,10 +127,14 @@ export const useApiStore = defineStore('api', () => {
 
   return {
     client,
+    baseUrl: apiUrl,
     get,
     getById,
     create,
+    post: create,
     update,
+    put: update,
+    putDirect,
     remove,
     patch,
     upload,

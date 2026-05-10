@@ -4,6 +4,7 @@ import { useApiStore } from '../../stores/api'
 import { useToastStore } from '../../stores/toast'
 import { useAuthStore } from '../../stores/auth'
 import BaseModal from '../ui/BaseModal.vue'
+import InputNumber from '../ui/InputNumber.vue'
 import { 
   X, 
   Save, 
@@ -98,7 +99,7 @@ const fetchData = async () => {
 
   try {
     const [poRes, locRes, whRes] = await Promise.all([
-      api.get('/procurement/purchase-orders', { status: 'approved,partial,completed', page: 1, per_page: 200 }),
+      api.get('/procurement/purchase-orders', { status: 'approved,partial', page: 1, per_page: 200 }),
       api.get('/locations', { page: 1, per_page: 500 }),
       api.get('/warehouses', { page: 1, per_page: 100 })
     ])
@@ -409,12 +410,13 @@ watch(
                       </div>
                     </td>
                     <td class="px-6 py-5">
-                       <input 
-                         v-model.number="item.quantity"
-                         type="number"
+                       <InputNumber
+                         v-model="item.quantity"
                          :disabled="props.readonly"
-                         class="w-full max-w-[5rem] px-3 py-2 bg-emerald-50 border border-emerald-200 rounded-lg text-center text-xs font-black text-emerald-700 focus:bg-white focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all outline-none font-mono"
-                       >
+                         :is-number="true"
+                         class="text-center"
+                         :options="{ numeral: true, numeralPositiveOnly: true }"
+                       />
                     </td>
                     <td class="px-6 py-5">
                        <div class="relative group/loc-mini">

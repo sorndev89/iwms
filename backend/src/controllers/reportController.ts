@@ -14,7 +14,7 @@ import {
   warehouses,
   categories
 } from '../db/schema';
-import { eq, and, sql, gte, lte, desc } from 'drizzle-orm';
+import { eq, and, sql, gte, lte, desc, or, like } from 'drizzle-orm';
 import { success, error } from '../utils/response';
 import { CostingService } from '../services/costingService';
 
@@ -44,8 +44,9 @@ export class ReportController {
 
       const data = await db.select({
         date: goodsReceiptNotes.receiptDate,
-        count: sql<number>`count(*)`,
-        totalItems: sql<number>`sum((select count(*) from goods_receipt_note_items where goods_receipt_note_id = goods_receipt_notes.id))`
+        count: sql<number>`count(distinct ${goodsReceiptNotes.id})`,
+        totalItems: sql<number>`sum((select count(*) from goods_receipt_note_items where goods_receipt_note_id = ${goodsReceiptNotes.id}))`,
+        totalAmount: sql<number>`sum((select sum(quantity * unit_price) from goods_receipt_note_items where goods_receipt_note_id = ${goodsReceiptNotes.id}))`
       })
       .from(goodsReceiptNotes)
       .where(conditions.length > 0 ? and(...conditions) : undefined)
@@ -71,15 +72,33 @@ export class ReportController {
   static async inventoryValuation(req: Request, res: Response) {
     try {
       const warehouseId = req.query.warehouseId ? Number(req.query.warehouseId) : undefined;
+      const search = (req.query.search as string) || '';
+      const page = parseInt(req.query.page as string) || 1;
+      const perPage = parseInt(req.query.perPage as string) || 20;
+      const offset = (page - 1) * perPage;
+
       const totalValue = await CostingService.calculateTotalInventoryValue(warehouseId);
       
+      const conditions: any[] = [];
+      if (warehouseId) conditions.push(eq(inventoryStock.warehouseId, warehouseId));
+      if (search.trim()) {
+        const keyword = `%${search.trim()}%`;
+        conditions.push(or(
+          like(materials.nameLa, keyword),
+          like(materials.barcode, keyword)
+        ));
+      }
+
+      const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
       const categoryValuation = await db.select({
         categoryName: sql<string>`(select name from categories where id = materials.category_id)`,
+        totalQuantity: sql<number>`sum(inventory_stock.current_quantity)`,
         value: sql<number>`sum(inventory_stock.current_quantity * (CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN ifnull(inventory_stock.unit_cost, 0) ELSE ifnull(materials.avg_cost, 0) END))`
       })
       .from(inventoryStock)
       .innerJoin(materials, eq(inventoryStock.materialId, materials.id))
-      .where(warehouseId ? eq(inventoryStock.warehouseId, warehouseId) : undefined)
+      .where(whereClause)
       .groupBy(materials.categoryId);
 
       const detailedValuation = await db.select({
@@ -94,30 +113,72 @@ export class ReportController {
       })
       .from(inventoryStock)
       .innerJoin(materials, eq(inventoryStock.materialId, materials.id))
-      .where(warehouseId ? eq(inventoryStock.warehouseId, warehouseId) : undefined)
-      .groupBy(materials.id, sql`CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN inventory_stock.unit_cost ELSE materials.avg_cost END`);
+      .where(whereClause)
+      .groupBy(materials.id, sql`CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN inventory_stock.unit_cost ELSE materials.avg_cost END`)
+      .limit(perPage)
+      .offset(offset);
 
-      return success(res, { totalValue, categoryValuation, detailedValuation });
+      const totalResult = await db.select({ count: sql<number>`count(*)` })
+        .from(
+          db.select({ materialId: materials.id })
+          .from(inventoryStock)
+          .innerJoin(materials, eq(inventoryStock.materialId, materials.id))
+          .where(whereClause)
+          .groupBy(materials.id, sql`CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN inventory_stock.unit_cost ELSE materials.avg_cost END`)
+          .as('sub')
+        );
+
+      const totalCount = Number(totalResult[0]?.count || 0);
+
+      return success(res, { 
+        totalValue, 
+        categoryValuation, 
+        detailedValuation: {
+          data: detailedValuation,
+          meta: {
+            total: totalCount,
+            page,
+            perPage,
+            lastPage: Math.ceil(totalCount / perPage)
+          }
+        } 
+      });
     } catch (err: any) { return error(res, err.message); }
   }
 
   // 5. Accounting: Expense Summary (by Job)
   static async expenseSummary(req: Request, res: Response) {
     try {
-      const data = await db.select({
-        jobName: projectJobs.name,
-        jobNumber: projectJobs.jobNumber,
-        totalExpense: sql<number>`sum(inventory_transactions.quantity * inventory_transactions.cost_at_time)`
+      const results = await db.select({
+        jobId: projectJobs.id,
+        jobName: sql<string>`IFNULL(${projectJobs.name}, 'ທົ່ວໄປ (General)')`,
+        jobNumber: sql<string>`IFNULL(${projectJobs.jobNumber}, 'N/A')`,
+        totalExpense: sql<number>`SUM(ABS(inventory_transactions.quantity) * 
+          COALESCE(
+            NULLIF(CAST(inventory_transactions.cost_at_time AS DECIMAL(15,2)), 0), 
+            NULLIF(CAST(materials.avg_cost AS DECIMAL(15,2)), 0), 
+            0
+          )
+        )`
       })
       .from(inventoryTransactions)
+      .innerJoin(materials, eq(inventoryTransactions.materialId, materials.id))
       .innerJoin(goodsIssueNotes, eq(inventoryTransactions.referenceId, goodsIssueNotes.id))
-      .innerJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id))
-      .innerJoin(projectJobs, eq(materialRequisitions.jobId, projectJobs.id))
+      .leftJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id))
+      .leftJoin(projectJobs, eq(materialRequisitions.jobId, projectJobs.id))
       .where(eq(inventoryTransactions.transactionType, 'OUT'))
-      .groupBy(projectJobs.id);
+      .groupBy(projectJobs.id, projectJobs.name, projectJobs.jobNumber);
       
+      const data = results.map(row => ({
+        ...row,
+        totalExpense: Number(row.totalExpense || 0)
+      }));
+
       return success(res, data);
-    } catch (err) { return error(res); }
+    } catch (err: any) { 
+      console.error('Expense Summary Error:', err);
+      return error(res, err.message); 
+    }
   }
 
   // 6. Accounting: Expense Transactions

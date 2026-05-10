@@ -10,7 +10,7 @@ import {
   units,
   branches
 } from '../../db/schema';
-import { eq, desc, like, and, sql, inArray } from 'drizzle-orm';
+import { eq, desc, like, and, sql, inArray, or, gte, lte } from 'drizzle-orm';
 import { success, error, created, notFound } from '../../utils/response';
 
 export class MaterialRequisitionController {
@@ -21,8 +21,40 @@ export class MaterialRequisitionController {
       const limit = parseInt(req.query.limit as string) || parseInt(req.query.perPage as string) || 10;
       const offset = (page - 1) * limit;
       const status = req.query.status as string;
+      const search = (req.query.search as string) || '';
+      const warehouseId = req.query.warehouseId ? Number(req.query.warehouseId) : undefined;
+      const startDate = req.query.startDate as string;
+      const endDate = req.query.endDate as string;
 
-      const query = db.select({
+      const conditions: any[] = [];
+
+      if (status) {
+        const statusList = status.split(',');
+        conditions.push(inArray(materialRequisitions.status, statusList));
+      }
+
+      if (search.trim()) {
+        const keyword = `%${search.trim()}%`;
+        conditions.push(
+          or(
+            like(materialRequisitions.mrfNumber, keyword),
+            like(users.firstName, keyword),
+            like(users.lastName, keyword)
+          )
+        );
+      }
+
+      if (warehouseId) conditions.push(eq(materialRequisitions.warehouseId, warehouseId));
+      if (startDate) conditions.push(gte(materialRequisitions.createdAt, new Date(startDate)));
+      if (endDate) {
+        const end = new Date(endDate);
+        end.setHours(23, 59, 59, 999);
+        conditions.push(lte(materialRequisitions.createdAt, end));
+      }
+
+      const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
+      const results = await db.select({
         id: materialRequisitions.id,
         mrfNumber: materialRequisitions.mrfNumber,
         warehouseId: materialRequisitions.warehouseId,
@@ -40,36 +72,39 @@ export class MaterialRequisitionController {
         branchId: materialRequisitions.branchId,
         warehouseName: warehouses.name,
         requesterName: sql<string>`concat(${users.firstName}, ' ', ${users.lastName})`,
-        branchName: branches.name
+        branchName: branches.name,
+        totalItems: sql<number>`(select count(*) from mr_items where mr_id = ${materialRequisitions.id})`
       })
       .from(materialRequisitions)
       .leftJoin(users, eq(materialRequisitions.requesterId, users.id))
       .leftJoin(warehouses, eq(materialRequisitions.warehouseId, warehouses.id))
-      .leftJoin(branches, eq(materialRequisitions.branchId, branches.id));
+      .leftJoin(branches, eq(materialRequisitions.branchId, branches.id))
+      .where(whereClause)
+      .orderBy(desc(materialRequisitions.createdAt))
+      .limit(limit)
+      .offset(offset);
 
-      if (status) {
-        const statusList = status.split(',');
-        query.where(inArray(materialRequisitions.status, statusList));
-      }
+      // Re-map to match frontend expectation (items property)
+      const data = results.map(row => ({
+        ...row,
+        mrDate: row.createdAt, // Frontend uses mrDate
+        warehouse: { name: row.warehouseName },
+        items: Array(Number(row.totalItems || 0)).fill({}) // Dummy items array just for length
+      }));
 
-      const data = await query
-        .orderBy(desc(materialRequisitions.createdAt))
-        .limit(limit)
-        .offset(offset);
-
-      const countQuery = db.select({ count: sql<number>`count(*)` }).from(materialRequisitions);
-      if (status) {
-        const statusList = status.split(',');
-        countQuery.where(inArray(materialRequisitions.status, statusList));
-      }
-      const totalResult = await countQuery;
-      const total = totalResult[0]?.count || 0;
+      const totalResult = await db.select({ count: sql<number>`count(*)` })
+        .from(materialRequisitions)
+        .leftJoin(users, eq(materialRequisitions.requesterId, users.id))
+        .where(whereClause);
+      
+      const total = Number(totalResult[0]?.count || 0);
 
       return success(res, {
         data,
         meta: { total, page, limit }
       });
     } catch (err: any) {
+      console.error('MR Index Error:', err);
       return error(res, err.message);
     }
   }

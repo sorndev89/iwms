@@ -4,6 +4,7 @@ import { Landmark, Search, Download, ChevronLeft, ChevronRight, FileText, Calend
 import { useApiStore } from '~/stores/api'
 import { formatDate } from '~/utils/formatter'
 import { exportReport } from '~/utils/export'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ 
   layout: 'default',
@@ -83,7 +84,7 @@ onMounted(fetchData)
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Debit Summary</p>
-        <p class="text-2xl font-black text-emerald-600 tabular-nums">{{ Number(metrics.debit).toLocaleString() }}</p>
+        <p class="text-2xl font-black text-emerald-600 tabular-nums">{{ formatCurrency(metrics.debit) }}</p>
         <div class="mt-4 flex items-center gap-1.5">
           <Layers class="w-3.5 h-3.5 text-emerald-400" />
           <span class="text-[11px] font-bold text-slate-400 uppercase">Total Inflow</span>
@@ -92,7 +93,7 @@ onMounted(fetchData)
 
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Credit Summary</p>
-        <p class="text-2xl font-black text-rose-600 tabular-nums">{{ Number(metrics.credit).toLocaleString() }}</p>
+        <p class="text-2xl font-black text-rose-600 tabular-nums">{{ formatCurrency(metrics.credit) }}</p>
         <div class="mt-4 flex items-center gap-1.5">
           <Wallet class="w-3.5 h-3.5 text-rose-400" />
           <span class="text-[11px] font-bold text-slate-400 uppercase">Total Outflow</span>
@@ -179,12 +180,12 @@ onMounted(fetchData)
               </td>
               <td class="py-4 text-right">
                 <span class="font-black text-emerald-600 tabular-nums text-[13px] tracking-tighter">
-                  {{ row.debit > 0 ? Number(row.debit).toLocaleString() : '-' }}
+                  {{ row.debit > 0 ? formatCurrency(row.debit) : '-' }}
                 </span>
               </td>
               <td class="py-4 text-right pr-6">
                 <span class="font-black text-rose-600 tabular-nums text-[13px] tracking-tighter">
-                  {{ row.credit > 0 ? Number(row.credit).toLocaleString() : '-' }}
+                  {{ row.credit > 0 ? formatCurrency(row.credit) : '-' }}
                 </span>
               </td>
             </tr>

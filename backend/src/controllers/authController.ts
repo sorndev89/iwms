@@ -3,7 +3,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import { db } from '../db';
 import { users, roles } from '../db/schema';
-import { eq, or } from 'drizzle-orm';
+import { eq, or, sql } from 'drizzle-orm';
 import { env } from '../config/env';
 import { success, error, unauthorized } from '../utils/response';
 import { AuthRequest } from '../middleware/auth';
@@ -176,5 +176,68 @@ export class AuthController {
 
   static async logout(req: Request, res: Response) {
     return success(res, null, 'ອອກຈາກລະບົບສຳເລັດ');
+  }
+  
+  static async updateProfile(req: AuthRequest, res: Response) {
+    try {
+      if (!req.user) return unauthorized(res);
+      const { firstName, lastName, phoneNumber, gender } = req.body;
+      
+      if (!firstName) {
+        return error(res, 'ກະລຸນາປ້ອນຊື່ຂອງທ່ານ', 422);
+      }
+
+      await db.update(users)
+        .set({
+          firstName,
+          lastName,
+          phoneNumber,
+          gender
+        })
+        .where(eq(users.id, req.user.id));
+        
+      return success(res, null, 'ອັບເດດຂໍ້ມູນສ່ວນຕົວສຳເລັດ');
+    } catch (err: any) {
+      console.error('Update Profile Error Detail:', err);
+      if (err.code === 'ER_DUP_ENTRY') {
+        return error(res, 'ເບີໂທລະສັບ ຫຼື ອີເມວ ນີ້ມີໃນລະບົບແລ້ວ', 422);
+      }
+      return error(res, 'ບໍ່ສາມາດອັບເດດຂໍ້ມູນໄດ້');
+    }
+  }
+
+  static async changePassword(req: AuthRequest, res: Response) {
+    try {
+      if (!req.user) return unauthorized(res);
+      const { currentPassword, newPassword } = req.body;
+      
+      if (!currentPassword || !newPassword) {
+        return error(res, 'ກະລຸນາປ້ອນຂໍ້ມູນລະຫັດຜ່ານໃຫ້ຄົບຖ້ວນ', 422);
+      }
+      
+      // Get current user
+      const [user] = await db.select().from(users).where(eq(users.id, req.user.id)).limit(1);
+      if (!user) return unauthorized(res);
+      
+      // Verify current password
+      const isMatch = await bcrypt.compare(currentPassword, user.password);
+      if (!isMatch) {
+        return error(res, 'ລະຫັດຜ່ານປັດຈຸບັນບໍ່ຖືກຕ້ອງ', 422);
+      }
+      
+      // Hash new password
+      const hashedPassword = await bcrypt.hash(newPassword, 10);
+      
+      await db.update(users)
+        .set({
+          password: hashedPassword,
+          updatedAt: new Date()
+        })
+        .where(eq(users.id, req.user.id));
+        
+      return success(res, null, 'ປ່ຽນລະຫັດຜ່ານສຳເລັດ');
+    } catch (err: any) {
+      return error(res, err.message);
+    }
   }
 }

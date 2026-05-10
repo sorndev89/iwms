@@ -10,6 +10,7 @@ definePageMeta({
   permission: 'inventory.transactions'
 })
 const { can } = usePermission()
+const { formatNumber, formatCurrency } = useFormatter()
 const isLoading = ref(false)
 const transactionData = ref<any[]>([])
 
@@ -210,12 +211,12 @@ onMounted(fetchTransactions)
                   'text-sm font-black tabular-nums transition-all', 
                   Number(row.quantity) > 0 ? 'text-emerald-600' : 'text-red-600'
                 ]">
-                  {{ Number(row.quantity) > 0 ? '+' : '' }}{{ Number(row.quantity).toLocaleString() }}
+                  {{ Number(row.quantity) > 0 ? '+' : '' }}{{ formatNumber(row.quantity) }}
                 </span>
               </td>
               <td v-if="can('dashboard.valuation')" class="px-5 py-4 text-right">
                 <div class="flex flex-col items-end">
-                  <span class="text-sm font-black text-gray-900 tabular-nums">{{ Number(row.costAtTime || 0).toLocaleString() }}</span>
+                  <span class="text-sm font-black text-gray-900 tabular-nums">{{ formatCurrency(row.costAtTime || 0) }}</span>
                   <span class="text-[11px] text-gray-500 font-bold uppercase tracking-widest mt-0.5">LAK/UNIT</span>
                 </div>
               </td>

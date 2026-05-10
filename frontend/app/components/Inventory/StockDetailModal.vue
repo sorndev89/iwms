@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { Package, Warehouse, History, Settings2, AlertTriangle, Loader2 } from 'lucide-vue-next'
+const { formatNumber, formatCurrency } = useFormatter()
 import { useApiStore } from '~/stores/api'
 import BaseModal from '../ui/BaseModal.vue'
 
@@ -75,7 +76,7 @@ watch(() => props.show, (newVal) => {
                   <div class="p-5 bg-white rounded-2xl border border-primary/10 shadow-sm flex items-center justify-between group hover:border-primary transition-all">
                      <div>
                         <span class="text-[11px] font-black text-gray-400 uppercase tracking-widest block mb-2 leading-none">ຍອດຄົງເຫຼືອປັດຈຸບັນ</span>
-                        <p class="text-2xl font-black text-primary tabular-nums leading-none">{{ Number(props.stock.currentQuantity).toLocaleString() }} <span class="text-xs">{{ props.stock.material?.unit?.name }}</span></p>
+                        <p class="text-2xl font-black text-primary tabular-nums leading-none">{{ formatNumber(props.stock.currentQuantity) }} <span class="text-xs">{{ props.stock.material?.unit?.name }}</span></p>
                      </div>
                      <div class="p-3 bg-primary/5 rounded-xl text-primary transform group-hover:rotate-12 transition-transform">
                         <Package class="w-6 h-6" />
@@ -120,7 +121,7 @@ watch(() => props.show, (newVal) => {
                   </div>
                   <div class="space-y-2">
                      <span class="text-[11px] font-black text-gray-400 uppercase tracking-[0.1em] block leading-none">ຕົ້ນທຶນສະເລ່ຍ</span>
-                     <p class="text-xs font-black text-primary tabular-nums leading-none">{{ Number(props.stock.material?.avgCost || props.stock.material?.avg_cost || 0).toLocaleString() }} LAK</p>
+                     <p class="text-xs font-black text-primary tabular-nums leading-none">{{ formatCurrency(props.stock.material?.avgCost || props.stock.material?.avg_cost || 0) }} LAK</p>
                   </div>
                   <div class="space-y-2">
                      <span class="text-[11px] font-black text-amber-500 uppercase tracking-[0.1em] block leading-none">Reorder Point</span>
@@ -189,7 +190,7 @@ watch(() => props.show, (newVal) => {
                            <td class="px-6 py-4 font-black text-gray-700 tracking-tight">{{ h.referenceNumber || '---' }}</td>
                            <td class="px-6 py-4 text-right tabular-nums">
                               <span :class="h.quantity > 0 ? 'text-emerald-600' : 'text-rose-600'" class="font-black text-xs">
-                                 {{ h.quantity > 0 ? '+' : '' }}{{ Number(h.quantity).toLocaleString() }}
+                                 {{ h.quantity > 0 ? '+' : '' }}{{ formatNumber(h.quantity) }}
                               </span>
                            </td>
                         </tr>

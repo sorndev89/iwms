@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
+import * as fs from 'fs';
 import * as dotenv from 'dotenv';
 import { createProxyMiddleware } from 'http-proxy-middleware';
 import routes from './routes';
@@ -26,15 +27,21 @@ app.use('/api', express.urlencoded({ limit: '50mb', extended: true }));
 app.use('/api', routes);
 
 // ─────────────────────────────────────────────────
-// Frontend Integration (Single Port Gateway)
+// Static Files & Frontend Integration
 // ─────────────────────────────────────────────────
+
+// Serve Uploads (Logo, Material Images, etc.)
+const uploadsDir = path.join(process.cwd(), 'public/uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+app.use('/uploads', express.static(uploadsDir));
+
 if (!isProduction) {
   // ໃນ Development: ສົ່ງຕໍ່ທຸກຢ່າງທີ່ບໍ່ແມ່ນ /api ໄປຫາ Nuxt (Port 3000)
   app.use('/', (req, res, next) => {
-    // ຖ້າເປັນ API ໃຫ້ຂ້າມໄປ (ແຕ່ປົກກະຕິ API ຖືກຈັດການໄປແລ້ວຂ້າງເທິງ)
-    if (req.url.startsWith('/api')) return next();
+    if (req.url.startsWith('/api') || req.url.startsWith('/uploads')) return next();
     
-    // ໃຊ້ Proxy ສົ່ງ Request ໄປຫາ Nuxt
     return createProxyMiddleware({
       target: 'http://localhost:3000',
       changeOrigin: true,
@@ -47,8 +54,8 @@ if (!isProduction) {
   app.use(express.static(publicDir));
 
   app.get('*', (req: any, res: any) => {
-    if (req.path.startsWith('/api')) {
-      return res.status(404).json({ success: false, message: 'API endpoint not found' });
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return res.status(404).json({ success: false, message: 'Resource not found' });
     }
     res.sendFile(path.join(publicDir, 'index.html'));
   });

@@ -16,6 +16,7 @@ import {
 import { useApiStore } from '~/stores/api'
 import { exportReport } from '~/utils/export'
 import { formatDate } from '~/utils/formatter'
+const { formatNumber, formatCurrency } = useFormatter()
 
 definePageMeta({ layout: 'default' })
 
@@ -83,7 +84,7 @@ onMounted(fetchReport)
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Beginning Balance</p>
-        <p class="text-2xl font-black text-slate-900 tabular-nums">{{ metrics.beginning.toLocaleString() }}</p>
+        <p class="text-2xl font-black text-slate-900 tabular-nums">{{ formatCurrency(metrics.beginning) }}</p>
         <div class="mt-4 flex items-center gap-1.5">
           <ArrowRight class="w-3.5 h-3.5 text-slate-300" />
           <span class="text-[11px] font-bold text-slate-400 uppercase tracking-tight">Opening Value</span>
@@ -92,7 +93,7 @@ onMounted(fetchReport)
 
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <p class="text-[11px] font-black text-emerald-500 uppercase tracking-widest mb-2">Total Received (+)</p>
-        <p class="text-2xl font-black text-slate-900 tabular-nums">{{ metrics.received.toLocaleString() }}</p>
+        <p class="text-2xl font-black text-slate-900 tabular-nums">{{ formatCurrency(metrics.received) }}</p>
         <div class="mt-4 flex items-center gap-1.5">
           <TrendingUp class="w-3.5 h-3.5 text-emerald-400" />
           <span class="text-[11px] font-bold text-slate-400 uppercase tracking-tight">Period Additions</span>
@@ -101,7 +102,7 @@ onMounted(fetchReport)
 
       <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <p class="text-[11px] font-black text-rose-500 uppercase tracking-widest mb-2">Total Issued (-)</p>
-        <p class="text-2xl font-black text-slate-900 tabular-nums">{{ metrics.issued.toLocaleString() }}</p>
+        <p class="text-2xl font-black text-slate-900 tabular-nums">{{ formatCurrency(metrics.issued) }}</p>
         <div class="mt-4 flex items-center gap-1.5">
           <TrendingDown class="w-3.5 h-3.5 text-rose-400" />
           <span class="text-[11px] font-bold text-slate-400 uppercase tracking-tight">Period Usage</span>
@@ -112,7 +113,7 @@ onMounted(fetchReport)
         <div class="p-5 relative">
           <p class="text-[11px] font-black text-emerald-400 uppercase tracking-widest mb-2">Ending Balance</p>
           <div class="flex items-end gap-2">
-            <p class="text-2xl font-black text-slate-900 tabular-nums tracking-tighter">{{ metrics.ending.toLocaleString() }}</p>
+            <p class="text-2xl font-black text-slate-900 tabular-nums tracking-tighter">{{ formatCurrency(metrics.ending) }}</p>
             <span class="text-[11px] font-black text-slate-300 mb-1 uppercase tracking-widest leading-none">KIP</span>
           </div>
         </div>
@@ -174,17 +175,17 @@ onMounted(fetchReport)
                 <span class="font-black text-slate-700 uppercase tracking-tight text-[11px]">{{ row.accountName }}</span>
               </td>
               <td class="py-4 text-right tabular-nums text-slate-500 font-bold">
-                {{ row.beginningBalance.toLocaleString() }}
+                {{ formatCurrency(row.beginningBalance) }}
               </td>
               <td class="py-4 text-right tabular-nums text-emerald-600 font-black">
-                {{ row.received.toLocaleString() }}
+                {{ formatCurrency(row.received) }}
               </td>
               <td class="py-4 text-right tabular-nums text-rose-600 font-black">
-                {{ row.issued.toLocaleString() }}
+                {{ formatCurrency(row.issued) }}
               </td>
               <td class="py-4 text-right pr-6 bg-slate-50/50">
                 <div class="flex flex-col items-end">
-                   <span class="font-black text-slate-900 text-[13px] tabular-nums tracking-tighter">{{ row.endingBalance.toLocaleString() }}</span>
+                   <span class="font-black text-slate-900 text-[13px] tabular-nums tracking-tighter">{{ formatCurrency(row.endingBalance) }}</span>
                    <span class="text-[10px] font-black text-slate-300 uppercase tracking-widest mt-0.5 leading-none">KIP</span>
                 </div>
               </td>
@@ -199,10 +200,10 @@ onMounted(fetchReport)
           <tfoot v-if="report.length > 0" class="bg-slate-900 text-white font-black">
             <tr>
               <td colspan="2" class="py-5 pl-6 uppercase tracking-widest text-[11px]">Total Reconciled Summary</td>
-              <td class="py-5 text-right tabular-nums text-[13px] tracking-tighter">{{ metrics.beginning.toLocaleString() }}</td>
-              <td class="py-5 text-right tabular-nums text-[13px] tracking-tighter text-emerald-400">{{ metrics.received.toLocaleString() }}</td>
-              <td class="py-5 text-right tabular-nums text-[13px] tracking-tighter text-rose-400">{{ metrics.issued.toLocaleString() }}</td>
-              <td class="py-5 text-right pr-6 tabular-nums text-[15px] tracking-tighter text-emerald-300 bg-white/5">{{ metrics.ending.toLocaleString() }}</td>
+              <td class="py-5 text-right tabular-nums text-[13px] tracking-tighter">{{ formatCurrency(metrics.beginning) }}</td>
+              <td class="py-5 text-right tabular-nums text-[13px] tracking-tighter text-emerald-400">{{ formatCurrency(metrics.received) }}</td>
+              <td class="py-5 text-right tabular-nums text-[13px] tracking-tighter text-rose-400">{{ formatCurrency(metrics.issued) }}</td>
+              <td class="py-5 text-right pr-6 tabular-nums text-[15px] tracking-tighter text-emerald-300 bg-white/5">{{ formatCurrency(metrics.ending) }}</td>
             </tr>
           </tfoot>
         </table>

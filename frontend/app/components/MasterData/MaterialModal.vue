@@ -16,6 +16,7 @@ import {
 import { useApiStore } from '~/stores/api'
 import { useToastStore } from '~/stores/toast'
 import BaseModal from '../ui/BaseModal.vue'
+import InputNumber from '../ui/InputNumber.vue'
 
 const props = defineProps<{
   show: boolean
@@ -423,19 +424,22 @@ watch(() => props.show, (newVal) => {
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2 px-1">ຕົ້ນທຶນສະເລ່ຍ (Avg Cost)</label>
-                <div class="relative group">
-                  <input v-model.number="form.avgCost" type="number" step="0.01" class="w-full pl-5 pr-14 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs font-black focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all outline-none tabular-nums" />
-                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-[11px] font-black text-gray-400 pointer-events-none uppercase tracking-widest group-focus-within:text-primary transition-colors">KIP</span>
-                </div>
+                <InputNumber
+                  v-model="form.avgCost"
+                  label="ຕົ້ນທຶນສະເລ່ຍ (Avg Cost)"
+                  :is-number="true"
+                  placeholder="0.00"
+                />
               </div>
 
               <div>
-                <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2 px-1 font-sans text-amber-600">ຈຸດສັ່ງຊື້ຄືນ (Reorder Point)</label>
-                <div class="relative group">
-                   <input v-model.number="form.reorderPoint" type="number" class="w-full pl-11 pr-4 py-2.5 bg-amber-50/20 border border-amber-100 rounded-lg text-xs font-black text-amber-700 focus:bg-white focus:ring-4 focus:ring-amber-400/5 transition-all outline-none tabular-nums" />
-                   <AlertTriangle class="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-amber-400 group-focus-within:text-amber-500 transition-colors" />
-                </div>
+                <InputNumber
+                  v-model="form.reorderPoint"
+                  label="ຈຸດສັ່ງຊື້ຄືນ (Reorder Point)"
+                  :is-number="true"
+                  placeholder="0"
+                  :options="{ numeral: true, numeralPositiveOnly: true }"
+                />
               </div>
 
               <div>
@@ -499,8 +503,12 @@ watch(() => props.show, (newVal) => {
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
-                <label class="block text-[11px] font-black text-gray-500 uppercase tracking-widest mb-2 px-1 text-emerald-600 italic">ຈຳນວນເລີ່ມຕົ້ນ</label>
-                <input v-model.number="form.initialStock" type="number" class="w-full px-4 py-2.5 bg-emerald-50/20 border border-emerald-100 rounded-lg text-xs font-black text-emerald-700 focus:bg-white focus:ring-4 focus:ring-emerald-400/5 transition-all outline-none tabular-nums" />
+                <InputNumber
+                  v-model="form.initialStock"
+                  label="ຈຳນວນເລີ່ມຕົ້ນ"
+                  :is-number="true"
+                  placeholder="0"
+                />
               </div>
 
               <div>

@@ -22,6 +22,7 @@ import {
   Info
 } from 'lucide-vue-next'
 import BaseModal from '../ui/BaseModal.vue'
+import InputNumber from '../ui/InputNumber.vue'
 
 const props = defineProps<{
   show: boolean
@@ -619,21 +620,14 @@ const modalTitle = computed(() => {
                        </div>
                     </td>
                     <td class="px-6 py-5">
-                      <input 
-                        :readonly="readonly" 
-                        v-model.number="item.requestedQty" 
-                        type="number" 
-                        min="1" 
-                        class="w-full px-3 py-2 bg-gray-50 border rounded-lg text-center text-xs font-black text-gray-800 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all outline-none font-mono placeholder:text-gray-300"
-                        :class="[
-                          item.requestedQty > (item.currentStock || 0) 
-                            ? 'border-rose-500 text-rose-600 focus:border-rose-500 focus:ring-rose-500/10 bg-rose-50/30' 
-                            : 'border-gray-200'
-                        ]"
-                      >
-                      <div v-if="item.requestedQty > (item.currentStock || 0)" class="text-[9px] text-rose-500 font-black uppercase mt-1 text-center animate-pulse">
-                        ເກີນສະຕັອກ (Out of Stock)
-                      </div>
+                      <InputNumber
+                        v-model="item.requestedQty"
+                        :disabled="readonly"
+                        :is-number="true"
+                        class="text-center"
+                        :options="{ numeral: true, numeralPositiveOnly: true }"
+                        :error="item.requestedQty > (item.currentStock || 0) ? 'ເກີນສະຕັອກ' : ''"
+                      />
                     </td>
                     <td class="px-6 py-5">
                       <input 

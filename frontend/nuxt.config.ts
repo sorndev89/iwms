@@ -42,6 +42,10 @@ export default defineNuxtConfig({
         target: 'http://localhost:4000/api',
         changeOrigin: true,
       },
+      '/uploads': {
+        target: 'http://localhost:4000/uploads',
+        changeOrigin: true,
+      }
     },
     output: {
       publicDir: '../../backend/public', // Build output goes to backend/public
