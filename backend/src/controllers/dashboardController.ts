@@ -23,14 +23,19 @@ export class DashboardController {
 
   static async metrics(req: Request, res: Response) {
     try {
+      const { start_date, end_date } = req.query;
+      const start = start_date ? new Date(start_date as string) : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+      const end = end_date ? new Date(end_date as string) : new Date();
+      if (end_date) end.setHours(23, 59, 59, 999);
+
       const [pendingReceipts, pendingIssues, lowStockCount, nearingExpiryCount, totalMaterials] = await Promise.all([
         db.select({ count: sql<number>`count(*)` })
           .from(purchaseOrders)
-          .where(inArray(purchaseOrders.status, ['pending', 'approved'])),
+          .where(inArray(purchaseOrders.status, ['approved'])), // approved but not yet received
         
         db.select({ count: sql<number>`count(*)` })
           .from(materialRequisitions)
-          .where(inArray(materialRequisitions.status, ['pending', 'approved'])),
+          .where(inArray(materialRequisitions.status, ['approved'])), // approved but not yet issued
         
         db.select({ count: sql<number>`count(*)` })
           .from(inventoryStock)
@@ -48,6 +53,24 @@ export class DashboardController {
         db.select({ count: sql<number>`count(*)` }).from(materials)
       ]);
 
+      // Calculate Period Values (Financial View)
+      const [receivedValue, issuedValue] = await Promise.all([
+        db.select({ value: sql<number>`SUM(ABS(${inventoryTransactions.quantity}) * COALESCE(${inventoryTransactions.costAtTime}, 0))` })
+          .from(inventoryTransactions)
+          .where(and(
+            eq(inventoryTransactions.transactionType, 'IN'),
+            gte(inventoryTransactions.transactionDatetime, start),
+            lte(inventoryTransactions.transactionDatetime, end)
+          )),
+        db.select({ value: sql<number>`SUM(ABS(${inventoryTransactions.quantity}) * COALESCE(${inventoryTransactions.costAtTime}, 0))` })
+          .from(inventoryTransactions)
+          .where(and(
+            eq(inventoryTransactions.transactionType, 'OUT'),
+            gte(inventoryTransactions.transactionDatetime, start),
+            lte(inventoryTransactions.transactionDatetime, end)
+          ))
+      ]);
+
       const totalInventoryValue = await CostingService.calculateTotalInventoryValue().catch(err => {
         console.error('Total value error:', err);
         return 0;
@@ -58,8 +81,10 @@ export class DashboardController {
         pendingIssues: Number(pendingIssues[0]?.count || 0),
         lowStockItems: Number(lowStockCount[0]?.count || 0),
         itemsNearingExpiry: Number(nearingExpiryCount[0]?.count || 0),
-        totalInventoryValue: totalInventoryValue.toLocaleString() + ' ກີບ',
-        totalMaterials: Number(totalMaterials[0]?.count || 0)
+        totalInventoryValue: totalInventoryValue,
+        totalMaterials: Number(totalMaterials[0]?.count || 0),
+        periodReceivedValue: Number(receivedValue[0]?.value || 0),
+        periodIssuedValue: Number(issuedValue[0]?.value || 0)
       });
     } catch (err: any) {
       console.error('Dashboard metrics error:', err);
@@ -156,7 +181,8 @@ export class DashboardController {
       let query = db.select({
         label: dateExpr,
         type: inventoryTransactions.transactionType,
-        count: sql<number>`count(*)`
+        count: sql<number>`count(*)`,
+        totalValue: sql<number>`SUM(ABS(${inventoryTransactions.quantity}) * COALESCE(${inventoryTransactions.costAtTime}, 0))`
       })
       .from(inventoryTransactions);
 
@@ -171,7 +197,6 @@ export class DashboardController {
       if (filters.length > 0) {
         query.where(and(...filters));
       } else {
-        // Default to last 12 months if no dates provided
         query.where(gte(inventoryTransactions.transactionDatetime, sql`DATE_SUB(CURDATE(), INTERVAL 12 MONTH)`));
       }
 

@@ -14,6 +14,7 @@ import { eq, and, sql, desc, aliasedTable } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
 import { getPagination } from '../../utils/pagination';
 import { InventoryService } from '../../services/inventoryService';
+import { AuditService } from '../../utils/audit';
 
 export class AdjustmentController {
   static async index(req: Request, res: Response) {
@@ -134,6 +135,20 @@ export class AdjustmentController {
         return { id: adjustmentId, adjustmentNumber };
       });
 
+      // Get full data for logging
+      const fullDataRows = await db.select().from(inventoryAdjustments).where(eq(inventoryAdjustments.id, result.id)).limit(1);
+      const itemsData = await db.select().from(adjustmentItems).where(eq(adjustmentItems.adjustmentId, result.id));
+      const logData = { ...fullDataRows[0], items: itemsData };
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'inventory_adjustments',
+        recordId: result.id,
+        newValues: logData,
+        description: `ປັບປຸງຍອດສະຕັອກ: ${result.adjustmentNumber}`
+      });
+
       return created(res, result, 'ບັນທຶກການປັບປຸງສະຕັອກສຳເລັດ');
     } catch (err: any) {
       console.error('Adjustment Error:', err);
@@ -250,6 +265,15 @@ export class AdjustmentController {
             });
           }
         }
+
+        // Log the action (Before deleting)
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'inventory_adjustments',
+          recordId: adjId,
+          oldValues: adj,
+          description: `ລຶບ/ຍົກເລີກການປັບປຸງສະຕັອກ: ${adj.adjustmentNumber}`
+        });
 
         await tx.delete(inventoryAdjustments).where(eq(inventoryAdjustments.id, adjId));
       } catch (err) {

@@ -12,6 +12,7 @@ import {
 } from '../../db/schema';
 import { eq, desc, like, and, sql, inArray, or, gte, lte } from 'drizzle-orm';
 import { success, error, created, notFound } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 
 export class MaterialRequisitionController {
   
@@ -207,7 +208,18 @@ export class MaterialRequisitionController {
         total: Number((item.material as any)?.avgCost || 0) * Number(item.requestedQty)
       }));
 
-      return created(res, { ...mr, items: itemsWithPrice }, 'ບັນທຶກໃບສະເໜີເບີກສຳເລັດ');
+      const fullData = { ...mr, items: itemsWithPrice };
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'material_requisitions',
+        recordId: result,
+        newValues: fullData,
+        description: `ສ້າງໃບສະເໜີເບີກໃໝ່: ${mr?.mrfNumber}`
+      });
+
+      return created(res, fullData, 'ບັນທຶກໃບສະເໜີເບີກສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
     }
@@ -308,7 +320,19 @@ export class MaterialRequisitionController {
         total: Number((item.material as any)?.avgCost || 0) * Number(item.requestedQty)
       }));
 
-      return success(res, { ...mrUpdated, items: itemsWithPrice }, 'ແກ້ໄຂໃບສະເໜີເບີກສຳເລັດ');
+      const fullDataUpdated = { ...mrUpdated, items: itemsWithPrice };
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'material_requisitions',
+        recordId: id,
+        oldValues: mr, // We need old items too if we want full history
+        newValues: fullDataUpdated,
+        description: `ແກ້ໄຂໃບສະເໜີເບີກ: ${mrUpdated?.mrfNumber}`
+      });
+
+      return success(res, fullDataUpdated, 'ແກ້ໄຂໃບສະເໜີເບີກສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
     }
@@ -386,6 +410,16 @@ export class MaterialRequisitionController {
       if (mr.status !== 'pending') return error(res, 'ໃບສະເໜີເບີກນີ້ບໍ່ໄດ້ຢູ່ໃນສະຖານະທີ່ສາມາດອະນຸມັດໄດ້', 400);
 
       await db.update(materialRequisitions).set({ status: 'approved' }).where(eq(materialRequisitions.id, id));
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'material_requisitions',
+        recordId: id,
+        newValues: { status: 'approved' },
+        description: `ອະນຸມັດໃບສະເໜີເບີກ: ${mr?.mrfNumber}`
+      });
+
       return success(res, null, 'ອະນຸມັດໃບສະເໜີເບີກສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
@@ -405,6 +439,15 @@ export class MaterialRequisitionController {
         notes: reason
       }).where(eq(materialRequisitions.id, id));
       
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'material_requisitions',
+        recordId: id,
+        newValues: { status: 'rejected', reason },
+        description: `ປະຕິເສດໃບສະເໜີເບີກ: ${mr?.mrfNumber}`
+      });
+
       return success(res, null, 'ປະຕິເສດໃບສະເໜີເບີກສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
@@ -421,6 +464,15 @@ export class MaterialRequisitionController {
       await db.transaction(async (tx) => {
         await tx.delete(mrItems).where(eq(mrItems.mrId, id));
         await tx.delete(materialRequisitions).where(eq(materialRequisitions.id, id));
+      });
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'material_requisitions',
+        recordId: id,
+        oldValues: mr,
+        description: `ລຶບໃບສະເໜີເບີກ: ${mr?.mrfNumber}`
       });
 
       return success(res, null, 'ລຶບໃບສະເໜີເບີກສຳເລັດ');

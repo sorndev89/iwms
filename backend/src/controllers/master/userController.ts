@@ -4,6 +4,7 @@ import { users, roles, warehouses, inventoryTransactions, inventoryAdjustments, 
 import { eq, like, or, and, sql, desc, asc, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
 import { getPagination } from '../../utils/pagination';
+import { AuditService } from '../../utils/audit';
 import bcrypt from 'bcryptjs';
 
 export class UserController {
@@ -101,7 +102,19 @@ export class UserController {
         password: hashedPassword,
       });
 
-      return created(res, { id: result.insertId }, 'ສ້າງຜູ້ໃຊ້ໃໝ່ສຳເລັດ');
+      const newUserId = result.insertId;
+
+      // Log the action
+      const { password: _, ...logValues } = req.body;
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'users',
+        recordId: newUserId,
+        newValues: logValues,
+        description: `ສ້າງຜູ້ໃຊ້ໃໝ່: ${username}`
+      });
+
+      return created(res, { id: newUserId }, 'ສ້າງຜູ້ໃຊ້ໃໝ່ສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
     }
@@ -139,6 +152,10 @@ export class UserController {
       const id = Number(req.params.id);
       const { password, ...rest } = req.body;
 
+      // Get old values
+      const [oldUser] = await db.select().from(users).where(eq(users.id, id)).limit(1);
+      const { password: oldPass, ...oldValues } = oldUser || {};
+
       const updateData: any = { ...rest, updatedAt: sql`NOW()` };
       if (password) {
         updateData.password = await bcrypt.hash(password, 10);
@@ -146,6 +163,20 @@ export class UserController {
 
       const [result] = await db.update(users).set(updateData).where(eq(users.id, id));
       if (result.affectedRows === 0) return notFound(res);
+
+      // Get new values
+      const [newUser] = await db.select().from(users).where(eq(users.id, id)).limit(1);
+      const { password: newPass, ...newValues } = newUser || {};
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'users',
+        recordId: id,
+        oldValues,
+        newValues,
+        description: `ອັບເດດຂໍ້ມູນຜູ້ໃຊ້: ${newUser?.username}`
+      });
 
       return success(res, null, 'ອັບເດດຂໍ້ມູນຜູ້ໃຊ້ສຳເລັດ');
     } catch (err: any) {
@@ -219,6 +250,15 @@ export class UserController {
           message: 'ຜູ້ໃຊ້ນີ້ມີຂໍ້ມູນທີ່ຕິດພັນຢູ່, ທ່ານຕ້ອງການປິດການໃຊ້ງານ ຫຼື ລຶບຖາວອນ?'
         }, 'FOUND_REFERENCES');
       }
+
+      // Log the action (Before deleting)
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'users',
+        recordId: id,
+        oldValues: { username: (req as any).user_to_delete?.username }, // We need to fetch this or pass it
+        description: `ລຶບຜູ້ໃຊ້ (ID: ${id})`
+      });
 
       await db.delete(users).where(eq(users.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');

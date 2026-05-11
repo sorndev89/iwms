@@ -31,6 +31,7 @@ interface Account {
   nameEn: string
   type: 'asset' | 'liability' | 'equity' | 'revenue' | 'expense'
   parentId?: number | null
+  balance: number
 }
 
 const api = useApiStore()
@@ -337,7 +338,7 @@ const handlePageChange = (page: number) => {
               </td>
               <td class="px-6 py-5 text-right font-black">
                 <div class="flex items-center justify-end gap-1.5">
-                   <span class="text-gray-800 text-xs tracking-tight">0</span>
+                   <span class="text-gray-800 text-xs tracking-tight">{{ formatNumber(acc.balance || 0) }}</span>
                    <span class="text-[11px] text-gray-400 uppercase tracking-widest opacity-50">KIP</span>
                    <ArrowRight class="w-3 h-3 text-emerald-400 opacity-0 group-hover:opacity-100 translate-x-1 transition-all" />
                 </div>

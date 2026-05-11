@@ -125,8 +125,16 @@ export const menuGroups = [
           { name: 'ສິດທິ', path: '/settings/roles', permission: 'roles.view' },
         ]
       },
-      { name: 'ບັນຊີ', icon: Calculator, path: '/accounting/accounts', permission: 'accounts.view' },
-      { name: 'ຕັ້ງຄ່າລະບົບ', icon: Settings, path: '/settings/system', permission: 'system.view' },
+      { name: 'ຜັງບັນຊີ', icon: Calculator, path: '/accounting/accounts', permission: 'accounts.view' },
+      { 
+        name: 'ຕັ້ງຄ່າລະບົບ', 
+        icon: Settings, 
+        children: [
+          { name: 'ຕັ້ງຄ່າທົ່ວໄປ', path: '/settings/system', permission: 'system.view' },
+          { name: 'ການຜູກບັນຊີ', path: '/settings/accounting', permission: 'system.view' },
+          { name: 'ປະຫວັດການເຄື່ອນໄຫວ', path: '/settings/audit-logs', permission: 'system.view' },
+        ]
+      },
     ]
   }
 ]

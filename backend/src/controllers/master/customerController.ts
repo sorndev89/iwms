@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { customers, salesOrders } from '../../db/schema';
 import { eq, like, or, and, count, sql, asc, desc, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 
 export class CustomerController {
@@ -68,6 +69,16 @@ export class CustomerController {
       const newCustomer = await db.query.customers.findFirst({
         where: eq(customers.id, result.insertId),
       });
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'customers',
+        recordId: result.insertId,
+        newValues: newCustomer,
+        description: `ເພີ່ມລູກຄ້າໃໝ່: ${newCustomer?.name}`
+      });
+
       return created(res, newCustomer);
     } catch (err) { 
       console.error('Customer store error:', err);
@@ -78,12 +89,26 @@ export class CustomerController {
   static async update(req: Request, res: Response) {
     try {
       const { name, contact_person, phone, email, address, tax_id } = req.body;
+      const oldCustomer = await db.query.customers.findFirst({ where: eq(customers.id, Number(req.params.id)) });
+
       await db.update(customers).set({
         name, contactPerson: contact_person, phone, email, address, taxId: tax_id,
       }).where(eq(customers.id, Number(req.params.id)));
+      
       const updated = await db.query.customers.findFirst({
         where: eq(customers.id, Number(req.params.id)),
       });
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'customers',
+        recordId: Number(req.params.id),
+        oldValues: oldCustomer,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນລູກຄ້າ: ${updated?.name}`
+      });
+
       return success(res, updated, 'Updated successfully');
     } catch (err) { 
       console.error('Customer update error:', err);
@@ -119,18 +144,43 @@ export class CustomerController {
         }, 'FOUND_REFERENCES');
       }
 
+      const customer = await db.query.customers.findFirst({ where: eq(customers.id, id) });
+
       // AUTO MODE
       if (auto) {
         if (hasRefs) {
           await db.update(customers).set({ deletedAt: sql`NOW()` }).where(eq(customers.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'customers',
+            recordId: id,
+            oldValues: customer,
+            description: `ປິດການໃຊ້ງານລູກຄ້າ (Soft Delete): ${customer?.name}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານລູກຄ້າສຳເລັດ (ເນື່ອງຈາກມີປະຫວັດການສັ່ງຊື້)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'customers',
+            recordId: id,
+            oldValues: customer,
+            description: `ລຶບລູກຄ້າ (Hard Delete): ${customer?.name}`
+          });
           await db.delete(customers).where(eq(customers.id, id));
           return success(res, null, 'ລຶບລູກຄ້າສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'customers',
+          recordId: id,
+          oldValues: customer,
+          description: `ລຶບລູກຄ້າຖາວອນ (Force Delete): ${customer?.name}`
+        });
         await db.delete(customers).where(eq(customers.id, id));
         return success(res, null, 'ລຶບລູກຄ້າສຳເລັດ');
       }
@@ -144,6 +194,13 @@ export class CustomerController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'customers',
+        recordId: id,
+        oldValues: customer,
+        description: `ລຶບລູກຄ້າ: ${customer?.name}`
+      });
       await db.delete(customers).where(eq(customers.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

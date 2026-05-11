@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { purchaseOrders, purchaseOrderItems, materials, suppliers, warehouses, users, accounts, goodsReceiptNotes } from '../../db/schema';
 import { eq, desc, like, or, and, sql, aliasedTable, inArray } from 'drizzle-orm';
 import { success, error, created, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 
 const debitAccount = aliasedTable(accounts, 'debit_account');
 const creditAccount = aliasedTable(accounts, 'credit_account');
@@ -155,7 +156,18 @@ export class PurchaseOrderController {
       .leftJoin(materials, eq(purchaseOrderItems.materialId, materials.id))
       .where(eq(purchaseOrderItems.purchaseOrderId, result));
 
-      return created(res, { ...po, items: itemsData });
+      const finalData = { ...po, items: itemsData };
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'purchase_orders',
+        recordId: result,
+        newValues: finalData,
+        description: `ສ້າງໃບສັ່ງຊື້ໃໝ່: ${po.poNumber}`
+      });
+
+      return created(res, finalData);
     } catch (err: any) {
       console.error('PO Store Error:', err);
       return error(res, err.message);
@@ -231,6 +243,11 @@ export class PurchaseOrderController {
       const { supplierId, warehouseId, orderDate, status, totalAmount, notes, debitAccountId, creditAccountId, items } = req.body;
       const poId = parseInt(id);
 
+      // Get old values
+      const [oldPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
+      const oldItems = await db.select().from(purchaseOrderItems).where(eq(purchaseOrderItems.purchaseOrderId, poId));
+      const oldFullData = { ...oldPo, items: oldItems };
+
       await db.transaction(async (tx) => {
         // 1. Update PO Header
         await tx.update(purchaseOrders).set({
@@ -257,6 +274,21 @@ export class PurchaseOrderController {
           }));
           await tx.insert(purchaseOrderItems).values(itemValues);
         }
+      });
+
+      // Get new values
+      const [newPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
+      const newItems = await db.select().from(purchaseOrderItems).where(eq(purchaseOrderItems.purchaseOrderId, poId));
+      const newFullData = { ...newPo, items: newItems };
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'purchase_orders',
+        recordId: poId,
+        oldValues: oldFullData,
+        newValues: newFullData,
+        description: `ອັບເດດໃບສັ່ງຊື້: ${newPo.poNumber}`
       });
 
       return success(res, null, 'ອັບເດດໃບສັ່ງຊື້ສຳເລັດ');
@@ -290,6 +322,15 @@ export class PurchaseOrderController {
         await tx.delete(purchaseOrders).where(eq(purchaseOrders.id, poId));
       });
       
+      // Log the action
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'purchase_orders',
+        recordId: poId,
+        oldValues: po,
+        description: `ລຶບໃບສັ່ງຊື້: ${po.poNumber}`
+      });
+      
       return success(res, null, 'ລຶບໃບສັ່ງຊື້ສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
@@ -300,7 +341,20 @@ export class PurchaseOrderController {
     try {
       const { id } = req.params;
       const poId = parseInt(id);
+      
+      const [oldPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
+      
       await db.update(purchaseOrders).set({ status: 'approved' }).where(eq(purchaseOrders.id, poId));
+      
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'purchase_orders',
+        recordId: poId,
+        oldValues: { status: oldPo?.status },
+        newValues: { status: 'approved' },
+        description: `ອະນຸມັດໃບສັ່ງຊື້: ${oldPo?.poNumber}`
+      });
+
       return success(res, null, 'ອະນຸມັດໃບສັ່ງຊື້ສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
@@ -312,7 +366,20 @@ export class PurchaseOrderController {
       const { id } = req.params;
       const { reason } = req.body;
       const poId = parseInt(id);
+      
+      const [oldPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
+      
       await db.update(purchaseOrders).set({ status: 'rejected' }).where(eq(purchaseOrders.id, poId));
+      
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'purchase_orders',
+        recordId: poId,
+        oldValues: { status: oldPo?.status },
+        newValues: { status: 'rejected' },
+        description: `ປະຕິເສດໃບສັ່ງຊື້: ${oldPo?.poNumber}`
+      });
+
       return success(res, null, 'ປະຕິເສດໃບສັ່ງຊື້ສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
@@ -323,7 +390,20 @@ export class PurchaseOrderController {
     try {
       const { id } = req.params;
       const poId = parseInt(id);
+      
+      const [oldPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
+      
       await db.update(purchaseOrders).set({ status: 'cancelled' }).where(eq(purchaseOrders.id, poId));
+      
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'purchase_orders',
+        recordId: poId,
+        oldValues: { status: oldPo?.status },
+        newValues: { status: 'cancelled' },
+        description: `ຍົກເລີກໃບສັ່ງຊື້: ${oldPo?.poNumber}`
+      });
+
       return success(res, null, 'ຍົກເລີກໃບສັ່ງຊື້ສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);

@@ -16,6 +16,7 @@ import {
 import { eq, like, or, and, count, sql, asc, desc, sum, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
 import { getPagination } from '../../utils/pagination';
+import { AuditService } from '../../utils/audit';
 
 export class MaterialController {
   static async index(req: Request, res: Response) {
@@ -254,6 +255,18 @@ export class MaterialController {
         .limit(1);
 
       const newMaterial = rows[0] || null;
+
+      // Log the action
+      if (newMaterial) {
+        await AuditService.log(req, {
+          action: 'create',
+          tableName: 'materials',
+          recordId: materialId,
+          newValues: newMaterial,
+          description: `ສ້າງວັດສະດຸໃໝ່: ${newMaterial.nameLa}`
+        });
+      }
+
       return created(res, newMaterial);
     } catch (err: any) {
       console.error('Create material error:', err);
@@ -278,6 +291,10 @@ export class MaterialController {
         image,
         expiryDate, expiry_date 
       } = req.body;
+
+      // Get old values for logging
+      const oldRows = await db.select().from(materials).where(eq(materials.id, Number(req.params.id))).limit(1);
+      const oldData = oldRows[0];
 
       await db.update(materials).set({
         nameLa: nameLa || name_la,
@@ -320,6 +337,19 @@ export class MaterialController {
         .limit(1);
 
       const updated = rows[0] || null;
+
+      // Log the action
+      if (updated) {
+        await AuditService.log(req, {
+          action: 'update',
+          tableName: 'materials',
+          recordId: updated.id,
+          oldValues: oldData,
+          newValues: updated,
+          description: `ແກ້ໄຂຂໍ້ມູນວັດສະດຸ: ${updated.nameLa}`
+        });
+      }
+
       return success(res, updated, 'ແກ້ໄຂສຳເລັດ');
     } catch (err) {
       console.error('Update material error:', err);
@@ -403,6 +433,15 @@ export class MaterialController {
 
       // No references at all, just delete
       await db.delete(materials).where(eq(materials.id, id));
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'materials',
+        recordId: id,
+        description: `ລຶບວັດສະດຸຖາວອນ (ID: ${id})`
+      });
+
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {
       console.error('Destroy material error:', err);

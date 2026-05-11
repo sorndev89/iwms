@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { warehouses, locations, inventoryStock, purchaseOrders, salesOrders, materialRequisitions } from '../../db/schema';
 import { eq, like, count, sql, asc, desc, and, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 
 export class WarehouseController {
@@ -67,6 +68,16 @@ export class WarehouseController {
 
       const newId = (result as any).insertId;
       const [newWarehouse] = await db.select().from(warehouses).where(eq(warehouses.id, newId)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'warehouses',
+        recordId: newId,
+        newValues: newWarehouse,
+        description: `ເພີ່ມສາງໃໝ່: ${newWarehouse?.name} (${newWarehouse?.code})`
+      });
+
       return created(res, { ...newWarehouse, locations: [] });
     } catch (err: any) { 
       return error(res, `Failed to create warehouse: ${err.message}`); 
@@ -75,8 +86,9 @@ export class WarehouseController {
 
   static async update(req: Request, res: Response) {
     try {
-      const { name, code, location, isActive, is_active } = req.body;
       const id = Number(req.params.id);
+      const { name, code, location, isActive, is_active } = req.body;
+      const [oldWarehouse] = await db.select().from(warehouses).where(eq(warehouses.id, id)).limit(1);
 
       await db.update(warehouses)
         .set({ 
@@ -88,6 +100,17 @@ export class WarehouseController {
         .where(eq(warehouses.id, id));
 
       const [updated] = await db.select().from(warehouses).where(eq(warehouses.id, id)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'warehouses',
+        recordId: id,
+        oldValues: oldWarehouse,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນສາງ: ${updated?.name}`
+      });
+
       return success(res, updated, 'Updated successfully');
     } catch (err: any) { 
       return error(res, `Failed to update warehouse: ${err.message}`); 
@@ -128,18 +151,43 @@ export class WarehouseController {
         }, 'FOUND_REFERENCES');
       }
 
+      const [warehouse] = await db.select().from(warehouses).where(eq(warehouses.id, id)).limit(1);
+
       // AUTO MODE
       if (auto) {
         if (hasRefs) {
           await db.update(warehouses).set({ deletedAt: sql`NOW()` }).where(eq(warehouses.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'warehouses',
+            recordId: id,
+            oldValues: warehouse,
+            description: `ປິດການໃຊ້ງານສາງ (Soft Delete): ${warehouse?.name}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານສາງສຳເລັດ (ເນື່ອງຈາກມີຂໍ້ມູນທີ່ຕິດພັນ)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'warehouses',
+            recordId: id,
+            oldValues: warehouse,
+            description: `ລຶບສາງ (Hard Delete): ${warehouse?.name}`
+          });
           await db.delete(warehouses).where(eq(warehouses.id, id));
           return success(res, null, 'ລຶບສາງສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'warehouses',
+          recordId: id,
+          oldValues: warehouse,
+          description: `ລຶບສາງຖາວອນ (Force Delete): ${warehouse?.name}`
+        });
         await db.delete(warehouses).where(eq(warehouses.id, id));
         return success(res, null, 'ລຶບສາງສຳເລັດ');
       }
@@ -153,6 +201,13 @@ export class WarehouseController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'warehouses',
+        recordId: id,
+        oldValues: warehouse,
+        description: `ລຶບສາງ: ${warehouse?.name}`
+      });
       await db.delete(warehouses).where(eq(warehouses.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

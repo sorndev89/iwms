@@ -34,6 +34,7 @@ const api = useApiStore()
 const toast = useToastStore()
 const alert = useAlertStore()
 const { can } = usePermission()
+const { formatDate } = useFormatter()
 
 const loading = ref(false)
 const counts = ref<any[]>([])
@@ -268,7 +269,7 @@ onMounted(fetchData)
               <td class="px-5 py-4 text-center">
                 <div class="flex items-center justify-center gap-2 text-gray-400 font-bold">
                   <Calendar class="w-3.5 h-3.5 opacity-40 shrink-0" />
-                  <span class="text-[11px] uppercase tracking-widest leading-none">{{ new Date(count.countDate).toLocaleDateString('lo-LA') }}</span>
+                  <span class="text-[11px] uppercase tracking-widest leading-none">{{ formatDate(count.countDate) }}</span>
                 </div>
               </td>
               <td class="px-5 py-4 text-center">

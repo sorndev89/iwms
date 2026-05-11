@@ -31,6 +31,7 @@ const api = useApiStore()
 const toast = useToastStore()
 const alert = useAlertStore()
 const { can } = usePermission()
+const { formatDate } = useFormatter()
 
 // State
 const items = ref<any[]>([])
@@ -125,7 +126,7 @@ const handleDownloadPDF = async (id: number) => {
     const opt = {
       margin: 0,
       filename: `GIN-${data.ginNumber || id}.pdf`,
-      image: { type: 'jpeg', quality: 0.98 },
+      image: { type: 'jpeg' as const, quality: 0.98 },
       html2canvas: { scale: 2, useCORS: true, logging: false, letterRendering: true },
       jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
     }
@@ -145,7 +146,7 @@ const deleteItem = (id: number) => {
   alert.show({
     title: 'ຢືນຢັນການລຶບໃບເບີກຈ່າຍ',
     message: 'ທ່ານແນ່ໃຈບໍ່ວ່າຕ້ອງການລຶບໃບເບີກຈ່າຍນີ້? ລະບົບຈະທຳການຄືນສະຕ໋ອກໃຫ້ອັດຕະໂນມັດ.',
-    type: 'danger',
+    type: 'error',
     confirmText: 'ຢືນຢັນລຶບ',
     onConfirm: async () => {
       try {
@@ -173,9 +174,7 @@ onMounted(() => {
   fetchData()
 })
 
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString('lo-LA')
-}
+// formatDate is now provided by useFormatter
 
 const getStatusInfo = (status: string) => {
   switch (status) {

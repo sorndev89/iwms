@@ -21,6 +21,7 @@ import {
   Package,
   Info
 } from 'lucide-vue-next'
+const { formatCurrency, formatDate } = useFormatter()
 
 // @ts-ignore
 declare function definePageMeta(meta: any): void;
@@ -52,19 +53,7 @@ const fetchDetail = async () => {
 
 onMounted(fetchDetail)
 
-// Formatting
-const formatCurrency = (amount: any) => {
-  return new Intl.NumberFormat('lo-LA', { style: 'currency', currency: 'LAK' }).format(Number(amount))
-}
-
-const formatDate = (dateString: string) => {
-  if (!dateString) return '-'
-  return new Date(dateString).toLocaleDateString('lo-LA', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  })
-}
+// formatCurrency and formatDate are now provided by useFormatter
 
 const getStatusColor = (status: string) => {
   switch (status) {

@@ -10,7 +10,9 @@ export const useConfigStore = defineStore('config', () => {
     numberDecimalSeparator: '.',
     currencyCode: 'LAK',
     currencyPosition: 'prefix', // prefix, suffix
-    decimalPlaces: 2
+    decimalPlaces: 2,
+    dateFormat: 'DD/MM/YYYY',
+    timeFormat: 'HH:mm'
   })
 
   const isLoaded = ref(false)
@@ -26,7 +28,9 @@ export const useConfigStore = defineStore('config', () => {
           numberDecimalSeparator: data.number_decimal_separator || '.',
           currencyCode: data.currency_code || 'LAK',
           currencyPosition: data.currency_position || 'prefix',
-          decimalPlaces: parseInt(data.decimal_places || '2')
+          decimalPlaces: parseInt(data.decimal_places || '2'),
+          dateFormat: data.date_format || 'DD/MM/YYYY',
+          timeFormat: data.time_format || 'HH:mm'
         }
       }
       isLoaded.value = true
@@ -43,7 +47,9 @@ export const useConfigStore = defineStore('config', () => {
         number_decimal_separator: newSettings.numberDecimalSeparator,
         currency_code: newSettings.currencyCode,
         currency_position: newSettings.currencyPosition,
-        decimal_places: newSettings.decimalPlaces
+        decimal_places: newSettings.decimalPlaces,
+        date_format: newSettings.dateFormat,
+        time_format: newSettings.timeFormat
       }
       await api.post('/settings/system', payload)
       settings.value = { ...settings.value, ...newSettings }

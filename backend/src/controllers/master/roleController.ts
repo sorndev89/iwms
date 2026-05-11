@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { roles, users } from '../../db/schema';
 import { eq, like, count, sql, and, isNull } from 'drizzle-orm';
 import { success, created, error, notFound } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 
 export class RoleController {
   static async index(req: Request, res: Response) {
@@ -34,6 +35,17 @@ export class RoleController {
         permissions: JSON.stringify(permissions || []) as any
       });
 
+      const [newRole] = await db.select().from(roles).where(eq(roles.id, result.insertId)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'roles',
+        recordId: result.insertId,
+        newValues: newRole,
+        description: `ສ້າງສິດການໃຊ້ງານໃໝ່: ${newRole?.name}`
+      });
+
       return created(res, { id: result.insertId }, 'ສ້າງສິດການໃຊ້ງານໃໝ່ສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
@@ -56,6 +68,8 @@ export class RoleController {
       const id = Number(req.params.id);
       const { name, permissions } = req.body;
 
+      const [oldRole] = await db.select().from(roles).where(eq(roles.id, id)).limit(1);
+
       const [result] = await db.update(roles).set({
         name,
         permissions: JSON.stringify(permissions) as any,
@@ -63,6 +77,19 @@ export class RoleController {
       }).where(eq(roles.id, id));
 
       if (result.affectedRows === 0) return notFound(res);
+
+      const [updated] = await db.select().from(roles).where(eq(roles.id, id)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'roles',
+        recordId: id,
+        oldValues: oldRole,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນສິດການໃຊ້ງານ: ${updated?.name}`
+      });
+
       return success(res, null, 'ອັບເດດສິດການໃຊ້ງານສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
@@ -95,18 +122,43 @@ export class RoleController {
         }, 'FOUND_REFERENCES');
       }
 
+      const [role] = await db.select().from(roles).where(eq(roles.id, id)).limit(1);
+
       // AUTO MODE
       if (auto) {
         if (hasRefs) {
           await db.update(roles).set({ deletedAt: sql`NOW()` }).where(eq(roles.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'roles',
+            recordId: id,
+            oldValues: role,
+            description: `ປິດການໃຊ້ງານສິດ (Soft Delete): ${role?.name}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານສິດສຳເລັດ (ເນື່ອງຈາກມີຜູ້ໃຊ້ທີ່ຕິດພັນ)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'roles',
+            recordId: id,
+            oldValues: role,
+            description: `ລຶບສິດ (Hard Delete): ${role?.name}`
+          });
           await db.delete(roles).where(eq(roles.id, id));
           return success(res, null, 'ລຶບສິດສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'roles',
+          recordId: id,
+          oldValues: role,
+          description: `ລຶບສິດຖາວອນ (Force Delete): ${role?.name}`
+        });
         await db.delete(roles).where(eq(roles.id, id));
         return success(res, null, 'ລຶບສິດສຳເລັດ');
       }
@@ -120,6 +172,13 @@ export class RoleController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'roles',
+        recordId: id,
+        oldValues: role,
+        description: `ລຶບສິດ: ${role?.name}`
+      });
       await db.delete(roles).where(eq(roles.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

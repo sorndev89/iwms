@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { companies, settings } from '../../db/schema';
 import { eq } from 'drizzle-orm';
 import { success, error } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 
 export class SystemController {
   
@@ -49,6 +50,18 @@ export class SystemController {
         });
       }
 
+      const updated = await db.query.companies.findFirst();
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'companies',
+        recordId: updated?.id,
+        oldValues: current,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນສຳນັກງານ/ບໍລິສັດ: ${updated?.name}`
+      });
+
       return success(res, null, 'ອັບເດດຂໍ້ມູນສຳນັກງານສຳເລັດ');
     } catch (err) {
       console.error('Update company error:', err);
@@ -81,6 +94,14 @@ export class SystemController {
           await db.insert(settings).values({ key, value: String(value) });
         }
       }
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'settings',
+        newValues: data,
+        description: `ອັບເດດການຕັ້ງຄ່າລະບົບ (${Object.keys(data).length} ລາຍການ)`
+      });
+
       return success(res, null, 'ບັນທຶກການຕັ້ງຄ່າສຳເລັດ');
     } catch (err) {
       return error(res);

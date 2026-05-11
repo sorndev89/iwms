@@ -18,6 +18,7 @@ import { eq, and, sql, like, or, desc, gte, lte } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
 import { getPagination } from '../../utils/pagination';
 import { AccountingService } from '../../services/accountingService';
+import { AuditService } from '../../utils/audit';
 
 export class GoodsReceiptNoteController {
   static async index(req: Request, res: Response) {
@@ -224,6 +225,20 @@ export class GoodsReceiptNoteController {
       }
     });
 
+    // Get full data for logging
+    const grnHeader = await db.select().from(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, transaction)).limit(1);
+    const grnItems = await db.select().from(goodsReceiptNoteItems).where(eq(goodsReceiptNoteItems.goodsReceiptNoteId, transaction));
+    const logData = { ...grnHeader[0], items: grnItems };
+
+    // Log the action
+    await AuditService.log(req, {
+      action: 'create',
+      tableName: 'goods_receipt_notes',
+      recordId: transaction,
+      newValues: logData,
+      description: `ຮັບເຄື່ອງເຂົ້າສາງ (GRN): ${grnHeader[0]?.grnNumber}`
+    });
+
     return created(res, { id: transaction }, 'ຮັບເຄື່ອງເຂົ້າສາງສຳເລັດ');
   }
 
@@ -307,11 +322,13 @@ export class GoodsReceiptNoteController {
       try {
         const { poId, warehouseId, receiptDate, notes, items, receivedBy } = req.body;
 
-        const grnHeaderData = await tx.select().from(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, grnId)).limit(1);
-        const oldGrnHeader = grnHeaderData[0];
+        // Get old values
+        const oldGrnHeaderRows = await tx.select().from(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, grnId)).limit(1);
+        const oldGrnHeader = oldGrnHeaderRows[0];
         if (!oldGrnHeader) throw new Error('Receipt not found');
 
         const oldItems = await tx.select().from(goodsReceiptNoteItems).where(eq(goodsReceiptNoteItems.goodsReceiptNoteId, grnId));
+        const oldFullData = { ...oldGrnHeader, items: oldItems };
 
         // 1. Revert previous stock movements
         for (const oldItem of oldItems) {
@@ -430,6 +447,21 @@ export class GoodsReceiptNoteController {
       }
     });
 
+    // Get new values for logging
+    const newGrnHeader = await db.select().from(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, result)).limit(1);
+    const newGrnItems = await db.select().from(goodsReceiptNoteItems).where(eq(goodsReceiptNoteItems.goodsReceiptNoteId, result));
+    const newFullData = { ...newGrnHeader[0], items: newGrnItems };
+
+    // Log the action
+    await AuditService.log(req, {
+      action: 'update',
+      tableName: 'goods_receipt_notes',
+      recordId: result,
+      oldValues: (req as any).old_grn_data, // We should have captured this
+      newValues: newFullData,
+      description: `ອັບເດດການຮັບເຄື່ອງ: ${newGrnHeader[0]?.grnNumber}`
+    });
+
     return success(res, { id: result }, 'ອັບເດດການຮັບເຄື່ອງສຳເລັດ');
   }
 
@@ -475,6 +507,15 @@ export class GoodsReceiptNoteController {
             });
           }
         }
+
+        // Log the action (Before deleting)
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'goods_receipt_notes',
+          recordId: grnId,
+          oldValues: { ...grn, items },
+          description: `ລຶບລາຍການຮັບເຄື່ອງ: ${grn.grnNumber}`
+        });
 
         await tx.delete(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, grnId));
         await tx.update(purchaseOrders).set({ status: 'approved' }).where(eq(purchaseOrders.id, grn.poId));

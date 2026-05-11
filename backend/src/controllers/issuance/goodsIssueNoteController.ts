@@ -15,6 +15,7 @@ import {
 } from '../../db/schema';
 import { eq, desc, like, and, sql, asc, aliasedTable, or, gte, lte } from 'drizzle-orm';
 import { success, error, created, notFound } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { InventoryService } from '../../services/inventoryService';
 
 const users_requester = aliasedTable(users, 'users_requester');
@@ -198,6 +199,20 @@ export class GoodsIssueNoteController {
         return ginId;
       });
 
+      // Get full data for logging
+      const ginHeader = await db.select().from(goodsIssueNotes).where(eq(goodsIssueNotes.id, result)).limit(1);
+      const itemsData = await db.select().from(ginItems).where(eq(ginItems.ginId, result));
+      const logData = { ...ginHeader[0], items: itemsData };
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'goods_issue_notes',
+        recordId: result,
+        newValues: logData,
+        description: `ເບີກຈ່າຍສິນຄ້າ (GIN): ${ginHeader[0]?.ginNumber}`
+      });
+
       return success(res, { id: result }, 'ເບີກຈ່າຍສິນຄ້າສຳເລັດ');
     } catch (err: any) {
       console.error('GIN Store Error:', err);
@@ -213,6 +228,9 @@ export class GoodsIssueNoteController {
 
       const [oldGin] = await db.select().from(goodsIssueNotes).where(eq(goodsIssueNotes.id, id)).limit(1);
       if (!oldGin) return notFound(res);
+
+      const oldItems = await db.select().from(ginItems).where(eq(ginItems.ginId, id));
+      const oldFullData = { ...oldGin, items: oldItems };
 
       await db.transaction(async (tx) => {
         const oldItems = await tx.select().from(ginItems).where(eq(ginItems.ginId, id));
@@ -289,6 +307,21 @@ export class GoodsIssueNoteController {
             remainingQty -= takeQty;
           }
         }
+      });
+
+      // Get new values
+      const [newGin] = await db.select().from(goodsIssueNotes).where(eq(goodsIssueNotes.id, id)).limit(1);
+      const newItems = await db.select().from(ginItems).where(eq(ginItems.ginId, id));
+      const newFullData = { ...newGin, items: newItems };
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'goods_issue_notes',
+        recordId: id,
+        oldValues: oldFullData,
+        newValues: newFullData,
+        description: `ອັບເດດໃບເບີກຈ່າຍ: ${newGin?.ginNumber}`
       });
 
       return success(res, null, 'ແກ້ໄຂໃບເບີກຈ່າຍສຳເລັດ');
@@ -407,6 +440,15 @@ export class GoodsIssueNoteController {
             userId: userId as number
           });
         }
+
+        // Log the action (Before deleting)
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'goods_issue_notes',
+          recordId: id,
+          oldValues: { ...gin, items },
+          description: `ລຶບລາຍການເບີກຈ່າຍ: ${gin.ginNumber}`
+        });
 
         await tx.delete(ginItems).where(eq(ginItems.ginId, id));
         await tx.delete(goodsIssueNotes).where(eq(goodsIssueNotes.id, id));

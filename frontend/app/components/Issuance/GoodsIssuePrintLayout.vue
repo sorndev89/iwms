@@ -5,14 +5,7 @@ const props = defineProps<{
   gin: any
 }>()
 
-const formatDate = (dateString: string) => {
-  if (!dateString) return ''
-  return new Date(dateString).toLocaleDateString('lo-LA', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric'
-  })
-}
+const { formatDate, formatDateTime } = useFormatter()
 
 const items = computed(() => props.gin?.items || [])
 const emptyRows = computed(() => Math.max(0, 5 - items.value.length))
@@ -98,7 +91,7 @@ const emptyRows = computed(() => Math.max(0, 5 - items.value.length))
       </thead>
       <tbody>
         <tr v-for="(item, index) in items" :key="item.id">
-          <td class="text-center text-xs">{{ index + 1 }}</td>
+          <td class="text-center text-xs">{{ Number(index) + 1 }}</td>
           <td class="text-xs">{{ item.material?.nameLa }}</td>
           <td class="text-center text-xs">{{ item.material?.unit?.name || 'ອັນ' }}</td>
           <td class="text-center text-xs font-mono">{{ item.requestedQuantity || '-' }}</td>
@@ -146,7 +139,7 @@ const emptyRows = computed(() => Math.max(0, 5 - items.value.length))
     </div>
     
     <div class="footer-print text-[9px] italic text-right mt-10 border-t pt-2" style="color: #9ca3af; border-color: #f3f4f6;">
-      Printed at: {{ new Date().toLocaleString() }} | NexaFix ERP - WMS Module
+      Printed at: {{ formatDateTime(new Date()) }} | NexaFix ERP - WMS Module
     </div>
   </div>
 </template>

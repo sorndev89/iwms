@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { Package, Warehouse, History, Settings2, AlertTriangle, Loader2 } from 'lucide-vue-next'
-const { formatNumber, formatCurrency } = useFormatter()
+const { formatNumber, formatCurrency, formatDateTime, formatDate } = useFormatter()
 import { useApiStore } from '~/stores/api'
 import BaseModal from '../ui/BaseModal.vue'
 
@@ -98,7 +98,7 @@ watch(() => props.show, (newVal) => {
                         <p class="text-xs font-black text-gray-900 uppercase leading-none">LOT: {{ props.stock.lotNumber || '---' }}</p>
                         <p v-if="props.stock.expiryDate" class="text-[11px] font-black text-rose-500 uppercase italic flex items-center gap-1.5 mt-2 leading-none">
                            <AlertTriangle class="w-3.5 h-3.5" />
-                           EXP: {{ props.stock.expiryDate }}
+                           EXP: {{ formatDate(props.stock.expiryDate) }}
                         </p>
                      </div>
                   </div>
@@ -180,7 +180,7 @@ watch(() => props.show, (newVal) => {
                            </td>
                         </tr>
                         <tr v-for="h in historyData" :key="h.id" class="hover:bg-primary/[0.01] transition-colors group">
-                           <td class="px-6 py-4 font-bold text-gray-500 whitespace-nowrap">{{ h.transactionDatetime }}</td>
+                           <td class="px-6 py-4 font-bold text-gray-500 whitespace-nowrap">{{ formatDateTime(h.transactionDatetime) }}</td>
                            <td class="px-6 py-4">
                               <span :class="[
                                  h.quantity > 0 ? 'text-emerald-500 bg-emerald-50/50' : 'text-rose-500 bg-rose-50/50',

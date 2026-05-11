@@ -452,6 +452,28 @@ export const journalEntryLines = mysqlTable('journal_entry_lines', {
   updatedAt: timestamp('updated_at').onUpdateNow(),
 });
 
+export const accountingSettings = mysqlTable('accounting_settings', {
+  id: bigint('id', { mode: 'number' }).primaryKey().autoincrement(),
+  settingKey: varchar('setting_key', { length: 100 }).notNull().unique(),
+  accountId: bigint('account_id', { mode: 'number' }).notNull().references(() => accounts.id),
+  description: varchar('description', { length: 255 }),
+  updatedAt: timestamp('updated_at').onUpdateNow(),
+});
+
+export const auditLogs = mysqlTable('audit_logs', {
+  id: bigint('id', { mode: 'number' }).primaryKey().autoincrement(),
+  userId: bigint('user_id', { mode: 'number' }).notNull().references(() => users.id),
+  action: varchar('action', { length: 50 }).notNull(), // create, update, delete, login
+  tableName: varchar('table_name', { length: 100 }),
+  recordId: bigint('record_id', { mode: 'number' }),
+  oldValues: text('old_values'),
+  newValues: text('new_values'),
+  description: text('description'),
+  ipAddress: varchar('ip_address', { length: 45 }),
+  userAgent: text('user_agent'),
+  createdAt: timestamp('created_at').defaultNow(),
+});
+
 // ─────────────────────────────────────────────────
 // Module 8: Audit (Cycle Count)
 // ─────────────────────────────────────────────────
@@ -615,6 +637,14 @@ export const journalEntriesRelations = relations(journalEntries, ({ many }) => (
 export const journalEntryLinesRelations = relations(journalEntryLines, ({ one }) => ({
   journalEntry: one(journalEntries, { fields: [journalEntryLines.journalEntryId], references: [journalEntries.id] }),
   account: one(accounts, { fields: [journalEntryLines.accountId], references: [accounts.id] }),
+}));
+
+export const accountingSettingsRelations = relations(accountingSettings, ({ one }) => ({
+  account: one(accounts, { fields: [accountingSettings.accountId], references: [accounts.id] }),
+}));
+
+export const auditLogsRelations = relations(auditLogs, ({ one }) => ({
+  user: one(users, { fields: [auditLogs.userId], references: [users.id] }),
 }));
 
 export const projectJobsRelations = relations(projectJobs, ({ one, many }) => ({

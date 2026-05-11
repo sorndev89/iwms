@@ -5,19 +5,7 @@ const props = defineProps<{
   po: any
 }>()
 
-const formatCurrency = (amount: any) => {
-  if (amount === undefined || amount === null) return '0'
-  return new Intl.NumberFormat('lo-LA', { minimumFractionDigits: 0 }).format(Number(amount))
-}
-
-const formatDate = (dateString: string) => {
-  if (!dateString) return ''
-  return new Date(dateString).toLocaleDateString('lo-LA', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric'
-  })
-}
+const { formatCurrency, formatDate, formatDateTime } = useFormatter()
 
 const items = computed(() => props.po?.items || [])
 const emptyRows = computed(() => Math.max(0, 5 - items.value.length))
@@ -108,7 +96,7 @@ const emptyRows = computed(() => Math.max(0, 5 - items.value.length))
       </thead>
       <tbody>
         <tr v-for="(item, index) in items" :key="item.id">
-          <td class="text-center">{{ index + 1 }}</td>
+          <td class="text-center">{{ Number(index) + 1 }}</td>
           <td>{{ item.material?.nameLa || item.material?.nameEn }}</td>
           <td class="text-center">{{ item.material?.unit?.name || 'ອັນ' }}</td>
           <td class="text-center">{{ item.quantity }}</td>

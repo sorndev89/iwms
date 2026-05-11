@@ -11,6 +11,7 @@ import {
 } from '../../db/schema';
 import { eq, and, sql, desc } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 import fs from 'fs';
 import path from 'path';
@@ -64,41 +65,58 @@ export class CycleCountController {
   }
 
   static async store(req: Request, res: Response) {
-    const transaction = await db.transaction(async (tx) => {
-      try {
-        const { warehouseId, countDate, scope, scopeDetails, notes, userId, status } = req.body;
+    try {
+      const transaction = await db.transaction(async (tx) => {
+        try {
+          const { warehouseId, countDate, scope, scopeDetails, notes, userId, status } = req.body;
 
-        // 1. Generate Count Code (CC-YYYYMM-XXXX)
-        const date = new Date(countDate);
-        const prefix = `CC-${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}-`;
-        
-        const [lastSeqResult] = await tx.select({ count: sql<number>`count(*)` }).from(cycleCounts);
-        const countCode = `${prefix}${String(lastSeqResult.count + 1).padStart(4, '0')}`;
+          // 1. Generate Count Code (CC-YYYYMM-XXXX)
+          const date = new Date(countDate);
+          const prefix = `CC-${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}-`;
+          
+          const [lastSeqResult] = await tx.select({ count: sql<number>`count(*)` }).from(cycleCounts);
+          const countCode = `${prefix}${String(lastSeqResult.count + 1).padStart(4, '0')}`;
 
-        // 2. Create Header
-        const [ccResult] = await tx.insert(cycleCounts).values({
-          countCode,
-          warehouseId,
-          countDate: new Date(countDate),
-          scope,
-          scopeDetails,
-          status: status || 'pending',
-          notes,
-          userId
-        });
-        const ccId = ccResult.insertId;
+          // 2. Create Header
+          const [ccResult] = await tx.insert(cycleCounts).values({
+            countCode,
+            warehouseId,
+            countDate: new Date(countDate),
+            scope,
+            scopeDetails,
+            status: status || 'pending',
+            notes,
+            userId
+          });
+          const ccId = ccResult.insertId;
 
-        // Note: Items generation logic would go here based on scope
-        // For now, assume it's manual or partially automated later
+          // Note: Items generation logic would go here based on scope
+          // For now, assume it's manual or partially automated later
 
-        return ccId;
-      } catch (err) {
-        tx.rollback();
-        throw err;
-      }
-    });
+          return ccId;
+        } catch (err) {
+          tx.rollback();
+          throw err;
+        }
+      });
 
-    return created(res, { id: transaction }, 'ສ້າງລາຍການກວດນັບສຳເລັດ');
+      const newCC = await db.query.cycleCounts.findFirst({
+        where: eq(cycleCounts.id, transaction)
+      });
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'cycle_counts',
+        recordId: transaction,
+        newValues: newCC,
+        description: `ສ້າງລາຍການກວດນັບໃໝ່: ${newCC?.countCode}`
+      });
+
+      return created(res, { id: transaction }, 'ສ້າງລາຍການກວດນັບສຳເລັດ');
+    } catch (err: any) {
+      return error(res, err.message);
+    }
   }
 
   static async show(req: Request, res: Response) {
@@ -143,10 +161,24 @@ export class CycleCountController {
     const ccId = Number(req.params.id);
     try {
       const { status, notes } = req.body;
+      const oldCC = await db.query.cycleCounts.findFirst({ where: eq(cycleCounts.id, ccId) });
+
       await db.update(cycleCounts)
         .set({ status, notes, updatedAt: new Date() })
         .where(eq(cycleCounts.id, ccId));
       
+      const newCC = await db.query.cycleCounts.findFirst({ where: eq(cycleCounts.id, ccId) });
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'cycle_counts',
+        recordId: ccId,
+        oldValues: oldCC,
+        newValues: newCC,
+        description: `ອັບເດດສະຖານະການກວດນັບ: ${newCC?.countCode} ເປັນ ${status}`
+      });
+
       return success(res, null, 'ອັບເດດສະຖານະສຳເລັດ');
     } catch (err) {
       return error(res);
@@ -174,6 +206,15 @@ export class CycleCountController {
           }));
           await tx.insert(cycleCountItems).values(itemValues);
         }
+      });
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'cycle_counts',
+        recordId: ccId,
+        newValues: { itemsCount: items?.length || 0 },
+        description: `ບັນທຶກລາຍການກວດນັບ (${items?.length || 0} ລາຍການ)`
       });
 
       return success(res, null, 'ບັນທຶກລາຍການກວດນັບສຳເລັດ');
@@ -222,6 +263,15 @@ export class CycleCountController {
         await tx.update(cycleCounts)
           .set({ status: 'completed', updatedAt: new Date() })
           .where(eq(cycleCounts.id, ccId));
+      });
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'cycle_counts',
+        recordId: ccId,
+        newValues: { status: 'completed' },
+        description: `ຢືນຢັນ ແລະ ປິດການກວດນັບສາງ: ${cc?.countCode}`
       });
 
       return success(res, null, 'ປິດການກວດນັບ ແລະ ປັບປຸງສາງສຳເລັດ');

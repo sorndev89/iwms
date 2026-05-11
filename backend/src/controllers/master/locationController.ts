@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { locations, warehouses, inventoryStock, adjustmentItems, goodsReceiptNoteItems, goodsIssueNoteItems, cycleCountItems } from '../../db/schema';
 import { eq, and, like, count, sql, asc, desc, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 
 export class LocationController {
@@ -101,7 +102,18 @@ export class LocationController {
       .where(eq(locations.id, newLocationId))
       .limit(1);
 
-      return created(res, rows[0]);
+      const newLoc = rows[0];
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'locations',
+        recordId: newLocationId,
+        newValues: newLoc,
+        description: `ເພີ່ມຈຸດຈັດເກັບໃໝ່: ${newLoc?.name} ໃນສາງ ${newLoc?.warehouse?.name}`
+      });
+
+      return created(res, newLoc);
     } catch (err: any) { 
       return error(res, `Failed to create location: ${err.message}`); 
     }
@@ -111,6 +123,8 @@ export class LocationController {
     try {
       const { warehouse_id, name, code } = req.body;
       const id = Number(req.params.id);
+      const [oldLoc] = await db.select().from(locations).where(eq(locations.id, id)).limit(1);
+
       await db.update(locations).set({ warehouseId: warehouse_id, name, code }).where(eq(locations.id, id));
       
       const rows = await db.select({
@@ -127,7 +141,19 @@ export class LocationController {
       .where(eq(locations.id, id))
       .limit(1);
 
-      return success(res, rows[0], 'Updated successfully');
+      const updated = rows[0];
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'locations',
+        recordId: id,
+        oldValues: oldLoc,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນຈຸດຈັດເກັບ: ${updated?.name}`
+      });
+
+      return success(res, updated, 'Updated successfully');
     } catch (err: any) { 
       return error(res, `Failed to update location: ${err.message}`); 
     }
@@ -169,18 +195,43 @@ export class LocationController {
         }, 'FOUND_REFERENCES');
       }
 
+      const [location] = await db.select().from(locations).where(eq(locations.id, id)).limit(1);
+
       // AUTO MODE
       if (auto) {
         if (hasRefs) {
           await db.update(locations).set({ deletedAt: sql`NOW()` }).where(eq(locations.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'locations',
+            recordId: id,
+            oldValues: location,
+            description: `ປິດການໃຊ້ງານຈຸດຈັດເກັບ (Soft Delete): ${location?.name}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານຈຸດຈັດເກັບສຳເລັດ (ເນື່ອງຈາກມີຂໍ້ມູນທີ່ຕິດພັນ)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'locations',
+            recordId: id,
+            oldValues: location,
+            description: `ລຶບຈຸດຈັດເກັບ (Hard Delete): ${location?.name}`
+          });
           await db.delete(locations).where(eq(locations.id, id));
           return success(res, null, 'ລຶບຈຸດຈັດເກັບສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'locations',
+          recordId: id,
+          oldValues: location,
+          description: `ລຶບຈຸດຈັດເກັບຖາວອນ (Force Delete): ${location?.name}`
+        });
         await db.delete(locations).where(eq(locations.id, id));
         return success(res, null, 'ລຶບຈຸດຈັດເກັບສຳເລັດ');
       }
@@ -194,6 +245,13 @@ export class LocationController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'locations',
+        recordId: id,
+        oldValues: location,
+        description: `ລຶບຈຸດຈັດເກັບ: ${location?.name}`
+      });
       await db.delete(locations).where(eq(locations.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { suppliers, purchaseOrders } from '../../db/schema';
 import { eq, like, or, and, count, sql, asc, desc, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 
 export class SupplierController {
@@ -76,6 +77,16 @@ export class SupplierController {
       const newSupplier = await db.query.suppliers.findFirst({
         where: eq(suppliers.id, result.insertId),
       });
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'suppliers',
+        recordId: result.insertId,
+        newValues: newSupplier,
+        description: `ເພີ່ມຜູ້ສະໜອງໃໝ່: ${newSupplier?.name}`
+      });
+
       return created(res, newSupplier);
     } catch (err) { return error(res, 'Failed to create supplier'); }
   }
@@ -83,6 +94,10 @@ export class SupplierController {
   static async update(req: Request, res: Response) {
     try {
       const { name, contactPerson, contact_person, phone, email, address, isInternal, is_internal } = req.body;
+
+      const oldRows = await db.select().from(suppliers).where(eq(suppliers.id, Number(req.params.id))).limit(1);
+      const oldData = oldRows[0];
+
       await db.update(suppliers).set({
         name, 
         contactPerson: contactPerson || contact_person, 
@@ -94,6 +109,17 @@ export class SupplierController {
       const updated = await db.query.suppliers.findFirst({
         where: eq(suppliers.id, Number(req.params.id)),
       });
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'suppliers',
+        recordId: Number(req.params.id),
+        oldValues: oldData,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນຜູ້ສະໜອງ: ${updated?.name}`
+      });
+
       return success(res, updated, 'Updated successfully');
     } catch (err) { return error(res, 'Failed to update supplier'); }
   }
@@ -126,18 +152,43 @@ export class SupplierController {
         }, 'FOUND_REFERENCES');
       }
 
+      const [supplier] = await db.select().from(suppliers).where(eq(suppliers.id, id)).limit(1);
+
       // AUTO MODE
       if (auto) {
         if (hasRefs) {
           await db.update(suppliers).set({ deletedAt: sql`NOW()` }).where(eq(suppliers.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'suppliers',
+            recordId: id,
+            oldValues: supplier,
+            description: `ປິດການໃຊ້ງານຜູ້ສະໜອງ (Soft Delete): ${supplier?.name}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານຜູ້ສະໜອງສຳເລັດ (ເນື່ອງຈາກມີປະຫວັດການສັ່ງຊື້)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'suppliers',
+            recordId: id,
+            oldValues: supplier,
+            description: `ລຶບຜູ້ສະໜອງ (Hard Delete): ${supplier?.name}`
+          });
           await db.delete(suppliers).where(eq(suppliers.id, id));
           return success(res, null, 'ລຶບຜູ້ສະໜອງສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'suppliers',
+          recordId: id,
+          oldValues: supplier,
+          description: `ລຶບຜູ້ສະໜອງຖາວອນ (Force Delete): ${supplier?.name}`
+        });
         await db.delete(suppliers).where(eq(suppliers.id, id));
         return success(res, null, 'ລຶບຜູ້ສະໜອງສຳເລັດ');
       }
@@ -151,6 +202,13 @@ export class SupplierController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'suppliers',
+        recordId: id,
+        oldValues: supplier,
+        description: `ລຶບຜູ້ສະໜອງ: ${supplier?.name}`
+      });
       await db.delete(suppliers).where(eq(suppliers.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

@@ -3,6 +3,7 @@ import { ref, watch, onMounted, computed } from 'vue'
 import { useApiStore } from '../../stores/api'
 import { useToastStore } from '../../stores/toast'
 import { Plus, Search, FileCheck, Calendar, Warehouse, UserCircle, Eye, ArrowRight, ShoppingBag } from 'lucide-vue-next'
+const { formatDate } = useFormatter()
 
 definePageMeta({
   layout: 'default'
@@ -71,10 +72,7 @@ onMounted(() => {
   fetchData()
 })
 
-const formatDate = (dateString: string) => {
-  if (!dateString) return '---'
-  return new Date(dateString).toLocaleDateString('lo-LA')
-}
+// formatDate is now provided by useFormatter
 </script>
 
 <template>

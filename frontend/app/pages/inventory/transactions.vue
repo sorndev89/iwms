@@ -10,7 +10,7 @@ definePageMeta({
   permission: 'inventory.transactions'
 })
 const { can } = usePermission()
-const { formatNumber, formatCurrency } = useFormatter()
+const { formatNumber, formatCurrency, formatDateTime } = useFormatter()
 const isLoading = ref(false)
 const transactionData = ref<any[]>([])
 
@@ -63,12 +63,6 @@ const fetchTransactions = async () => {
   }
 }
 
-const formatDate = (date: string) => {
-  return new Date(date).toLocaleString('lo-LA', {
-    dateStyle: 'medium',
-    timeStyle: 'short'
-  })
-}
 
 // Watchers
 let timeout: any = null
@@ -225,7 +219,7 @@ onMounted(fetchTransactions)
                    <span class="font-bold text-gray-900 text-xs">{{ row.user?.username || 'SYSTEM_AUTO' }}</span>
                    <div class="flex items-center gap-1 mt-1 text-gray-500">
                      <Clock class="w-3 h-3" />
-                     <span class="text-[11px] uppercase font-medium">{{ formatDate(row.transactionDatetime) }}</span>
+                     <span class="text-[11px] uppercase font-medium">{{ formatDateTime(row.transactionDatetime) }}</span>
                    </div>
                 </div>
               </td>

@@ -12,7 +12,8 @@ import {
   CheckCircle2,
   AlertCircle,
   X,
-  FileText
+  FileText,
+  Calendar
 } from 'lucide-vue-next'
 import { useApiStore } from '~/stores/api'
 import { useConfigStore } from '~/stores/config'
@@ -44,7 +45,9 @@ const formatting = ref({
   numberFormat: 'comma_dot',
   decimalPlaces: 2,
   currencyCode: 'LAK',
-  currencyPosition: 'prefix'
+  currencyPosition: 'prefix',
+  dateFormat: 'DD/MM/YYYY',
+  timeFormat: 'HH:mm'
 })
 
 // Real-time Preview Calculation
@@ -64,6 +67,33 @@ const previewValue = computed(() => {
   formatted = parts.join(decimalSep)
 
   return pos === 'prefix' ? `${code} ${formatted}` : `${formatted} ${code}`
+})
+
+const dateTimePreview = computed(() => {
+  const d = new Date()
+  const day = String(d.getDate()).padStart(2, '0')
+  const month = String(d.getMonth() + 1).padStart(2, '0')
+  const year = d.getFullYear()
+  
+  const dateStr = formatting.value.dateFormat === 'MM/DD/YYYY' 
+    ? `${month}/${day}/${year}` 
+    : `${day}/${month}/${year}`
+    
+  let timeStr = ''
+  if (formatting.value.timeFormat === 'hh:mm A') {
+    let hours = d.getHours()
+    const ampm = hours >= 12 ? 'PM' : 'AM'
+    hours = hours % 12
+    hours = hours ? hours : 12
+    const minutes = String(d.getMinutes()).padStart(2, '0')
+    timeStr = `${String(hours).padStart(2, '0')}:${minutes} ${ampm}`
+  } else {
+    const hours = String(d.getHours()).padStart(2, '0')
+    const minutes = String(d.getMinutes()).padStart(2, '0')
+    timeStr = `${hours}:${minutes}`
+  }
+  
+  return `${dateStr} ${timeStr}`
 })
 
 const logoInput = ref<HTMLInputElement | null>(null)
@@ -90,7 +120,9 @@ const fetchCompany = async () => {
       numberFormat: s.numberThousandSeparator === ',' ? 'comma_dot' : 'dot_comma',
       decimalPlaces: s.decimalPlaces,
       currencyCode: s.currencyCode,
-      currencyPosition: s.currencyPosition
+      currencyPosition: s.currencyPosition,
+      dateFormat: s.dateFormat || 'DD/MM/YYYY',
+      timeFormat: s.timeFormat || 'HH:mm'
     }
   } catch (err) {
     console.error('Fetch company error:', err)
@@ -159,7 +191,9 @@ const saveSettings = async () => {
       numberDecimalSeparator: formatting.value.numberFormat === 'comma_dot' ? '.' : ',',
       currencyCode: formatting.value.currencyCode,
       currencyPosition: formatting.value.currencyPosition,
-      decimalPlaces: formatting.value.decimalPlaces
+      decimalPlaces: formatting.value.decimalPlaces,
+      dateFormat: formatting.value.dateFormat,
+      timeFormat: formatting.value.timeFormat
     })
 
     toast.success('ບັນທຶກການຕັ້ງຄ່າທັງໝົດສຳເລັດ')
@@ -206,8 +240,8 @@ onMounted(fetchCompany)
     <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-8">
       <!-- Left: Logo & Identity -->
       <div class="lg:col-span-1 space-y-6">
-        <div class="card space-y-6">
-          <div class="relative group mx-auto">
+        <div class="card flex flex-col items-center text-center space-y-6">
+          <div class="relative group">
             <div 
               class="w-48 h-48 rounded-[2rem] bg-slate-50 border-2 border-dashed border-slate-200 flex items-center justify-center overflow-hidden transition-all group-hover:border-primary/50 group-hover:bg-primary/[0.02] relative shadow-inner"
               :class="{ 'opacity-50 pointer-events-none': isUploadingLogo }"
@@ -245,7 +279,7 @@ onMounted(fetchCompany)
 
           <div class="space-y-2">
             <h4 class="text-sm font-black text-slate-900 uppercase tracking-tight">ໂລໂກ້ສຳນັກງານ</h4>
-            <p class="text-[10px] text-slate-500 leading-relaxed px-4 italic">
+            <p class="text-[10px] text-slate-500 leading-relaxed max-w-[200px] italic">
               ແນະນຳໃຫ້ໃຊ້ໄຟລ໌ PNG ຫຼື SVG ທີ່ມີພື້ນຫຼັງໂປ່ງໃສ. ຂະໜາດໄຟລ໌ບໍ່ເກີນ 2MB.
             </p>
           </div>
@@ -421,6 +455,46 @@ onMounted(fetchCompany)
                          Suffix (1,000 LAK)
                        </button>
                     </div>
+                 </div>
+              </div>
+           </div>
+
+           <!-- Date & Time Formatting Section -->
+           <div class="space-y-6 pt-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                 <div class="flex items-center gap-3">
+                    <Calendar class="w-4 h-4 text-accent" />
+                    <h3 class="text-xs font-black text-slate-900 uppercase tracking-widest">ຮູບແບບວັນທີ ແລະ ເວລາ (Date & Time)</h3>
+                 </div>
+                 
+                 <!-- Preview Label -->
+                 <div class="flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-xl shadow-lg animate-in zoom-in-95 duration-300">
+                    <span class="text-[9px] font-black text-slate-500 uppercase tracking-widest">ຕົວຢ່າງ:</span>
+                    <span class="text-xs font-mono font-black text-emerald-400 tracking-wider">{{ dateTimePreview }}</span>
+                 </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                 <div>
+                    <label class="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-2 ml-1">ຮູບແບບວັນທີ (Date Format)</label>
+                    <select 
+                      v-model="formatting.dateFormat"
+                      class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-[13px] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all"
+                    >
+                      <option value="DD/MM/YYYY">DD/MM/YYYY (ວັນທີ/ເດືອນ/ປີ)</option>
+                      <option value="MM/DD/YYYY">MM/DD/YYYY (ເດືອນ/ວັນທີ/ປີ)</option>
+                    </select>
+                 </div>
+
+                 <div>
+                    <label class="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-2 ml-1">ຮູບແບບເວລາ (Time Format)</label>
+                    <select 
+                      v-model="formatting.timeFormat"
+                      class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-[13px] font-bold text-slate-900 outline-none focus:bg-white focus:ring-4 focus:ring-accent/10 focus:border-accent transition-all"
+                    >
+                      <option value="HH:mm">24 ຊົ່ວໂມງ (00:00 - 23:59)</option>
+                      <option value="hh:mm A">12 ຊົ່ວໂມງ (AM/PM)</option>
+                    </select>
                  </div>
               </div>
            </div>

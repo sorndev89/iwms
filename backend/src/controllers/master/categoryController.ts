@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { categories, accounts, materials } from '../../db/schema';
 import { eq, like, count, sql, asc, desc, and, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 
 export class CategoryController {
@@ -94,6 +95,16 @@ export class CategoryController {
         .limit(1);
 
       const newCategory = rows[0] ? { ...rows[0].category, account: rows[0].account } : null;
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'categories',
+        recordId: result.insertId,
+        newValues: newCategory,
+        description: `ເພີ່ມໝວດໝູ່ໃໝ່: ${newCategory?.name}`
+      });
+
       return created(res, newCategory);
     } catch (err) { 
       return error(res, 'Failed to create category'); 
@@ -103,6 +114,8 @@ export class CategoryController {
   static async update(req: Request, res: Response) {
     try {
       const { name, accountId, account_id } = req.body;
+      const [oldCategory] = await db.select().from(categories).where(eq(categories.id, Number(req.params.id))).limit(1);
+
       await db.update(categories).set({ 
         name, 
         accountId: (accountId || account_id) ? Number(accountId || account_id) : null 
@@ -115,6 +128,17 @@ export class CategoryController {
         .limit(1);
 
       const updated = rows[0] ? { ...rows[0].category, account: rows[0].account } : null;
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'categories',
+        recordId: Number(req.params.id),
+        oldValues: oldCategory,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນໝວດໝູ່: ${updated?.name}`
+      });
+
       return success(res, updated, 'Updated successfully');
     } catch (err) { 
       return error(res, 'Failed to update category'); 
@@ -149,18 +173,43 @@ export class CategoryController {
         }, 'FOUND_REFERENCES');
       }
 
+      const [category] = await db.select().from(categories).where(eq(categories.id, id)).limit(1);
+
       // AUTO MODE
       if (auto) {
         if (hasRefs) {
           await db.update(categories).set({ deletedAt: sql`NOW()` }).where(eq(categories.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'categories',
+            recordId: id,
+            oldValues: category,
+            description: `ປິດການໃຊ້ງານໝວດໝູ່ (Soft Delete): ${category?.name}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານໝວດໝູ່ສຳເລັດ (ເນື່ອງຈາກມີວັດສະດຸທີ່ຕິດພັນ)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'categories',
+            recordId: id,
+            oldValues: category,
+            description: `ລຶບໝວດໝູ່ (Hard Delete): ${category?.name}`
+          });
           await db.delete(categories).where(eq(categories.id, id));
           return success(res, null, 'ລຶບໝວດໝູ່ສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'categories',
+          recordId: id,
+          oldValues: category,
+          description: `ລຶບໝວດໝູ່ຖາວອນ (Force Delete): ${category?.name}`
+        });
         await db.delete(categories).where(eq(categories.id, id));
         return success(res, null, 'ລຶບໝວດໝູ່ສຳເລັດ');
       }
@@ -174,6 +223,13 @@ export class CategoryController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'categories',
+        recordId: id,
+        oldValues: category,
+        description: `ລຶບໝວດໝູ່: ${category?.name}`
+      });
       await db.delete(categories).where(eq(categories.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

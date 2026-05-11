@@ -4,11 +4,12 @@ import {
   TrendingUp, TrendingDown, Package, AlertTriangle, 
   ArrowUpRight, ArrowDownRight, Filter, Calendar,
   Wallet, ShoppingCart, Send, LayoutDashboard, History, Loader2,
-  Inbox, Activity, ArrowUpCircle, ArrowDownCircle
+  Inbox, Activity, ArrowUpCircle, ArrowDownCircle,
+  CheckCircle, ShieldCheck
 } from 'lucide-vue-next'
 const api = useApiStore()
 const { can } = usePermission()
-const { formatNumber, formatCurrency } = useFormatter()
+const { formatNumber, formatCurrency, formatDateTime, formatDate } = useFormatter()
 
 definePageMeta({ 
   layout: 'default',
@@ -24,14 +25,32 @@ const periods = [
   { id: 'year', label: 'ປະຈຳປີ' }
 ]
 
+const chartMode = ref<'quantity' | 'value'>('quantity')
+const chartModes = [
+  { id: 'quantity', label: 'ຈຳນວນ', icon: Package },
+  { id: 'value', label: 'ມູນຄ່າ (₭)', icon: Wallet }
+]
+
 const allStats = [
-  { id: 'value', label: 'ມູນຄ່າສິນຄ້າໃນສາງ', value: '0', change: '---', icon: Wallet, color: 'text-blue-600', bg: 'bg-blue-50', permission: 'dashboard.valuation' },
-  { id: 'items', label: 'ລາຍການທັງໝົດ', value: '0', change: '---', icon: Package, color: 'text-emerald-500', bg: 'bg-emerald-50' },
-  { id: 'low', label: 'ສິນຄ້າໃກ້ໝົດສາງ', value: '0', change: '---', icon: AlertTriangle, color: 'text-red-500', bg: 'bg-red-50' },
-  { id: 'activity', label: 'ລາຍການຮັບ/ເບີກ', value: '0', change: '---', icon: TrendingUp, color: 'text-primary', bg: 'bg-primary/10' },
+  // Financial / Accounting View
+  { id: 'value', label: 'ມູນຄ່າສິນຄ້າຄົງສາງລວມ', value: '0', change: '---', icon: Wallet, color: 'text-blue-600', bg: 'bg-blue-50', permission: 'dashboard.valuation', group: 'financial' },
+  { id: 'received_value', label: 'ມູນຄ່າຮັບເຂົ້າປະຈຳງວດ', value: '0', change: '---', icon: TrendingUp, color: 'text-emerald-600', bg: 'bg-emerald-50', permission: 'dashboard.valuation', group: 'financial' },
+  { id: 'issued_value', label: 'ມູນຄ່າເບີກຈ່າຍປະຈຳງວດ', value: '0', change: '---', icon: TrendingDown, color: 'text-rose-600', bg: 'bg-rose-50', permission: 'dashboard.valuation', group: 'financial' },
+  
+  // Operational / Storekeeper View
+  { id: 'pending_receipts', label: 'ໃບສັ່ງຊື້ລໍຖ້າຮັບເຂົ້າ', value: '0', change: '---', icon: Inbox, color: 'text-orange-500', bg: 'bg-orange-50', group: 'operational' },
+  { id: 'pending_issues', label: 'ໃບເບີກລໍຖ້າຈ່າຍເຄື່ອງ', value: '0', change: '---', icon: Send, color: 'text-primary', bg: 'bg-primary/10', group: 'operational' },
+  { id: 'low', label: 'ວັດສະດຸໃກ້ໝົດສາງ', value: '0', change: '---', icon: AlertTriangle, color: 'text-red-500', bg: 'bg-red-50', group: 'operational' },
+  { id: 'items', label: 'ລາຍການວັດສະດຸທັງໝົດ', value: '0', change: '---', icon: Package, color: 'text-slate-500', bg: 'bg-slate-50', group: 'operational' },
 ]
 
 const stats = computed(() => allStats.filter(s => !s.permission || can(s.permission)))
+
+const statsMap = computed(() => {
+  const map: Record<string, any> = {}
+  stats.value.forEach(s => { map[s.id] = s })
+  return map
+})
 
 const recentActivities = ref<any[]>([])
 const chartRawData = ref<any[]>([])
@@ -41,16 +60,22 @@ const lowStockItems = ref<any[]>([])
 
 // Chart Totals Summary
 const chartSummary = computed(() => {
-  const totalIn = chartRawData.value.reduce((sum, d) => sum + d.in, 0)
-  const totalOut = chartRawData.value.reduce((sum, d) => sum + d.out, 0)
+  const totalIn = chartRawData.value.reduce((sum, d) => sum + (chartMode.value === 'quantity' ? d.in : d.valueIn), 0)
+  const totalOut = chartRawData.value.reduce((sum, d) => sum + (chartMode.value === 'quantity' ? d.out : d.valueOut), 0)
   const balance = totalIn - totalOut
   return { totalIn, totalOut, balance }
 })
 
 // ApexCharts State
-const series = ref<{ name: string, data: number[] }[]>([
-  { name: 'ຮັບເຂົ້າ (IN)', data: [] },
-  { name: 'ເບີກຈ່າຍ (OUT)', data: [] }
+const series = computed(() => [
+  { 
+    name: chartMode.value === 'quantity' ? 'ຮັບເຂົ້າ (IN)' : 'ມູນຄ່າຮັບເຂົ້າ (IN)', 
+    data: chartRawData.value.map(d => chartMode.value === 'quantity' ? d.in : d.valueIn) 
+  },
+  { 
+    name: chartMode.value === 'quantity' ? 'ເບີກຈ່າຍ (OUT)' : 'ມູນຄ່າເບີກຈ່າຍ (OUT)', 
+    data: chartRawData.value.map(d => chartMode.value === 'quantity' ? d.out : d.valueOut) 
+  }
 ])
 
 const chartOptions = computed(() => ({
@@ -113,7 +138,14 @@ const chartOptions = computed(() => ({
         fontWeight: 600,
         fontFamily: 'Nuanta, sans-serif'
       },
-      formatter: (val: number) => Math.floor(val)
+      formatter: (val: number) => {
+        if (chartMode.value === 'value') {
+          if (val >= 1000000) return (val / 1000000).toFixed(1) + 'M'
+          if (val >= 1000) return (val / 1000).toFixed(0) + 'K'
+          return val.toLocaleString('en-US')
+        }
+        return val.toLocaleString('en-US')
+      }
     }
   },
   legend: { 
@@ -139,7 +171,12 @@ const chartOptions = computed(() => ({
          return `ເດືອນ ${val}`
       }
     },
-    y: { formatter: (val: number) => formatNumber(val) + ' ລາຍການ' },
+    y: { 
+      formatter: (val: number) => {
+        if (chartMode.value === 'value') return formatCurrency(val)
+        return formatNumber(val) + ' ລາຍການ'
+      }
+    },
     marker: { show: true }
   },
   markers: {
@@ -199,17 +236,21 @@ const fetchDashboardData = async (updateOnly = false) => {
     const lowStock = lowStockRes.data || lowStockRes
 
     // Map stats
-    if (stats.value[0]) stats.value[0].value = formatCurrency(metrics.totalInventoryValue || '0')
-    if (stats.value[1]) stats.value[1].value = formatNumber(metrics.totalMaterials || 0)
-    if (stats.value[2]) stats.value[2].value = formatNumber(metrics.lowStockItems || 0)
-    if (stats.value[3]) stats.value[3].value = formatNumber((metrics.pendingReceipts || 0) + (metrics.pendingIssues || 0))
+    if (statsMap.value.value) statsMap.value.value.value = formatCurrency(metrics.totalInventoryValue || 0)
+    if (statsMap.value.received_value) statsMap.value.received_value.value = formatCurrency(metrics.periodReceivedValue || 0)
+    if (statsMap.value.issued_value) statsMap.value.issued_value.value = formatCurrency(metrics.periodIssuedValue || 0)
+    
+    if (statsMap.value.pending_receipts) statsMap.value.pending_receipts.value = formatNumber(metrics.pendingReceipts || 0)
+    if (statsMap.value.pending_issues) statsMap.value.pending_issues.value = formatNumber(metrics.pendingIssues || 0)
+    if (statsMap.value.low) statsMap.value.low.value = formatNumber(metrics.lowStockItems || 0)
+    if (statsMap.value.items) statsMap.value.items.value = formatNumber(metrics.totalMaterials || 0)
 
     // Map activities
     recentActivities.value = (activities || []).map((a: any) => ({
       id: a.id,
-      type: a.transactionType?.toLowerCase().includes('in') ? 'in' : 'out',
+      type: a.transactionType?.toLowerCase().includes('receipt') ? 'in' : 'out',
       title: `${a.transactionType}: ${a.material?.nameLa || 'Unknown'}`,
-      time: new Date(a.transactionDatetime).toLocaleString('lo-LA', { dateStyle: 'short', timeStyle: 'short' }),
+      time: formatDateTime(a.transactionDatetime),
       amount: `${formatNumber(a.quantity)} ${a.material?.unit?.name || ''}`,
       ref: a.referenceNumber
     }))
@@ -220,7 +261,7 @@ const fetchDashboardData = async (updateOnly = false) => {
     lowStockItems.value = lowStock || []
 
     // --- ZERO FILLING LOGIC ---
-    const filledData: Record<string, { in: number, out: number }> = {}
+    const filledData: Record<string, { in: number, out: number, valueIn: number, valueOut: number }> = {}
     const start = new Date(params.start_date as string)
     const end = new Date(params.end_date as string)
     
@@ -231,7 +272,7 @@ const fetchDashboardData = async (updateOnly = false) => {
         : `${current.getFullYear()}-${String(current.getMonth() + 1).padStart(2, '0')}`
       
       if (dateLabel && !filledData[dateLabel]) {
-        filledData[dateLabel] = { in: 0, out: 0 }
+        filledData[dateLabel] = { in: 0, out: 0, valueIn: 0, valueOut: 0 }
       }
 
       if (params.group_by === 'day') {
@@ -243,9 +284,18 @@ const fetchDashboardData = async (updateOnly = false) => {
 
     // Merge API data
     monthly.forEach((item: any) => {
-      if (item.label && filledData[item.label]) {
-        if (item.type?.includes('IN')) filledData[item.label]!.in += item.count
-        else filledData[item.label]!.out += item.count
+      const label = item.label
+      const type = item.type?.toUpperCase()
+      const dayData = filledData[label]
+      
+      if (label && dayData) {
+        if (type === 'IN') {
+          dayData.in += Number(item.count || 0)
+          dayData.valueIn += Number(item.totalValue || 0)
+        } else if (type === 'OUT') {
+          dayData.out += Number(item.count || 0)
+          dayData.valueOut += Number(item.totalValue || 0)
+        }
       }
     })
 
@@ -253,13 +303,10 @@ const fetchDashboardData = async (updateOnly = false) => {
     chartRawData.value = sortedLabels.map(label => ({
       label,
       in: filledData[label]?.in || 0,
-      out: filledData[label]?.out || 0
+      out: filledData[label]?.out || 0,
+      valueIn: filledData[label]?.valueIn || 0,
+      valueOut: filledData[label]?.valueOut || 0
     }))
-
-    series.value = [
-      { name: 'ຮັບເຂົ້າ (IN)', data: chartRawData.value.map(d => d.in) },
-      { name: 'ເບີກຈ່າຍ (OUT)', data: chartRawData.value.map(d => d.out) }
-    ]
 
   } catch (err) {
     console.error('Dashboard loading error:', err)
@@ -323,208 +370,213 @@ onMounted(() => fetchDashboardData(false))
 
     <!-- Dashboard Content -->
     <div v-else class="space-y-6">
-      <!-- Stats Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 px-1">
-        <div v-for="stat in stats" :key="stat.label" class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm transition-all hover:border-primary/10 group relative overflow-hidden">
-           <div class="relative z-10 flex flex-col justify-between gap-4">
-              <div class="flex justify-between items-start">
-                <div :class="['w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-105', stat.bg, stat.color]">
-                   <component :is="stat.icon" class="w-5 h-5" />
-                </div>
-                <div v-if="stat.change !== '---'" :class="['flex items-center gap-0.5 text-xs font-black px-2 py-1 rounded-md', stat.change.startsWith('+') ? 'bg-emerald-50 text-emerald-600' : 'bg-red-50 text-red-600']">
-                    <ArrowUpRight v-if="stat.change.startsWith('+')" class="w-3 h-3" />
-                    <ArrowDownRight v-else class="w-3 h-3" />
-                    {{ stat.change }}
-                </div>
+      <!-- Top Metrics Section (Compact Layout) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 px-1">
+        
+        <!-- Left Side: Financial Summary -->
+        <div v-if="can('dashboard.valuation')" class="lg:col-span-5 space-y-4">
+           <div class="flex items-center gap-3">
+              <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] italic">Accounting & Valuation</h2>
+              <div class="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent"></div>
+           </div>
+           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div v-for="stat in stats.filter(s => s.group === 'financial')" :key="stat.id" 
+                   class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm transition-all hover:shadow-md hover:border-blue-200 group relative overflow-hidden">
+                 <div class="relative z-10 flex flex-col gap-2">
+                    <div :class="['w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-105', stat.bg, stat.color]">
+                       <component :is="stat.icon" class="w-4 h-4" />
+                    </div>
+                    <div class="space-y-0.5">
+                       <p class="text-[10px] font-black text-slate-400 uppercase tracking-tight truncate">{{ stat.label }}</p>
+                       <h3 class="text-base font-black text-primary tracking-tighter truncate">{{ stat.value }}</h3>
+                    </div>
+                 </div>
               </div>
-              <div class="space-y-1">
-                 <p class="text-xs font-black text-gray-400 uppercase tracking-widest">{{ stat.label }}</p>
-                 <h3 class="text-2xl font-black text-primary tracking-tighter">{{ stat.value }}</h3>
+           </div>
+        </div>
+
+        <!-- Right Side: Operational Summary -->
+        <div :class="[can('dashboard.valuation') ? 'lg:col-span-7' : 'lg:col-span-12', 'space-y-4']">
+           <div class="flex items-center gap-3">
+              <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] italic">Inventory Tasks</h2>
+              <div class="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent"></div>
+           </div>
+           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div v-for="stat in stats.filter(s => s.group === 'operational')" :key="stat.id" 
+                   class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm transition-all hover:shadow-md hover:border-primary/20 group relative overflow-hidden">
+                 <div class="relative z-10 flex flex-col gap-2">
+                    <div class="flex justify-between items-start">
+                       <div :class="['w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-105', stat.bg, stat.color]">
+                          <component :is="stat.icon" class="w-4 h-4" />
+                       </div>
+                       <div v-if="stat.id.includes('pending') && parseInt(stat.value) > 0" class="w-2 h-2 bg-rose-500 rounded-full animate-ping"></div>
+                    </div>
+                    <div class="space-y-0.5">
+                       <p class="text-[10px] font-black text-slate-400 uppercase tracking-tight truncate">{{ stat.label }}</p>
+                       <h3 class="text-base font-black text-primary tracking-tighter">{{ stat.value }}</h3>
+                    </div>
+                 </div>
               </div>
-              <p class="text-[10px] font-bold text-gray-300 tracking-tighter italic opacity-60 uppercase">Real-time Data</p>
            </div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 px-1">
+      <!-- Main Content Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 px-1">
         <!-- Apex Dynamic Line Chart -->
         <div class="lg:col-span-8">
-           <div class="bg-white rounded-2xl border border-gray-100 shadow-sm h-[420px] flex flex-col transition-all hover:shadow-md relative overflow-hidden">
-              <!-- Inline Updating Indicator -->
+           <div class="bg-white rounded-3xl border border-slate-100 shadow-sm h-[400px] flex flex-col transition-all hover:shadow-md relative overflow-hidden">
               <div v-if="isUpdating" class="absolute inset-0 bg-white/40 backdrop-blur-[1px] z-20 flex items-center justify-center">
                  <Loader2 class="w-8 h-8 text-primary animate-spin" />
               </div>
 
               <!-- Chart Header -->
               <div class="p-6 pb-2">
-                 <div class="flex justify-between items-center mb-2 relative z-10">
-                    <h3 class="text-sm font-black text-primary uppercase tracking-widest flex items-center gap-2">
-                      <TrendingUp class="w-4 h-4 text-accent" />
-                      ການເຄື່ອນໄຫວສາງ: {{ periods.find(p => p.id === period)?.label }}
-                    </h3>
+                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 relative z-10">
+                    <div class="flex items-center gap-3">
+                       <div class="p-2 bg-accent/10 rounded-xl">
+                          <TrendingUp class="w-4 h-4 text-accent" />
+                       </div>
+                       <div>
+                          <h3 class="text-sm font-black text-primary uppercase tracking-widest">ການເຄື່ອນໄຫວສາງ</h3>
+                          <p class="text-[10px] font-bold text-slate-400 italic">{{ periods.find(p => p.id === period)?.label }}</p>
+                       </div>
+                    </div>
+
+                    <div class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                      <button 
+                        v-for="m in chartModes" :key="m.id" @click="chartMode = m.id as any"
+                        :class="['px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2', chartMode === m.id ? 'bg-white text-primary shadow-sm' : 'text-slate-400 hover:text-slate-600']"
+                      >
+                        <component :is="m.icon" class="w-3 h-3" />
+                        {{ m.label }}
+                      </button>
+                    </div>
                  </div>
               </div>
               
-              <!-- Chart Body -->
               <div class="flex-1 w-full px-4">
                  <client-only>
-                    <apexchart
-                      v-if="chartRawData.length > 0"
-                      type="area"
-                      height="100%"
-                      :options="chartOptions"
-                      :series="series"
-                    />
-                    <div v-else class="w-full h-full flex flex-col items-center justify-center opacity-20">
-                       <TrendingDown class="w-12 h-12 mb-2" />
-                       <span class="text-xs font-black uppercase tracking-widest italic text-center">ບໍ່ມີຂໍ້ມູນການເຄື່ອນໄຫວໃນໄລຍະເວລານີ້</span>
-                    </div>
+                    <apexchart v-if="chartRawData.length > 0" :key="chartMode" type="area" height="100%" :options="chartOptions" :series="series" />
+                    <div v-else class="w-full h-full flex flex-col items-center justify-center opacity-20"><TrendingDown class="w-12 h-12 mb-2" /><span class="text-xs font-black uppercase tracking-widest italic text-center">ບໍ່ມີຂໍ້ມູນ</span></div>
                  </client-only>
               </div>
 
-              <!-- Chart Footer Summary -->
-              <div class="bg-gray-50/50 border-t border-gray-100 p-4 grid grid-cols-3 gap-4">
-                 <div class="flex flex-col items-center text-center">
-                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">ຮັບເຂົ້າລວມ</span>
-                    <div class="flex items-center gap-1.5 text-emerald-600">
-                       <ArrowDownCircle class="w-3.5 h-3.5" />
-                       <span class="text-sm font-black">{{ formatNumber(chartSummary.totalIn) }}</span>
-                    </div>
+              <!-- Compact Chart Summary -->
+              <div class="bg-slate-50/50 border-t border-slate-100 px-6 py-3 grid grid-cols-3 gap-6">
+                 <div class="flex flex-col gap-0.5">
+                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">{{ chartMode === 'quantity' ? 'ຮັບເຂົ້າລວມ' : 'ມູນຄ່າຮັບລວມ' }}</span>
+                    <span class="text-xs font-black text-emerald-600">{{ chartMode === 'quantity' ? formatNumber(chartSummary.totalIn) : formatCurrency(chartSummary.totalIn) }}</span>
                  </div>
-                 <div class="flex flex-col items-center text-center border-x border-gray-100 px-4">
-                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">ເບີກຈ່າຍລວມ</span>
-                    <div class="flex items-center gap-1.5 text-primary">
-                       <ArrowUpCircle class="w-3.5 h-3.5" />
-                       <span class="text-sm font-black">{{ formatNumber(chartSummary.totalOut) }}</span>
-                    </div>
+                 <div class="flex flex-col gap-0.5 border-x border-slate-200 px-6">
+                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">{{ chartMode === 'quantity' ? 'ເບີກຈ່າຍລວມ' : 'ມູນຄ່າເບີກລວມ' }}</span>
+                    <span class="text-xs font-black text-primary">{{ chartMode === 'quantity' ? formatNumber(chartSummary.totalOut) : formatCurrency(chartSummary.totalOut) }}</span>
                  </div>
-                 <div class="flex flex-col items-center text-center">
-                    <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">ສ່ວນຕ່າງ (Balance)</span>
-                    <div :class="['flex items-center gap-1.5', chartSummary.balance >= 0 ? 'text-blue-600' : 'text-red-600']">
-                       <Activity class="w-3.5 h-3.5" />
-                       <span class="text-sm font-black">{{ formatNumber(chartSummary.balance) }}</span>
-                    </div>
+                 <div class="flex flex-col gap-0.5">
+                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest">ສ່ວນຕ່າງ (Balance)</span>
+                    <span :class="['text-xs font-black', chartSummary.balance >= 0 ? 'text-blue-600' : 'text-rose-600']">{{ chartMode === 'quantity' ? formatNumber(chartSummary.balance) : formatCurrency(chartSummary.balance) }}</span>
                  </div>
               </div>
            </div>
         </div>
 
-        <!-- Recent Transactions -->
+        <!-- Recent Transactions (Taller & Slimmer) -->
         <div v-if="can('transactions.view')" class="lg:col-span-4">
-           <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm h-[420px] flex flex-col overflow-hidden transition-all hover:shadow-md relative">
-              <!-- Inline Updating Indicator -->
-              <div v-if="isUpdating" class="absolute inset-0 bg-white/40 backdrop-blur-[1px] z-20 flex items-center justify-center">
-                 <Loader2 class="w-6 h-6 text-primary animate-spin" />
-              </div>
-
-              <h3 class="text-sm font-black text-primary uppercase tracking-widest mb-6 flex items-center gap-2">
-                <History class="w-4 h-4 text-primary" />
+           <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm h-[400px] flex flex-col transition-all hover:shadow-md relative overflow-hidden">
+              <h3 class="text-sm font-black text-primary uppercase tracking-widest mb-6 flex items-center gap-3">
+                <div class="p-2 bg-primary/10 rounded-xl"><History class="w-4 h-4 text-primary" /></div>
                 ທຸລະກຳຫຼ້າສຸດ
               </h3>
-              <div class="flex-1 space-y-5 overflow-y-auto pr-1 custom-scrollbar">
-                 <div v-for="act in recentActivities" :key="act.id" class="flex gap-4 group cursor-pointer border-b border-gray-50 pb-5 last:border-0 last:pb-0">
-                    <div :class="['w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all border', act.type === 'in' ? 'bg-emerald-50 text-emerald-500 border-emerald-100 group-hover:bg-emerald-500 group-hover:text-white' : 'bg-primary/5 text-primary border-primary/10 group-hover:bg-primary group-hover:text-white']">
-                       <ArrowUpRight v-if="act.type === 'in'" class="w-5 h-5" />
-                       <ArrowDownRight v-else class="w-5 h-5" />
+              <div class="flex-1 space-y-4 overflow-y-auto pr-1 custom-scrollbar">
+                 <div v-for="act in recentActivities" :key="act.id" class="flex items-center gap-3 group border-b border-slate-50 pb-4 last:border-0 last:pb-0">
+                    <div :class="['w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all border', act.type === 'in' ? 'bg-emerald-50 text-emerald-500 border-emerald-100' : 'bg-rose-50 text-rose-500 border-rose-100']">
+                       <ArrowUpRight v-if="act.type === 'in'" class="w-4 h-4" />
+                       <ArrowDownRight v-else class="w-4 h-4" />
                     </div>
-                    <div class="flex flex-col gap-1 w-full overflow-hidden">
-                       <h4 class="text-xs font-black text-primary truncate group-hover:text-primary/70 transition-colors uppercase tracking-tight">{{ act.title }}</h4>
-                       <div class="flex justify-between items-center">
-                          <span class="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">{{ act.time }}</span>
-                          <span class="text-xs font-black text-primary tracking-tighter">{{ act.amount }}</span>
+                    <div class="flex-1 min-w-0">
+                       <h4 class="text-[11px] font-black text-slate-700 truncate uppercase tracking-tight">{{ act.title }}</h4>
+                       <div class="flex justify-between items-center mt-0.5">
+                          <span class="text-[9px] font-bold text-slate-400 uppercase">{{ act.time }}</span>
+                          <span class="text-[11px] font-black text-primary tracking-tighter">{{ act.amount }}</span>
                        </div>
-                       <span class="text-[9px] font-bold text-gray-300 uppercase tracking-widest italic">Ref: {{ act.ref }}</span>
                     </div>
-                 </div>
-                 <div v-if="recentActivities.length === 0" class="flex flex-col items-center justify-center h-full opacity-20">
-                    <History class="w-10 h-10 mb-2" />
-                    <span class="text-xs font-black uppercase tracking-widest italic text-center">ບໍ່ມີປະຫວັດການເຄື່ອນໄຫວ</span>
                  </div>
               </div>
-              <NuxtLink to="/inventory/transactions" class="w-full mt-6 py-2.5 border border-dashed border-gray-200 rounded-xl text-xs font-black text-gray-400 hover:text-primary hover:border-primary/20 transition-all uppercase tracking-widest italic text-center bg-gray-50/50">
-                ເບິ່ງປະຫວັດທັງໝົດ
+              <NuxtLink to="/inventory/transactions" class="mt-4 py-2 bg-slate-50 rounded-xl text-[10px] font-black text-slate-400 hover:text-primary hover:bg-primary/5 transition-all uppercase tracking-widest text-center">
+                View All History
               </NuxtLink>
            </div>
         </div>
       </div>
 
-      <!-- Analytical Tables Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 px-1 pb-10">
+      <!-- Analytical Tables Grid (High Density) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 px-1 pb-10">
         <!-- High Value Items -->
-        <div v-if="can('dashboard.valuation')" class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col transition-all hover:shadow-md">
-           <div class="flex justify-between items-center mb-6">
-              <h3 class="text-sm font-black text-primary uppercase tracking-widest flex items-center gap-2">
-                <Wallet class="w-4 h-4 text-blue-500" />
-                ວັດສະດຸມູນຄ່າສູງ
-              </h3>
-              <NuxtLink to="/reports/inventory/valuation" class="text-xs font-black text-primary/50 hover:text-primary transition-colors uppercase tracking-widest">ທັງໝົດ</NuxtLink>
+        <div v-if="can('dashboard.valuation')" class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm transition-all hover:shadow-md">
+           <div class="flex justify-between items-center mb-5">
+              <div class="flex items-center gap-2">
+                 <div class="p-1.5 bg-blue-50 rounded-lg"><Wallet class="w-3.5 h-3.5 text-blue-500" /></div>
+                 <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-widest">ວັດສະດຸມູນຄ່າສູງ</h3>
+              </div>
+              <NuxtLink to="/reports/inventory/valuation" class="text-[9px] font-black text-primary/40 hover:text-primary transition-colors uppercase tracking-widest">View All</NuxtLink>
            </div>
-           <div class="flex-1 space-y-4">
-              <div v-for="item in highValueItems" :key="item.materialId" class="flex justify-between items-center p-3 rounded-2xl hover:bg-gray-50 transition-colors border border-transparent hover:border-gray-100">
-                 <div class="flex flex-col gap-1 overflow-hidden">
-                    <span class="text-xs font-black text-primary truncate uppercase tracking-tight">{{ item.materialName }}</span>
-                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Stock: {{ formatNumber(item.quantity) }}</span>
+           <div class="space-y-1.5">
+              <div v-for="item in highValueItems" :key="item.materialId" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-slate-50 transition-all border border-transparent hover:border-slate-100 group">
+                 <div class="flex flex-col min-w-0">
+                    <span class="text-[11px] font-black text-slate-700 truncate uppercase tracking-tight">{{ item.materialName }}</span>
+                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Stock: {{ formatNumber(item.quantity) }}</span>
                  </div>
-                 <span class="text-xs font-black text-blue-600 tracking-tighter">{{ formatCurrency(item.value) }}</span>
+                 <span class="text-[11px] font-black text-blue-600 tracking-tighter shrink-0 ml-4">{{ formatCurrency(item.value) }}</span>
               </div>
-              <div v-if="highValueItems.length === 0" class="flex flex-col items-center justify-center py-10 opacity-20">
-                 <Package class="w-10 h-10 mb-2" />
-                 <span class="text-xs font-black uppercase tracking-widest italic text-center">ບໍ່ມີຂໍ້ມູນ</span>
-              </div>
+              <div v-if="highValueItems.length === 0" class="py-10 text-center opacity-10"><Package class="w-8 h-8 mx-auto mb-1" /><p class="text-[9px] font-black uppercase">No Data</p></div>
            </div>
         </div>
 
         <!-- Low Stock Alerts -->
-        <div v-if="can('stock.view')" class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col transition-all hover:shadow-md">
-           <div class="flex justify-between items-center mb-6">
-              <h3 class="text-sm font-black text-primary uppercase tracking-widest flex items-center gap-2">
-                <AlertTriangle class="w-4 h-4 text-red-500" />
-                ວັດສະດຸໃກ້ໝົດສາງ
-              </h3>
-              <NuxtLink to="/reports/inventory/low-stock" class="text-xs font-black text-primary/50 hover:text-primary transition-colors uppercase tracking-widest">ທັງໝົດ</NuxtLink>
+        <div v-if="can('stock.view')" class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm transition-all hover:shadow-md">
+           <div class="flex justify-between items-center mb-5">
+              <div class="flex items-center gap-2">
+                 <div class="p-1.5 bg-rose-50 rounded-lg"><AlertTriangle class="w-3.5 h-3.5 text-rose-500" /></div>
+                 <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-widest">ວັດສະດຸໃກ້ໝົດສາງ</h3>
+              </div>
+              <NuxtLink to="/reports/inventory/low-stock" class="text-[9px] font-black text-primary/40 hover:text-primary transition-colors uppercase tracking-widest">Manage</NuxtLink>
            </div>
-           <div class="flex-1 space-y-4">
-              <div v-for="item in lowStockItems" :key="item.id" class="flex justify-between items-center p-3 rounded-2xl hover:bg-red-50 transition-colors border border-transparent hover:border-red-100">
-                 <div class="flex flex-col gap-1 overflow-hidden">
-                    <span class="text-xs font-black text-primary truncate uppercase tracking-tight">{{ item.materialName }}</span>
-                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Order at: {{ item.reorderPoint }}</span>
+           <div class="space-y-1.5">
+              <div v-for="item in lowStockItems" :key="item.id" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-rose-50/50 transition-all border border-transparent hover:border-rose-100 group">
+                 <div class="flex flex-col min-w-0">
+                    <span class="text-[11px] font-black text-slate-700 truncate uppercase tracking-tight">{{ item.materialName }}</span>
+                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Safety: {{ item.reorderPoint }}</span>
                  </div>
-                 <div class="flex flex-col items-end">
-                    <span class="text-xs font-black text-red-600 tracking-tighter">{{ item.currentQty }}</span>
-                    <span class="text-[9px] font-black text-red-400 uppercase tracking-widest">CRITICAL</span>
+                 <div class="flex flex-col items-end shrink-0 ml-4">
+                    <span class="text-[11px] font-black text-rose-600 tracking-tighter">{{ item.currentQty }}</span>
+                    <span class="text-[8px] font-black text-rose-400 uppercase tracking-widest leading-none">Low Stock</span>
                  </div>
               </div>
-              <div v-if="lowStockItems.length === 0" class="flex flex-col items-center justify-center py-10 opacity-20">
-                 <Package class="w-10 h-10 mb-2" />
-                 <span class="text-xs font-black uppercase tracking-widest italic text-center">ສາງປົກກະຕິ</span>
-              </div>
+              <div v-if="lowStockItems.length === 0" class="py-10 text-center opacity-10"><CheckCircle class="w-8 h-8 mx-auto mb-1 text-emerald-500" /><p class="text-[9px] font-black uppercase">Stock Healthy</p></div>
            </div>
         </div>
 
         <!-- Expiry Alerts -->
-        <div v-if="can('stock.view')" class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm flex flex-col transition-all hover:shadow-md">
-           <div class="flex justify-between items-center mb-6">
-              <h3 class="text-sm font-black text-primary uppercase tracking-widest flex items-center gap-2">
-                <Calendar class="w-4 h-4 text-orange-500" />
-                ສິນຄ້າໃກ້ໝົດອາຍຸ
-              </h3>
-              <NuxtLink to="/reports/inventory/summary" class="text-xs font-black text-primary/50 hover:text-primary transition-colors uppercase tracking-widest">ທັງໝົດ</NuxtLink>
+        <div v-if="can('stock.view')" class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm transition-all hover:shadow-md">
+           <div class="flex justify-between items-center mb-5">
+              <div class="flex items-center gap-2">
+                 <div class="p-1.5 bg-orange-50 rounded-lg"><Calendar class="w-3.5 h-3.5 text-orange-500" /></div>
+                 <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-widest">ວັດສະດຸໃກ້ໝົດອາຍຸ</h3>
+              </div>
+              <NuxtLink to="/reports/inventory/summary" class="text-[9px] font-black text-primary/40 hover:text-primary transition-colors uppercase tracking-widest">Track</NuxtLink>
            </div>
-           <div class="flex-1 space-y-4">
-              <div v-for="item in nearingExpiryItems" :key="item.id" class="flex justify-between items-center p-3 rounded-2xl hover:bg-orange-50 transition-colors border border-transparent hover:border-orange-100">
-                 <div class="flex flex-col gap-1 overflow-hidden">
-                    <span class="text-xs font-black text-primary truncate uppercase tracking-tight">{{ item.materialName }}</span>
-                    <span class="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Lot: {{ item.lotNumber || '---' }}</span>
+           <div class="space-y-1.5">
+              <div v-for="item in nearingExpiryItems" :key="item.id" class="flex justify-between items-center p-2.5 rounded-xl hover:bg-orange-50/50 transition-all border border-transparent hover:border-orange-100 group">
+                 <div class="flex flex-col min-w-0">
+                    <span class="text-[11px] font-black text-slate-700 truncate uppercase tracking-tight">{{ item.materialName }}</span>
+                    <span class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Lot: {{ item.lotNumber || '---' }}</span>
                  </div>
-                 <div class="flex flex-col items-end">
-                    <span class="text-xs font-black text-orange-600 tracking-tighter">{{ new Date(item.expiryDate).toLocaleDateString('lo-LA') }}</span>
-                    <span class="text-[9px] font-black text-orange-400 uppercase tracking-widest">EXPIRED</span>
+                 <div class="flex flex-col items-end shrink-0 ml-4">
+                    <span class="text-[11px] font-black text-orange-600 tracking-tighter">{{ formatDate(item.expiryDate) }}</span>
+                    <span class="text-[8px] font-black text-orange-400 uppercase tracking-widest leading-none">Expiring</span>
                  </div>
               </div>
-              <div v-if="nearingExpiryItems.length === 0" class="flex flex-col items-center justify-center py-10 opacity-20">
-                 <Package class="w-10 h-10 mb-2" />
-                 <span class="text-xs font-black uppercase tracking-widest italic text-center">ບໍ່ມີລາຍການ</span>
-              </div>
+              <div v-if="nearingExpiryItems.length === 0" class="py-10 text-center opacity-10"><ShieldCheck class="w-8 h-8 mx-auto mb-1 text-blue-500" /><p class="text-[9px] font-black uppercase">No Expiry Issue</p></div>
            </div>
         </div>
       </div>

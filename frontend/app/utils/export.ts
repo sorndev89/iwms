@@ -10,9 +10,26 @@
 const generateWorksheetXml = (data: any[], name: string, options?: { title?: string, subtitle?: string, footer?: any[] }) => {
   if (!data || data.length === 0) return '';
   
+  const config = useConfigStore();
+  const dateFormat = config.settings.dateFormat || 'dd/mm/yyyy';
+  const timeFormat = config.settings.timeFormat || 'HH:mm';
+
+  const formatDate = (date: Date) => {
+    let day = String(date.getDate()).padStart(2, '0');
+    let month = String(date.getMonth() + 1).padStart(2, '0');
+    let year = date.getFullYear();
+    return dateFormat.replace('dd', day).replace('mm', month).replace('yyyy', String(year));
+  };
+
+  const formatTime = (date: Date) => {
+    let hours = String(date.getHours()).padStart(2, '0');
+    let minutes = String(date.getMinutes()).padStart(2, '0');
+    return timeFormat.replace('HH', hours).replace('mm', minutes);
+  };
+
   const headers = Object.keys(data[0]);
-  const dateStr = new Date().toLocaleDateString('lo-LA');
-  const timeStr = new Date().toLocaleTimeString('lo-LA');
+  const dateStr = formatDate(new Date());
+  const timeStr = formatTime(new Date());
 
   return `
  <Worksheet ss:Name="${name.replace(/[\\/?*\[\]]/g, '')}">

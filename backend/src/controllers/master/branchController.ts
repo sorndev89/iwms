@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { branches, materialRequisitions } from '../../db/schema';
 import { eq, like, count, sql, asc, desc, and, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 
 export class BranchController {
@@ -65,6 +66,16 @@ export class BranchController {
 
       const newId = (result as any).insertId;
       const [newBranch] = await db.select().from(branches).where(eq(branches.id, newId)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'branches',
+        recordId: newId,
+        newValues: newBranch,
+        description: `ເພີ່ມສາຂາໃໝ່: ${newBranch?.name} (${newBranch?.code})`
+      });
+
       return created(res, newBranch);
     } catch (err: any) { 
       return error(res, `Failed to create branch: ${err.message}`); 
@@ -75,6 +86,8 @@ export class BranchController {
     try {
       const { name, code, address, phone, isActive } = req.body;
       const id = Number(req.params.id);
+
+      const [oldBranch] = await db.select().from(branches).where(eq(branches.id, id)).limit(1);
 
       await db.update(branches)
         .set({ 
@@ -87,6 +100,17 @@ export class BranchController {
         .where(eq(branches.id, id));
 
       const [updated] = await db.select().from(branches).where(eq(branches.id, id)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'branches',
+        recordId: id,
+        oldValues: oldBranch,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນສາຂາ: ${updated?.name}`
+      });
+
       return success(res, updated, 'Updated successfully');
     } catch (err: any) { 
       return error(res, `Failed to update branch: ${err.message}`); 
@@ -120,17 +144,42 @@ export class BranchController {
         }, 'FOUND_REFERENCES');
       }
 
+      const [branch] = await db.select().from(branches).where(eq(branches.id, id)).limit(1);
+
       if (auto) {
         if (hasRefs) {
           await db.update(branches).set({ deletedAt: sql`NOW()` }).where(eq(branches.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'branches',
+            recordId: id,
+            oldValues: branch,
+            description: `ປິດການໃຊ້ງານສາຂາ (Soft Delete): ${branch?.name}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານສາຂາສຳເລັດ (ເນື່ອງຈາກມີຂໍ້ມູນທີ່ຕິດພັນ)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'branches',
+            recordId: id,
+            oldValues: branch,
+            description: `ລຶບສາຂາ (Hard Delete): ${branch?.name}`
+          });
           await db.delete(branches).where(eq(branches.id, id));
           return success(res, null, 'ລຶບສາຂາສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'branches',
+          recordId: id,
+          oldValues: branch,
+          description: `ລຶບສາຂາຖາວອນ (Force Delete): ${branch?.name}`
+        });
         await db.delete(branches).where(eq(branches.id, id));
         return success(res, null, 'ລຶບສາຂາສຳເລັດ');
       }
@@ -144,6 +193,13 @@ export class BranchController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'branches',
+        recordId: id,
+        oldValues: branch,
+        description: `ລຶບສາຂາ: ${branch?.name}`
+      });
       await db.delete(branches).where(eq(branches.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

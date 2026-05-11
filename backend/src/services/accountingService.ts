@@ -10,6 +10,8 @@ import {
   goodsReceiptNotes,
   goodsReceiptNoteItems,
   goodsIssueNotes,
+  goodsIssueNoteItems,
+  materialRequisitions,
   purchaseOrders,
   units,
   locations
@@ -101,8 +103,10 @@ export class AccountingService {
 
     if (totalAmount === 0) return null;
 
-    const creditAccountCode = grn.supplierIsInternal ? '401' : '24183';
-    const creditAccount = await tx.select().from(accounts).where(eq(accounts.code, creditAccountCode)).limit(1);
+    // Get Dynamic Credit Account from Settings
+    const creditSettingKey = grn.supplierIsInternal ? 'internal_supplier_account' : 'accounts_payable_account';
+    const creditAccountId = await this.getSettingAccountId(tx, creditSettingKey);
+    const creditAccount = creditAccountId ? await tx.select().from(accounts).where(eq(accounts.id, creditAccountId)).limit(1) : [];
 
     const journalItems = Object.entries(debitLines).map(([accId, amt]) => ({
       accountId: Number(accId),
@@ -116,7 +120,7 @@ export class AccountingService {
         accountId: creditAccount[0].id,
         debit: '0',
         credit: totalAmount.toString(),
-        description: grn.supplierIsInternal ? 'ຜູ້ສະໜອງພາຍໃນ (401)' : 'ເຈົ້າໜີ້ການຄ້າ (24183)'
+        description: grn.supplierIsInternal ? 'ຜູ້ສະໜອງພາຍໃນ (Setting)' : 'ເຈົ້າໜີ້ການຄ້າ (Setting)'
       });
     }
 
@@ -140,7 +144,8 @@ export class AccountingService {
       jobExpenseAccountId: projectJobs.expenseAccountId
     })
     .from(goodsIssueNotes)
-    .leftJoin(projectJobs, eq(goodsIssueNotes.id, 0)) 
+    .innerJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id))
+    .leftJoin(projectJobs, eq(materialRequisitions.jobId, projectJobs.id))
     .where(eq(goodsIssueNotes.id, ginId))
     .limit(1);
 
@@ -149,14 +154,14 @@ export class AccountingService {
 
     // Note: Using raw SQL for items table to ensure no mismatches
     const items = await tx.select({
-      issuedQuantity: sql`quantity`, 
+      issuedQuantity: goodsIssueNoteItems.issuedQuantity, 
       avgCost: materials.avgCost,
       assetAccountId: categories.accountId
     })
-    .from(sql`goods_issue_note_items`)
-    .leftJoin(materials, eq(sql`material_id`, materials.id))
+    .from(goodsIssueNoteItems)
+    .leftJoin(materials, eq(goodsIssueNoteItems.materialId, materials.id))
     .leftJoin(categories, eq(materials.categoryId, categories.id))
-    .where(eq(sql`goods_issue_note_id`, ginId));
+    .where(eq(goodsIssueNoteItems.ginId, ginId));
 
     let totalAmount = 0;
     const creditLines: Record<number, number> = {};
@@ -264,12 +269,24 @@ export class AccountingService {
     });
   }
 
+  private static async getSettingAccountId(tx: any, key: string) {
+    const { accountingSettings } = require('../db/schema');
+    const data = await tx.select().from(accountingSettings).where(eq(accountingSettings.settingKey, key)).limit(1);
+    return data[0]?.accountId;
+  }
+
   private static async getDefaultInventoryAccount(tx: any) {
+    const accId = await this.getSettingAccountId(tx, 'inventory_asset_account');
+    if (accId) return accId;
+    
     const data = await tx.select().from(accounts).where(eq(accounts.code, '1311.2')).limit(1);
     return data[0]?.id;
   }
 
   private static async getDefaultExpenseAccount(tx: any) {
+    const accId = await this.getSettingAccountId(tx, 'default_expense_account');
+    if (accId) return accId;
+
     const data = await tx.select().from(accounts).where(eq(accounts.code, '602')).limit(1);
     return data[0]?.id;
   }

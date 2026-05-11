@@ -6,14 +6,7 @@ const props = defineProps<{
   title?: string
 }>()
 
-const formatDate = (dateString: string) => {
-  if (!dateString) return ''
-  return new Date(dateString).toLocaleDateString('lo-LA', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric'
-  })
-}
+const { formatDate, formatDateTime } = useFormatter()
 
 const items = computed(() => props.mr?.items || [])
 const emptyRows = computed(() => Math.max(0, 10 - items.value.length))
@@ -153,7 +146,7 @@ const warehouseName = computed(() => props.mr?.warehouseName || props.mr?.wareho
       </thead>
       <tbody>
         <tr v-for="(item, index) in items" :key="item.id">
-          <td class="text-center border border-black">{{ index + 1 }}</td>
+          <td class="text-center border border-black">{{ Number(index) + 1 }}</td>
           <td class="px-2 border border-black">
             <div class="font-bold">{{ cleanName(item.material?.nameLa) }}</div>
             <div class="text-[9px] text-gray-500">{{ item.material?.barcode || item.materialId }}</div>
@@ -277,7 +270,7 @@ const warehouseName = computed(() => props.mr?.warehouseName || props.mr?.wareho
     </div>
 
     <div class="footer-print text-[8px] italic text-right mt-10 border-t pt-2" style="color: #9ca3af; border-color: #f3f4f6;">
-      Printed at: {{ new Date().toLocaleString() }} | NexaFix ERP - WMS Module | Document ID: {{ mr.id }}
+      Printed at: {{ formatDateTime(new Date()) }} | NexaFix ERP - WMS Module | Document ID: {{ mr.id }}
     </div>
   </div>
 </template>

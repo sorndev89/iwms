@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { projectJobs, accounts, materialRequisitions, jobAttachments } from '../../db/schema';
 import { eq, and, sql, desc, or, like, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 
 export class JobController {
@@ -73,6 +74,17 @@ export class JobController {
         expenseAccountId
       });
 
+      const [newJob] = await db.select().from(projectJobs).where(eq(projectJobs.id, result.insertId)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'project_jobs',
+        recordId: result.insertId,
+        newValues: newJob,
+        description: `ເພີ່ມຂໍ້ມູນວຽກໃໝ່: ${newJob?.name} (${newJob?.jobNumber})`
+      });
+
       return created(res, { id: result.insertId }, 'ສ້າງຂໍ້ມູນວຽກສຳເລັດ');
     } catch (err: any) {
       return error(res, 'Failed to create project job');
@@ -113,7 +125,8 @@ export class JobController {
     try {
       const id = Number(req.params.id);
       const { jobNumber, name, description, status, startDate, endDate, expenseAccountId } = req.body;
-      
+      const [oldJob] = await db.select().from(projectJobs).where(eq(projectJobs.id, id)).limit(1);
+
       await db.update(projectJobs)
         .set({
           jobNumber,
@@ -126,6 +139,18 @@ export class JobController {
           updatedAt: sql`NOW()`
         })
         .where(eq(projectJobs.id, id));
+
+      const [updated] = await db.select().from(projectJobs).where(eq(projectJobs.id, id)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'project_jobs',
+        recordId: id,
+        oldValues: oldJob,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນວຽກ: ${updated?.name}`
+      });
 
       return success(res, null, 'ອັບເດດຂໍ້ມູນວຽກສຳເລັດ');
     } catch (err: any) {
@@ -163,18 +188,43 @@ export class JobController {
         }, 'FOUND_REFERENCES');
       }
 
+      const [job] = await db.select().from(projectJobs).where(eq(projectJobs.id, id)).limit(1);
+
       // AUTO MODE
       if (auto) {
         if (hasRefs) {
           await db.update(projectJobs).set({ deletedAt: sql`NOW()` }).where(eq(projectJobs.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'project_jobs',
+            recordId: id,
+            oldValues: job,
+            description: `ປິດການໃຊ້ງານວຽກ (Soft Delete): ${job?.name}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານວຽກສຳເລັດ (ເນື່ອງຈາກມີຂໍ້ມູນທີ່ຕິດພັນ)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'project_jobs',
+            recordId: id,
+            oldValues: job,
+            description: `ລຶບວຽກ (Hard Delete): ${job?.name}`
+          });
           await db.delete(projectJobs).where(eq(projectJobs.id, id));
           return success(res, null, 'ລຶບວຽກສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'project_jobs',
+          recordId: id,
+          oldValues: job,
+          description: `ລຶບວຽກຖາວອນ (Force Delete): ${job?.name}`
+        });
         await db.delete(projectJobs).where(eq(projectJobs.id, id));
         return success(res, null, 'ລຶບວຽກສຳເລັດ');
       }
@@ -188,6 +238,13 @@ export class JobController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'project_jobs',
+        recordId: id,
+        oldValues: job,
+        description: `ລຶບວຽກ: ${job?.name}`
+      });
       await db.delete(projectJobs).where(eq(projectJobs.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

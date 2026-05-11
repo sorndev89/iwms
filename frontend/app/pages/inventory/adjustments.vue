@@ -97,12 +97,7 @@ const handleDelete = (id: number) => {
   })
 }
 
-const formatDate = (date: string) => {
-  if (!date) return '---'
-  return new Date(date).toLocaleDateString('lo-LA', {
-    dateStyle: 'medium'
-  })
-}
+const { formatDate } = useFormatter()
 
 const openAdd = () => {
   selectedId.value = null

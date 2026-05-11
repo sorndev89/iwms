@@ -39,6 +39,8 @@ const upload = multer({
   }
 });
 
+import { AccountSettingController } from '../controllers/settings/accountSettingController';
+
 router.use(authMiddleware);
 
 // Company / System Settings
@@ -54,5 +56,14 @@ router.post('/upload-logo', checkPermission('system.view'), upload.single('logo'
 // Generic Settings (Key-Value)
 router.get('/system', checkPermission('system.view'), SystemController.getSettings);
 router.post('/system', checkPermission('system.view'), SystemController.updateSettings);
+
+import { AuditController } from '../controllers/settings/auditController';
+
+// Accounting Mappings
+router.get('/accounting', checkPermission('system.view'), AccountSettingController.index);
+router.post('/accounting/bulk', checkPermission('system.view'), AccountSettingController.bulkUpdate);
+
+// Audit Logs
+router.get('/audit-logs', checkPermission('system.view'), AuditController.index);
 
 export default router;

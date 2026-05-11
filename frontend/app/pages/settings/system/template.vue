@@ -12,10 +12,16 @@ import {
   LayoutGrid,
   Save,
   Type,
-  Layers
+  Layers,
+  RefreshCcw
 } from 'lucide-vue-next'
 import { useUiStore } from '../../../stores/ui'
 import { storeToRefs } from 'pinia'
+
+definePageMeta({ 
+  layout: 'default',
+  permission: 'system.view'
+})
 
 const uiStore = useUiStore()
 const { themeSettings } = storeToRefs(uiStore)
@@ -82,108 +88,108 @@ const updateSetting = (key: string, value: any) => {
 
 <template>
   <div class="space-y-6 pb-20">
-    <!-- Header -->
-    <div class="flex items-center justify-between px-1">
+    <!-- Page Header (Audit Log Style) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
       <div>
-        <h1 class="text-xl font-black text-primary dark:text-white tracking-tight flex items-center gap-3">
-          <Palette class="w-6 h-6 text-accent" />
-          ປັບແຕ່ງ Template
+        <h1 class="text-lg font-black text-primary tracking-tight flex items-center gap-2">
+          <Palette class="w-5 h-5 shadow-sm" />
+          ປັບແຕ່ງ Template (UI Settings)
         </h1>
-        <p class="text-gray-400 text-xs mt-1 font-medium italic">ປັບແຕ່ງໂທນສີ, ຄວາມໂຄ້ງມົນ ແລະ ຮູບແບບການສະແດງຜົນຂອງລະບົບ</p>
+        <p class="text-gray-400 text-[11px] mt-1 font-medium italic opacity-80 uppercase tracking-widest">ປັບແຕ່ງໂທນສີ ແລະ ຮູບແບບການສະແດງຜົນຂອງລະບົບ</p>
       </div>
+      <button class="p-3 text-gray-300 hover:text-primary transition-all hover:rotate-180 duration-500 rounded-xl hover:bg-primary/5 border border-gray-100 bg-white">
+        <RefreshCcw class="w-4 h-4" />
+      </button>
     </div>
 
     <!-- Main Content Cards -->
-    <div class="grid grid-cols-1 gap-6">
+    <div class="space-y-6 mx-1">
       
       <!-- Color Theme -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 p-8 shadow-sm">
-        <div class="flex items-center gap-3 mb-8">
-          <div class="p-2 bg-primary/5 rounded-xl">
-             <Palette class="w-5 h-5 text-primary dark:text-accent" />
+      <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="p-1.5 bg-primary/5 rounded-lg">
+             <Palette class="w-4 h-4 text-primary" />
           </div>
-          <h3 class="text-sm font-black text-primary dark:text-white uppercase tracking-widest">ໂທນສີຫຼັກ</h3>
+          <h3 class="text-[10px] font-black text-primary uppercase tracking-[0.2em]">ໂທນສີຫຼັກ (Theme Color)</h3>
         </div>
         
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-3">
           <button 
             v-for="color in colorOptions" 
             :key="color.value"
             @click="updateSetting('themeColor', color.value)"
-            class="group flex flex-col items-center gap-3 p-4 rounded-2xl border transition-all relative overflow-hidden"
-            :class="themeSettings.themeColor === color.value ? 'border-primary bg-primary/[0.02] shadow-md shadow-primary/5' : 'border-gray-100 dark:border-slate-800 hover:border-gray-300 dark:hover:border-slate-700'"
+            class="group flex flex-col items-center gap-2 p-3 rounded-xl border transition-all"
+            :class="themeSettings.themeColor === color.value ? 'border-primary bg-primary/[0.02] shadow-sm' : 'border-gray-50 hover:border-gray-200'"
           >
-            <div :class="[color.bg, 'w-12 h-12 rounded-2xl shadow-inner flex items-center justify-center text-white transition-transform group-hover:scale-110 duration-500 relative z-10']">
-              <Check v-if="themeSettings.themeColor === color.value" class="w-6 h-6" />
+            <div :class="[color.bg, 'w-10 h-10 rounded-xl shadow-inner flex items-center justify-center text-white transition-transform group-hover:scale-105 duration-300']">
+              <Check v-if="themeSettings.themeColor === color.value" class="w-5 h-5" />
             </div>
-            <span class="text-[11px] font-black uppercase tracking-widest relative z-10">{{ color.name }}</span>
-            <div v-if="themeSettings.themeColor === color.value" class="absolute inset-0 bg-primary/5 animate-pulse"></div>
+            <span class="text-[9px] font-black uppercase tracking-tighter text-slate-500">{{ color.name }}</span>
           </button>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Border Radius -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 p-8 shadow-sm">
-          <div class="flex items-center gap-3 mb-8">
-            <div class="p-2 bg-primary/5 rounded-xl">
-               <Box class="w-5 h-5 text-primary dark:text-accent" />
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-1.5 bg-primary/5 rounded-lg">
+               <Box class="w-4 h-4 text-primary" />
             </div>
-            <h3 class="text-sm font-black text-primary dark:text-white uppercase tracking-widest">ຄວາມໂຄ້ງມົນ</h3>
+            <h3 class="text-[10px] font-black text-primary uppercase tracking-[0.2em]">ຄວາມໂຄ້ງມົນ (Border Radius)</h3>
           </div>
           
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
             <button 
               v-for="radius in radiusOptions" 
               :key="radius.value"
               @click="updateSetting('borderRadius', radius.value)"
-              class="px-4 py-3 rounded-xl border text-[11px] font-black uppercase tracking-widest transition-all flex items-center justify-between group"
-              :class="themeSettings.borderRadius === radius.value ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20' : 'bg-gray-50/50 dark:bg-slate-800/50 text-gray-400 border-gray-100 dark:border-slate-800 hover:border-gray-300'"
+              class="px-3 py-2.5 rounded-lg border text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-between group"
+              :class="themeSettings.borderRadius === radius.value ? 'bg-primary text-white border-primary shadow-sm' : 'bg-gray-50/30 text-gray-400 border-gray-100 hover:border-gray-200'"
             >
               {{ radius.name }}
-              <component :is="radius.icon" class="w-4 h-4 opacity-40 group-hover:opacity-100 transition-opacity" />
+              <component :is="radius.icon" class="w-3 h-3 opacity-40 group-hover:opacity-100" />
             </button>
           </div>
         </div>
 
         <!-- Dark Mode -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 p-8 shadow-sm">
-          <div class="flex items-center gap-3 mb-8">
-            <div class="p-2 bg-primary/5 rounded-xl">
-               <Monitor class="w-5 h-5 text-primary dark:text-accent" />
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-1.5 bg-primary/5 rounded-lg">
+               <Monitor class="w-4 h-4 text-primary" />
             </div>
-            <h3 class="text-sm font-black text-primary dark:text-white uppercase tracking-widest">ໂໝດກາງຄືນ</h3>
+            <h3 class="text-[10px] font-black text-primary uppercase tracking-[0.2em]">ໂໝດກາງຄືນ (Display Mode)</h3>
           </div>
           
-          <div class="flex flex-col gap-4">
+          <div class="grid grid-cols-2 gap-3">
             <button 
               @click="updateSetting('isDarkMode', false)"
-              class="flex items-center gap-4 p-5 rounded-2xl border transition-all"
-              :class="!themeSettings.isDarkMode ? 'border-primary bg-primary/[0.02] shadow-sm' : 'border-gray-100 dark:border-slate-800 hover:border-gray-300 opacity-50'"
+              class="flex items-center gap-3 p-3 rounded-xl border transition-all"
+              :class="!themeSettings.isDarkMode ? 'border-primary bg-primary/[0.02] shadow-sm' : 'border-gray-50 hover:border-gray-200 opacity-60'"
             >
-              <div class="w-12 h-12 bg-white border border-gray-100 rounded-2xl flex items-center justify-center shadow-sm">
-                <Sun class="w-7 h-7 text-amber-500" />
+              <div class="w-10 h-10 bg-white border border-gray-100 rounded-xl flex items-center justify-center shadow-sm">
+                <Sun class="w-6 h-6 text-amber-500" />
               </div>
               <div class="text-left">
-                <span class="block text-[11px] font-black uppercase tracking-widest">ໂໝດສະຫວ່າງ</span>
-                <span class="text-[10px] text-gray-400 italic">ຮູບແບບສີຂາວສະອາດຕາ</span>
+                <span class="block text-[10px] font-black uppercase tracking-widest">Light</span>
+                <span class="text-[9px] text-gray-400 italic">ສະຫວ່າງ</span>
               </div>
-              <Check v-if="!themeSettings.isDarkMode" class="ml-auto w-5 h-5 text-primary" />
             </button>
             
             <button 
               @click="updateSetting('isDarkMode', true)"
-              class="flex items-center gap-4 p-5 rounded-2xl border transition-all"
-              :class="themeSettings.isDarkMode ? 'border-primary bg-primary/[0.02] shadow-sm' : 'border-gray-100 dark:border-slate-800 hover:border-gray-300 opacity-50'"
+              class="flex items-center gap-3 p-3 rounded-xl border transition-all"
+              :class="themeSettings.isDarkMode ? 'border-primary bg-primary/[0.02] shadow-sm' : 'border-gray-50 hover:border-gray-200 opacity-60'"
             >
-              <div class="w-12 h-12 bg-slate-800 rounded-2xl flex items-center justify-center shadow-sm">
-                <Moon class="w-7 h-7 text-blue-400" />
+              <div class="w-10 h-10 bg-slate-800 rounded-xl flex items-center justify-center shadow-sm">
+                <Moon class="w-6 h-6 text-blue-400" />
               </div>
               <div class="text-left">
-                <span class="block text-[11px] font-black uppercase tracking-widest">ໂໝດກາງຄືນ</span>
-                <span class="text-[10px] text-gray-400 italic">ຮູບແບບສີມືດ ຖະໜອມສາຍຕາ</span>
+                <span class="block text-[10px] font-black uppercase tracking-widest">Dark</span>
+                <span class="text-[9px] text-gray-400 italic">ກາງຄືນ</span>
               </div>
-              <Check v-if="themeSettings.isDarkMode" class="ml-auto w-5 h-5 text-primary" />
             </button>
           </div>
         </div>
@@ -191,21 +197,21 @@ const updateSetting = (key: string, value: any) => {
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Font Weight -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 p-8 shadow-sm">
-          <div class="flex items-center gap-3 mb-8">
-            <div class="p-2 bg-primary/5 rounded-xl">
-               <Type class="w-5 h-5 text-primary dark:text-accent" />
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-1.5 bg-primary/5 rounded-lg">
+               <Type class="w-4 h-4 text-primary" />
             </div>
-            <h3 class="text-sm font-black text-primary dark:text-white uppercase tracking-widest">ຄວາມເຂັ້ມຂອງຕົວອັກສອນ</h3>
+            <h3 class="text-[10px] font-black text-primary uppercase tracking-[0.2em]">ຕົວອັກສອນ (Font Weight)</h3>
           </div>
           
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
             <button 
               v-for="weight in fontWeightOptions" 
               :key="weight.value"
               @click="updateSetting('fontWeight', weight.value)"
-              class="px-4 py-3 rounded-xl border text-[11px] font-black uppercase tracking-widest transition-all flex items-center justify-center group"
-              :class="themeSettings.fontWeight === weight.value ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20' : 'bg-gray-50/50 dark:bg-slate-800/50 text-gray-400 border-gray-100 dark:border-slate-800 hover:border-gray-300'"
+              class="px-2 py-2.5 rounded-lg border text-[9px] font-black uppercase tracking-widest transition-all flex items-center justify-center text-center"
+              :class="themeSettings.fontWeight === weight.value ? 'bg-primary text-white border-primary shadow-sm' : 'bg-gray-50/30 text-gray-400 border-gray-100 hover:border-gray-200'"
             >
               {{ weight.name }}
             </button>
@@ -213,21 +219,21 @@ const updateSetting = (key: string, value: any) => {
         </div>
 
         <!-- Border Intensity -->
-        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 p-8 shadow-sm">
-          <div class="flex items-center gap-3 mb-8">
-            <div class="p-2 bg-primary/5 rounded-xl">
-               <Layers class="w-5 h-5 text-primary dark:text-accent" />
+        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="p-1.5 bg-primary/5 rounded-lg">
+               <Layers class="w-4 h-4 text-primary" />
             </div>
-            <h3 class="text-sm font-black text-primary dark:text-white uppercase tracking-widest">ຄວາມເຂັ້ມຂອງເສັ້ນຂອບ</h3>
+            <h3 class="text-[10px] font-black text-primary uppercase tracking-[0.2em]">ເສັ້ນຂອບ (Border Intensity)</h3>
           </div>
           
-          <div class="grid grid-cols-3 gap-3">
+          <div class="grid grid-cols-3 gap-2">
             <button 
               v-for="intensity in borderIntensityOptions" 
               :key="intensity.value"
               @click="updateSetting('borderIntensity', intensity.value)"
-              class="px-4 py-3 rounded-xl border text-[11px] font-black uppercase tracking-widest transition-all flex items-center justify-center group"
-              :class="themeSettings.borderIntensity === intensity.value ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20' : 'bg-gray-50/50 dark:bg-slate-800/50 text-gray-400 border-gray-100 dark:border-slate-800 hover:border-gray-300'"
+              class="px-3 py-2.5 rounded-lg border text-[10px] font-black uppercase tracking-widest transition-all flex items-center justify-center"
+              :class="themeSettings.borderIntensity === intensity.value ? 'bg-primary text-white border-primary shadow-sm' : 'bg-gray-50/30 text-gray-400 border-gray-100 hover:border-gray-200'"
             >
               {{ intensity.name }}
             </button>
@@ -236,49 +242,48 @@ const updateSetting = (key: string, value: any) => {
       </div>
 
       <!-- Sidebar Settings -->
-      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-gray-100 dark:border-slate-800 p-8 shadow-sm">
-        <div class="flex items-center gap-3 mb-8">
-          <div class="p-2 bg-primary/5 rounded-xl">
-             <Layout class="w-5 h-5 text-primary dark:text-accent" />
+      <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="p-1.5 bg-primary/5 rounded-lg">
+             <Layout class="w-4 h-4 text-primary" />
           </div>
-          <h3 class="text-sm font-black text-primary dark:text-white uppercase tracking-widest">ຕັ້ງຄ່າ Sidebar</h3>
+          <h3 class="text-[10px] font-black text-primary uppercase tracking-[0.2em]">ແຖບຂ້າງ (Sidebar)</h3>
         </div>
         
         <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-          <div class="space-y-4">
-            <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 ml-1">ຮູບແບບການສະແດງຜົນເລີ່ມຕົ້ນ</p>
-            <div class="flex gap-4">
+          <div>
+            <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-4 ml-1 italic">Display Mode</p>
+            <div class="grid grid-cols-3 gap-3">
               <button 
                 v-for="mode in sidebarModes" 
                 :key="mode.value"
                 @click="updateSetting('sidebarMode', mode.value)"
-                class="flex-1 flex flex-col items-center gap-4 p-6 rounded-2xl border transition-all"
-                :class="themeSettings.sidebarMode === mode.value ? 'border-primary bg-primary/[0.02]' : 'border-gray-100 dark:border-slate-800 hover:border-gray-300'"
+                class="flex flex-col items-center gap-3 p-4 rounded-xl border transition-all"
+                :class="themeSettings.sidebarMode === mode.value ? 'border-primary bg-primary/[0.02] shadow-sm' : 'border-gray-50 hover:border-gray-200'"
               >
-                <component :is="mode.icon" class="w-8 h-8" :class="themeSettings.sidebarMode === mode.value ? 'text-primary' : 'text-gray-300'" />
-                <span class="text-[11px] font-black uppercase tracking-widest">ຮູບແບບ {{ mode.name }}</span>
+                <component :is="mode.icon" class="w-6 h-6" :class="themeSettings.sidebarMode === mode.value ? 'text-primary' : 'text-gray-300'" />
+                <span class="text-[10px] font-black uppercase tracking-widest text-slate-500">{{ mode.name }}</span>
               </button>
             </div>
           </div>
 
-          <div class="space-y-4">
-             <p class="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em] mb-4 ml-1">ໂທນສີແຖບຂ້າງ</p>
-             <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-y-10 gap-x-6">
+          <div>
+             <p class="text-[9px] font-black text-gray-400 uppercase tracking-widest mb-4 ml-1 italic">Sidebar Theme</p>
+             <div class="grid grid-cols-5 gap-3">
                 <div 
                   v-for="theme in sidebarThemes" 
                   :key="theme.value"
-                  class="flex flex-col items-center gap-3"
+                  class="flex flex-col items-center gap-1.5"
                 >
                   <button 
                     @click="updateSetting('sidebarTheme', theme.value)"
-                    class="group relative w-full aspect-square rounded-2xl border-2 transition-all p-1.5"
-                    :class="themeSettings.sidebarTheme === theme.value ? 'border-primary shadow-lg shadow-primary/10' : 'border-gray-100 dark:border-slate-800 hover:border-gray-300'"
+                    class="group relative w-full aspect-square rounded-xl border-2 transition-all p-1"
+                    :class="themeSettings.sidebarTheme === theme.value ? 'border-primary shadow-sm' : 'border-gray-50 hover:border-gray-200'"
                   >
-                    <div :class="[theme.bg, 'w-full h-full rounded-xl shadow-inner flex items-center justify-center border border-black/5']">
-                      <Check v-if="themeSettings.sidebarTheme === theme.value" :class="theme.value === 'light' || theme.value === 'gray' ? 'text-primary' : 'text-white'" class="w-6 h-6" />
+                    <div :class="[theme.bg, 'w-full h-full rounded-lg shadow-inner flex items-center justify-center border border-black/5']">
+                      <Check v-if="themeSettings.sidebarTheme === theme.value" :class="theme.value === 'light' || theme.value === 'gray' ? 'text-primary' : 'text-white'" class="w-4 h-4" />
                     </div>
                   </button>
-                  <span class="text-[10px] font-black uppercase tracking-widest text-gray-400 text-center">{{ theme.name }}</span>
                 </div>
              </div>
           </div>

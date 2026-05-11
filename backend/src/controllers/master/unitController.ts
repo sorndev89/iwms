@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { units, materials, goodsReceiptNoteItems } from '../../db/schema';
 import { eq, like, count, sql, asc, desc, and, isNull } from 'drizzle-orm';
 import { success, created, error, notFound, paginated } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 
 export class UnitController {
@@ -51,6 +52,16 @@ export class UnitController {
       const { name, abbreviation } = req.body;
       const [result] = await db.insert(units).values({ name, abbreviation });
       const [newUnit] = await db.select().from(units).where(eq(units.id, result.insertId));
+      
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'units',
+        recordId: result.insertId,
+        newValues: newUnit,
+        description: `ເພີ່ມຫົວໜ່ວຍໃໝ່: ${newUnit?.name} (${newUnit?.abbreviation})`
+      });
+
       return created(res, newUnit);
     } catch (err) { return error(res, 'Failed to create unit'); }
   }
@@ -58,8 +69,21 @@ export class UnitController {
   static async update(req: Request, res: Response) {
     try {
       const { name, abbreviation } = req.body;
+      const [oldUnit] = await db.select().from(units).where(eq(units.id, Number(req.params.id))).limit(1);
+
       await db.update(units).set({ name, abbreviation }).where(eq(units.id, Number(req.params.id)));
       const [updated] = await db.select().from(units).where(eq(units.id, Number(req.params.id)));
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'units',
+        recordId: Number(req.params.id),
+        oldValues: oldUnit,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນຫົວໜ່ວຍ: ${updated?.name}`
+      });
+
       return success(res, updated, 'Updated successfully');
     } catch (err) { return error(res, 'Failed to update unit'); }
   }
@@ -94,18 +118,43 @@ export class UnitController {
         }, 'FOUND_REFERENCES');
       }
 
+      const [unit] = await db.select().from(units).where(eq(units.id, id)).limit(1);
+
       // AUTO MODE
       if (auto) {
         if (hasRefs) {
           await db.update(units).set({ deletedAt: sql`NOW()` }).where(eq(units.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'units',
+            recordId: id,
+            oldValues: unit,
+            description: `ປິດການໃຊ້ງານຫົວໜ່ວຍ (Soft Delete): ${unit?.name}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານຫົວໜ່ວຍສຳເລັດ (ເນື່ອງຈາກມີຂໍ້ມູນທີ່ຕິດພັນ)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'units',
+            recordId: id,
+            oldValues: unit,
+            description: `ລຶບຫົວໜ່ວຍ (Hard Delete): ${unit?.name}`
+          });
           await db.delete(units).where(eq(units.id, id));
           return success(res, null, 'ລຶບຫົວໜ່ວຍສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'units',
+          recordId: id,
+          oldValues: unit,
+          description: `ລຶບຫົວໜ່ວຍຖາວອນ (Force Delete): ${unit?.name}`
+        });
         await db.delete(units).where(eq(units.id, id));
         return success(res, null, 'ລຶບຫົວໜ່ວຍສຳເລັດ');
       }
@@ -119,6 +168,13 @@ export class UnitController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'units',
+        recordId: id,
+        oldValues: unit,
+        description: `ລຶບຫົວໜ່ວຍ: ${unit?.name}`
+      });
       await db.delete(units).where(eq(units.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

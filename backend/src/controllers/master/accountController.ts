@@ -3,6 +3,7 @@ import { db } from '../../db';
 import { accounts, categories, purchaseOrders, projectJobs, journalEntryLines } from '../../db/schema';
 import { eq, like, and, or, sql, asc, desc, isNull } from 'drizzle-orm';
 import { success, error, paginated, notFound, created } from '../../utils/response';
+import { AuditService } from '../../utils/audit';
 import { getPagination } from '../../utils/pagination';
 import { AccountingService } from '../../services/accountingService';
 
@@ -36,11 +37,34 @@ export class AccountController {
 
       const where = and(...conditions);
       
-      const data = await db.select().from(accounts)
-        .where(where)
-        .limit(perPage === -1 ? 99999 : perPage)
-        .offset(offset)
-        .orderBy(asc(accounts.code));
+      const data = await db.select({
+        id: accounts.id,
+        code: accounts.code,
+        nameLa: accounts.nameLa,
+        nameEn: accounts.nameEn,
+        type: accounts.type,
+        parentId: accounts.parentId,
+        isActive: accounts.isActive,
+        notes: accounts.notes,
+        createdAt: accounts.createdAt,
+        balance: sql<number>`
+          COALESCE(SUM(
+            CASE 
+              WHEN ${accounts.type} IN ('asset', 'expense') THEN 
+                CAST(${journalEntryLines.debit} AS DECIMAL(15,2)) - CAST(${journalEntryLines.credit} AS DECIMAL(15,2))
+              ELSE 
+                CAST(${journalEntryLines.credit} AS DECIMAL(15,2)) - CAST(${journalEntryLines.debit} AS DECIMAL(15,2))
+            END
+          ), 0)
+        `.mapWith(Number)
+      })
+      .from(accounts)
+      .leftJoin(journalEntryLines, eq(accounts.id, journalEntryLines.accountId))
+      .where(where)
+      .groupBy(accounts.id)
+      .limit(perPage === -1 ? 99999 : perPage)
+      .offset(offset)
+      .orderBy(asc(accounts.code));
 
       const totalResult = await db.select({ count: sql<number>`count(*)` }).from(accounts).where(where);
 
@@ -82,6 +106,17 @@ export class AccountController {
         createdAt: sql`NOW()`,
         updatedAt: sql`NOW()`
       });
+      const [newAccount] = await db.select().from(accounts).where(eq(accounts.id, result.insertId)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'create',
+        tableName: 'accounts',
+        recordId: result.insertId,
+        newValues: newAccount,
+        description: `ເພີ່ມບັນຊີໃໝ່: ${newAccount?.nameLa} (${newAccount?.code})`
+      });
+
       return created(res, { id: result.insertId }, 'ສ້າງບັນຊີສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
@@ -112,6 +147,8 @@ export class AccountController {
     try {
       const id = Number(req.params.id);
       const { code, nameLa, name_la, nameEn, name_en, type, parentId, parent_id } = req.body;
+      const [oldAccount] = await db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
+
       await db.update(accounts)
         .set({ 
           code,
@@ -122,6 +159,19 @@ export class AccountController {
           updatedAt: sql`NOW()`
         })
         .where(eq(accounts.id, id));
+
+      const [updated] = await db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
+
+      // Log the action
+      await AuditService.log(req, {
+        action: 'update',
+        tableName: 'accounts',
+        recordId: id,
+        oldValues: oldAccount,
+        newValues: updated,
+        description: `ອັບເດດຂໍ້ມູນບັນຊີ: ${updated?.nameLa}`
+      });
+
       return success(res, null, 'ອັບເດດບັນຊີສຳເລັດ');
     } catch (err: any) {
       return error(res, err.message);
@@ -164,18 +214,43 @@ export class AccountController {
         }, 'FOUND_REFERENCES');
       }
 
+      const [account] = await db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
+
       // AUTO MODE
       if (auto) {
         if (hasRefs) {
           await db.update(accounts).set({ deletedAt: sql`NOW()` }).where(eq(accounts.id, id));
+          
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'accounts',
+            recordId: id,
+            oldValues: account,
+            description: `ປິດການໃຊ້ງານບັນຊີ (Soft Delete): ${account?.nameLa}`
+          });
+
           return success(res, null, 'ປິດການໃຊ້ງານບັນຊີສຳເລັດ (ເນື່ອງຈາກມີຂໍ້ມູນທີ່ຕິດພັນ)');
         } else {
+          await AuditService.log(req, {
+            action: 'delete',
+            tableName: 'accounts',
+            recordId: id,
+            oldValues: account,
+            description: `ລຶບບັນຊີ (Hard Delete): ${account?.nameLa}`
+          });
           await db.delete(accounts).where(eq(accounts.id, id));
           return success(res, null, 'ລຶບບັນຊີສຳເລັດ');
         }
       }
 
       if (force) {
+        await AuditService.log(req, {
+          action: 'delete',
+          tableName: 'accounts',
+          recordId: id,
+          oldValues: account,
+          description: `ລຶບບັນຊີຖາວອນ (Force Delete): ${account?.nameLa}`
+        });
         await db.delete(accounts).where(eq(accounts.id, id));
         return success(res, null, 'ລຶບບັນຊີສຳເລັດ');
       }
@@ -189,6 +264,13 @@ export class AccountController {
         }, 'FOUND_REFERENCES');
       }
 
+      await AuditService.log(req, {
+        action: 'delete',
+        tableName: 'accounts',
+        recordId: id,
+        oldValues: account,
+        description: `ລຶບບັນຊີ: ${account?.nameLa}`
+      });
       await db.delete(accounts).where(eq(accounts.id, id));
       return success(res, null, 'ລຶບສຳເລັດ');
     } catch (err: any) {

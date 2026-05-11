@@ -30,7 +30,7 @@ import {
 } from 'lucide-vue-next'
 import PurchaseOrderPrintLayout from '~/components/Procurement/PurchaseOrderPrintLayout.vue'
 import { usePermission } from '~/composables/usePermission'
-const { formatNumber, formatCurrency } = useFormatter()
+const { formatNumber, formatCurrency, formatDate } = useFormatter()
 
 definePageMeta({
   layout: 'default',
@@ -151,9 +151,7 @@ onMounted(() => {
 
 // ========== Formatting ==========
 
-const formatDate = (dateString: string) => {
-  return new Date(dateString).toLocaleDateString('lo-LA')
-}
+// formatDate is now provided by useFormatter
 
 // ========== Actions ==========
 const openAdd = () => {

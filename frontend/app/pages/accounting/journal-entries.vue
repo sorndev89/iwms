@@ -34,18 +34,7 @@ const fetchData = async () => {
   }
 }
 
-const formatDate = (date: string) => {
-  if (!date) return ''
-  return new Date(date).toLocaleDateString('lo-LA', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric'
-  })
-}
-
-const formatCurrency = (val: number) => {
-  return new Intl.NumberFormat('lo-LA', { style: 'currency', currency: 'LAK' }).format(val)
-}
+const { formatDate, formatCurrency } = useFormatter()
 
 onMounted(fetchData)
 </script>

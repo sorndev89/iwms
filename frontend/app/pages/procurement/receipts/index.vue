@@ -14,6 +14,7 @@ const api = useApiStore()
 const toast = useToastStore()
 const alert = useAlertStore()
 const { can } = usePermission()
+const { formatDate } = useFormatter()
 
 // State
 const items = ref<any[]>([])
@@ -78,10 +79,7 @@ const handleDelete = (id: number) => {
   })
 }
 
-const formatDate = (dateString: string) => {
-  if (!dateString) return '---'
-  return new Date(dateString).toLocaleDateString('lo-LA')
-}
+// formatDate is now provided by useFormatter
 </script>
 
 <template>
