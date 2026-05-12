@@ -182,28 +182,32 @@ watch([page, search], () => {
 </script>
 
 <template>
-  <div class="space-y-6">
-    <!-- Header Section -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-1">
-      <div>
-        <h1 class="text-lg font-black text-primary tracking-tight flex items-center gap-2">
-          <Users class="w-5 h-5 shadow-sm" />
-          ຈັດການຜູ້ໃຊ້ລະບົບ
-        </h1>
-        <p class="text-gray-400 text-[11px] mt-1 font-medium italic opacity-80">ເພີ່ມ, ແກ້ໄຂ ແລະ ຈັດການສິດການເຂົ້າເຖິງຂອງພະນັກງານທັງໝົດ</p>
+  <div class="space-y-6 font-lao">
+    <!-- Page Header (Raw HTML style like Jobs) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <Users class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ຈັດການຜູ້ໃຊ້ລະບົບ (User Management)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ເພີ່ມ, ແກ້ໄຂ ແລະ ຈັດການສິດການເຂົ້າເຖິງຂອງພະນັກງານທັງໝົດ</p>
+        </div>
       </div>
-      <button 
-        v-if="can('users.create')"
-        @click="openAdd"
-        class="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-xl text-xs font-black hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 active:scale-95 uppercase tracking-widest"
-      >
-        <UserPlus class="w-4 h-4" />
-        ເພີ່ມຜູ້ໃຊ້ໃໝ່
-      </button>
+      <div class="flex items-center gap-3">
+        <button 
+          v-if="can('users.create')"
+          @click="openAdd"
+          class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest"
+        >
+          <UserPlus class="w-4 h-4" />
+          ເພີ່ມຜູ້ໃຊ້ໃໝ່
+        </button>
+      </div>
     </div>
 
     <!-- Filters & Search -->
-    <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 font-sans mx-1 transition-all hover:shadow-md">
+    <div class="card p-4 mx-1 transition-all hover:shadow-md">
       <div class="flex flex-col md:flex-row gap-4 items-center">
         <div class="relative flex-grow w-full group">
           <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 pointer-events-none group-focus-within:text-primary transition-colors" />
@@ -227,27 +231,27 @@ watch([page, search], () => {
     </div>
 
     <!-- Table Section -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden font-sans mx-1 transition-all hover:shadow-md hover:shadow-gray-100/50">
+    <div class="table-container transition-all hover:shadow-md hover:shadow-gray-100/50">
       <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-left border-collapse text-xs">
+        <table class="table-modern">
           <thead>
-            <tr class="bg-gray-50/50 border-b border-gray-100">
-              <th class="px-6 py-4 font-black text-gray-400 text-[11px] uppercase tracking-[0.2em] leading-none">ຜູ້ໃຊ້</th>
-              <th class="px-6 py-4 font-black text-gray-400 text-[11px] uppercase tracking-[0.2em] leading-none">ສິດທິ</th>
-              <th class="px-6 py-4 font-black text-gray-400 text-[11px] uppercase tracking-[0.2em] leading-none">ສາງ</th>
-              <th class="px-6 py-4 font-black text-gray-400 text-[11px] uppercase tracking-[0.2em] leading-none">ຕິດຕໍ່</th>
-              <th class="px-6 py-4 font-black text-gray-400 text-[11px] uppercase tracking-[0.2em] leading-none text-center">ສະຖານະ</th>
-              <th class="px-6 py-4 font-black text-gray-400 text-[11px] uppercase tracking-[0.2em] leading-none text-right shadow-inner">ຈັດການ</th>
+            <tr class="italic">
+              <th>ຜູ້ໃຊ້</th>
+              <th>ສິດທິ</th>
+              <th>ສາງ</th>
+              <th>ຕິດຕໍ່</th>
+              <th class="text-center">ສະຖານະ</th>
+              <th class="text-right shadow-inner">ຈັດການ</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-50/50">
             <tr v-if="loading" v-for="i in 5" :key="i" class="animate-pulse">
               <td colspan="6" class="p-6 bg-gray-50/30 h-20 border-b border-gray-50"></td>
             </tr>
-            <tr v-else v-for="user in users" :key="user.id" class="hover:bg-primary/[0.01] transition-colors group">
+            <tr v-else v-for="user in users" :key="user.id" class="hover:bg-gray-50/50 transition-colors group cursor-pointer" @click="openEdit(user.id)">
               <td class="px-6 py-4">
                 <div class="flex items-center gap-4">
-                  <div class="w-10 h-10 rounded-2xl bg-primary/5 flex items-center justify-center font-black text-primary uppercase border border-primary/10 shadow-sm font-lao group-hover:bg-primary group-hover:text-white transition-all">
+                  <div class="w-10 h-10 rounded-2xl bg-gray-50 flex items-center justify-center font-black text-primary uppercase border border-gray-100 shadow-sm font-lao group-hover:bg-primary group-hover:text-white transition-all">
                     {{ user.firstName[0] }}
                   </div>
                   <div class="flex flex-col">
@@ -290,12 +294,12 @@ watch([page, search], () => {
                   ປິດໃຊ້ງານ
                 </span>
               </td>
-              <td class="px-6 py-4 text-right">
+              <td class="px-6 py-4 text-right border-l border-gray-50/50" @click.stop>
                 <div class="flex justify-end gap-1 group-hover:translate-x-0 transition-transform">
                   <button 
                     v-if="can('users.edit')"
                     @click="openEdit(user.id)"
-                    class="p-2 text-gray-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm transform active:scale-95"
+                    class="p-2 bg-white text-gray-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm border border-gray-100 transform active:scale-95"
                     title="ແກ້ໄຂ"
                   >
                     <Edit class="w-4 h-4" />
@@ -303,7 +307,7 @@ watch([page, search], () => {
                   <button 
                     v-if="can('users.delete')"
                     @click="deleteUser(user.id)"
-                    class="p-2 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all shadow-sm transform active:scale-95"
+                    class="p-2 bg-white text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all shadow-sm border border-gray-100 transform active:scale-95"
                     title="ລຶບ"
                   >
                     <Trash2 class="w-4 h-4" />
@@ -317,12 +321,12 @@ watch([page, search], () => {
 
       <!-- Pagination -->
       <div v-if="total > 0" class="px-6 py-4 bg-gray-50/30 flex items-center justify-between border-t border-gray-100">
-        <p class="text-[11px] text-gray-400 font-black uppercase tracking-widest">ສະແດງ {{ users.length }} ຈາກທັງໝົດ {{ total }} ລາຍການ</p>
-        <div class="flex gap-2 font-lao">
+        <p class="text-[11px] text-gray-400 font-black uppercase tracking-widest leading-none">ສະແດງ {{ users.length }} ຈາກທັງໝົດ {{ total }} ລາຍການ</p>
+        <div class="flex gap-2">
           <button 
             :disabled="page === 1"
             @click="page--"
-            class="px-5 py-2.5 border border-gray-100 rounded-xl text-xs font-black hover:bg-white disabled:opacity-40 transition-all shadow-sm uppercase tracking-widest transform active:scale-95"
+            class="px-5 py-2.5 border border-gray-100 rounded-xl text-xs font-black hover:bg-white disabled:opacity-40 transition-all shadow-sm uppercase tracking-widest transform active:scale-95 bg-white"
           >
             ກ່ອນໜ້າ
           </button>

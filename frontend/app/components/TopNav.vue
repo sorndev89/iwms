@@ -5,9 +5,30 @@ import { menuGroups } from '~/constants/menu'
 import { useUiStore } from '~/stores/ui'
 
 const uiStore = useUiStore()
+const { can } = usePermission()
 const activeSubmenu = ref<string | null>(null)
 const dropdownPosition = ref({ top: 0, left: 0 })
 const activeBtnRef = ref<HTMLElement | null>(null)
+
+// Filtered menu based on permissions
+const filteredMenuGroups = computed(() => {
+  return menuGroups.map(group => {
+    const items = group.items.filter(item => {
+      if (!item.children) {
+        return !item.permission || can(item.permission)
+      }
+      const visibleChildren = item.children.filter((child: any) => !child.permission || can(child.permission))
+      return visibleChildren.length > 0
+    }).map(item => {
+       if (item.children) {
+         const visibleChildren = item.children.filter((child: any) => !child.permission || can(child.permission))
+         return { ...item, children: visibleChildren }
+       }
+       return item
+    })
+    return { ...group, items }
+  }).filter(group => group.items.length > 0)
+})
 
 const toggleSubmenu = (event: MouseEvent, title: string) => {
   if (activeSubmenu.value === title) {
@@ -43,7 +64,7 @@ onUnmounted(() => {
 <template>
   <nav class="bg-primary text-white shadow-lg sticky top-20 z-40 border-t border-white/5 font-lao select-none">
     <div class="max-w-[1600px] mx-auto px-6 flex items-center gap-1 overflow-x-auto no-scrollbar flex-nowrap h-14">
-      <div v-for="group in menuGroups" :key="group.header" class="flex items-center gap-1 shrink-0">
+      <div v-for="group in filteredMenuGroups" :key="group.header" class="flex items-center gap-1 shrink-0">
         <!-- Separator -->
         <div class="w-px h-6 bg-white/10 mx-2 hidden lg:block first:hidden"></div>
         

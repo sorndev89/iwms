@@ -8,27 +8,55 @@ export const usePermission = () => {
    * Supports '*' for super admin and 'module.*' for wildcards
    */
   const can = (permission: string): boolean => {
-    if (!auth.user || !auth.user.role || !auth.user.role.permissions) {
+    if (!auth.user || !auth.user.role) {
       return false
     }
 
-    const permissions: string[] = typeof auth.user.role.permissions === 'string' 
-      ? JSON.parse(auth.user.role.permissions) 
-      : (auth.user.role.permissions || [])
+    const rawPermissions = auth.user.role.permissions
+    let permissions: string[] = []
 
-    return permissions.some(p => {
+    try {
+      let p = rawPermissions
+      // Double check and parse if it's still a string (handles potential double-stringification)
+      while (typeof p === 'string' && (p.startsWith('[') || p.startsWith('"'))) {
+        try {
+          const parsed = JSON.parse(p)
+          if (parsed === p) break // Prevent infinite loop if parsing returns same string
+          p = parsed
+        } catch {
+          break
+        }
+      }
+      permissions = Array.isArray(p) ? p : []
+    } catch (e) {
+      console.error('[Permission] Failed to parse permissions:', e)
+      permissions = []
+    }
+
+    // Ensure permissions is an array
+    if (!Array.isArray(permissions)) {
+      permissions = []
+    }
+
+    const hasPermission = permissions.some(p => {
       // Super admin check
       if (p === '*') return true
 
       // Wildcard check (e.g., 'materials.*' matches 'materials.view')
       if (p.endsWith('.*')) {
         const prefix = p.split('.*')[0]
-        return permission.startsWith(prefix)
+        return prefix ? permission.startsWith(prefix) : false
       }
 
       // Exact match
       return p === permission
     })
+
+    if (!hasPermission) {
+      console.warn(`[Permission Debug] User '${auth.user.username}' (Role: ${auth.user.role.name}) denied access to '${permission}'. Available permissions:`, permissions)
+    }
+
+    return hasPermission
   }
 
   /**

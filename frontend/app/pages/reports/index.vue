@@ -58,17 +58,17 @@ const reportSections = [
 </script>
 
 <template>
-  <div class="space-y-10 pb-20 font-lao px-1 animate-in fade-in duration-700">
-    <!-- Header -->
-    <div class="space-y-2">
-      <h1 class="text-3xl font-black text-slate-900 tracking-tight">ສູນລວມລາຍງານ</h1>
-      <p class="text-slate-500 font-medium italic">ເລືອກລາຍງານທີ່ທ່ານຕ້ອງການເພື່ອຕິດຕາມຂໍ້ມູນ ແລະ ວິເຄາະສະຖານະຂອງລະບົບ.</p>
-    </div>
+  <UiPageContainer>
+    <UiPageHeader 
+      title="ສູນລວມລາຍງານ (Reporting Hub)" 
+      description="ເລືອກລາຍງານທີ່ທ່ານຕ້ອງການເພື່ອຕິດຕາມຂໍ້ມູນ ແລະ ວິເຄາະສະຖານະຂອງລະບົບ"
+      :icon="BarChart3"
+    />
 
     <!-- Grouped Reports -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-12 gap-y-10 mx-1">
        <div v-for="section in reportSections" :key="section.title" class="space-y-5">
-          <h2 :class="['text-xs font-black uppercase tracking-[0.3em] flex items-center gap-3', section.color]">
+          <h2 :class="['text-[11px] font-black uppercase tracking-[0.3em] flex items-center gap-3', section.color]">
              <span :class="['w-2 h-2 rounded-full shadow-lg shadow-current/20', section.color.replace('text', 'bg')]"></span>
              {{ section.title }}
           </h2>
@@ -78,7 +78,7 @@ const reportSections = [
                v-for="report in section.reports" 
                :key="report.url" 
                :to="report.url"
-               class="group bg-white p-5 rounded-2xl border border-slate-200 shadow-sm hover:shadow-2xl hover:shadow-slate-200/50 hover:-translate-y-1 transition-all duration-500 flex items-center gap-4 relative overflow-hidden"
+               class="group card p-5 hover:shadow-2xl hover:shadow-slate-200/50 hover:-translate-y-1 transition-all duration-500 flex items-center gap-4 relative overflow-hidden"
              >
                 <!-- Icon Container -->
                 <div :class="['w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 shadow-sm border border-slate-100/50', section.bg, section.color]">
@@ -95,7 +95,7 @@ const reportSections = [
           </div>
        </div>
     </div>
-  </div>
+  </UiPageContainer>
 </template>
 
 <style scoped>

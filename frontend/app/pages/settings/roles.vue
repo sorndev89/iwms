@@ -152,35 +152,39 @@ onMounted(fetchRoles)
 </script>
 
 <template>
-  <div class="space-y-6">
-    <!-- Header Section -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-1">
-      <div>
-        <h1 class="text-lg font-black text-primary tracking-tight flex items-center gap-2">
-           <ShieldCheck class="w-5 h-5 shadow-sm" />
-           ຈັດການສິດການໃຊ້ງານ
-        </h1>
-        <p class="text-gray-400 text-[11px] mt-1 font-medium italic opacity-80">ກຳນົດສິດການເຂົ້າເຖິງ Modules ຕ່າງໆໃນລະບົບໃຫ້ແກ່ພະນັກງານ</p>
+  <div class="space-y-6 font-lao">
+    <!-- Page Header (Raw HTML style like Jobs) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <ShieldCheck class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ຈັດການສິດການໃຊ້ງານ (Role Management)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ກຳນົດສິດການເຂົ້າເຖິງ Modules ຕ່າງໆໃນລະບົບໃຫ້ແກ່ພະນັກງານ</p>
+        </div>
       </div>
-      <button 
-        v-if="can('roles.create')"
-        @click="openAdd"
-        class="inline-flex items-center gap-2 bg-primary text-white border-2 border-primary/20 px-6 py-3 rounded-xl text-xs font-black hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 active:scale-95 uppercase tracking-widest shadow-md"
-      >
-        <ShieldPlus class="w-4 h-4" />
-        ສ້າງສິດໃໝ່
-      </button>
+      <div class="flex items-center gap-3">
+        <button 
+          v-if="can('roles.create')"
+          @click="openAdd"
+          class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest"
+        >
+          <ShieldPlus class="w-4 h-4" />
+          ສ້າງສິດໃໝ່
+        </button>
+      </div>
     </div>
 
     <!-- Filters -->
-    <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 font-sans mx-1">
+    <div class="card p-4 mx-1 transition-all hover:shadow-md">
       <div class="relative group">
         <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 pointer-events-none group-focus-within:text-primary transition-colors" />
         <input 
           v-model="search"
           type="text" 
-          placeholder="ຄົ້ນຫາຊື່ສິດທິ..." 
-          class="w-full pl-10 pr-4 py-3 bg-gray-50/50 border border-gray-100 rounded-xl focus:ring-4 focus:ring-primary/5 font-bold text-xs text-gray-700 placeholder-gray-300 outline-none transition-all uppercase tracking-tighter shadow-sm"
+          placeholder="ຄ້ນຫາຊື່ສິດທິ..." 
+          class="w-full pl-10 pr-4 py-3 bg-gray-50/50 border border-gray-100 rounded-xl focus:ring-4 focus:ring-primary/5 font-bold text-xs text-gray-700 placeholder-gray-300 outline-none transition-all uppercase tracking-tighter"
         />
       </div>
     </div>
@@ -202,7 +206,7 @@ onMounted(fetchRoles)
         v-else 
         v-for="role in filteredRoles" 
         :key="role.id"
-        class="bg-white rounded-2xl p-8 shadow-sm border border-gray-100 hover:shadow-xl hover:shadow-primary/5 transition-all group relative overflow-hidden"
+        class="card p-8 hover:shadow-xl hover:shadow-primary/5 transition-all group relative overflow-hidden"
       >
         <!-- Background Accent -->
         <div class="absolute top-0 right-0 w-32 h-32 bg-primary/[0.03] rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-700 pointer-events-none"></div>

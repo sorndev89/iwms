@@ -47,22 +47,32 @@ onMounted(fetchData)
 
 <template>
   <div class="space-y-6 font-lao">
-    <!-- Page Header -->
+    <!-- Page Header (Raw HTML style like Jobs) -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
-      <div>
-        <h1 class="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-          <div class="p-1.5 bg-indigo-500 rounded-xl text-white shadow-lg shadow-indigo-500/20">
-            <BarChart3 class="w-5 h-5" />
-          </div>
-          ສະຫຼຸບລາຍຈ່າຍຕາມໂຄງການ
-        </h1>
-        <p class="text-slate-500 text-xs mt-1.5 font-medium italic">ວິເຄາະຕົ້ນທຶນ ແລະ ລາຍຈ່າຍວັດສະດຸແຍກຕາມແຕ່ລະ Job/Project ທີ່ກ່ຽວຂ້ອງ.</p>
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <BarChart3 class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ສະຫຼຸບລາຍຈ່າຍຕາມໂຄງການ (Expense Summary by Job)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ວິເຄາະຕົ້ນທຶນ ແລະ ລາຍຈ່າຍວັດສະດຸແຍກຕາມແຕ່ລະ Job/Project ທີ່ກ່ຽວຂ້ອງ</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button 
+          @click="exportExcel" 
+          :disabled="isLoading"
+          class="flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-emerald-600/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest disabled:opacity-50"
+        >
+          <FileSpreadsheet class="w-4 h-4" />
+          {{ isLoading ? 'ກຳລັງປະມວນຜົນ...' : 'ສົ່ງອອກ EXCEL' }}
+        </button>
       </div>
     </div>
 
     <!-- Summary Dashboard -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+      <div class="card p-5">
         <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Tracked Jobs</p>
         <p class="text-2xl font-black text-slate-900">{{ metrics.jobCount }}</p>
         <div class="mt-4 flex items-center gap-1.5">
@@ -71,7 +81,7 @@ onMounted(fetchData)
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-0 overflow-hidden relative border-t-4 border-t-indigo-500 shadow-lg shadow-indigo-900/5 col-span-1 md:col-span-2">
+      <div class="card p-0 overflow-hidden relative border-t-4 border-t-indigo-500 shadow-lg shadow-indigo-900/5 col-span-1 md:col-span-2">
         <div class="p-5 relative">
           <p class="text-[11px] font-black text-indigo-400 uppercase tracking-widest mb-2">Grand Total Expenses</p>
           <div class="flex items-end gap-2">
@@ -86,9 +96,9 @@ onMounted(fetchData)
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
        <!-- Top Spending Visual -->
-       <div class="lg:col-span-4 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm relative overflow-hidden group">
+       <div class="lg:col-span-4 card p-6 relative overflow-hidden group">
           <div class="absolute top-0 right-0 w-32 h-32 bg-indigo-50 rounded-full -mr-16 -mt-16 blur-2xl opacity-50 group-hover:scale-125 transition-all duration-700"></div>
           <h3 class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-8 relative flex items-center gap-2">
             <div class="w-1.5 h-1.5 rounded-full bg-indigo-500"></div>
@@ -116,18 +126,11 @@ onMounted(fetchData)
        </div>
 
        <!-- Table Content -->
-       <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+       <div class="lg:col-span-8 table-container transition-all hover:shadow-md hover:shadow-gray-100/50">
           <div class="p-4 border-b border-slate-100 bg-white flex items-center justify-between">
              <div class="flex items-center gap-2">
                 <span class="text-[11px] font-black text-slate-400 uppercase tracking-widest">Project Detailed Breakdown</span>
              </div>
-             <button 
-               @click="exportExcel" 
-               class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black transition-all active:scale-95 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md text-[11px] group"
-             >
-               <FileSpreadsheet class="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
-               ສົ່ງອອກ EXCEL
-             </button>
           </div>
 
           <div class="overflow-x-auto">

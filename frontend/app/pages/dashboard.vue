@@ -322,41 +322,44 @@ onMounted(() => fetchDashboardData(false))
 </script>
 
 <template>
-  <div class="max-w-7xl mx-auto space-y-8 font-lao pb-10">
-    <!-- Header Section -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-1">
-      <div class="space-y-1">
-        <div class="flex items-center gap-2 text-primary/60 mb-1">
-          <LayoutDashboard class="w-4 h-4" />
-          <span class="text-xs font-black uppercase tracking-widest">System Overview</span>
+  <div class="space-y-6 font-lao pb-10">
+    <!-- Page Header (Standardized Raw Style) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <LayoutDashboard class="w-5 h-5 text-primary shadow-sm" />
         </div>
-        <h1 class="text-3xl font-black text-primary tracking-tighter">ແດຊບອດລະບົບສາງ</h1>
-        <p class="text-sm font-bold text-gray-400 tracking-tight italic">ສະແດງພາບລວມການເຄື່ອນໄຫວ ແລະ ສະຖານະສາງທັງໝົດ</p>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ແດຊບອດລະບົບສາງ (Dashboard)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ສະແດງພາບລວມການເຄື່ອນໄຫວ ແລະ ສະຖານະສາງທັງໝົດໃນລະບົບ</p>
+        </div>
       </div>
-
-      <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-gray-100 shadow-sm relative">
-        <div v-if="isUpdating" class="absolute -top-1 -right-1">
-           <span class="relative flex h-3 w-3">
-             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-             <span class="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
-           </span>
-        </div>
-        <div class="flex items-center gap-1 bg-gray-50 p-1 rounded-xl">
-          <button 
-            v-for="p in periods" 
-            :key="p.id"
-            @click="period = p.id"
-            :class="[
-              'px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-all',
-              period === p.id ? 'bg-white text-primary shadow-sm' : 'text-gray-400 hover:text-gray-600'
-            ]"
-          >
-            {{ p.label }}
+      
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 bg-white p-1.5 rounded-2xl border border-gray-100 shadow-sm relative">
+          <div v-if="isUpdating" class="absolute -top-1 -right-1">
+             <span class="relative flex h-3 w-3">
+               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+               <span class="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
+             </span>
+          </div>
+          <div class="flex items-center gap-1 bg-gray-50 p-1 rounded-xl">
+            <button 
+              v-for="p in periods" 
+              :key="p.id"
+              @click="period = p.id"
+              :class="[
+                'px-4 py-2 rounded-lg text-xs font-black uppercase tracking-widest transition-all',
+                period === p.id ? 'bg-white text-primary shadow-sm' : 'text-gray-400 hover:text-gray-600'
+              ]"
+            >
+              {{ p.label }}
+            </button>
+          </div>
+          <button class="p-3 text-gray-300 hover:text-primary transition-all rounded-xl hover:bg-primary/5 border border-gray-100 bg-white shadow-sm">
+            <Filter class="w-4 h-4" />
           </button>
         </div>
-        <button class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary text-white hover:bg-primary/90 transition-all shadow-lg shadow-primary/20">
-          <Filter class="w-4 h-4" />
-        </button>
       </div>
     </div>
 
@@ -369,19 +372,21 @@ onMounted(() => fetchDashboardData(false))
     </div>
 
     <!-- Dashboard Content -->
-    <div v-else class="space-y-6">
-      <!-- Top Metrics Section (Compact Layout) -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 px-1">
+    <div v-else class="space-y-6 px-1">
+      <!-- Top Metrics Section -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         <!-- Left Side: Financial Summary -->
         <div v-if="can('dashboard.valuation')" class="lg:col-span-5 space-y-4">
-           <div class="flex items-center gap-3">
-              <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] italic">Accounting & Valuation</h2>
-              <div class="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent"></div>
+           <div class="flex items-center gap-3 mb-2">
+              <div class="p-1.5 bg-blue-50 rounded-lg border border-blue-100">
+                 <Wallet class="w-3.5 h-3.5 text-blue-500" />
+              </div>
+              <h3 class="text-[10px] font-black text-blue-600 uppercase tracking-[0.2em] italic">Accounting & Valuation</h3>
            </div>
            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div v-for="stat in stats.filter(s => s.group === 'financial')" :key="stat.id" 
-                   class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm transition-all hover:shadow-md hover:border-blue-200 group relative overflow-hidden">
+    <div v-for="stat in stats.filter(s => s.group === 'financial')" :key="stat.id" 
+         class="bg-white rounded-xl p-4 shadow-sm border border-gray-300 transition-all hover:shadow-md hover:border-blue-200 group relative overflow-hidden">
                  <div class="relative z-10 flex flex-col gap-2">
                     <div :class="['w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-105', stat.bg, stat.color]">
                        <component :is="stat.icon" class="w-4 h-4" />
@@ -397,13 +402,15 @@ onMounted(() => fetchDashboardData(false))
 
         <!-- Right Side: Operational Summary -->
         <div :class="[can('dashboard.valuation') ? 'lg:col-span-7' : 'lg:col-span-12', 'space-y-4']">
-           <div class="flex items-center gap-3">
-              <h2 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] italic">Inventory Tasks</h2>
-              <div class="h-px flex-1 bg-gradient-to-r from-slate-200 to-transparent"></div>
+           <div class="flex items-center gap-3 mb-2">
+              <div class="p-1.5 bg-primary/5 rounded-lg border border-primary/10">
+                 <Package class="w-3.5 h-3.5 text-primary" />
+              </div>
+              <h3 class="text-[10px] font-black text-primary uppercase tracking-[0.2em] italic">Inventory Tasks</h3>
            </div>
            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div v-for="stat in stats.filter(s => s.group === 'operational')" :key="stat.id" 
-                   class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm transition-all hover:shadow-md hover:border-primary/20 group relative overflow-hidden">
+    <div v-for="stat in stats.filter(s => s.group === 'operational')" :key="stat.id" 
+         class="bg-white rounded-xl p-4 shadow-sm border border-gray-300 transition-all hover:shadow-md hover:border-primary/20 group relative overflow-hidden">
                  <div class="relative z-10 flex flex-col gap-2">
                     <div class="flex justify-between items-start">
                        <div :class="['w-8 h-8 rounded-lg flex items-center justify-center transition-transform group-hover:scale-105', stat.bg, stat.color]">
@@ -422,10 +429,9 @@ onMounted(() => fetchDashboardData(false))
       </div>
 
       <!-- Main Content Grid -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 px-1">
-        <!-- Apex Dynamic Line Chart -->
-        <div class="lg:col-span-8">
-           <div class="bg-white rounded-3xl border border-slate-100 shadow-sm h-[400px] flex flex-col transition-all hover:shadow-md relative overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <div class="lg:col-span-8">
+         <div class="bg-white rounded-xl shadow-sm border border-gray-300 p-0 h-[400px] flex flex-col transition-all hover:shadow-md relative overflow-hidden">
               <div v-if="isUpdating" class="absolute inset-0 bg-white/40 backdrop-blur-[1px] z-20 flex items-center justify-center">
                  <Loader2 class="w-8 h-8 text-primary animate-spin" />
               </div>
@@ -434,12 +440,12 @@ onMounted(() => fetchDashboardData(false))
               <div class="p-6 pb-2">
                  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 relative z-10">
                     <div class="flex items-center gap-3">
-                       <div class="p-2 bg-accent/10 rounded-xl">
+                       <div class="p-2 bg-accent/10 rounded-xl border border-accent/20">
                           <TrendingUp class="w-4 h-4 text-accent" />
                        </div>
                        <div>
                           <h3 class="text-sm font-black text-primary uppercase tracking-widest">ການເຄື່ອນໄຫວສາງ</h3>
-                          <p class="text-[10px] font-bold text-slate-400 italic">{{ periods.find(p => p.id === period)?.label }}</p>
+                          <p class="text-[10px] font-bold text-slate-400 italic uppercase tracking-widest">{{ periods.find(p => p.id === period)?.label }} Movement</p>
                        </div>
                     </div>
 
@@ -480,13 +486,12 @@ onMounted(() => fetchDashboardData(false))
            </div>
         </div>
 
-        <!-- Recent Transactions (Taller & Slimmer) -->
-        <div v-if="can('transactions.view')" class="lg:col-span-4">
-           <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm h-[400px] flex flex-col transition-all hover:shadow-md relative overflow-hidden">
-              <h3 class="text-sm font-black text-primary uppercase tracking-widest mb-6 flex items-center gap-3">
-                <div class="p-2 bg-primary/10 rounded-xl"><History class="w-4 h-4 text-primary" /></div>
-                ທຸລະກຳຫຼ້າສຸດ
-              </h3>
+      <div v-if="can('transactions.view')" class="lg:col-span-4">
+         <div class="bg-white rounded-xl shadow-sm border border-gray-300 p-6 h-[400px] flex flex-col transition-all hover:shadow-md relative overflow-hidden">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="p-2 bg-primary/10 rounded-xl border border-primary/20"><History class="w-4 h-4 text-primary" /></div>
+                <h3 class="text-[11px] font-black text-primary uppercase tracking-widest">ທຸລະກຳຫຼ້າສຸດ</h3>
+              </div>
               <div class="flex-1 space-y-4 overflow-y-auto pr-1 custom-scrollbar">
                  <div v-for="act in recentActivities" :key="act.id" class="flex items-center gap-3 group border-b border-slate-50 pb-4 last:border-0 last:pb-0">
                     <div :class="['w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-all border', act.type === 'in' ? 'bg-emerald-50 text-emerald-500 border-emerald-100' : 'bg-rose-50 text-rose-500 border-rose-100']">
@@ -509,13 +514,12 @@ onMounted(() => fetchDashboardData(false))
         </div>
       </div>
 
-      <!-- Analytical Tables Grid (High Density) -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 px-1 pb-10">
-        <!-- High Value Items -->
-        <div v-if="can('dashboard.valuation')" class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm transition-all hover:shadow-md">
+      <!-- Analytical Tables Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 pb-10">
+      <div v-if="can('dashboard.valuation')" class="bg-white rounded-xl shadow-sm border border-gray-300 p-5 transition-all hover:shadow-md">
            <div class="flex justify-between items-center mb-5">
               <div class="flex items-center gap-2">
-                 <div class="p-1.5 bg-blue-50 rounded-lg"><Wallet class="w-3.5 h-3.5 text-blue-500" /></div>
+                 <div class="p-1.5 bg-blue-50 rounded-lg border border-blue-100"><Wallet class="w-3.5 h-3.5 text-blue-500" /></div>
                  <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-widest">ວັດສະດຸມູນຄ່າສູງ</h3>
               </div>
               <NuxtLink to="/reports/inventory/valuation" class="text-[9px] font-black text-primary/40 hover:text-primary transition-colors uppercase tracking-widest">View All</NuxtLink>
@@ -532,11 +536,10 @@ onMounted(() => fetchDashboardData(false))
            </div>
         </div>
 
-        <!-- Low Stock Alerts -->
-        <div v-if="can('stock.view')" class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm transition-all hover:shadow-md">
+      <div v-if="can('stock.view')" class="bg-white rounded-xl shadow-sm border border-gray-300 p-5 transition-all hover:shadow-md">
            <div class="flex justify-between items-center mb-5">
               <div class="flex items-center gap-2">
-                 <div class="p-1.5 bg-rose-50 rounded-lg"><AlertTriangle class="w-3.5 h-3.5 text-rose-500" /></div>
+                 <div class="p-1.5 bg-rose-50 rounded-lg border border-rose-100"><AlertTriangle class="w-3.5 h-3.5 text-rose-500" /></div>
                  <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-widest">ວັດສະດຸໃກ້ໝົດສາງ</h3>
               </div>
               <NuxtLink to="/reports/inventory/low-stock" class="text-[9px] font-black text-primary/40 hover:text-primary transition-colors uppercase tracking-widest">Manage</NuxtLink>
@@ -556,11 +559,10 @@ onMounted(() => fetchDashboardData(false))
            </div>
         </div>
 
-        <!-- Expiry Alerts -->
-        <div v-if="can('stock.view')" class="bg-white p-5 rounded-3xl border border-slate-100 shadow-sm transition-all hover:shadow-md">
+      <div v-if="can('stock.view')" class="bg-white rounded-xl shadow-sm border border-gray-300 p-5 transition-all hover:shadow-md">
            <div class="flex justify-between items-center mb-5">
               <div class="flex items-center gap-2">
-                 <div class="p-1.5 bg-orange-50 rounded-lg"><Calendar class="w-3.5 h-3.5 text-orange-500" /></div>
+                 <div class="p-1.5 bg-orange-50 rounded-lg border border-orange-100"><Calendar class="w-3.5 h-3.5 text-orange-500" /></div>
                  <h3 class="text-[11px] font-black text-slate-500 uppercase tracking-widest">ວັດສະດຸໃກ້ໝົດອາຍຸ</h3>
               </div>
               <NuxtLink to="/reports/inventory/summary" class="text-[9px] font-black text-primary/40 hover:text-primary transition-colors uppercase tracking-widest">Track</NuxtLink>

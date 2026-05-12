@@ -2,6 +2,16 @@
 import { ref, onMounted, watch } from 'vue'
 import { useApiStore } from '~/stores/api'
 import { usePermission } from '~/composables/usePermission'
+import { 
+  History, 
+  RefreshCcw, 
+  Search, 
+  MapPin, 
+  ArrowUpRight, 
+  ArrowDownRight, 
+  Package, 
+  Clock 
+} from 'lucide-vue-next'
 
 const api = useApiStore()
 
@@ -102,7 +112,7 @@ onMounted(fetchTransactions)
     </div>
 
     <!-- Filters Section -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200 font-sans mx-1">
+    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-300 font-sans mx-1">
       <div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-5 gap-4 w-full">
         <!-- Search Reference -->
         <div class="lg:col-span-2 relative group flex-grow">
@@ -139,7 +149,7 @@ onMounted(fetchTransactions)
     </div>
 
     <!-- Data Table Section -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden font-sans mx-1 transition-all hover:shadow-md hover:shadow-gray-100/50">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-300 overflow-hidden font-sans mx-1 transition-all hover:shadow-md hover:shadow-gray-100/50">
       <div class="overflow-x-auto">
         <table class="w-full text-xs text-left">
           <thead>

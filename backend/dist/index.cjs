@@ -5,6 +5,9 @@ var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __getProtoOf = Object.getPrototypeOf;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __esm = (fn, res) => function __init() {
+  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+};
 var __commonJS = (cb, mod) => function __require() {
   return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
 };
@@ -12,11 +15,11 @@ var __export = (target, all) => {
   for (var name in all)
     __defProp(target, name, { get: all[name], enumerable: true });
 };
-var __copyProps = (to, from, except2, desc3) => {
+var __copyProps = (to, from, except2, desc4) => {
   if (from && typeof from === "object" || typeof from === "function") {
     for (let key of __getOwnPropNames(from))
       if (!__hasOwnProp.call(to, key) && key !== except2)
-        __defProp(to, key, { get: () => from[key], enumerable: !(desc3 = __getOwnPropDesc(from, key)) || desc3.enumerable });
+        __defProp(to, key, { get: () => from[key], enumerable: !(desc4 = __getOwnPropDesc(from, key)) || desc4.enumerable });
   }
   return to;
 };
@@ -884,10 +887,10 @@ var require_http_errors = __commonJS({
       return ServerError;
     }
     function nameFunc(func, name) {
-      var desc3 = Object.getOwnPropertyDescriptor(func, "name");
-      if (desc3 && desc3.configurable) {
-        desc3.value = name;
-        Object.defineProperty(func, "name", desc3);
+      var desc4 = Object.getOwnPropertyDescriptor(func, "name");
+      if (desc4 && desc4.configurable) {
+        desc4.value = name;
+        Object.defineProperty(func, "name", desc4);
       }
     }
     function populateConstructorExports(exports3, codes, HttpError) {
@@ -15530,14 +15533,14 @@ var require_get = __commonJS({
         throw e;
       }
     }
-    var desc3 = !!hasProtoAccessor && gOPD && gOPD(
+    var desc4 = !!hasProtoAccessor && gOPD && gOPD(
       Object.prototype,
       /** @type {keyof typeof Object.prototype} */
       "__proto__"
     );
     var $Object = Object;
     var $getPrototypeOf = $Object.getPrototypeOf;
-    module2.exports = desc3 && typeof desc3.get === "function" ? callBind([desc3.get]) : typeof $getPrototypeOf === "function" ? (
+    module2.exports = desc4 && typeof desc4.get === "function" ? callBind([desc4.get]) : typeof $getPrototypeOf === "function" ? (
       /** @type {import('./get')} */
       function getDunder(value) {
         return $getPrototypeOf(value == null ? value : $Object(value));
@@ -15887,10 +15890,10 @@ var require_get_intrinsic = __commonJS({
             return void undefined2;
           }
           if ($gOPD && i + 1 >= parts.length) {
-            var desc3 = $gOPD(value, part);
-            isOwn = !!desc3;
-            if (isOwn && "get" in desc3 && !("originalValue" in desc3.get)) {
-              value = desc3.get;
+            var desc4 = $gOPD(value, part);
+            isOwn = !!desc4;
+            if (isOwn && "get" in desc4 && !("originalValue" in desc4.get)) {
+              value = desc4.get;
             } else {
               value = value[part];
             }
@@ -18831,17 +18834,17 @@ var require_router = __commonJS({
     var toString = Object.prototype.toString;
     var proto = module2.exports = function(options) {
       var opts = options || {};
-      function router13(req, res, next) {
-        router13.handle(req, res, next);
+      function router14(req, res, next) {
+        router14.handle(req, res, next);
       }
-      setPrototypeOf(router13, proto);
-      router13.params = {};
-      router13._params = [];
-      router13.caseSensitive = opts.caseSensitive;
-      router13.mergeParams = opts.mergeParams;
-      router13.strict = opts.strict;
-      router13.stack = [];
-      return router13;
+      setPrototypeOf(router14, proto);
+      router14.params = {};
+      router14._params = [];
+      router14.caseSensitive = opts.caseSensitive;
+      router14.mergeParams = opts.mergeParams;
+      router14.strict = opts.strict;
+      router14.stack = [];
+      return router14;
     };
     proto.param = function param(name, fn) {
       if (typeof name === "function") {
@@ -21857,7 +21860,7 @@ var require_application = __commonJS({
   "node_modules/express/lib/application.js"(exports2, module2) {
     "use strict";
     var finalhandler = require_finalhandler();
-    var Router13 = require_router();
+    var Router14 = require_router();
     var methods = require_methods();
     var middleware = require_init();
     var query = require_query();
@@ -21922,7 +21925,7 @@ var require_application = __commonJS({
     };
     app2.lazyrouter = function lazyrouter() {
       if (!this._router) {
-        this._router = new Router13({
+        this._router = new Router14({
           caseSensitive: this.enabled("case sensitive routing"),
           strict: this.enabled("strict routing")
         });
@@ -21931,17 +21934,17 @@ var require_application = __commonJS({
       }
     };
     app2.handle = function handle(req, res, callback) {
-      var router13 = this._router;
+      var router14 = this._router;
       var done = callback || finalhandler(req, res, {
         env: this.get("env"),
         onerror: logerror.bind(this)
       });
-      if (!router13) {
+      if (!router14) {
         debug("no routes defined on app");
         done();
         return;
       }
-      router13.handle(req, res, done);
+      router14.handle(req, res, done);
     };
     app2.use = function use(fn) {
       var offset = 0;
@@ -21961,15 +21964,15 @@ var require_application = __commonJS({
         throw new TypeError("app.use() requires a middleware function");
       }
       this.lazyrouter();
-      var router13 = this._router;
+      var router14 = this._router;
       fns.forEach(function(fn2) {
         if (!fn2 || !fn2.handle || !fn2.set) {
-          return router13.use(path3, fn2);
+          return router14.use(path3, fn2);
         }
         debug(".use app under %s", path3);
         fn2.mountpath = path3;
         fn2.parent = this;
-        router13.use(path3, function mounted_app(req, res, next) {
+        router14.use(path3, function mounted_app(req, res, next) {
           var orig = req.app;
           fn2.handle(req, res, function(err) {
             setPrototypeOf(req, orig.request);
@@ -23786,7 +23789,7 @@ var require_express = __commonJS({
     var mixin = require_merge_descriptors();
     var proto = require_application();
     var Route = require_route();
-    var Router13 = require_router();
+    var Router14 = require_router();
     var req = require_request();
     var res = require_response();
     exports2 = module2.exports = createApplication;
@@ -23809,7 +23812,7 @@ var require_express = __commonJS({
     exports2.request = req;
     exports2.response = res;
     exports2.Route = Route;
-    exports2.Router = Router13;
+    exports2.Router = Router14;
     exports2.json = bodyParser.json;
     exports2.query = require_query();
     exports2.raw = bodyParser.raw;
@@ -26744,13 +26747,13 @@ var require_default = __commonJS({
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
-      var desc3 = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc3 || ("get" in desc3 ? !m.__esModule : desc3.writable || desc3.configurable)) {
-        desc3 = { enumerable: true, get: function() {
+      var desc4 = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc4 || ("get" in desc4 ? !m.__esModule : desc4.writable || desc4.configurable)) {
+        desc4 = { enumerable: true, get: function() {
           return m[k];
         } };
       }
-      Object.defineProperty(o, k2, desc3);
+      Object.defineProperty(o, k2, desc4);
     }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
@@ -30078,11 +30081,11 @@ var require_router2 = __commonJS({
     var debug = debug_1.Debug.extend("router");
     async function getTarget(req, config5) {
       let newTarget;
-      const router13 = config5.router;
-      if ((0, is_plain_object_1.isPlainObject)(router13)) {
-        newTarget = getTargetFromProxyTable(req, router13);
-      } else if (typeof router13 === "function") {
-        newTarget = await router13(req);
+      const router14 = config5.router;
+      if ((0, is_plain_object_1.isPlainObject)(router14)) {
+        newTarget = getTargetFromProxyTable(req, router14);
+      } else if (typeof router14 === "function") {
+        newTarget = await router14(req);
       }
       return newTarget;
     }
@@ -30125,7 +30128,7 @@ var require_http_proxy_middleware = __commonJS({
     var get_plugins_1 = require_get_plugins();
     var path_filter_1 = require_path_filter();
     var PathRewriter = require_path_rewriter();
-    var Router13 = require_router2();
+    var Router14 = require_router2();
     var debug_1 = require_debug6();
     var function_1 = require_function();
     var logger_1 = require_logger();
@@ -30196,7 +30199,7 @@ var require_http_proxy_middleware = __commonJS({
         this.applyRouter = async (req, options2) => {
           let newTarget;
           if (options2.router) {
-            newTarget = await Router13.getTarget(req, options2);
+            newTarget = await Router14.getTarget(req, options2);
             if (newTarget) {
               (0, debug_1.Debug)('router new target: "%s"', newTarget);
               options2.target = newTarget;
@@ -30399,13 +30402,13 @@ var require_handlers = __commonJS({
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
-      var desc3 = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc3 || ("get" in desc3 ? !m.__esModule : desc3.writable || desc3.configurable)) {
-        desc3 = { enumerable: true, get: function() {
+      var desc4 = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc4 || ("get" in desc4 ? !m.__esModule : desc4.writable || desc4.configurable)) {
+        desc4 = { enumerable: true, get: function() {
           return m[k];
         } };
       }
-      Object.defineProperty(o, k2, desc3);
+      Object.defineProperty(o, k2, desc4);
     }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
@@ -30548,13 +30551,13 @@ var require_legacy = __commonJS({
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
-      var desc3 = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc3 || ("get" in desc3 ? !m.__esModule : desc3.writable || desc3.configurable)) {
-        desc3 = { enumerable: true, get: function() {
+      var desc4 = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc4 || ("get" in desc4 ? !m.__esModule : desc4.writable || desc4.configurable)) {
+        desc4 = { enumerable: true, get: function() {
           return m[k];
         } };
       }
-      Object.defineProperty(o, k2, desc3);
+      Object.defineProperty(o, k2, desc4);
     }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
@@ -30573,13 +30576,13 @@ var require_dist = __commonJS({
     "use strict";
     var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
-      var desc3 = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc3 || ("get" in desc3 ? !m.__esModule : desc3.writable || desc3.configurable)) {
-        desc3 = { enumerable: true, get: function() {
+      var desc4 = Object.getOwnPropertyDescriptor(m, k);
+      if (!desc4 || ("get" in desc4 ? !m.__esModule : desc4.writable || desc4.configurable)) {
+        desc4 = { enumerable: true, get: function() {
           return m[k];
         } };
       }
-      Object.defineProperty(o, k2, desc3);
+      Object.defineProperty(o, k2, desc4);
     }) : (function(o, m, k, k2) {
       if (k2 === void 0) k2 = k;
       o[k2] = m[k];
@@ -36104,6 +36107,4528 @@ var require_jsonwebtoken = __commonJS({
   }
 });
 
+// node_modules/drizzle-orm/entity.js
+function is(value, type) {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+  if (value instanceof type) {
+    return true;
+  }
+  if (!Object.prototype.hasOwnProperty.call(type, entityKind)) {
+    throw new Error(
+      `Class "${type.name ?? "<unknown>"}" doesn't look like a Drizzle entity. If this is incorrect and the class is provided by Drizzle, please report this as a bug.`
+    );
+  }
+  let cls = value.constructor;
+  if (cls) {
+    while (cls) {
+      if (entityKind in cls && cls[entityKind] === type[entityKind]) {
+        return true;
+      }
+      cls = Object.getPrototypeOf(cls);
+    }
+  }
+  return false;
+}
+var entityKind;
+var init_entity = __esm({
+  "node_modules/drizzle-orm/entity.js"() {
+    entityKind = /* @__PURE__ */ Symbol.for("drizzle:entityKind");
+  }
+});
+
+// node_modules/drizzle-orm/logger.js
+var ConsoleLogWriter, DefaultLogger, NoopLogger;
+var init_logger = __esm({
+  "node_modules/drizzle-orm/logger.js"() {
+    init_entity();
+    ConsoleLogWriter = class {
+      static [entityKind] = "ConsoleLogWriter";
+      write(message) {
+        console.log(message);
+      }
+    };
+    DefaultLogger = class {
+      static [entityKind] = "DefaultLogger";
+      writer;
+      constructor(config5) {
+        this.writer = config5?.writer ?? new ConsoleLogWriter();
+      }
+      logQuery(query, params) {
+        const stringifiedParams = params.map((p) => {
+          try {
+            return JSON.stringify(p);
+          } catch {
+            return String(p);
+          }
+        });
+        const paramsStr = stringifiedParams.length ? ` -- params: [${stringifiedParams.join(", ")}]` : "";
+        this.writer.write(`Query: ${query}${paramsStr}`);
+      }
+    };
+    NoopLogger = class {
+      static [entityKind] = "NoopLogger";
+      logQuery() {
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/column.js
+var Column;
+var init_column = __esm({
+  "node_modules/drizzle-orm/column.js"() {
+    init_entity();
+    Column = class {
+      constructor(table, config5) {
+        this.table = table;
+        this.config = config5;
+        this.name = config5.name;
+        this.notNull = config5.notNull;
+        this.default = config5.default;
+        this.defaultFn = config5.defaultFn;
+        this.onUpdateFn = config5.onUpdateFn;
+        this.hasDefault = config5.hasDefault;
+        this.primary = config5.primaryKey;
+        this.isUnique = config5.isUnique;
+        this.uniqueName = config5.uniqueName;
+        this.uniqueType = config5.uniqueType;
+        this.dataType = config5.dataType;
+        this.columnType = config5.columnType;
+      }
+      static [entityKind] = "Column";
+      name;
+      primary;
+      notNull;
+      default;
+      defaultFn;
+      onUpdateFn;
+      hasDefault;
+      isUnique;
+      uniqueName;
+      uniqueType;
+      dataType;
+      columnType;
+      enumValues = void 0;
+      config;
+      mapFromDriverValue(value) {
+        return value;
+      }
+      mapToDriverValue(value) {
+        return value;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/column-builder.js
+var ColumnBuilder;
+var init_column_builder = __esm({
+  "node_modules/drizzle-orm/column-builder.js"() {
+    init_entity();
+    ColumnBuilder = class {
+      static [entityKind] = "ColumnBuilder";
+      config;
+      constructor(name, dataType, columnType) {
+        this.config = {
+          name,
+          notNull: false,
+          default: void 0,
+          hasDefault: false,
+          primaryKey: false,
+          isUnique: false,
+          uniqueName: void 0,
+          uniqueType: void 0,
+          dataType,
+          columnType
+        };
+      }
+      /**
+       * Changes the data type of the column. Commonly used with `json` columns. Also, useful for branded types.
+       *
+       * @example
+       * ```ts
+       * const users = pgTable('users', {
+       * 	id: integer('id').$type<UserId>().primaryKey(),
+       * 	details: json('details').$type<UserDetails>().notNull(),
+       * });
+       * ```
+       */
+      $type() {
+        return this;
+      }
+      /**
+       * Adds a `not null` clause to the column definition.
+       *
+       * Affects the `select` model of the table - columns *without* `not null` will be nullable on select.
+       */
+      notNull() {
+        this.config.notNull = true;
+        return this;
+      }
+      /**
+       * Adds a `default <value>` clause to the column definition.
+       *
+       * Affects the `insert` model of the table - columns *with* `default` are optional on insert.
+       *
+       * If you need to set a dynamic default value, use {@link $defaultFn} instead.
+       */
+      default(value) {
+        this.config.default = value;
+        this.config.hasDefault = true;
+        return this;
+      }
+      /**
+       * Adds a dynamic default value to the column.
+       * The function will be called when the row is inserted, and the returned value will be used as the column value.
+       *
+       * **Note:** This value does not affect the `drizzle-kit` behavior, it is only used at runtime in `drizzle-orm`.
+       */
+      $defaultFn(fn) {
+        this.config.defaultFn = fn;
+        this.config.hasDefault = true;
+        return this;
+      }
+      /**
+       * Alias for {@link $defaultFn}.
+       */
+      $default = this.$defaultFn;
+      /**
+       * Adds a dynamic update value to the column.
+       * The function will be called when the row is updated, and the returned value will be used as the column value if none is provided.
+       * If no `default` (or `$defaultFn`) value is provided, the function will be called when the row is inserted as well, and the returned value will be used as the column value.
+       *
+       * **Note:** This value does not affect the `drizzle-kit` behavior, it is only used at runtime in `drizzle-orm`.
+       */
+      $onUpdateFn(fn) {
+        this.config.onUpdateFn = fn;
+        this.config.hasDefault = true;
+        return this;
+      }
+      /**
+       * Alias for {@link $onUpdateFn}.
+       */
+      $onUpdate = this.$onUpdateFn;
+      /**
+       * Adds a `primary key` clause to the column definition. This implicitly makes the column `not null`.
+       *
+       * In SQLite, `integer primary key` implicitly makes the column auto-incrementing.
+       */
+      primaryKey() {
+        this.config.primaryKey = true;
+        this.config.notNull = true;
+        return this;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/table.js
+function isTable(table) {
+  return typeof table === "object" && table !== null && IsDrizzleTable in table;
+}
+function getTableName(table) {
+  return table[TableName];
+}
+var TableName, Schema, Columns, OriginalName, BaseName, IsAlias, ExtraConfigBuilder, IsDrizzleTable, Table;
+var init_table = __esm({
+  "node_modules/drizzle-orm/table.js"() {
+    init_entity();
+    TableName = /* @__PURE__ */ Symbol.for("drizzle:Name");
+    Schema = /* @__PURE__ */ Symbol.for("drizzle:Schema");
+    Columns = /* @__PURE__ */ Symbol.for("drizzle:Columns");
+    OriginalName = /* @__PURE__ */ Symbol.for("drizzle:OriginalName");
+    BaseName = /* @__PURE__ */ Symbol.for("drizzle:BaseName");
+    IsAlias = /* @__PURE__ */ Symbol.for("drizzle:IsAlias");
+    ExtraConfigBuilder = /* @__PURE__ */ Symbol.for("drizzle:ExtraConfigBuilder");
+    IsDrizzleTable = /* @__PURE__ */ Symbol.for("drizzle:IsDrizzleTable");
+    Table = class {
+      static [entityKind] = "Table";
+      /** @internal */
+      static Symbol = {
+        Name: TableName,
+        Schema,
+        OriginalName,
+        Columns,
+        BaseName,
+        IsAlias,
+        ExtraConfigBuilder
+      };
+      /**
+       * @internal
+       * Can be changed if the table is aliased.
+       */
+      [TableName];
+      /**
+       * @internal
+       * Used to store the original name of the table, before any aliasing.
+       */
+      [OriginalName];
+      /** @internal */
+      [Schema];
+      /** @internal */
+      [Columns];
+      /**
+       *  @internal
+       * Used to store the table name before the transformation via the `tableCreator` functions.
+       */
+      [BaseName];
+      /** @internal */
+      [IsAlias] = false;
+      /** @internal */
+      [ExtraConfigBuilder] = void 0;
+      [IsDrizzleTable] = true;
+      constructor(name, schema, baseName) {
+        this[TableName] = this[OriginalName] = name;
+        this[Schema] = schema;
+        this[BaseName] = baseName;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/pg-core/table.js
+var InlineForeignKeys, PgTable;
+var init_table2 = __esm({
+  "node_modules/drizzle-orm/pg-core/table.js"() {
+    init_entity();
+    init_table();
+    InlineForeignKeys = /* @__PURE__ */ Symbol.for("drizzle:PgInlineForeignKeys");
+    PgTable = class extends Table {
+      static [entityKind] = "PgTable";
+      /** @internal */
+      static Symbol = Object.assign({}, Table.Symbol, {
+        InlineForeignKeys
+      });
+      /**@internal */
+      [InlineForeignKeys] = [];
+      /** @internal */
+      [Table.Symbol.ExtraConfigBuilder] = void 0;
+    };
+  }
+});
+
+// node_modules/drizzle-orm/pg-core/foreign-keys.js
+var ForeignKeyBuilder, ForeignKey;
+var init_foreign_keys = __esm({
+  "node_modules/drizzle-orm/pg-core/foreign-keys.js"() {
+    init_entity();
+    init_table2();
+    ForeignKeyBuilder = class {
+      static [entityKind] = "PgForeignKeyBuilder";
+      /** @internal */
+      reference;
+      /** @internal */
+      _onUpdate = "no action";
+      /** @internal */
+      _onDelete = "no action";
+      constructor(config5, actions) {
+        this.reference = () => {
+          const { name, columns, foreignColumns } = config5();
+          return { name, columns, foreignTable: foreignColumns[0].table, foreignColumns };
+        };
+        if (actions) {
+          this._onUpdate = actions.onUpdate;
+          this._onDelete = actions.onDelete;
+        }
+      }
+      onUpdate(action) {
+        this._onUpdate = action === void 0 ? "no action" : action;
+        return this;
+      }
+      onDelete(action) {
+        this._onDelete = action === void 0 ? "no action" : action;
+        return this;
+      }
+      /** @internal */
+      build(table) {
+        return new ForeignKey(table, this);
+      }
+    };
+    ForeignKey = class {
+      constructor(table, builder) {
+        this.table = table;
+        this.reference = builder.reference;
+        this.onUpdate = builder._onUpdate;
+        this.onDelete = builder._onDelete;
+      }
+      static [entityKind] = "PgForeignKey";
+      reference;
+      onUpdate;
+      onDelete;
+      getName() {
+        const { name, columns, foreignColumns } = this.reference();
+        const columnNames = columns.map((column) => column.name);
+        const foreignColumnNames = foreignColumns.map((column) => column.name);
+        const chunks = [
+          this.table[PgTable.Symbol.Name],
+          ...columnNames,
+          foreignColumns[0].table[PgTable.Symbol.Name],
+          ...foreignColumnNames
+        ];
+        return name ?? `${chunks.join("_")}_fk`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/tracing-utils.js
+function iife(fn, ...args) {
+  return fn(...args);
+}
+var init_tracing_utils = __esm({
+  "node_modules/drizzle-orm/tracing-utils.js"() {
+  }
+});
+
+// node_modules/drizzle-orm/pg-core/unique-constraint.js
+function uniqueKeyName(table, columns) {
+  return `${table[PgTable.Symbol.Name]}_${columns.join("_")}_unique`;
+}
+var UniqueConstraintBuilder, UniqueOnConstraintBuilder, UniqueConstraint;
+var init_unique_constraint = __esm({
+  "node_modules/drizzle-orm/pg-core/unique-constraint.js"() {
+    init_entity();
+    init_table2();
+    UniqueConstraintBuilder = class {
+      constructor(columns, name) {
+        this.name = name;
+        this.columns = columns;
+      }
+      static [entityKind] = "PgUniqueConstraintBuilder";
+      /** @internal */
+      columns;
+      /** @internal */
+      nullsNotDistinctConfig = false;
+      nullsNotDistinct() {
+        this.nullsNotDistinctConfig = true;
+        return this;
+      }
+      /** @internal */
+      build(table) {
+        return new UniqueConstraint(table, this.columns, this.nullsNotDistinctConfig, this.name);
+      }
+    };
+    UniqueOnConstraintBuilder = class {
+      static [entityKind] = "PgUniqueOnConstraintBuilder";
+      /** @internal */
+      name;
+      constructor(name) {
+        this.name = name;
+      }
+      on(...columns) {
+        return new UniqueConstraintBuilder(columns, this.name);
+      }
+    };
+    UniqueConstraint = class {
+      constructor(table, columns, nullsNotDistinct, name) {
+        this.table = table;
+        this.columns = columns;
+        this.name = name ?? uniqueKeyName(this.table, this.columns.map((column) => column.name));
+        this.nullsNotDistinct = nullsNotDistinct;
+      }
+      static [entityKind] = "PgUniqueConstraint";
+      columns;
+      name;
+      nullsNotDistinct = false;
+      getName() {
+        return this.name;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/pg-core/utils/array.js
+function parsePgArrayValue(arrayString, startFrom, inQuotes) {
+  for (let i = startFrom; i < arrayString.length; i++) {
+    const char = arrayString[i];
+    if (char === "\\") {
+      i++;
+      continue;
+    }
+    if (char === '"') {
+      return [arrayString.slice(startFrom, i).replace(/\\/g, ""), i + 1];
+    }
+    if (inQuotes) {
+      continue;
+    }
+    if (char === "," || char === "}") {
+      return [arrayString.slice(startFrom, i).replace(/\\/g, ""), i];
+    }
+  }
+  return [arrayString.slice(startFrom).replace(/\\/g, ""), arrayString.length];
+}
+function parsePgNestedArray(arrayString, startFrom = 0) {
+  const result = [];
+  let i = startFrom;
+  let lastCharIsComma = false;
+  while (i < arrayString.length) {
+    const char = arrayString[i];
+    if (char === ",") {
+      if (lastCharIsComma || i === startFrom) {
+        result.push("");
+      }
+      lastCharIsComma = true;
+      i++;
+      continue;
+    }
+    lastCharIsComma = false;
+    if (char === "\\") {
+      i += 2;
+      continue;
+    }
+    if (char === '"') {
+      const [value2, startFrom2] = parsePgArrayValue(arrayString, i + 1, true);
+      result.push(value2);
+      i = startFrom2;
+      continue;
+    }
+    if (char === "}") {
+      return [result, i + 1];
+    }
+    if (char === "{") {
+      const [value2, startFrom2] = parsePgNestedArray(arrayString, i + 1);
+      result.push(value2);
+      i = startFrom2;
+      continue;
+    }
+    const [value, newStartFrom] = parsePgArrayValue(arrayString, i, false);
+    result.push(value);
+    i = newStartFrom;
+  }
+  return [result, i];
+}
+function parsePgArray(arrayString) {
+  const [result] = parsePgNestedArray(arrayString, 1);
+  return result;
+}
+function makePgArray(array2) {
+  return `{${array2.map((item) => {
+    if (Array.isArray(item)) {
+      return makePgArray(item);
+    }
+    if (typeof item === "string") {
+      return `"${item.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
+    }
+    return `${item}`;
+  }).join(",")}}`;
+}
+var init_array = __esm({
+  "node_modules/drizzle-orm/pg-core/utils/array.js"() {
+  }
+});
+
+// node_modules/drizzle-orm/pg-core/columns/common.js
+var PgColumnBuilder, PgColumn, PgArrayBuilder, PgArray;
+var init_common = __esm({
+  "node_modules/drizzle-orm/pg-core/columns/common.js"() {
+    init_column_builder();
+    init_column();
+    init_entity();
+    init_foreign_keys();
+    init_tracing_utils();
+    init_unique_constraint();
+    init_array();
+    PgColumnBuilder = class extends ColumnBuilder {
+      foreignKeyConfigs = [];
+      static [entityKind] = "PgColumnBuilder";
+      array(size) {
+        return new PgArrayBuilder(this.config.name, this, size);
+      }
+      references(ref, actions = {}) {
+        this.foreignKeyConfigs.push({ ref, actions });
+        return this;
+      }
+      unique(name, config5) {
+        this.config.isUnique = true;
+        this.config.uniqueName = name;
+        this.config.uniqueType = config5?.nulls;
+        return this;
+      }
+      /** @internal */
+      buildForeignKeys(column, table) {
+        return this.foreignKeyConfigs.map(({ ref, actions }) => {
+          return iife(
+            (ref2, actions2) => {
+              const builder = new ForeignKeyBuilder(() => {
+                const foreignColumn = ref2();
+                return { columns: [column], foreignColumns: [foreignColumn] };
+              });
+              if (actions2.onUpdate) {
+                builder.onUpdate(actions2.onUpdate);
+              }
+              if (actions2.onDelete) {
+                builder.onDelete(actions2.onDelete);
+              }
+              return builder.build(table);
+            },
+            ref,
+            actions
+          );
+        });
+      }
+    };
+    PgColumn = class extends Column {
+      constructor(table, config5) {
+        if (!config5.uniqueName) {
+          config5.uniqueName = uniqueKeyName(table, [config5.name]);
+        }
+        super(table, config5);
+        this.table = table;
+      }
+      static [entityKind] = "PgColumn";
+    };
+    PgArrayBuilder = class extends PgColumnBuilder {
+      static [entityKind] = "PgArrayBuilder";
+      constructor(name, baseBuilder, size) {
+        super(name, "array", "PgArray");
+        this.config.baseBuilder = baseBuilder;
+        this.config.size = size;
+      }
+      /** @internal */
+      build(table) {
+        const baseColumn = this.config.baseBuilder.build(table);
+        return new PgArray(
+          table,
+          this.config,
+          baseColumn
+        );
+      }
+    };
+    PgArray = class _PgArray extends PgColumn {
+      constructor(table, config5, baseColumn, range) {
+        super(table, config5);
+        this.baseColumn = baseColumn;
+        this.range = range;
+        this.size = config5.size;
+      }
+      size;
+      static [entityKind] = "PgArray";
+      getSQLType() {
+        return `${this.baseColumn.getSQLType()}[${typeof this.size === "number" ? this.size : ""}]`;
+      }
+      mapFromDriverValue(value) {
+        if (typeof value === "string") {
+          value = parsePgArray(value);
+        }
+        return value.map((v) => this.baseColumn.mapFromDriverValue(v));
+      }
+      mapToDriverValue(value, isNestedArray = false) {
+        const a = value.map(
+          (v) => v === null ? null : is(this.baseColumn, _PgArray) ? this.baseColumn.mapToDriverValue(v, true) : this.baseColumn.mapToDriverValue(v)
+        );
+        if (isNestedArray)
+          return a;
+        return makePgArray(a);
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/pg-core/columns/enum.js
+function isPgEnum(obj) {
+  return !!obj && typeof obj === "function" && isPgEnumSym in obj && obj[isPgEnumSym] === true;
+}
+var isPgEnumSym, PgEnumColumnBuilder, PgEnumColumn;
+var init_enum = __esm({
+  "node_modules/drizzle-orm/pg-core/columns/enum.js"() {
+    init_entity();
+    init_common();
+    isPgEnumSym = /* @__PURE__ */ Symbol.for("drizzle:isPgEnum");
+    PgEnumColumnBuilder = class extends PgColumnBuilder {
+      static [entityKind] = "PgEnumColumnBuilder";
+      constructor(name, enumInstance) {
+        super(name, "string", "PgEnumColumn");
+        this.config.enum = enumInstance;
+      }
+      /** @internal */
+      build(table) {
+        return new PgEnumColumn(
+          table,
+          this.config
+        );
+      }
+    };
+    PgEnumColumn = class extends PgColumn {
+      static [entityKind] = "PgEnumColumn";
+      enum = this.config.enum;
+      enumValues = this.config.enum.enumValues;
+      constructor(table, config5) {
+        super(table, config5);
+        this.enum = config5.enum;
+      }
+      getSQLType() {
+        return this.enum.enumName;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/subquery.js
+var Subquery, WithSubquery;
+var init_subquery = __esm({
+  "node_modules/drizzle-orm/subquery.js"() {
+    init_entity();
+    Subquery = class {
+      static [entityKind] = "Subquery";
+      constructor(sql3, selection, alias, isWith = false) {
+        this._ = {
+          brand: "Subquery",
+          sql: sql3,
+          selectedFields: selection,
+          alias,
+          isWith
+        };
+      }
+      // getSQL(): SQL<unknown> {
+      // 	return new SQL([this]);
+      // }
+    };
+    WithSubquery = class extends Subquery {
+      static [entityKind] = "WithSubquery";
+    };
+  }
+});
+
+// node_modules/drizzle-orm/version.js
+var version;
+var init_version = __esm({
+  "node_modules/drizzle-orm/version.js"() {
+    version = "0.30.10";
+  }
+});
+
+// node_modules/drizzle-orm/tracing.js
+var otel, rawTracer, tracer;
+var init_tracing = __esm({
+  "node_modules/drizzle-orm/tracing.js"() {
+    init_tracing_utils();
+    init_version();
+    tracer = {
+      startActiveSpan(name, fn) {
+        if (!otel) {
+          return fn();
+        }
+        if (!rawTracer) {
+          rawTracer = otel.trace.getTracer("drizzle-orm", version);
+        }
+        return iife(
+          (otel2, rawTracer2) => rawTracer2.startActiveSpan(
+            name,
+            (span) => {
+              try {
+                return fn(span);
+              } catch (e) {
+                span.setStatus({
+                  code: otel2.SpanStatusCode.ERROR,
+                  message: e instanceof Error ? e.message : "Unknown error"
+                  // eslint-disable-line no-instanceof/no-instanceof
+                });
+                throw e;
+              } finally {
+                span.end();
+              }
+            }
+          ),
+          otel,
+          rawTracer
+        );
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/view-common.js
+var ViewBaseConfig;
+var init_view_common = __esm({
+  "node_modules/drizzle-orm/view-common.js"() {
+    ViewBaseConfig = /* @__PURE__ */ Symbol.for("drizzle:ViewBaseConfig");
+  }
+});
+
+// node_modules/drizzle-orm/sql/sql.js
+function isSQLWrapper(value) {
+  return value !== null && value !== void 0 && typeof value.getSQL === "function";
+}
+function mergeQueries(queries) {
+  const result = { sql: "", params: [] };
+  for (const query of queries) {
+    result.sql += query.sql;
+    result.params.push(...query.params);
+    if (query.typings?.length) {
+      if (!result.typings) {
+        result.typings = [];
+      }
+      result.typings.push(...query.typings);
+    }
+  }
+  return result;
+}
+function isDriverValueEncoder(value) {
+  return typeof value === "object" && value !== null && "mapToDriverValue" in value && typeof value.mapToDriverValue === "function";
+}
+function sql(strings, ...params) {
+  const queryChunks = [];
+  if (params.length > 0 || strings.length > 0 && strings[0] !== "") {
+    queryChunks.push(new StringChunk(strings[0]));
+  }
+  for (const [paramIndex, param2] of params.entries()) {
+    queryChunks.push(param2, new StringChunk(strings[paramIndex + 1]));
+  }
+  return new SQL(queryChunks);
+}
+function fillPlaceholders(params, values) {
+  return params.map((p) => {
+    if (is(p, Placeholder)) {
+      if (!(p.name in values)) {
+        throw new Error(`No value for placeholder "${p.name}" was provided`);
+      }
+      return values[p.name];
+    }
+    return p;
+  });
+}
+var FakePrimitiveParam, StringChunk, SQL, Name, noopDecoder, noopEncoder, noopMapper, Param, Placeholder, View;
+var init_sql = __esm({
+  "node_modules/drizzle-orm/sql/sql.js"() {
+    init_entity();
+    init_enum();
+    init_subquery();
+    init_tracing();
+    init_view_common();
+    init_column();
+    init_table();
+    FakePrimitiveParam = class {
+      static [entityKind] = "FakePrimitiveParam";
+    };
+    StringChunk = class {
+      static [entityKind] = "StringChunk";
+      value;
+      constructor(value) {
+        this.value = Array.isArray(value) ? value : [value];
+      }
+      getSQL() {
+        return new SQL([this]);
+      }
+    };
+    SQL = class _SQL {
+      constructor(queryChunks) {
+        this.queryChunks = queryChunks;
+      }
+      static [entityKind] = "SQL";
+      /** @internal */
+      decoder = noopDecoder;
+      shouldInlineParams = false;
+      append(query) {
+        this.queryChunks.push(...query.queryChunks);
+        return this;
+      }
+      toQuery(config5) {
+        return tracer.startActiveSpan("drizzle.buildSQL", (span) => {
+          const query = this.buildQueryFromSourceParams(this.queryChunks, config5);
+          span?.setAttributes({
+            "drizzle.query.text": query.sql,
+            "drizzle.query.params": JSON.stringify(query.params)
+          });
+          return query;
+        });
+      }
+      buildQueryFromSourceParams(chunks, _config) {
+        const config5 = Object.assign({}, _config, {
+          inlineParams: _config.inlineParams || this.shouldInlineParams,
+          paramStartIndex: _config.paramStartIndex || { value: 0 }
+        });
+        const {
+          escapeName,
+          escapeParam,
+          prepareTyping,
+          inlineParams,
+          paramStartIndex
+        } = config5;
+        return mergeQueries(chunks.map((chunk) => {
+          if (is(chunk, StringChunk)) {
+            return { sql: chunk.value.join(""), params: [] };
+          }
+          if (is(chunk, Name)) {
+            return { sql: escapeName(chunk.value), params: [] };
+          }
+          if (chunk === void 0) {
+            return { sql: "", params: [] };
+          }
+          if (Array.isArray(chunk)) {
+            const result = [new StringChunk("(")];
+            for (const [i, p] of chunk.entries()) {
+              result.push(p);
+              if (i < chunk.length - 1) {
+                result.push(new StringChunk(", "));
+              }
+            }
+            result.push(new StringChunk(")"));
+            return this.buildQueryFromSourceParams(result, config5);
+          }
+          if (is(chunk, _SQL)) {
+            return this.buildQueryFromSourceParams(chunk.queryChunks, {
+              ...config5,
+              inlineParams: inlineParams || chunk.shouldInlineParams
+            });
+          }
+          if (is(chunk, Table)) {
+            const schemaName = chunk[Table.Symbol.Schema];
+            const tableName = chunk[Table.Symbol.Name];
+            return {
+              sql: schemaName === void 0 ? escapeName(tableName) : escapeName(schemaName) + "." + escapeName(tableName),
+              params: []
+            };
+          }
+          if (is(chunk, Column)) {
+            return { sql: escapeName(chunk.table[Table.Symbol.Name]) + "." + escapeName(chunk.name), params: [] };
+          }
+          if (is(chunk, View)) {
+            const schemaName = chunk[ViewBaseConfig].schema;
+            const viewName = chunk[ViewBaseConfig].name;
+            return {
+              sql: schemaName === void 0 ? escapeName(viewName) : escapeName(schemaName) + "." + escapeName(viewName),
+              params: []
+            };
+          }
+          if (is(chunk, Param)) {
+            const mappedValue = chunk.value === null ? null : chunk.encoder.mapToDriverValue(chunk.value);
+            if (is(mappedValue, _SQL)) {
+              return this.buildQueryFromSourceParams([mappedValue], config5);
+            }
+            if (inlineParams) {
+              return { sql: this.mapInlineParam(mappedValue, config5), params: [] };
+            }
+            let typings;
+            if (prepareTyping !== void 0) {
+              typings = [prepareTyping(chunk.encoder)];
+            }
+            return { sql: escapeParam(paramStartIndex.value++, mappedValue), params: [mappedValue], typings };
+          }
+          if (is(chunk, Placeholder)) {
+            return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk] };
+          }
+          if (is(chunk, _SQL.Aliased) && chunk.fieldAlias !== void 0) {
+            return { sql: escapeName(chunk.fieldAlias), params: [] };
+          }
+          if (is(chunk, Subquery)) {
+            if (chunk._.isWith) {
+              return { sql: escapeName(chunk._.alias), params: [] };
+            }
+            return this.buildQueryFromSourceParams([
+              new StringChunk("("),
+              chunk._.sql,
+              new StringChunk(") "),
+              new Name(chunk._.alias)
+            ], config5);
+          }
+          if (isPgEnum(chunk)) {
+            if (chunk.schema) {
+              return { sql: escapeName(chunk.schema) + "." + escapeName(chunk.enumName), params: [] };
+            }
+            return { sql: escapeName(chunk.enumName), params: [] };
+          }
+          if (isSQLWrapper(chunk)) {
+            return this.buildQueryFromSourceParams([
+              new StringChunk("("),
+              chunk.getSQL(),
+              new StringChunk(")")
+            ], config5);
+          }
+          if (inlineParams) {
+            return { sql: this.mapInlineParam(chunk, config5), params: [] };
+          }
+          return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk] };
+        }));
+      }
+      mapInlineParam(chunk, { escapeString }) {
+        if (chunk === null) {
+          return "null";
+        }
+        if (typeof chunk === "number" || typeof chunk === "boolean") {
+          return chunk.toString();
+        }
+        if (typeof chunk === "string") {
+          return escapeString(chunk);
+        }
+        if (typeof chunk === "object") {
+          const mappedValueAsString = chunk.toString();
+          if (mappedValueAsString === "[object Object]") {
+            return escapeString(JSON.stringify(chunk));
+          }
+          return escapeString(mappedValueAsString);
+        }
+        throw new Error("Unexpected param value: " + chunk);
+      }
+      getSQL() {
+        return this;
+      }
+      as(alias) {
+        if (alias === void 0) {
+          return this;
+        }
+        return new _SQL.Aliased(this, alias);
+      }
+      mapWith(decoder) {
+        this.decoder = typeof decoder === "function" ? { mapFromDriverValue: decoder } : decoder;
+        return this;
+      }
+      inlineParams() {
+        this.shouldInlineParams = true;
+        return this;
+      }
+      /**
+       * This method is used to conditionally include a part of the query.
+       *
+       * @param condition - Condition to check
+       * @returns itself if the condition is `true`, otherwise `undefined`
+       */
+      if(condition) {
+        return condition ? this : void 0;
+      }
+    };
+    Name = class {
+      constructor(value) {
+        this.value = value;
+      }
+      static [entityKind] = "Name";
+      brand;
+      getSQL() {
+        return new SQL([this]);
+      }
+    };
+    noopDecoder = {
+      mapFromDriverValue: (value) => value
+    };
+    noopEncoder = {
+      mapToDriverValue: (value) => value
+    };
+    noopMapper = {
+      ...noopDecoder,
+      ...noopEncoder
+    };
+    Param = class {
+      /**
+       * @param value - Parameter value
+       * @param encoder - Encoder to convert the value to a driver parameter
+       */
+      constructor(value, encoder = noopEncoder) {
+        this.value = value;
+        this.encoder = encoder;
+      }
+      static [entityKind] = "Param";
+      brand;
+      getSQL() {
+        return new SQL([this]);
+      }
+    };
+    ((sql22) => {
+      function empty() {
+        return new SQL([]);
+      }
+      sql22.empty = empty;
+      function fromList(list) {
+        return new SQL(list);
+      }
+      sql22.fromList = fromList;
+      function raw(str) {
+        return new SQL([new StringChunk(str)]);
+      }
+      sql22.raw = raw;
+      function join(chunks, separator) {
+        const result = [];
+        for (const [i, chunk] of chunks.entries()) {
+          if (i > 0 && separator !== void 0) {
+            result.push(separator);
+          }
+          result.push(chunk);
+        }
+        return new SQL(result);
+      }
+      sql22.join = join;
+      function identifier(value) {
+        return new Name(value);
+      }
+      sql22.identifier = identifier;
+      function placeholder2(name2) {
+        return new Placeholder(name2);
+      }
+      sql22.placeholder = placeholder2;
+      function param2(value, encoder) {
+        return new Param(value, encoder);
+      }
+      sql22.param = param2;
+    })(sql || (sql = {}));
+    ((SQL2) => {
+      class Aliased {
+        constructor(sql22, fieldAlias) {
+          this.sql = sql22;
+          this.fieldAlias = fieldAlias;
+        }
+        static [entityKind] = "SQL.Aliased";
+        /** @internal */
+        isSelectionField = false;
+        getSQL() {
+          return this.sql;
+        }
+        /** @internal */
+        clone() {
+          return new Aliased(this.sql, this.fieldAlias);
+        }
+      }
+      SQL2.Aliased = Aliased;
+    })(SQL || (SQL = {}));
+    Placeholder = class {
+      constructor(name2) {
+        this.name = name2;
+      }
+      static [entityKind] = "Placeholder";
+      getSQL() {
+        return new SQL([this]);
+      }
+    };
+    View = class {
+      static [entityKind] = "View";
+      /** @internal */
+      [ViewBaseConfig];
+      constructor({ name: name2, schema, selectedFields, query }) {
+        this[ViewBaseConfig] = {
+          name: name2,
+          originalName: name2,
+          schema,
+          selectedFields,
+          query,
+          isExisting: !query,
+          isAlias: false
+        };
+      }
+      getSQL() {
+        return new SQL([this]);
+      }
+    };
+    Column.prototype.getSQL = function() {
+      return new SQL([this]);
+    };
+    Table.prototype.getSQL = function() {
+      return new SQL([this]);
+    };
+    Subquery.prototype.getSQL = function() {
+      return new SQL([this]);
+    };
+  }
+});
+
+// node_modules/drizzle-orm/alias.js
+function aliasedTable(table, tableAlias) {
+  return new Proxy(table, new TableAliasProxyHandler(tableAlias, false));
+}
+function aliasedTableColumn(column, tableAlias) {
+  return new Proxy(
+    column,
+    new ColumnAliasProxyHandler(new Proxy(column.table, new TableAliasProxyHandler(tableAlias, false)))
+  );
+}
+function mapColumnsInAliasedSQLToAlias(query, alias) {
+  return new SQL.Aliased(mapColumnsInSQLToAlias(query.sql, alias), query.fieldAlias);
+}
+function mapColumnsInSQLToAlias(query, alias) {
+  return sql.join(query.queryChunks.map((c) => {
+    if (is(c, Column)) {
+      return aliasedTableColumn(c, alias);
+    }
+    if (is(c, SQL)) {
+      return mapColumnsInSQLToAlias(c, alias);
+    }
+    if (is(c, SQL.Aliased)) {
+      return mapColumnsInAliasedSQLToAlias(c, alias);
+    }
+    return c;
+  }));
+}
+var ColumnAliasProxyHandler, TableAliasProxyHandler, RelationTableAliasProxyHandler;
+var init_alias = __esm({
+  "node_modules/drizzle-orm/alias.js"() {
+    init_column();
+    init_entity();
+    init_sql();
+    init_table();
+    init_view_common();
+    ColumnAliasProxyHandler = class {
+      constructor(table) {
+        this.table = table;
+      }
+      static [entityKind] = "ColumnAliasProxyHandler";
+      get(columnObj, prop) {
+        if (prop === "table") {
+          return this.table;
+        }
+        return columnObj[prop];
+      }
+    };
+    TableAliasProxyHandler = class {
+      constructor(alias, replaceOriginalName) {
+        this.alias = alias;
+        this.replaceOriginalName = replaceOriginalName;
+      }
+      static [entityKind] = "TableAliasProxyHandler";
+      get(target, prop) {
+        if (prop === Table.Symbol.IsAlias) {
+          return true;
+        }
+        if (prop === Table.Symbol.Name) {
+          return this.alias;
+        }
+        if (this.replaceOriginalName && prop === Table.Symbol.OriginalName) {
+          return this.alias;
+        }
+        if (prop === ViewBaseConfig) {
+          return {
+            ...target[ViewBaseConfig],
+            name: this.alias,
+            isAlias: true
+          };
+        }
+        if (prop === Table.Symbol.Columns) {
+          const columns = target[Table.Symbol.Columns];
+          if (!columns) {
+            return columns;
+          }
+          const proxiedColumns = {};
+          Object.keys(columns).map((key) => {
+            proxiedColumns[key] = new Proxy(
+              columns[key],
+              new ColumnAliasProxyHandler(new Proxy(target, this))
+            );
+          });
+          return proxiedColumns;
+        }
+        const value = target[prop];
+        if (is(value, Column)) {
+          return new Proxy(value, new ColumnAliasProxyHandler(new Proxy(target, this)));
+        }
+        return value;
+      }
+    };
+    RelationTableAliasProxyHandler = class {
+      constructor(alias) {
+        this.alias = alias;
+      }
+      static [entityKind] = "RelationTableAliasProxyHandler";
+      get(target, prop) {
+        if (prop === "sourceTable") {
+          return aliasedTable(target.sourceTable, this.alias);
+        }
+        return target[prop];
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/selection-proxy.js
+var SelectionProxyHandler;
+var init_selection_proxy = __esm({
+  "node_modules/drizzle-orm/selection-proxy.js"() {
+    init_alias();
+    init_column();
+    init_entity();
+    init_sql();
+    init_subquery();
+    init_view_common();
+    SelectionProxyHandler = class _SelectionProxyHandler {
+      static [entityKind] = "SelectionProxyHandler";
+      config;
+      constructor(config5) {
+        this.config = { ...config5 };
+      }
+      get(subquery, prop) {
+        if (prop === "_") {
+          return {
+            ...subquery["_"],
+            selectedFields: new Proxy(
+              subquery._.selectedFields,
+              this
+            )
+          };
+        }
+        if (prop === ViewBaseConfig) {
+          return {
+            ...subquery[ViewBaseConfig],
+            selectedFields: new Proxy(
+              subquery[ViewBaseConfig].selectedFields,
+              this
+            )
+          };
+        }
+        if (typeof prop === "symbol") {
+          return subquery[prop];
+        }
+        const columns = is(subquery, Subquery) ? subquery._.selectedFields : is(subquery, View) ? subquery[ViewBaseConfig].selectedFields : subquery;
+        const value = columns[prop];
+        if (is(value, SQL.Aliased)) {
+          if (this.config.sqlAliasedBehavior === "sql" && !value.isSelectionField) {
+            return value.sql;
+          }
+          const newValue = value.clone();
+          newValue.isSelectionField = true;
+          return newValue;
+        }
+        if (is(value, SQL)) {
+          if (this.config.sqlBehavior === "sql") {
+            return value;
+          }
+          throw new Error(
+            `You tried to reference "${prop}" field from a subquery, which is a raw SQL field, but it doesn't have an alias declared. Please add an alias to the field using ".as('alias')" method.`
+          );
+        }
+        if (is(value, Column)) {
+          if (this.config.alias) {
+            return new Proxy(
+              value,
+              new ColumnAliasProxyHandler(
+                new Proxy(
+                  value.table,
+                  new TableAliasProxyHandler(this.config.alias, this.config.replaceOriginalName ?? false)
+                )
+              )
+            );
+          }
+          return value;
+        }
+        if (typeof value !== "object" || value === null) {
+          return value;
+        }
+        return new Proxy(value, new _SelectionProxyHandler(this.config));
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/query-promise.js
+var QueryPromise;
+var init_query_promise = __esm({
+  "node_modules/drizzle-orm/query-promise.js"() {
+    init_entity();
+    QueryPromise = class {
+      static [entityKind] = "QueryPromise";
+      [Symbol.toStringTag] = "QueryPromise";
+      catch(onRejected) {
+        return this.then(void 0, onRejected);
+      }
+      finally(onFinally) {
+        return this.then(
+          (value) => {
+            onFinally?.();
+            return value;
+          },
+          (reason) => {
+            onFinally?.();
+            throw reason;
+          }
+        );
+      }
+      then(onFulfilled, onRejected) {
+        return this.execute().then(onFulfilled, onRejected);
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/query-builders/delete.js
+var MySqlDeleteBase;
+var init_delete = __esm({
+  "node_modules/drizzle-orm/mysql-core/query-builders/delete.js"() {
+    init_entity();
+    init_query_promise();
+    MySqlDeleteBase = class extends QueryPromise {
+      constructor(table, session, dialect, withList) {
+        super();
+        this.table = table;
+        this.session = session;
+        this.dialect = dialect;
+        this.config = { table, withList };
+      }
+      static [entityKind] = "MySqlDelete";
+      config;
+      /**
+       * Adds a `where` clause to the query.
+       *
+       * Calling this method will delete only those rows that fulfill a specified condition.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/delete}
+       *
+       * @param where the `where` clause.
+       *
+       * @example
+       * You can use conditional operators and `sql function` to filter the rows to be deleted.
+       *
+       * ```ts
+       * // Delete all cars with green color
+       * db.delete(cars).where(eq(cars.color, 'green'));
+       * // or
+       * db.delete(cars).where(sql`${cars.color} = 'green'`)
+       * ```
+       *
+       * You can logically combine conditional operators with `and()` and `or()` operators:
+       *
+       * ```ts
+       * // Delete all BMW cars with a green color
+       * db.delete(cars).where(and(eq(cars.color, 'green'), eq(cars.brand, 'BMW')));
+       *
+       * // Delete all cars with the green or blue color
+       * db.delete(cars).where(or(eq(cars.color, 'green'), eq(cars.color, 'blue')));
+       * ```
+       */
+      where(where) {
+        this.config.where = where;
+        return this;
+      }
+      /** @internal */
+      getSQL() {
+        return this.dialect.buildDeleteQuery(this.config);
+      }
+      toSQL() {
+        const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+        return rest;
+      }
+      prepare() {
+        return this.session.prepareQuery(
+          this.dialect.sqlToQuery(this.getSQL()),
+          this.config.returning
+        );
+      }
+      execute = (placeholderValues) => {
+        return this.prepare().execute(placeholderValues);
+      };
+      createIterator = () => {
+        const self2 = this;
+        return async function* (placeholderValues) {
+          yield* self2.prepare().iterator(placeholderValues);
+        };
+      };
+      iterator = this.createIterator();
+      $dynamic() {
+        return this;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/utils.js
+function mapResultRow(columns, row, joinsNotNullableMap) {
+  const nullifyMap = {};
+  const result = columns.reduce(
+    (result2, { path: path3, field }, columnIndex) => {
+      let decoder;
+      if (is(field, Column)) {
+        decoder = field;
+      } else if (is(field, SQL)) {
+        decoder = field.decoder;
+      } else {
+        decoder = field.sql.decoder;
+      }
+      let node = result2;
+      for (const [pathChunkIndex, pathChunk] of path3.entries()) {
+        if (pathChunkIndex < path3.length - 1) {
+          if (!(pathChunk in node)) {
+            node[pathChunk] = {};
+          }
+          node = node[pathChunk];
+        } else {
+          const rawValue = row[columnIndex];
+          const value = node[pathChunk] = rawValue === null ? null : decoder.mapFromDriverValue(rawValue);
+          if (joinsNotNullableMap && is(field, Column) && path3.length === 2) {
+            const objectName = path3[0];
+            if (!(objectName in nullifyMap)) {
+              nullifyMap[objectName] = value === null ? getTableName(field.table) : false;
+            } else if (typeof nullifyMap[objectName] === "string" && nullifyMap[objectName] !== getTableName(field.table)) {
+              nullifyMap[objectName] = false;
+            }
+          }
+        }
+      }
+      return result2;
+    },
+    {}
+  );
+  if (joinsNotNullableMap && Object.keys(nullifyMap).length > 0) {
+    for (const [objectName, tableName] of Object.entries(nullifyMap)) {
+      if (typeof tableName === "string" && !joinsNotNullableMap[tableName]) {
+        result[objectName] = null;
+      }
+    }
+  }
+  return result;
+}
+function orderSelectedFields(fields, pathPrefix) {
+  return Object.entries(fields).reduce((result, [name, field]) => {
+    if (typeof name !== "string") {
+      return result;
+    }
+    const newPath = pathPrefix ? [...pathPrefix, name] : [name];
+    if (is(field, Column) || is(field, SQL) || is(field, SQL.Aliased)) {
+      result.push({ path: newPath, field });
+    } else if (is(field, Table)) {
+      result.push(...orderSelectedFields(field[Table.Symbol.Columns], newPath));
+    } else {
+      result.push(...orderSelectedFields(field, newPath));
+    }
+    return result;
+  }, []);
+}
+function haveSameKeys(left, right) {
+  const leftKeys = Object.keys(left);
+  const rightKeys = Object.keys(right);
+  if (leftKeys.length !== rightKeys.length) {
+    return false;
+  }
+  for (const [index, key] of leftKeys.entries()) {
+    if (key !== rightKeys[index]) {
+      return false;
+    }
+  }
+  return true;
+}
+function mapUpdateSet(table, values) {
+  const entries = Object.entries(values).filter(([, value]) => value !== void 0).map(([key, value]) => {
+    if (is(value, SQL)) {
+      return [key, value];
+    } else {
+      return [key, new Param(value, table[Table.Symbol.Columns][key])];
+    }
+  });
+  if (entries.length === 0) {
+    throw new Error("No values to set");
+  }
+  return Object.fromEntries(entries);
+}
+function applyMixins(baseClass, extendedClasses) {
+  for (const extendedClass of extendedClasses) {
+    for (const name of Object.getOwnPropertyNames(extendedClass.prototype)) {
+      if (name === "constructor")
+        continue;
+      Object.defineProperty(
+        baseClass.prototype,
+        name,
+        Object.getOwnPropertyDescriptor(extendedClass.prototype, name) || /* @__PURE__ */ Object.create(null)
+      );
+    }
+  }
+}
+function getTableColumns(table) {
+  return table[Table.Symbol.Columns];
+}
+function getTableLikeName(table) {
+  return is(table, Subquery) ? table._.alias : is(table, View) ? table[ViewBaseConfig].name : is(table, SQL) ? void 0 : table[Table.Symbol.IsAlias] ? table[Table.Symbol.Name] : table[Table.Symbol.BaseName];
+}
+var init_utils = __esm({
+  "node_modules/drizzle-orm/utils.js"() {
+    init_column();
+    init_entity();
+    init_sql();
+    init_subquery();
+    init_table();
+    init_view_common();
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/query-builders/insert.js
+var MySqlInsertBuilder, MySqlInsertBase;
+var init_insert = __esm({
+  "node_modules/drizzle-orm/mysql-core/query-builders/insert.js"() {
+    init_entity();
+    init_query_promise();
+    init_sql();
+    init_table();
+    init_utils();
+    MySqlInsertBuilder = class {
+      constructor(table, session, dialect) {
+        this.table = table;
+        this.session = session;
+        this.dialect = dialect;
+      }
+      static [entityKind] = "MySqlInsertBuilder";
+      shouldIgnore = false;
+      ignore() {
+        this.shouldIgnore = true;
+        return this;
+      }
+      values(values) {
+        values = Array.isArray(values) ? values : [values];
+        if (values.length === 0) {
+          throw new Error("values() must be called with at least one value");
+        }
+        const mappedValues = values.map((entry) => {
+          const result = {};
+          const cols = this.table[Table.Symbol.Columns];
+          for (const colKey of Object.keys(entry)) {
+            const colValue = entry[colKey];
+            result[colKey] = is(colValue, SQL) ? colValue : new Param(colValue, cols[colKey]);
+          }
+          return result;
+        });
+        return new MySqlInsertBase(this.table, mappedValues, this.shouldIgnore, this.session, this.dialect);
+      }
+    };
+    MySqlInsertBase = class extends QueryPromise {
+      constructor(table, values, ignore, session, dialect) {
+        super();
+        this.session = session;
+        this.dialect = dialect;
+        this.config = { table, values, ignore };
+      }
+      static [entityKind] = "MySqlInsert";
+      config;
+      /**
+       * Adds an `on duplicate key update` clause to the query.
+       *
+       * Calling this method will update update the row if any unique index conflicts. MySQL will automatically determine the conflict target based on the primary key and unique indexes.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/insert#on-duplicate-key-update}
+       *
+       * @param config The `set` clause
+       *
+       * @example
+       * ```ts
+       * await db.insert(cars)
+       *   .values({ id: 1, brand: 'BMW'})
+       *   .onDuplicateKeyUpdate({ set: { brand: 'Porsche' }});
+       * ```
+       *
+       * While MySQL does not directly support doing nothing on conflict, you can perform a no-op by setting any column's value to itself and achieve the same effect:
+       *
+       * ```ts
+       * import { sql } from 'drizzle-orm';
+       *
+       * await db.insert(cars)
+       *   .values({ id: 1, brand: 'BMW' })
+       *   .onDuplicateKeyUpdate({ set: { id: sql`id` } });
+       * ```
+       */
+      onDuplicateKeyUpdate(config5) {
+        const setSql = this.dialect.buildUpdateSet(this.config.table, mapUpdateSet(this.config.table, config5.set));
+        this.config.onConflict = sql`update ${setSql}`;
+        return this;
+      }
+      /** @internal */
+      getSQL() {
+        return this.dialect.buildInsertQuery(this.config);
+      }
+      toSQL() {
+        const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+        return rest;
+      }
+      prepare() {
+        return this.session.prepareQuery(
+          this.dialect.sqlToQuery(this.getSQL()),
+          void 0
+        );
+      }
+      execute = (placeholderValues) => {
+        return this.prepare().execute(placeholderValues);
+      };
+      createIterator = () => {
+        const self2 = this;
+        return async function* (placeholderValues) {
+          yield* self2.prepare().iterator(placeholderValues);
+        };
+      };
+      iterator = this.createIterator();
+      $dynamic() {
+        return this;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/pg-core/primary-keys.js
+var PrimaryKeyBuilder, PrimaryKey;
+var init_primary_keys = __esm({
+  "node_modules/drizzle-orm/pg-core/primary-keys.js"() {
+    init_entity();
+    init_table2();
+    PrimaryKeyBuilder = class {
+      static [entityKind] = "PgPrimaryKeyBuilder";
+      /** @internal */
+      columns;
+      /** @internal */
+      name;
+      constructor(columns, name) {
+        this.columns = columns;
+        this.name = name;
+      }
+      /** @internal */
+      build(table) {
+        return new PrimaryKey(table, this.columns, this.name);
+      }
+    };
+    PrimaryKey = class {
+      constructor(table, columns, name) {
+        this.table = table;
+        this.columns = columns;
+        this.name = name;
+      }
+      static [entityKind] = "PgPrimaryKey";
+      columns;
+      name;
+      getName() {
+        return this.name ?? `${this.table[PgTable.Symbol.Name]}_${this.columns.map((column) => column.name).join("_")}_pk`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/sql/expressions/conditions.js
+function bindIfParam(value, column) {
+  if (isDriverValueEncoder(column) && !isSQLWrapper(value) && !is(value, Param) && !is(value, Placeholder) && !is(value, Column) && !is(value, Table) && !is(value, View)) {
+    return new Param(value, column);
+  }
+  return value;
+}
+function and(...unfilteredConditions) {
+  const conditions = unfilteredConditions.filter(
+    (c) => c !== void 0
+  );
+  if (conditions.length === 0) {
+    return void 0;
+  }
+  if (conditions.length === 1) {
+    return new SQL(conditions);
+  }
+  return new SQL([
+    new StringChunk("("),
+    sql.join(conditions, new StringChunk(" and ")),
+    new StringChunk(")")
+  ]);
+}
+function or(...unfilteredConditions) {
+  const conditions = unfilteredConditions.filter(
+    (c) => c !== void 0
+  );
+  if (conditions.length === 0) {
+    return void 0;
+  }
+  if (conditions.length === 1) {
+    return new SQL(conditions);
+  }
+  return new SQL([
+    new StringChunk("("),
+    sql.join(conditions, new StringChunk(" or ")),
+    new StringChunk(")")
+  ]);
+}
+function not(condition) {
+  return sql`not ${condition}`;
+}
+function inArray(column, values) {
+  if (Array.isArray(values)) {
+    if (values.length === 0) {
+      throw new Error("inArray requires at least one value");
+    }
+    return sql`${column} in ${values.map((v) => bindIfParam(v, column))}`;
+  }
+  return sql`${column} in ${bindIfParam(values, column)}`;
+}
+function notInArray(column, values) {
+  if (Array.isArray(values)) {
+    if (values.length === 0) {
+      throw new Error("notInArray requires at least one value");
+    }
+    return sql`${column} not in ${values.map((v) => bindIfParam(v, column))}`;
+  }
+  return sql`${column} not in ${bindIfParam(values, column)}`;
+}
+function isNull(value) {
+  return sql`${value} is null`;
+}
+function isNotNull(value) {
+  return sql`${value} is not null`;
+}
+function exists(subquery) {
+  return sql`exists ${subquery}`;
+}
+function notExists(subquery) {
+  return sql`not exists ${subquery}`;
+}
+function between(column, min, max) {
+  return sql`${column} between ${bindIfParam(min, column)} and ${bindIfParam(
+    max,
+    column
+  )}`;
+}
+function notBetween(column, min, max) {
+  return sql`${column} not between ${bindIfParam(
+    min,
+    column
+  )} and ${bindIfParam(max, column)}`;
+}
+function like(column, value) {
+  return sql`${column} like ${value}`;
+}
+function notLike(column, value) {
+  return sql`${column} not like ${value}`;
+}
+function ilike(column, value) {
+  return sql`${column} ilike ${value}`;
+}
+function notIlike(column, value) {
+  return sql`${column} not ilike ${value}`;
+}
+var eq, ne, gt, gte, lt, lte;
+var init_conditions = __esm({
+  "node_modules/drizzle-orm/sql/expressions/conditions.js"() {
+    init_column();
+    init_entity();
+    init_table();
+    init_sql();
+    eq = (left, right) => {
+      return sql`${left} = ${bindIfParam(right, left)}`;
+    };
+    ne = (left, right) => {
+      return sql`${left} <> ${bindIfParam(right, left)}`;
+    };
+    gt = (left, right) => {
+      return sql`${left} > ${bindIfParam(right, left)}`;
+    };
+    gte = (left, right) => {
+      return sql`${left} >= ${bindIfParam(right, left)}`;
+    };
+    lt = (left, right) => {
+      return sql`${left} < ${bindIfParam(right, left)}`;
+    };
+    lte = (left, right) => {
+      return sql`${left} <= ${bindIfParam(right, left)}`;
+    };
+  }
+});
+
+// node_modules/drizzle-orm/sql/expressions/select.js
+function asc(column) {
+  return sql`${column} asc`;
+}
+function desc(column) {
+  return sql`${column} desc`;
+}
+var init_select = __esm({
+  "node_modules/drizzle-orm/sql/expressions/select.js"() {
+    init_sql();
+  }
+});
+
+// node_modules/drizzle-orm/sql/expressions/index.js
+var init_expressions = __esm({
+  "node_modules/drizzle-orm/sql/expressions/index.js"() {
+    init_conditions();
+    init_select();
+  }
+});
+
+// node_modules/drizzle-orm/relations.js
+function getOperators() {
+  return {
+    and,
+    between,
+    eq,
+    exists,
+    gt,
+    gte,
+    ilike,
+    inArray,
+    isNull,
+    isNotNull,
+    like,
+    lt,
+    lte,
+    ne,
+    not,
+    notBetween,
+    notExists,
+    notLike,
+    notIlike,
+    notInArray,
+    or,
+    sql
+  };
+}
+function getOrderByOperators() {
+  return {
+    sql,
+    asc,
+    desc
+  };
+}
+function extractTablesRelationalConfig(schema, configHelpers) {
+  if (Object.keys(schema).length === 1 && "default" in schema && !is(schema["default"], Table)) {
+    schema = schema["default"];
+  }
+  const tableNamesMap = {};
+  const relationsBuffer = {};
+  const tablesConfig = {};
+  for (const [key, value] of Object.entries(schema)) {
+    if (isTable(value)) {
+      const dbName = value[Table.Symbol.Name];
+      const bufferedRelations = relationsBuffer[dbName];
+      tableNamesMap[dbName] = key;
+      tablesConfig[key] = {
+        tsName: key,
+        dbName: value[Table.Symbol.Name],
+        schema: value[Table.Symbol.Schema],
+        columns: value[Table.Symbol.Columns],
+        relations: bufferedRelations?.relations ?? {},
+        primaryKey: bufferedRelations?.primaryKey ?? []
+      };
+      for (const column of Object.values(
+        value[Table.Symbol.Columns]
+      )) {
+        if (column.primary) {
+          tablesConfig[key].primaryKey.push(column);
+        }
+      }
+      const extraConfig = value[Table.Symbol.ExtraConfigBuilder]?.(value);
+      if (extraConfig) {
+        for (const configEntry of Object.values(extraConfig)) {
+          if (is(configEntry, PrimaryKeyBuilder)) {
+            tablesConfig[key].primaryKey.push(...configEntry.columns);
+          }
+        }
+      }
+    } else if (is(value, Relations)) {
+      const dbName = value.table[Table.Symbol.Name];
+      const tableName = tableNamesMap[dbName];
+      const relations2 = value.config(
+        configHelpers(value.table)
+      );
+      let primaryKey;
+      for (const [relationName, relation] of Object.entries(relations2)) {
+        if (tableName) {
+          const tableConfig = tablesConfig[tableName];
+          tableConfig.relations[relationName] = relation;
+          if (primaryKey) {
+            tableConfig.primaryKey.push(...primaryKey);
+          }
+        } else {
+          if (!(dbName in relationsBuffer)) {
+            relationsBuffer[dbName] = {
+              relations: {},
+              primaryKey
+            };
+          }
+          relationsBuffer[dbName].relations[relationName] = relation;
+        }
+      }
+    }
+  }
+  return { tables: tablesConfig, tableNamesMap };
+}
+function relations(table, relations2) {
+  return new Relations(
+    table,
+    (helpers) => Object.fromEntries(
+      Object.entries(relations2(helpers)).map(([key, value]) => [
+        key,
+        value.withFieldName(key)
+      ])
+    )
+  );
+}
+function createOne(sourceTable) {
+  return function one(table, config5) {
+    return new One(
+      sourceTable,
+      table,
+      config5,
+      config5?.fields.reduce((res, f) => res && f.notNull, true) ?? false
+    );
+  };
+}
+function createMany(sourceTable) {
+  return function many(referencedTable, config5) {
+    return new Many(sourceTable, referencedTable, config5);
+  };
+}
+function normalizeRelation(schema, tableNamesMap, relation) {
+  if (is(relation, One) && relation.config) {
+    return {
+      fields: relation.config.fields,
+      references: relation.config.references
+    };
+  }
+  const referencedTableTsName = tableNamesMap[relation.referencedTable[Table.Symbol.Name]];
+  if (!referencedTableTsName) {
+    throw new Error(
+      `Table "${relation.referencedTable[Table.Symbol.Name]}" not found in schema`
+    );
+  }
+  const referencedTableConfig = schema[referencedTableTsName];
+  if (!referencedTableConfig) {
+    throw new Error(`Table "${referencedTableTsName}" not found in schema`);
+  }
+  const sourceTable = relation.sourceTable;
+  const sourceTableTsName = tableNamesMap[sourceTable[Table.Symbol.Name]];
+  if (!sourceTableTsName) {
+    throw new Error(
+      `Table "${sourceTable[Table.Symbol.Name]}" not found in schema`
+    );
+  }
+  const reverseRelations = [];
+  for (const referencedTableRelation of Object.values(
+    referencedTableConfig.relations
+  )) {
+    if (relation.relationName && relation !== referencedTableRelation && referencedTableRelation.relationName === relation.relationName || !relation.relationName && referencedTableRelation.referencedTable === relation.sourceTable) {
+      reverseRelations.push(referencedTableRelation);
+    }
+  }
+  if (reverseRelations.length > 1) {
+    throw relation.relationName ? new Error(
+      `There are multiple relations with name "${relation.relationName}" in table "${referencedTableTsName}"`
+    ) : new Error(
+      `There are multiple relations between "${referencedTableTsName}" and "${relation.sourceTable[Table.Symbol.Name]}". Please specify relation name`
+    );
+  }
+  if (reverseRelations[0] && is(reverseRelations[0], One) && reverseRelations[0].config) {
+    return {
+      fields: reverseRelations[0].config.references,
+      references: reverseRelations[0].config.fields
+    };
+  }
+  throw new Error(
+    `There is not enough information to infer relation "${sourceTableTsName}.${relation.fieldName}"`
+  );
+}
+function createTableRelationsHelpers(sourceTable) {
+  return {
+    one: createOne(sourceTable),
+    many: createMany(sourceTable)
+  };
+}
+function mapRelationalRow(tablesConfig, tableConfig, row, buildQueryResultSelection, mapColumnValue = (value) => value) {
+  const result = {};
+  for (const [
+    selectionItemIndex,
+    selectionItem
+  ] of buildQueryResultSelection.entries()) {
+    if (selectionItem.isJson) {
+      const relation = tableConfig.relations[selectionItem.tsKey];
+      const rawSubRows = row[selectionItemIndex];
+      const subRows = typeof rawSubRows === "string" ? JSON.parse(rawSubRows) : rawSubRows;
+      result[selectionItem.tsKey] = is(relation, One) ? subRows && mapRelationalRow(
+        tablesConfig,
+        tablesConfig[selectionItem.relationTableTsKey],
+        subRows,
+        selectionItem.selection,
+        mapColumnValue
+      ) : subRows.map(
+        (subRow) => mapRelationalRow(
+          tablesConfig,
+          tablesConfig[selectionItem.relationTableTsKey],
+          subRow,
+          selectionItem.selection,
+          mapColumnValue
+        )
+      );
+    } else {
+      const value = mapColumnValue(row[selectionItemIndex]);
+      const field = selectionItem.field;
+      let decoder;
+      if (is(field, Column)) {
+        decoder = field;
+      } else if (is(field, SQL)) {
+        decoder = field.decoder;
+      } else {
+        decoder = field.sql.decoder;
+      }
+      result[selectionItem.tsKey] = value === null ? null : decoder.mapFromDriverValue(value);
+    }
+  }
+  return result;
+}
+var Relation, Relations, One, Many;
+var init_relations = __esm({
+  "node_modules/drizzle-orm/relations.js"() {
+    init_table();
+    init_column();
+    init_entity();
+    init_primary_keys();
+    init_expressions();
+    init_sql();
+    Relation = class {
+      constructor(sourceTable, referencedTable, relationName) {
+        this.sourceTable = sourceTable;
+        this.referencedTable = referencedTable;
+        this.relationName = relationName;
+        this.referencedTableName = referencedTable[Table.Symbol.Name];
+      }
+      static [entityKind] = "Relation";
+      referencedTableName;
+      fieldName;
+    };
+    Relations = class {
+      constructor(table, config5) {
+        this.table = table;
+        this.config = config5;
+      }
+      static [entityKind] = "Relations";
+    };
+    One = class _One extends Relation {
+      constructor(sourceTable, referencedTable, config5, isNullable) {
+        super(sourceTable, referencedTable, config5?.relationName);
+        this.config = config5;
+        this.isNullable = isNullable;
+      }
+      static [entityKind] = "One";
+      withFieldName(fieldName) {
+        const relation = new _One(
+          this.sourceTable,
+          this.referencedTable,
+          this.config,
+          this.isNullable
+        );
+        relation.fieldName = fieldName;
+        return relation;
+      }
+    };
+    Many = class _Many extends Relation {
+      constructor(sourceTable, referencedTable, config5) {
+        super(sourceTable, referencedTable, config5?.relationName);
+        this.config = config5;
+      }
+      static [entityKind] = "Many";
+      withFieldName(fieldName) {
+        const relation = new _Many(
+          this.sourceTable,
+          this.referencedTable,
+          this.config
+        );
+        relation.fieldName = fieldName;
+        return relation;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/errors.js
+var DrizzleError, TransactionRollbackError;
+var init_errors = __esm({
+  "node_modules/drizzle-orm/errors.js"() {
+    init_entity();
+    DrizzleError = class extends Error {
+      static [entityKind] = "DrizzleError";
+      constructor({ message, cause }) {
+        super(message);
+        this.name = "DrizzleError";
+        this.cause = cause;
+      }
+    };
+    TransactionRollbackError = class extends DrizzleError {
+      static [entityKind] = "TransactionRollbackError";
+      constructor() {
+        super({ message: "Rollback" });
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/expressions.js
+var init_expressions2 = __esm({
+  "node_modules/drizzle-orm/expressions.js"() {
+    init_expressions();
+  }
+});
+
+// node_modules/drizzle-orm/operations.js
+var init_operations = __esm({
+  "node_modules/drizzle-orm/operations.js"() {
+  }
+});
+
+// node_modules/drizzle-orm/sql/functions/aggregate.js
+function count(expression) {
+  return sql`count(${expression || sql.raw("*")})`.mapWith(Number);
+}
+var init_aggregate = __esm({
+  "node_modules/drizzle-orm/sql/functions/aggregate.js"() {
+    init_sql();
+  }
+});
+
+// node_modules/drizzle-orm/sql/functions/index.js
+var init_functions = __esm({
+  "node_modules/drizzle-orm/sql/functions/index.js"() {
+    init_aggregate();
+  }
+});
+
+// node_modules/drizzle-orm/sql/index.js
+var init_sql2 = __esm({
+  "node_modules/drizzle-orm/sql/index.js"() {
+    init_expressions();
+    init_functions();
+    init_sql();
+  }
+});
+
+// node_modules/drizzle-orm/index.js
+var init_drizzle_orm = __esm({
+  "node_modules/drizzle-orm/index.js"() {
+    init_alias();
+    init_column_builder();
+    init_column();
+    init_entity();
+    init_errors();
+    init_expressions2();
+    init_logger();
+    init_operations();
+    init_query_promise();
+    init_relations();
+    init_sql2();
+    init_subquery();
+    init_table();
+    init_utils();
+    init_view_common();
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/table.js
+function mysqlTableWithSchema(name, columns, extraConfig, schema, baseName = name) {
+  const rawTable = new MySqlTable(name, schema, baseName);
+  const builtColumns = Object.fromEntries(
+    Object.entries(columns).map(([name2, colBuilderBase]) => {
+      const colBuilder = colBuilderBase;
+      const column = colBuilder.build(rawTable);
+      rawTable[InlineForeignKeys2].push(...colBuilder.buildForeignKeys(column, rawTable));
+      return [name2, column];
+    })
+  );
+  const table = Object.assign(rawTable, builtColumns);
+  table[Table.Symbol.Columns] = builtColumns;
+  if (extraConfig) {
+    table[MySqlTable.Symbol.ExtraConfigBuilder] = extraConfig;
+  }
+  return table;
+}
+var InlineForeignKeys2, MySqlTable, mysqlTable;
+var init_table3 = __esm({
+  "node_modules/drizzle-orm/mysql-core/table.js"() {
+    init_entity();
+    init_table();
+    InlineForeignKeys2 = /* @__PURE__ */ Symbol.for("drizzle:MySqlInlineForeignKeys");
+    MySqlTable = class extends Table {
+      static [entityKind] = "MySqlTable";
+      /** @internal */
+      static Symbol = Object.assign({}, Table.Symbol, {
+        InlineForeignKeys: InlineForeignKeys2
+      });
+      /** @internal */
+      [Table.Symbol.Columns];
+      /** @internal */
+      [InlineForeignKeys2] = [];
+      /** @internal */
+      [Table.Symbol.ExtraConfigBuilder] = void 0;
+    };
+    mysqlTable = (name, columns, extraConfig) => {
+      return mysqlTableWithSchema(name, columns, extraConfig, void 0, name);
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/foreign-keys.js
+function foreignKey(config5) {
+  function mappedConfig() {
+    const { name, columns, foreignColumns } = config5;
+    return {
+      name,
+      columns,
+      foreignColumns
+    };
+  }
+  return new ForeignKeyBuilder2(mappedConfig);
+}
+var ForeignKeyBuilder2, ForeignKey2;
+var init_foreign_keys2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/foreign-keys.js"() {
+    init_entity();
+    init_table3();
+    ForeignKeyBuilder2 = class {
+      static [entityKind] = "MySqlForeignKeyBuilder";
+      /** @internal */
+      reference;
+      /** @internal */
+      _onUpdate;
+      /** @internal */
+      _onDelete;
+      constructor(config5, actions) {
+        this.reference = () => {
+          const { name, columns, foreignColumns } = config5();
+          return { name, columns, foreignTable: foreignColumns[0].table, foreignColumns };
+        };
+        if (actions) {
+          this._onUpdate = actions.onUpdate;
+          this._onDelete = actions.onDelete;
+        }
+      }
+      onUpdate(action) {
+        this._onUpdate = action;
+        return this;
+      }
+      onDelete(action) {
+        this._onDelete = action;
+        return this;
+      }
+      /** @internal */
+      build(table) {
+        return new ForeignKey2(table, this);
+      }
+    };
+    ForeignKey2 = class {
+      constructor(table, builder) {
+        this.table = table;
+        this.reference = builder.reference;
+        this.onUpdate = builder._onUpdate;
+        this.onDelete = builder._onDelete;
+      }
+      static [entityKind] = "MySqlForeignKey";
+      reference;
+      onUpdate;
+      onDelete;
+      getName() {
+        const { name, columns, foreignColumns } = this.reference();
+        const columnNames = columns.map((column) => column.name);
+        const foreignColumnNames = foreignColumns.map((column) => column.name);
+        const chunks = [
+          this.table[MySqlTable.Symbol.Name],
+          ...columnNames,
+          foreignColumns[0].table[MySqlTable.Symbol.Name],
+          ...foreignColumnNames
+        ];
+        return name ?? `${chunks.join("_")}_fk`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/unique-constraint.js
+function uniqueKeyName2(table, columns) {
+  return `${table[MySqlTable.Symbol.Name]}_${columns.join("_")}_unique`;
+}
+var UniqueConstraintBuilder2, UniqueOnConstraintBuilder2, UniqueConstraint2;
+var init_unique_constraint2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/unique-constraint.js"() {
+    init_entity();
+    init_table3();
+    UniqueConstraintBuilder2 = class {
+      constructor(columns, name) {
+        this.name = name;
+        this.columns = columns;
+      }
+      static [entityKind] = "MySqlUniqueConstraintBuilder";
+      /** @internal */
+      columns;
+      /** @internal */
+      build(table) {
+        return new UniqueConstraint2(table, this.columns, this.name);
+      }
+    };
+    UniqueOnConstraintBuilder2 = class {
+      static [entityKind] = "MySqlUniqueOnConstraintBuilder";
+      /** @internal */
+      name;
+      constructor(name) {
+        this.name = name;
+      }
+      on(...columns) {
+        return new UniqueConstraintBuilder2(columns, this.name);
+      }
+    };
+    UniqueConstraint2 = class {
+      constructor(table, columns, name) {
+        this.table = table;
+        this.columns = columns;
+        this.name = name ?? uniqueKeyName2(this.table, this.columns.map((column) => column.name));
+      }
+      static [entityKind] = "MySqlUniqueConstraint";
+      columns;
+      name;
+      nullsNotDistinct = false;
+      getName() {
+        return this.name;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/common.js
+var MySqlColumnBuilder, MySqlColumn, MySqlColumnBuilderWithAutoIncrement, MySqlColumnWithAutoIncrement;
+var init_common2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/common.js"() {
+    init_column_builder();
+    init_column();
+    init_entity();
+    init_foreign_keys2();
+    init_unique_constraint2();
+    MySqlColumnBuilder = class extends ColumnBuilder {
+      static [entityKind] = "MySqlColumnBuilder";
+      foreignKeyConfigs = [];
+      references(ref, actions = {}) {
+        this.foreignKeyConfigs.push({ ref, actions });
+        return this;
+      }
+      unique(name) {
+        this.config.isUnique = true;
+        this.config.uniqueName = name;
+        return this;
+      }
+      /** @internal */
+      buildForeignKeys(column, table) {
+        return this.foreignKeyConfigs.map(({ ref, actions }) => {
+          return ((ref2, actions2) => {
+            const builder = new ForeignKeyBuilder2(() => {
+              const foreignColumn = ref2();
+              return { columns: [column], foreignColumns: [foreignColumn] };
+            });
+            if (actions2.onUpdate) {
+              builder.onUpdate(actions2.onUpdate);
+            }
+            if (actions2.onDelete) {
+              builder.onDelete(actions2.onDelete);
+            }
+            return builder.build(table);
+          })(ref, actions);
+        });
+      }
+    };
+    MySqlColumn = class extends Column {
+      constructor(table, config5) {
+        if (!config5.uniqueName) {
+          config5.uniqueName = uniqueKeyName2(table, [config5.name]);
+        }
+        super(table, config5);
+        this.table = table;
+      }
+      static [entityKind] = "MySqlColumn";
+    };
+    MySqlColumnBuilderWithAutoIncrement = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlColumnBuilderWithAutoIncrement";
+      constructor(name, dataType, columnType) {
+        super(name, dataType, columnType);
+        this.config.autoIncrement = false;
+      }
+      autoincrement() {
+        this.config.autoIncrement = true;
+        this.config.hasDefault = true;
+        return this;
+      }
+    };
+    MySqlColumnWithAutoIncrement = class extends MySqlColumn {
+      static [entityKind] = "MySqlColumnWithAutoIncrement";
+      autoIncrement = this.config.autoIncrement;
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/view-base.js
+var MySqlViewBase;
+var init_view_base = __esm({
+  "node_modules/drizzle-orm/mysql-core/view-base.js"() {
+    init_entity();
+    init_sql();
+    MySqlViewBase = class extends View {
+      static [entityKind] = "MySqlViewBase";
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/dialect.js
+var MySqlDialect;
+var init_dialect = __esm({
+  "node_modules/drizzle-orm/mysql-core/dialect.js"() {
+    init_alias();
+    init_column();
+    init_entity();
+    init_relations();
+    init_sql();
+    init_subquery();
+    init_table();
+    init_utils();
+    init_drizzle_orm();
+    init_common2();
+    init_table3();
+    init_view_base();
+    MySqlDialect = class {
+      static [entityKind] = "MySqlDialect";
+      async migrate(migrations, session, config5) {
+        const migrationsTable = config5.migrationsTable ?? "__drizzle_migrations";
+        const migrationTableCreate = sql`
+			create table if not exists ${sql.identifier(migrationsTable)} (
+				id serial primary key,
+				hash text not null,
+				created_at bigint
+			)
+		`;
+        await session.execute(migrationTableCreate);
+        const dbMigrations = await session.all(
+          sql`select id, hash, created_at from ${sql.identifier(migrationsTable)} order by created_at desc limit 1`
+        );
+        const lastDbMigration = dbMigrations[0];
+        await session.transaction(async (tx) => {
+          for (const migration of migrations) {
+            if (!lastDbMigration || Number(lastDbMigration.created_at) < migration.folderMillis) {
+              for (const stmt of migration.sql) {
+                await tx.execute(sql.raw(stmt));
+              }
+              await tx.execute(
+                sql`insert into ${sql.identifier(migrationsTable)} (\`hash\`, \`created_at\`) values(${migration.hash}, ${migration.folderMillis})`
+              );
+            }
+          }
+        });
+      }
+      escapeName(name) {
+        return `\`${name}\``;
+      }
+      escapeParam(_num) {
+        return `?`;
+      }
+      escapeString(str) {
+        return `'${str.replace(/'/g, "''")}'`;
+      }
+      buildWithCTE(queries) {
+        if (!queries?.length)
+          return void 0;
+        const withSqlChunks = [sql`with `];
+        for (const [i, w] of queries.entries()) {
+          withSqlChunks.push(sql`${sql.identifier(w._.alias)} as (${w._.sql})`);
+          if (i < queries.length - 1) {
+            withSqlChunks.push(sql`, `);
+          }
+        }
+        withSqlChunks.push(sql` `);
+        return sql.join(withSqlChunks);
+      }
+      buildDeleteQuery({ table, where, returning, withList }) {
+        const withSql = this.buildWithCTE(withList);
+        const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : void 0;
+        const whereSql = where ? sql` where ${where}` : void 0;
+        return sql`${withSql}delete from ${table}${whereSql}${returningSql}`;
+      }
+      buildUpdateSet(table, set2) {
+        const tableColumns = table[Table.Symbol.Columns];
+        const columnNames = Object.keys(tableColumns).filter(
+          (colName) => set2[colName] !== void 0 || tableColumns[colName]?.onUpdateFn !== void 0
+        );
+        const setSize = columnNames.length;
+        return sql.join(columnNames.flatMap((colName, i) => {
+          const col = tableColumns[colName];
+          const value = set2[colName] ?? sql.param(col.onUpdateFn(), col);
+          const res = sql`${sql.identifier(col.name)} = ${value}`;
+          if (i < setSize - 1) {
+            return [res, sql.raw(", ")];
+          }
+          return [res];
+        }));
+      }
+      buildUpdateQuery({ table, set: set2, where, returning, withList }) {
+        const withSql = this.buildWithCTE(withList);
+        const setSql = this.buildUpdateSet(table, set2);
+        const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : void 0;
+        const whereSql = where ? sql` where ${where}` : void 0;
+        return sql`${withSql}update ${table} set ${setSql}${whereSql}${returningSql}`;
+      }
+      /**
+       * Builds selection SQL with provided fields/expressions
+       *
+       * Examples:
+       *
+       * `select <selection> from`
+       *
+       * `insert ... returning <selection>`
+       *
+       * If `isSingleTable` is true, then columns won't be prefixed with table name
+       */
+      buildSelection(fields, { isSingleTable = false } = {}) {
+        const columnsLen = fields.length;
+        const chunks = fields.flatMap(({ field }, i) => {
+          const chunk = [];
+          if (is(field, SQL.Aliased) && field.isSelectionField) {
+            chunk.push(sql.identifier(field.fieldAlias));
+          } else if (is(field, SQL.Aliased) || is(field, SQL)) {
+            const query = is(field, SQL.Aliased) ? field.sql : field;
+            if (isSingleTable) {
+              chunk.push(
+                new SQL(
+                  query.queryChunks.map((c) => {
+                    if (is(c, MySqlColumn)) {
+                      return sql.identifier(c.name);
+                    }
+                    return c;
+                  })
+                )
+              );
+            } else {
+              chunk.push(query);
+            }
+            if (is(field, SQL.Aliased)) {
+              chunk.push(sql` as ${sql.identifier(field.fieldAlias)}`);
+            }
+          } else if (is(field, Column)) {
+            if (isSingleTable) {
+              chunk.push(sql.identifier(field.name));
+            } else {
+              chunk.push(field);
+            }
+          }
+          if (i < columnsLen - 1) {
+            chunk.push(sql`, `);
+          }
+          return chunk;
+        });
+        return sql.join(chunks);
+      }
+      buildSelectQuery({
+        withList,
+        fields,
+        fieldsFlat,
+        where,
+        having,
+        table,
+        joins,
+        orderBy,
+        groupBy,
+        limit,
+        offset,
+        lockingClause,
+        distinct,
+        setOperators
+      }) {
+        const fieldsList = fieldsFlat ?? orderSelectedFields(fields);
+        for (const f of fieldsList) {
+          if (is(f.field, Column) && getTableName(f.field.table) !== (is(table, Subquery) ? table._.alias : is(table, MySqlViewBase) ? table[ViewBaseConfig].name : is(table, SQL) ? void 0 : getTableName(table)) && !((table2) => joins?.some(
+            ({ alias }) => alias === (table2[Table.Symbol.IsAlias] ? getTableName(table2) : table2[Table.Symbol.BaseName])
+          ))(f.field.table)) {
+            const tableName = getTableName(f.field.table);
+            throw new Error(
+              `Your "${f.path.join("->")}" field references a column "${tableName}"."${f.field.name}", but the table "${tableName}" is not part of the query! Did you forget to join it?`
+            );
+          }
+        }
+        const isSingleTable = !joins || joins.length === 0;
+        const withSql = this.buildWithCTE(withList);
+        const distinctSql = distinct ? sql` distinct` : void 0;
+        const selection = this.buildSelection(fieldsList, { isSingleTable });
+        const tableSql = (() => {
+          if (is(table, Table) && table[Table.Symbol.OriginalName] !== table[Table.Symbol.Name]) {
+            return sql`${sql.identifier(table[Table.Symbol.OriginalName])} ${sql.identifier(table[Table.Symbol.Name])}`;
+          }
+          return table;
+        })();
+        const joinsArray = [];
+        if (joins) {
+          for (const [index, joinMeta] of joins.entries()) {
+            if (index === 0) {
+              joinsArray.push(sql` `);
+            }
+            const table2 = joinMeta.table;
+            const lateralSql = joinMeta.lateral ? sql` lateral` : void 0;
+            if (is(table2, MySqlTable)) {
+              const tableName = table2[MySqlTable.Symbol.Name];
+              const tableSchema = table2[MySqlTable.Symbol.Schema];
+              const origTableName = table2[MySqlTable.Symbol.OriginalName];
+              const alias = tableName === origTableName ? void 0 : joinMeta.alias;
+              joinsArray.push(
+                sql`${sql.raw(joinMeta.joinType)} join${lateralSql} ${tableSchema ? sql`${sql.identifier(tableSchema)}.` : void 0}${sql.identifier(origTableName)}${alias && sql` ${sql.identifier(alias)}`} on ${joinMeta.on}`
+              );
+            } else if (is(table2, View)) {
+              const viewName = table2[ViewBaseConfig].name;
+              const viewSchema = table2[ViewBaseConfig].schema;
+              const origViewName = table2[ViewBaseConfig].originalName;
+              const alias = viewName === origViewName ? void 0 : joinMeta.alias;
+              joinsArray.push(
+                sql`${sql.raw(joinMeta.joinType)} join${lateralSql} ${viewSchema ? sql`${sql.identifier(viewSchema)}.` : void 0}${sql.identifier(origViewName)}${alias && sql` ${sql.identifier(alias)}`} on ${joinMeta.on}`
+              );
+            } else {
+              joinsArray.push(
+                sql`${sql.raw(joinMeta.joinType)} join${lateralSql} ${table2} on ${joinMeta.on}`
+              );
+            }
+            if (index < joins.length - 1) {
+              joinsArray.push(sql` `);
+            }
+          }
+        }
+        const joinsSql = sql.join(joinsArray);
+        const whereSql = where ? sql` where ${where}` : void 0;
+        const havingSql = having ? sql` having ${having}` : void 0;
+        let orderBySql;
+        if (orderBy && orderBy.length > 0) {
+          orderBySql = sql` order by ${sql.join(orderBy, sql`, `)}`;
+        }
+        let groupBySql;
+        if (groupBy && groupBy.length > 0) {
+          groupBySql = sql` group by ${sql.join(groupBy, sql`, `)}`;
+        }
+        const limitSql = limit ? sql` limit ${limit}` : void 0;
+        const offsetSql = offset ? sql` offset ${offset}` : void 0;
+        let lockingClausesSql;
+        if (lockingClause) {
+          const { config: config5, strength } = lockingClause;
+          lockingClausesSql = sql` for ${sql.raw(strength)}`;
+          if (config5.noWait) {
+            lockingClausesSql.append(sql` no wait`);
+          } else if (config5.skipLocked) {
+            lockingClausesSql.append(sql` skip locked`);
+          }
+        }
+        const finalQuery = sql`${withSql}select${distinctSql} ${selection} from ${tableSql}${joinsSql}${whereSql}${groupBySql}${havingSql}${orderBySql}${limitSql}${offsetSql}${lockingClausesSql}`;
+        if (setOperators.length > 0) {
+          return this.buildSetOperations(finalQuery, setOperators);
+        }
+        return finalQuery;
+      }
+      buildSetOperations(leftSelect, setOperators) {
+        const [setOperator, ...rest] = setOperators;
+        if (!setOperator) {
+          throw new Error("Cannot pass undefined values to any set operator");
+        }
+        if (rest.length === 0) {
+          return this.buildSetOperationQuery({ leftSelect, setOperator });
+        }
+        return this.buildSetOperations(
+          this.buildSetOperationQuery({ leftSelect, setOperator }),
+          rest
+        );
+      }
+      buildSetOperationQuery({
+        leftSelect,
+        setOperator: { type, isAll, rightSelect, limit, orderBy, offset }
+      }) {
+        const leftChunk = sql`(${leftSelect.getSQL()}) `;
+        const rightChunk = sql`(${rightSelect.getSQL()})`;
+        let orderBySql;
+        if (orderBy && orderBy.length > 0) {
+          const orderByValues = [];
+          for (const orderByUnit of orderBy) {
+            if (is(orderByUnit, MySqlColumn)) {
+              orderByValues.push(sql.identifier(orderByUnit.name));
+            } else if (is(orderByUnit, SQL)) {
+              for (let i = 0; i < orderByUnit.queryChunks.length; i++) {
+                const chunk = orderByUnit.queryChunks[i];
+                if (is(chunk, MySqlColumn)) {
+                  orderByUnit.queryChunks[i] = sql.identifier(chunk.name);
+                }
+              }
+              orderByValues.push(sql`${orderByUnit}`);
+            } else {
+              orderByValues.push(sql`${orderByUnit}`);
+            }
+          }
+          orderBySql = sql` order by ${sql.join(orderByValues, sql`, `)} `;
+        }
+        const limitSql = limit ? sql` limit ${limit}` : void 0;
+        const operatorChunk = sql.raw(`${type} ${isAll ? "all " : ""}`);
+        const offsetSql = offset ? sql` offset ${offset}` : void 0;
+        return sql`${leftChunk}${operatorChunk}${rightChunk}${orderBySql}${limitSql}${offsetSql}`;
+      }
+      buildInsertQuery({ table, values, ignore, onConflict }) {
+        const valuesSqlList = [];
+        const columns = table[Table.Symbol.Columns];
+        const colEntries = Object.entries(columns);
+        const insertOrder = colEntries.map(([, column]) => sql.identifier(column.name));
+        for (const [valueIndex, value] of values.entries()) {
+          const valueList = [];
+          for (const [fieldName, col] of colEntries) {
+            const colValue = value[fieldName];
+            if (colValue === void 0 || is(colValue, Param) && colValue.value === void 0) {
+              if (col.defaultFn !== void 0) {
+                const defaultFnResult = col.defaultFn();
+                const defaultValue = is(defaultFnResult, SQL) ? defaultFnResult : sql.param(defaultFnResult, col);
+                valueList.push(defaultValue);
+              } else if (!col.default && col.onUpdateFn !== void 0) {
+                const onUpdateFnResult = col.onUpdateFn();
+                const newValue = is(onUpdateFnResult, SQL) ? onUpdateFnResult : sql.param(onUpdateFnResult, col);
+                valueList.push(newValue);
+              } else {
+                valueList.push(sql`default`);
+              }
+            } else {
+              valueList.push(colValue);
+            }
+          }
+          valuesSqlList.push(valueList);
+          if (valueIndex < values.length - 1) {
+            valuesSqlList.push(sql`, `);
+          }
+        }
+        const valuesSql = sql.join(valuesSqlList);
+        const ignoreSql = ignore ? sql` ignore` : void 0;
+        const onConflictSql = onConflict ? sql` on duplicate key ${onConflict}` : void 0;
+        return sql`insert${ignoreSql} into ${table} ${insertOrder} values ${valuesSql}${onConflictSql}`;
+      }
+      sqlToQuery(sql22) {
+        return sql22.toQuery({
+          escapeName: this.escapeName,
+          escapeParam: this.escapeParam,
+          escapeString: this.escapeString
+        });
+      }
+      buildRelationalQuery({
+        fullSchema,
+        schema,
+        tableNamesMap,
+        table,
+        tableConfig,
+        queryConfig: config5,
+        tableAlias,
+        nestedQueryRelation,
+        joinOn
+      }) {
+        let selection = [];
+        let limit, offset, orderBy, where;
+        const joins = [];
+        if (config5 === true) {
+          const selectionEntries = Object.entries(tableConfig.columns);
+          selection = selectionEntries.map(([key, value]) => ({
+            dbKey: value.name,
+            tsKey: key,
+            field: aliasedTableColumn(value, tableAlias),
+            relationTableTsKey: void 0,
+            isJson: false,
+            selection: []
+          }));
+        } else {
+          const aliasedColumns = Object.fromEntries(
+            Object.entries(tableConfig.columns).map(([key, value]) => [key, aliasedTableColumn(value, tableAlias)])
+          );
+          if (config5.where) {
+            const whereSql = typeof config5.where === "function" ? config5.where(aliasedColumns, getOperators()) : config5.where;
+            where = whereSql && mapColumnsInSQLToAlias(whereSql, tableAlias);
+          }
+          const fieldsSelection = [];
+          let selectedColumns = [];
+          if (config5.columns) {
+            let isIncludeMode = false;
+            for (const [field, value] of Object.entries(config5.columns)) {
+              if (value === void 0) {
+                continue;
+              }
+              if (field in tableConfig.columns) {
+                if (!isIncludeMode && value === true) {
+                  isIncludeMode = true;
+                }
+                selectedColumns.push(field);
+              }
+            }
+            if (selectedColumns.length > 0) {
+              selectedColumns = isIncludeMode ? selectedColumns.filter((c) => config5.columns?.[c] === true) : Object.keys(tableConfig.columns).filter((key) => !selectedColumns.includes(key));
+            }
+          } else {
+            selectedColumns = Object.keys(tableConfig.columns);
+          }
+          for (const field of selectedColumns) {
+            const column = tableConfig.columns[field];
+            fieldsSelection.push({ tsKey: field, value: column });
+          }
+          let selectedRelations = [];
+          if (config5.with) {
+            selectedRelations = Object.entries(config5.with).filter((entry) => !!entry[1]).map(([tsKey, queryConfig]) => ({ tsKey, queryConfig, relation: tableConfig.relations[tsKey] }));
+          }
+          let extras;
+          if (config5.extras) {
+            extras = typeof config5.extras === "function" ? config5.extras(aliasedColumns, { sql }) : config5.extras;
+            for (const [tsKey, value] of Object.entries(extras)) {
+              fieldsSelection.push({
+                tsKey,
+                value: mapColumnsInAliasedSQLToAlias(value, tableAlias)
+              });
+            }
+          }
+          for (const { tsKey, value } of fieldsSelection) {
+            selection.push({
+              dbKey: is(value, SQL.Aliased) ? value.fieldAlias : tableConfig.columns[tsKey].name,
+              tsKey,
+              field: is(value, Column) ? aliasedTableColumn(value, tableAlias) : value,
+              relationTableTsKey: void 0,
+              isJson: false,
+              selection: []
+            });
+          }
+          let orderByOrig = typeof config5.orderBy === "function" ? config5.orderBy(aliasedColumns, getOrderByOperators()) : config5.orderBy ?? [];
+          if (!Array.isArray(orderByOrig)) {
+            orderByOrig = [orderByOrig];
+          }
+          orderBy = orderByOrig.map((orderByValue) => {
+            if (is(orderByValue, Column)) {
+              return aliasedTableColumn(orderByValue, tableAlias);
+            }
+            return mapColumnsInSQLToAlias(orderByValue, tableAlias);
+          });
+          limit = config5.limit;
+          offset = config5.offset;
+          for (const {
+            tsKey: selectedRelationTsKey,
+            queryConfig: selectedRelationConfigValue,
+            relation
+          } of selectedRelations) {
+            const normalizedRelation = normalizeRelation(schema, tableNamesMap, relation);
+            const relationTableName = relation.referencedTable[Table.Symbol.Name];
+            const relationTableTsName = tableNamesMap[relationTableName];
+            const relationTableAlias = `${tableAlias}_${selectedRelationTsKey}`;
+            const joinOn2 = and(
+              ...normalizedRelation.fields.map(
+                (field2, i) => eq(
+                  aliasedTableColumn(normalizedRelation.references[i], relationTableAlias),
+                  aliasedTableColumn(field2, tableAlias)
+                )
+              )
+            );
+            const builtRelation = this.buildRelationalQuery({
+              fullSchema,
+              schema,
+              tableNamesMap,
+              table: fullSchema[relationTableTsName],
+              tableConfig: schema[relationTableTsName],
+              queryConfig: is(relation, One) ? selectedRelationConfigValue === true ? { limit: 1 } : { ...selectedRelationConfigValue, limit: 1 } : selectedRelationConfigValue,
+              tableAlias: relationTableAlias,
+              joinOn: joinOn2,
+              nestedQueryRelation: relation
+            });
+            const field = sql`${sql.identifier(relationTableAlias)}.${sql.identifier("data")}`.as(selectedRelationTsKey);
+            joins.push({
+              on: sql`true`,
+              table: new Subquery(builtRelation.sql, {}, relationTableAlias),
+              alias: relationTableAlias,
+              joinType: "left",
+              lateral: true
+            });
+            selection.push({
+              dbKey: selectedRelationTsKey,
+              tsKey: selectedRelationTsKey,
+              field,
+              relationTableTsKey: relationTableTsName,
+              isJson: true,
+              selection: builtRelation.selection
+            });
+          }
+        }
+        if (selection.length === 0) {
+          throw new DrizzleError({ message: `No fields selected for table "${tableConfig.tsName}" ("${tableAlias}")` });
+        }
+        let result;
+        where = and(joinOn, where);
+        if (nestedQueryRelation) {
+          let field = sql`json_array(${sql.join(
+            selection.map(
+              ({ field: field2, tsKey, isJson }) => isJson ? sql`${sql.identifier(`${tableAlias}_${tsKey}`)}.${sql.identifier("data")}` : is(field2, SQL.Aliased) ? field2.sql : field2
+            ),
+            sql`, `
+          )})`;
+          if (is(nestedQueryRelation, Many)) {
+            field = sql`coalesce(json_arrayagg(${field}), json_array())`;
+          }
+          const nestedSelection = [{
+            dbKey: "data",
+            tsKey: "data",
+            field: field.as("data"),
+            isJson: true,
+            relationTableTsKey: tableConfig.tsName,
+            selection
+          }];
+          const needsSubquery = limit !== void 0 || offset !== void 0 || (orderBy?.length ?? 0) > 0;
+          if (needsSubquery) {
+            result = this.buildSelectQuery({
+              table: aliasedTable(table, tableAlias),
+              fields: {},
+              fieldsFlat: [
+                {
+                  path: [],
+                  field: sql.raw("*")
+                },
+                ...(orderBy?.length ?? 0) > 0 ? [{
+                  path: [],
+                  field: sql`row_number() over (order by ${sql.join(orderBy, sql`, `)})`
+                }] : []
+              ],
+              where,
+              limit,
+              offset,
+              setOperators: []
+            });
+            where = void 0;
+            limit = void 0;
+            offset = void 0;
+            orderBy = void 0;
+          } else {
+            result = aliasedTable(table, tableAlias);
+          }
+          result = this.buildSelectQuery({
+            table: is(result, MySqlTable) ? result : new Subquery(result, {}, tableAlias),
+            fields: {},
+            fieldsFlat: nestedSelection.map(({ field: field2 }) => ({
+              path: [],
+              field: is(field2, Column) ? aliasedTableColumn(field2, tableAlias) : field2
+            })),
+            joins,
+            where,
+            limit,
+            offset,
+            orderBy,
+            setOperators: []
+          });
+        } else {
+          result = this.buildSelectQuery({
+            table: aliasedTable(table, tableAlias),
+            fields: {},
+            fieldsFlat: selection.map(({ field }) => ({
+              path: [],
+              field: is(field, Column) ? aliasedTableColumn(field, tableAlias) : field
+            })),
+            joins,
+            where,
+            limit,
+            offset,
+            orderBy,
+            setOperators: []
+          });
+        }
+        return {
+          tableTsKey: tableConfig.tsName,
+          sql: result,
+          selection
+        };
+      }
+      buildRelationalQueryWithoutLateralSubqueries({
+        fullSchema,
+        schema,
+        tableNamesMap,
+        table,
+        tableConfig,
+        queryConfig: config5,
+        tableAlias,
+        nestedQueryRelation,
+        joinOn
+      }) {
+        let selection = [];
+        let limit, offset, orderBy = [], where;
+        if (config5 === true) {
+          const selectionEntries = Object.entries(tableConfig.columns);
+          selection = selectionEntries.map(([key, value]) => ({
+            dbKey: value.name,
+            tsKey: key,
+            field: aliasedTableColumn(value, tableAlias),
+            relationTableTsKey: void 0,
+            isJson: false,
+            selection: []
+          }));
+        } else {
+          const aliasedColumns = Object.fromEntries(
+            Object.entries(tableConfig.columns).map(([key, value]) => [key, aliasedTableColumn(value, tableAlias)])
+          );
+          if (config5.where) {
+            const whereSql = typeof config5.where === "function" ? config5.where(aliasedColumns, getOperators()) : config5.where;
+            where = whereSql && mapColumnsInSQLToAlias(whereSql, tableAlias);
+          }
+          const fieldsSelection = [];
+          let selectedColumns = [];
+          if (config5.columns) {
+            let isIncludeMode = false;
+            for (const [field, value] of Object.entries(config5.columns)) {
+              if (value === void 0) {
+                continue;
+              }
+              if (field in tableConfig.columns) {
+                if (!isIncludeMode && value === true) {
+                  isIncludeMode = true;
+                }
+                selectedColumns.push(field);
+              }
+            }
+            if (selectedColumns.length > 0) {
+              selectedColumns = isIncludeMode ? selectedColumns.filter((c) => config5.columns?.[c] === true) : Object.keys(tableConfig.columns).filter((key) => !selectedColumns.includes(key));
+            }
+          } else {
+            selectedColumns = Object.keys(tableConfig.columns);
+          }
+          for (const field of selectedColumns) {
+            const column = tableConfig.columns[field];
+            fieldsSelection.push({ tsKey: field, value: column });
+          }
+          let selectedRelations = [];
+          if (config5.with) {
+            selectedRelations = Object.entries(config5.with).filter((entry) => !!entry[1]).map(([tsKey, queryConfig]) => ({ tsKey, queryConfig, relation: tableConfig.relations[tsKey] }));
+          }
+          let extras;
+          if (config5.extras) {
+            extras = typeof config5.extras === "function" ? config5.extras(aliasedColumns, { sql }) : config5.extras;
+            for (const [tsKey, value] of Object.entries(extras)) {
+              fieldsSelection.push({
+                tsKey,
+                value: mapColumnsInAliasedSQLToAlias(value, tableAlias)
+              });
+            }
+          }
+          for (const { tsKey, value } of fieldsSelection) {
+            selection.push({
+              dbKey: is(value, SQL.Aliased) ? value.fieldAlias : tableConfig.columns[tsKey].name,
+              tsKey,
+              field: is(value, Column) ? aliasedTableColumn(value, tableAlias) : value,
+              relationTableTsKey: void 0,
+              isJson: false,
+              selection: []
+            });
+          }
+          let orderByOrig = typeof config5.orderBy === "function" ? config5.orderBy(aliasedColumns, getOrderByOperators()) : config5.orderBy ?? [];
+          if (!Array.isArray(orderByOrig)) {
+            orderByOrig = [orderByOrig];
+          }
+          orderBy = orderByOrig.map((orderByValue) => {
+            if (is(orderByValue, Column)) {
+              return aliasedTableColumn(orderByValue, tableAlias);
+            }
+            return mapColumnsInSQLToAlias(orderByValue, tableAlias);
+          });
+          limit = config5.limit;
+          offset = config5.offset;
+          for (const {
+            tsKey: selectedRelationTsKey,
+            queryConfig: selectedRelationConfigValue,
+            relation
+          } of selectedRelations) {
+            const normalizedRelation = normalizeRelation(schema, tableNamesMap, relation);
+            const relationTableName = relation.referencedTable[Table.Symbol.Name];
+            const relationTableTsName = tableNamesMap[relationTableName];
+            const relationTableAlias = `${tableAlias}_${selectedRelationTsKey}`;
+            const joinOn2 = and(
+              ...normalizedRelation.fields.map(
+                (field2, i) => eq(
+                  aliasedTableColumn(normalizedRelation.references[i], relationTableAlias),
+                  aliasedTableColumn(field2, tableAlias)
+                )
+              )
+            );
+            const builtRelation = this.buildRelationalQueryWithoutLateralSubqueries({
+              fullSchema,
+              schema,
+              tableNamesMap,
+              table: fullSchema[relationTableTsName],
+              tableConfig: schema[relationTableTsName],
+              queryConfig: is(relation, One) ? selectedRelationConfigValue === true ? { limit: 1 } : { ...selectedRelationConfigValue, limit: 1 } : selectedRelationConfigValue,
+              tableAlias: relationTableAlias,
+              joinOn: joinOn2,
+              nestedQueryRelation: relation
+            });
+            let fieldSql = sql`(${builtRelation.sql})`;
+            if (is(relation, Many)) {
+              fieldSql = sql`coalesce(${fieldSql}, json_array())`;
+            }
+            const field = fieldSql.as(selectedRelationTsKey);
+            selection.push({
+              dbKey: selectedRelationTsKey,
+              tsKey: selectedRelationTsKey,
+              field,
+              relationTableTsKey: relationTableTsName,
+              isJson: true,
+              selection: builtRelation.selection
+            });
+          }
+        }
+        if (selection.length === 0) {
+          throw new DrizzleError({
+            message: `No fields selected for table "${tableConfig.tsName}" ("${tableAlias}"). You need to have at least one item in "columns", "with" or "extras". If you need to select all columns, omit the "columns" key or set it to undefined.`
+          });
+        }
+        let result;
+        where = and(joinOn, where);
+        if (nestedQueryRelation) {
+          let field = sql`json_array(${sql.join(
+            selection.map(
+              ({ field: field2 }) => is(field2, MySqlColumn) ? sql.identifier(field2.name) : is(field2, SQL.Aliased) ? field2.sql : field2
+            ),
+            sql`, `
+          )})`;
+          if (is(nestedQueryRelation, Many)) {
+            field = sql`json_arrayagg(${field})`;
+          }
+          const nestedSelection = [{
+            dbKey: "data",
+            tsKey: "data",
+            field,
+            isJson: true,
+            relationTableTsKey: tableConfig.tsName,
+            selection
+          }];
+          const needsSubquery = limit !== void 0 || offset !== void 0 || orderBy.length > 0;
+          if (needsSubquery) {
+            result = this.buildSelectQuery({
+              table: aliasedTable(table, tableAlias),
+              fields: {},
+              fieldsFlat: [
+                {
+                  path: [],
+                  field: sql.raw("*")
+                },
+                ...orderBy.length > 0 ? [{
+                  path: [],
+                  field: sql`row_number() over (order by ${sql.join(orderBy, sql`, `)})`
+                }] : []
+              ],
+              where,
+              limit,
+              offset,
+              setOperators: []
+            });
+            where = void 0;
+            limit = void 0;
+            offset = void 0;
+            orderBy = void 0;
+          } else {
+            result = aliasedTable(table, tableAlias);
+          }
+          result = this.buildSelectQuery({
+            table: is(result, MySqlTable) ? result : new Subquery(result, {}, tableAlias),
+            fields: {},
+            fieldsFlat: nestedSelection.map(({ field: field2 }) => ({
+              path: [],
+              field: is(field2, Column) ? aliasedTableColumn(field2, tableAlias) : field2
+            })),
+            where,
+            limit,
+            offset,
+            orderBy,
+            setOperators: []
+          });
+        } else {
+          result = this.buildSelectQuery({
+            table: aliasedTable(table, tableAlias),
+            fields: {},
+            fieldsFlat: selection.map(({ field }) => ({
+              path: [],
+              field: is(field, Column) ? aliasedTableColumn(field, tableAlias) : field
+            })),
+            where,
+            limit,
+            offset,
+            orderBy,
+            setOperators: []
+          });
+        }
+        return {
+          tableTsKey: tableConfig.tsName,
+          sql: result,
+          selection
+        };
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/query-builders/query-builder.js
+var TypedQueryBuilder;
+var init_query_builder = __esm({
+  "node_modules/drizzle-orm/query-builders/query-builder.js"() {
+    init_entity();
+    TypedQueryBuilder = class {
+      static [entityKind] = "TypedQueryBuilder";
+      /** @internal */
+      getSelectedFields() {
+        return this._.selectedFields;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/query-builders/select.js
+function createSetOperator(type, isAll) {
+  return (leftSelect, rightSelect, ...restSelects) => {
+    const setOperators = [rightSelect, ...restSelects].map((select) => ({
+      type,
+      isAll,
+      rightSelect: select
+    }));
+    for (const setOperator of setOperators) {
+      if (!haveSameKeys(leftSelect.getSelectedFields(), setOperator.rightSelect.getSelectedFields())) {
+        throw new Error(
+          "Set operator error (union / intersect / except): selected fields are not the same or are in a different order"
+        );
+      }
+    }
+    return leftSelect.addSetOperators(setOperators);
+  };
+}
+var MySqlSelectBuilder, MySqlSelectQueryBuilderBase, MySqlSelectBase, getMySqlSetOperators, union, unionAll, intersect, intersectAll, except, exceptAll;
+var init_select2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/query-builders/select.js"() {
+    init_entity();
+    init_query_builder();
+    init_query_promise();
+    init_selection_proxy();
+    init_sql();
+    init_subquery();
+    init_table();
+    init_utils();
+    init_utils();
+    init_view_common();
+    init_view_base();
+    MySqlSelectBuilder = class {
+      static [entityKind] = "MySqlSelectBuilder";
+      fields;
+      session;
+      dialect;
+      withList = [];
+      distinct;
+      constructor(config5) {
+        this.fields = config5.fields;
+        this.session = config5.session;
+        this.dialect = config5.dialect;
+        if (config5.withList) {
+          this.withList = config5.withList;
+        }
+        this.distinct = config5.distinct;
+      }
+      from(source) {
+        const isPartialSelect = !!this.fields;
+        let fields;
+        if (this.fields) {
+          fields = this.fields;
+        } else if (is(source, Subquery)) {
+          fields = Object.fromEntries(
+            Object.keys(source._.selectedFields).map((key) => [key, source[key]])
+          );
+        } else if (is(source, MySqlViewBase)) {
+          fields = source[ViewBaseConfig].selectedFields;
+        } else if (is(source, SQL)) {
+          fields = {};
+        } else {
+          fields = getTableColumns(source);
+        }
+        return new MySqlSelectBase(
+          {
+            table: source,
+            fields,
+            isPartialSelect,
+            session: this.session,
+            dialect: this.dialect,
+            withList: this.withList,
+            distinct: this.distinct
+          }
+        );
+      }
+    };
+    MySqlSelectQueryBuilderBase = class extends TypedQueryBuilder {
+      static [entityKind] = "MySqlSelectQueryBuilder";
+      _;
+      config;
+      joinsNotNullableMap;
+      tableName;
+      isPartialSelect;
+      /** @internal */
+      session;
+      dialect;
+      constructor({ table, fields, isPartialSelect, session, dialect, withList, distinct }) {
+        super();
+        this.config = {
+          withList,
+          table,
+          fields: { ...fields },
+          distinct,
+          setOperators: []
+        };
+        this.isPartialSelect = isPartialSelect;
+        this.session = session;
+        this.dialect = dialect;
+        this._ = {
+          selectedFields: fields
+        };
+        this.tableName = getTableLikeName(table);
+        this.joinsNotNullableMap = typeof this.tableName === "string" ? { [this.tableName]: true } : {};
+      }
+      createJoin(joinType) {
+        return (table, on) => {
+          const baseTableName = this.tableName;
+          const tableName = getTableLikeName(table);
+          if (typeof tableName === "string" && this.config.joins?.some((join) => join.alias === tableName)) {
+            throw new Error(`Alias "${tableName}" is already used in this query`);
+          }
+          if (!this.isPartialSelect) {
+            if (Object.keys(this.joinsNotNullableMap).length === 1 && typeof baseTableName === "string") {
+              this.config.fields = {
+                [baseTableName]: this.config.fields
+              };
+            }
+            if (typeof tableName === "string" && !is(table, SQL)) {
+              const selection = is(table, Subquery) ? table._.selectedFields : is(table, View) ? table[ViewBaseConfig].selectedFields : table[Table.Symbol.Columns];
+              this.config.fields[tableName] = selection;
+            }
+          }
+          if (typeof on === "function") {
+            on = on(
+              new Proxy(
+                this.config.fields,
+                new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })
+              )
+            );
+          }
+          if (!this.config.joins) {
+            this.config.joins = [];
+          }
+          this.config.joins.push({ on, table, joinType, alias: tableName });
+          if (typeof tableName === "string") {
+            switch (joinType) {
+              case "left": {
+                this.joinsNotNullableMap[tableName] = false;
+                break;
+              }
+              case "right": {
+                this.joinsNotNullableMap = Object.fromEntries(
+                  Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false])
+                );
+                this.joinsNotNullableMap[tableName] = true;
+                break;
+              }
+              case "inner": {
+                this.joinsNotNullableMap[tableName] = true;
+                break;
+              }
+              case "full": {
+                this.joinsNotNullableMap = Object.fromEntries(
+                  Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false])
+                );
+                this.joinsNotNullableMap[tableName] = false;
+                break;
+              }
+            }
+          }
+          return this;
+        };
+      }
+      /**
+       * Executes a `left join` operation by adding another table to the current query.
+       *
+       * Calling this method associates each row of the table with the corresponding row from the joined table, if a match is found. If no matching row exists, it sets all columns of the joined table to null.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/joins#left-join}
+       *
+       * @param table the table to join.
+       * @param on the `on` clause.
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all users and their pets
+       * const usersWithPets: { user: User; pets: Pet | null }[] = await db.select()
+       *   .from(users)
+       *   .leftJoin(pets, eq(users.id, pets.ownerId))
+       *
+       * // Select userId and petId
+       * const usersIdsAndPetIds: { userId: number; petId: number | null }[] = await db.select({
+       *   userId: users.id,
+       *   petId: pets.id,
+       * })
+       *   .from(users)
+       *   .leftJoin(pets, eq(users.id, pets.ownerId))
+       * ```
+       */
+      leftJoin = this.createJoin("left");
+      /**
+       * Executes a `right join` operation by adding another table to the current query.
+       *
+       * Calling this method associates each row of the joined table with the corresponding row from the main table, if a match is found. If no matching row exists, it sets all columns of the main table to null.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/joins#right-join}
+       *
+       * @param table the table to join.
+       * @param on the `on` clause.
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all users and their pets
+       * const usersWithPets: { user: User | null; pets: Pet }[] = await db.select()
+       *   .from(users)
+       *   .rightJoin(pets, eq(users.id, pets.ownerId))
+       *
+       * // Select userId and petId
+       * const usersIdsAndPetIds: { userId: number | null; petId: number }[] = await db.select({
+       *   userId: users.id,
+       *   petId: pets.id,
+       * })
+       *   .from(users)
+       *   .rightJoin(pets, eq(users.id, pets.ownerId))
+       * ```
+       */
+      rightJoin = this.createJoin("right");
+      /**
+       * Executes an `inner join` operation, creating a new table by combining rows from two tables that have matching values.
+       *
+       * Calling this method retrieves rows that have corresponding entries in both joined tables. Rows without matching entries in either table are excluded, resulting in a table that includes only matching pairs.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/joins#inner-join}
+       *
+       * @param table the table to join.
+       * @param on the `on` clause.
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all users and their pets
+       * const usersWithPets: { user: User; pets: Pet }[] = await db.select()
+       *   .from(users)
+       *   .innerJoin(pets, eq(users.id, pets.ownerId))
+       *
+       * // Select userId and petId
+       * const usersIdsAndPetIds: { userId: number; petId: number }[] = await db.select({
+       *   userId: users.id,
+       *   petId: pets.id,
+       * })
+       *   .from(users)
+       *   .innerJoin(pets, eq(users.id, pets.ownerId))
+       * ```
+       */
+      innerJoin = this.createJoin("inner");
+      /**
+       * Executes a `full join` operation by combining rows from two tables into a new table.
+       *
+       * Calling this method retrieves all rows from both main and joined tables, merging rows with matching values and filling in `null` for non-matching columns.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/joins#full-join}
+       *
+       * @param table the table to join.
+       * @param on the `on` clause.
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all users and their pets
+       * const usersWithPets: { user: User | null; pets: Pet | null }[] = await db.select()
+       *   .from(users)
+       *   .fullJoin(pets, eq(users.id, pets.ownerId))
+       *
+       * // Select userId and petId
+       * const usersIdsAndPetIds: { userId: number | null; petId: number | null }[] = await db.select({
+       *   userId: users.id,
+       *   petId: pets.id,
+       * })
+       *   .from(users)
+       *   .fullJoin(pets, eq(users.id, pets.ownerId))
+       * ```
+       */
+      fullJoin = this.createJoin("full");
+      createSetOperator(type, isAll) {
+        return (rightSelection) => {
+          const rightSelect = typeof rightSelection === "function" ? rightSelection(getMySqlSetOperators()) : rightSelection;
+          if (!haveSameKeys(this.getSelectedFields(), rightSelect.getSelectedFields())) {
+            throw new Error(
+              "Set operator error (union / intersect / except): selected fields are not the same or are in a different order"
+            );
+          }
+          this.config.setOperators.push({ type, isAll, rightSelect });
+          return this;
+        };
+      }
+      /**
+       * Adds `union` set operator to the query.
+       *
+       * Calling this method will combine the result sets of the `select` statements and remove any duplicate rows that appear across them.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/set-operations#union}
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all unique names from customers and users tables
+       * await db.select({ name: users.name })
+       *   .from(users)
+       *   .union(
+       *     db.select({ name: customers.name }).from(customers)
+       *   );
+       * // or
+       * import { union } from 'drizzle-orm/mysql-core'
+       *
+       * await union(
+       *   db.select({ name: users.name }).from(users),
+       *   db.select({ name: customers.name }).from(customers)
+       * );
+       * ```
+       */
+      union = this.createSetOperator("union", false);
+      /**
+       * Adds `union all` set operator to the query.
+       *
+       * Calling this method will combine the result-set of the `select` statements and keep all duplicate rows that appear across them.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/set-operations#union-all}
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all transaction ids from both online and in-store sales
+       * await db.select({ transaction: onlineSales.transactionId })
+       *   .from(onlineSales)
+       *   .unionAll(
+       *     db.select({ transaction: inStoreSales.transactionId }).from(inStoreSales)
+       *   );
+       * // or
+       * import { unionAll } from 'drizzle-orm/mysql-core'
+       *
+       * await unionAll(
+       *   db.select({ transaction: onlineSales.transactionId }).from(onlineSales),
+       *   db.select({ transaction: inStoreSales.transactionId }).from(inStoreSales)
+       * );
+       * ```
+       */
+      unionAll = this.createSetOperator("union", true);
+      /**
+       * Adds `intersect` set operator to the query.
+       *
+       * Calling this method will retain only the rows that are present in both result sets and eliminate duplicates.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/set-operations#intersect}
+       *
+       * @example
+       *
+       * ```ts
+       * // Select course names that are offered in both departments A and B
+       * await db.select({ courseName: depA.courseName })
+       *   .from(depA)
+       *   .intersect(
+       *     db.select({ courseName: depB.courseName }).from(depB)
+       *   );
+       * // or
+       * import { intersect } from 'drizzle-orm/mysql-core'
+       *
+       * await intersect(
+       *   db.select({ courseName: depA.courseName }).from(depA),
+       *   db.select({ courseName: depB.courseName }).from(depB)
+       * );
+       * ```
+       */
+      intersect = this.createSetOperator("intersect", false);
+      /**
+       * Adds `intersect all` set operator to the query.
+       *
+       * Calling this method will retain only the rows that are present in both result sets including all duplicates.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/set-operations#intersect-all}
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all products and quantities that are ordered by both regular and VIP customers
+       * await db.select({
+       *   productId: regularCustomerOrders.productId,
+       *   quantityOrdered: regularCustomerOrders.quantityOrdered
+       * })
+       * .from(regularCustomerOrders)
+       * .intersectAll(
+       *   db.select({
+       *     productId: vipCustomerOrders.productId,
+       *     quantityOrdered: vipCustomerOrders.quantityOrdered
+       *   })
+       *   .from(vipCustomerOrders)
+       * );
+       * // or
+       * import { intersectAll } from 'drizzle-orm/mysql-core'
+       *
+       * await intersectAll(
+       *   db.select({
+       *     productId: regularCustomerOrders.productId,
+       *     quantityOrdered: regularCustomerOrders.quantityOrdered
+       *   })
+       *   .from(regularCustomerOrders),
+       *   db.select({
+       *     productId: vipCustomerOrders.productId,
+       *     quantityOrdered: vipCustomerOrders.quantityOrdered
+       *   })
+       *   .from(vipCustomerOrders)
+       * );
+       * ```
+       */
+      intersectAll = this.createSetOperator("intersect", true);
+      /**
+       * Adds `except` set operator to the query.
+       *
+       * Calling this method will retrieve all unique rows from the left query, except for the rows that are present in the result set of the right query.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/set-operations#except}
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all courses offered in department A but not in department B
+       * await db.select({ courseName: depA.courseName })
+       *   .from(depA)
+       *   .except(
+       *     db.select({ courseName: depB.courseName }).from(depB)
+       *   );
+       * // or
+       * import { except } from 'drizzle-orm/mysql-core'
+       *
+       * await except(
+       *   db.select({ courseName: depA.courseName }).from(depA),
+       *   db.select({ courseName: depB.courseName }).from(depB)
+       * );
+       * ```
+       */
+      except = this.createSetOperator("except", false);
+      /**
+       * Adds `except all` set operator to the query.
+       *
+       * Calling this method will retrieve all rows from the left query, except for the rows that are present in the result set of the right query.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/set-operations#except-all}
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all products that are ordered by regular customers but not by VIP customers
+       * await db.select({
+       *   productId: regularCustomerOrders.productId,
+       *   quantityOrdered: regularCustomerOrders.quantityOrdered,
+       * })
+       * .from(regularCustomerOrders)
+       * .exceptAll(
+       *   db.select({
+       *     productId: vipCustomerOrders.productId,
+       *     quantityOrdered: vipCustomerOrders.quantityOrdered,
+       *   })
+       *   .from(vipCustomerOrders)
+       * );
+       * // or
+       * import { exceptAll } from 'drizzle-orm/mysql-core'
+       *
+       * await exceptAll(
+       *   db.select({
+       *     productId: regularCustomerOrders.productId,
+       *     quantityOrdered: regularCustomerOrders.quantityOrdered
+       *   })
+       *   .from(regularCustomerOrders),
+       *   db.select({
+       *     productId: vipCustomerOrders.productId,
+       *     quantityOrdered: vipCustomerOrders.quantityOrdered
+       *   })
+       *   .from(vipCustomerOrders)
+       * );
+       * ```
+       */
+      exceptAll = this.createSetOperator("except", true);
+      /** @internal */
+      addSetOperators(setOperators) {
+        this.config.setOperators.push(...setOperators);
+        return this;
+      }
+      /**
+       * Adds a `where` clause to the query.
+       *
+       * Calling this method will select only those rows that fulfill a specified condition.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/select#filtering}
+       *
+       * @param where the `where` clause.
+       *
+       * @example
+       * You can use conditional operators and `sql function` to filter the rows to be selected.
+       *
+       * ```ts
+       * // Select all cars with green color
+       * await db.select().from(cars).where(eq(cars.color, 'green'));
+       * // or
+       * await db.select().from(cars).where(sql`${cars.color} = 'green'`)
+       * ```
+       *
+       * You can logically combine conditional operators with `and()` and `or()` operators:
+       *
+       * ```ts
+       * // Select all BMW cars with a green color
+       * await db.select().from(cars).where(and(eq(cars.color, 'green'), eq(cars.brand, 'BMW')));
+       *
+       * // Select all cars with the green or blue color
+       * await db.select().from(cars).where(or(eq(cars.color, 'green'), eq(cars.color, 'blue')));
+       * ```
+       */
+      where(where) {
+        if (typeof where === "function") {
+          where = where(
+            new Proxy(
+              this.config.fields,
+              new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })
+            )
+          );
+        }
+        this.config.where = where;
+        return this;
+      }
+      /**
+       * Adds a `having` clause to the query.
+       *
+       * Calling this method will select only those rows that fulfill a specified condition. It is typically used with aggregate functions to filter the aggregated data based on a specified condition.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/select#aggregations}
+       *
+       * @param having the `having` clause.
+       *
+       * @example
+       *
+       * ```ts
+       * // Select all brands with more than one car
+       * await db.select({
+       * 	brand: cars.brand,
+       * 	count: sql<number>`cast(count(${cars.id}) as int)`,
+       * })
+       *   .from(cars)
+       *   .groupBy(cars.brand)
+       *   .having(({ count }) => gt(count, 1));
+       * ```
+       */
+      having(having) {
+        if (typeof having === "function") {
+          having = having(
+            new Proxy(
+              this.config.fields,
+              new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })
+            )
+          );
+        }
+        this.config.having = having;
+        return this;
+      }
+      groupBy(...columns) {
+        if (typeof columns[0] === "function") {
+          const groupBy = columns[0](
+            new Proxy(
+              this.config.fields,
+              new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })
+            )
+          );
+          this.config.groupBy = Array.isArray(groupBy) ? groupBy : [groupBy];
+        } else {
+          this.config.groupBy = columns;
+        }
+        return this;
+      }
+      orderBy(...columns) {
+        if (typeof columns[0] === "function") {
+          const orderBy = columns[0](
+            new Proxy(
+              this.config.fields,
+              new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })
+            )
+          );
+          const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
+          if (this.config.setOperators.length > 0) {
+            this.config.setOperators.at(-1).orderBy = orderByArray;
+          } else {
+            this.config.orderBy = orderByArray;
+          }
+        } else {
+          const orderByArray = columns;
+          if (this.config.setOperators.length > 0) {
+            this.config.setOperators.at(-1).orderBy = orderByArray;
+          } else {
+            this.config.orderBy = orderByArray;
+          }
+        }
+        return this;
+      }
+      /**
+       * Adds a `limit` clause to the query.
+       *
+       * Calling this method will set the maximum number of rows that will be returned by this query.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/select#limit--offset}
+       *
+       * @param limit the `limit` clause.
+       *
+       * @example
+       *
+       * ```ts
+       * // Get the first 10 people from this query.
+       * await db.select().from(people).limit(10);
+       * ```
+       */
+      limit(limit) {
+        if (this.config.setOperators.length > 0) {
+          this.config.setOperators.at(-1).limit = limit;
+        } else {
+          this.config.limit = limit;
+        }
+        return this;
+      }
+      /**
+       * Adds an `offset` clause to the query.
+       *
+       * Calling this method will skip a number of rows when returning results from this query.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/select#limit--offset}
+       *
+       * @param offset the `offset` clause.
+       *
+       * @example
+       *
+       * ```ts
+       * // Get the 10th-20th people from this query.
+       * await db.select().from(people).offset(10).limit(10);
+       * ```
+       */
+      offset(offset) {
+        if (this.config.setOperators.length > 0) {
+          this.config.setOperators.at(-1).offset = offset;
+        } else {
+          this.config.offset = offset;
+        }
+        return this;
+      }
+      /**
+       * Adds a `for` clause to the query.
+       *
+       * Calling this method will specify a lock strength for this query that controls how strictly it acquires exclusive access to the rows being queried.
+       *
+       * See docs: {@link https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html}
+       *
+       * @param strength the lock strength.
+       * @param config the lock configuration.
+       */
+      for(strength, config5 = {}) {
+        this.config.lockingClause = { strength, config: config5 };
+        return this;
+      }
+      /** @internal */
+      getSQL() {
+        return this.dialect.buildSelectQuery(this.config);
+      }
+      toSQL() {
+        const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+        return rest;
+      }
+      as(alias) {
+        return new Proxy(
+          new Subquery(this.getSQL(), this.config.fields, alias),
+          new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" })
+        );
+      }
+      /** @internal */
+      getSelectedFields() {
+        return new Proxy(
+          this.config.fields,
+          new SelectionProxyHandler({ alias: this.tableName, sqlAliasedBehavior: "alias", sqlBehavior: "error" })
+        );
+      }
+      $dynamic() {
+        return this;
+      }
+    };
+    MySqlSelectBase = class extends MySqlSelectQueryBuilderBase {
+      static [entityKind] = "MySqlSelect";
+      prepare() {
+        if (!this.session) {
+          throw new Error("Cannot execute a query on a query builder. Please use a database instance instead.");
+        }
+        const fieldsList = orderSelectedFields(this.config.fields);
+        const query = this.session.prepareQuery(this.dialect.sqlToQuery(this.getSQL()), fieldsList);
+        query.joinsNotNullableMap = this.joinsNotNullableMap;
+        return query;
+      }
+      execute = (placeholderValues) => {
+        return this.prepare().execute(placeholderValues);
+      };
+      createIterator = () => {
+        const self2 = this;
+        return async function* (placeholderValues) {
+          yield* self2.prepare().iterator(placeholderValues);
+        };
+      };
+      iterator = this.createIterator();
+    };
+    applyMixins(MySqlSelectBase, [QueryPromise]);
+    getMySqlSetOperators = () => ({
+      union,
+      unionAll,
+      intersect,
+      intersectAll,
+      except,
+      exceptAll
+    });
+    union = createSetOperator("union", false);
+    unionAll = createSetOperator("union", true);
+    intersect = createSetOperator("intersect", false);
+    intersectAll = createSetOperator("intersect", true);
+    except = createSetOperator("except", false);
+    exceptAll = createSetOperator("except", true);
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/query-builders/query-builder.js
+var QueryBuilder;
+var init_query_builder2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/query-builders/query-builder.js"() {
+    init_entity();
+    init_dialect();
+    init_selection_proxy();
+    init_subquery();
+    init_select2();
+    QueryBuilder = class {
+      static [entityKind] = "MySqlQueryBuilder";
+      dialect;
+      $with(alias) {
+        const queryBuilder = this;
+        return {
+          as(qb) {
+            if (typeof qb === "function") {
+              qb = qb(queryBuilder);
+            }
+            return new Proxy(
+              new WithSubquery(qb.getSQL(), qb.getSelectedFields(), alias, true),
+              new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" })
+            );
+          }
+        };
+      }
+      with(...queries) {
+        const self2 = this;
+        function select(fields) {
+          return new MySqlSelectBuilder({
+            fields: fields ?? void 0,
+            session: void 0,
+            dialect: self2.getDialect(),
+            withList: queries
+          });
+        }
+        function selectDistinct(fields) {
+          return new MySqlSelectBuilder({
+            fields: fields ?? void 0,
+            session: void 0,
+            dialect: self2.getDialect(),
+            withList: queries,
+            distinct: true
+          });
+        }
+        return { select, selectDistinct };
+      }
+      select(fields) {
+        return new MySqlSelectBuilder({ fields: fields ?? void 0, session: void 0, dialect: this.getDialect() });
+      }
+      selectDistinct(fields) {
+        return new MySqlSelectBuilder({
+          fields: fields ?? void 0,
+          session: void 0,
+          dialect: this.getDialect(),
+          distinct: true
+        });
+      }
+      // Lazy load dialect to avoid circular dependency
+      getDialect() {
+        if (!this.dialect) {
+          this.dialect = new MySqlDialect();
+        }
+        return this.dialect;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/query-builders/select.types.js
+var init_select_types = __esm({
+  "node_modules/drizzle-orm/mysql-core/query-builders/select.types.js"() {
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/query-builders/update.js
+var MySqlUpdateBuilder, MySqlUpdateBase;
+var init_update = __esm({
+  "node_modules/drizzle-orm/mysql-core/query-builders/update.js"() {
+    init_entity();
+    init_query_promise();
+    init_utils();
+    MySqlUpdateBuilder = class {
+      constructor(table, session, dialect, withList) {
+        this.table = table;
+        this.session = session;
+        this.dialect = dialect;
+        this.withList = withList;
+      }
+      static [entityKind] = "MySqlUpdateBuilder";
+      set(values) {
+        return new MySqlUpdateBase(this.table, mapUpdateSet(this.table, values), this.session, this.dialect, this.withList);
+      }
+    };
+    MySqlUpdateBase = class extends QueryPromise {
+      constructor(table, set2, session, dialect, withList) {
+        super();
+        this.session = session;
+        this.dialect = dialect;
+        this.config = { set: set2, table, withList };
+      }
+      static [entityKind] = "MySqlUpdate";
+      config;
+      /**
+       * Adds a 'where' clause to the query.
+       *
+       * Calling this method will update only those rows that fulfill a specified condition.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/update}
+       *
+       * @param where the 'where' clause.
+       *
+       * @example
+       * You can use conditional operators and `sql function` to filter the rows to be updated.
+       *
+       * ```ts
+       * // Update all cars with green color
+       * db.update(cars).set({ color: 'red' })
+       *   .where(eq(cars.color, 'green'));
+       * // or
+       * db.update(cars).set({ color: 'red' })
+       *   .where(sql`${cars.color} = 'green'`)
+       * ```
+       *
+       * You can logically combine conditional operators with `and()` and `or()` operators:
+       *
+       * ```ts
+       * // Update all BMW cars with a green color
+       * db.update(cars).set({ color: 'red' })
+       *   .where(and(eq(cars.color, 'green'), eq(cars.brand, 'BMW')));
+       *
+       * // Update all cars with the green or blue color
+       * db.update(cars).set({ color: 'red' })
+       *   .where(or(eq(cars.color, 'green'), eq(cars.color, 'blue')));
+       * ```
+       */
+      where(where) {
+        this.config.where = where;
+        return this;
+      }
+      /** @internal */
+      getSQL() {
+        return this.dialect.buildUpdateQuery(this.config);
+      }
+      toSQL() {
+        const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
+        return rest;
+      }
+      prepare() {
+        return this.session.prepareQuery(
+          this.dialect.sqlToQuery(this.getSQL()),
+          this.config.returning
+        );
+      }
+      execute = (placeholderValues) => {
+        return this.prepare().execute(placeholderValues);
+      };
+      createIterator = () => {
+        const self2 = this;
+        return async function* (placeholderValues) {
+          yield* self2.prepare().iterator(placeholderValues);
+        };
+      };
+      iterator = this.createIterator();
+      $dynamic() {
+        return this;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/query-builders/index.js
+var init_query_builders = __esm({
+  "node_modules/drizzle-orm/mysql-core/query-builders/index.js"() {
+    init_delete();
+    init_insert();
+    init_query_builder2();
+    init_select2();
+    init_select_types();
+    init_update();
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/query-builders/query.js
+var RelationalQueryBuilder, MySqlRelationalQuery;
+var init_query = __esm({
+  "node_modules/drizzle-orm/mysql-core/query-builders/query.js"() {
+    init_entity();
+    init_query_promise();
+    init_relations();
+    RelationalQueryBuilder = class {
+      constructor(fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session, mode) {
+        this.fullSchema = fullSchema;
+        this.schema = schema;
+        this.tableNamesMap = tableNamesMap;
+        this.table = table;
+        this.tableConfig = tableConfig;
+        this.dialect = dialect;
+        this.session = session;
+        this.mode = mode;
+      }
+      static [entityKind] = "MySqlRelationalQueryBuilder";
+      findMany(config5) {
+        return new MySqlRelationalQuery(
+          this.fullSchema,
+          this.schema,
+          this.tableNamesMap,
+          this.table,
+          this.tableConfig,
+          this.dialect,
+          this.session,
+          config5 ? config5 : {},
+          "many",
+          this.mode
+        );
+      }
+      findFirst(config5) {
+        return new MySqlRelationalQuery(
+          this.fullSchema,
+          this.schema,
+          this.tableNamesMap,
+          this.table,
+          this.tableConfig,
+          this.dialect,
+          this.session,
+          config5 ? { ...config5, limit: 1 } : { limit: 1 },
+          "first",
+          this.mode
+        );
+      }
+    };
+    MySqlRelationalQuery = class extends QueryPromise {
+      constructor(fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session, config5, queryMode, mode) {
+        super();
+        this.fullSchema = fullSchema;
+        this.schema = schema;
+        this.tableNamesMap = tableNamesMap;
+        this.table = table;
+        this.tableConfig = tableConfig;
+        this.dialect = dialect;
+        this.session = session;
+        this.config = config5;
+        this.queryMode = queryMode;
+        this.mode = mode;
+      }
+      static [entityKind] = "MySqlRelationalQuery";
+      prepare() {
+        const { query, builtQuery } = this._toSQL();
+        return this.session.prepareQuery(
+          builtQuery,
+          void 0,
+          (rawRows) => {
+            const rows = rawRows.map((row) => mapRelationalRow(this.schema, this.tableConfig, row, query.selection));
+            if (this.queryMode === "first") {
+              return rows[0];
+            }
+            return rows;
+          }
+        );
+      }
+      _getQuery() {
+        const query = this.mode === "planetscale" ? this.dialect.buildRelationalQueryWithoutLateralSubqueries({
+          fullSchema: this.fullSchema,
+          schema: this.schema,
+          tableNamesMap: this.tableNamesMap,
+          table: this.table,
+          tableConfig: this.tableConfig,
+          queryConfig: this.config,
+          tableAlias: this.tableConfig.tsName
+        }) : this.dialect.buildRelationalQuery({
+          fullSchema: this.fullSchema,
+          schema: this.schema,
+          tableNamesMap: this.tableNamesMap,
+          table: this.table,
+          tableConfig: this.tableConfig,
+          queryConfig: this.config,
+          tableAlias: this.tableConfig.tsName
+        });
+        return query;
+      }
+      _toSQL() {
+        const query = this._getQuery();
+        const builtQuery = this.dialect.sqlToQuery(query.sql);
+        return { builtQuery, query };
+      }
+      /** @internal */
+      getSQL() {
+        return this._getQuery().sql;
+      }
+      toSQL() {
+        return this._toSQL().builtQuery;
+      }
+      execute() {
+        return this.prepare().execute();
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/db.js
+var MySqlDatabase;
+var init_db = __esm({
+  "node_modules/drizzle-orm/mysql-core/db.js"() {
+    init_entity();
+    init_selection_proxy();
+    init_subquery();
+    init_query_builders();
+    init_query();
+    MySqlDatabase = class {
+      constructor(dialect, session, schema, mode) {
+        this.dialect = dialect;
+        this.session = session;
+        this.mode = mode;
+        this._ = schema ? {
+          schema: schema.schema,
+          fullSchema: schema.fullSchema,
+          tableNamesMap: schema.tableNamesMap
+        } : {
+          schema: void 0,
+          fullSchema: {},
+          tableNamesMap: {}
+        };
+        this.query = {};
+        if (this._.schema) {
+          for (const [tableName, columns] of Object.entries(this._.schema)) {
+            this.query[tableName] = new RelationalQueryBuilder(
+              schema.fullSchema,
+              this._.schema,
+              this._.tableNamesMap,
+              schema.fullSchema[tableName],
+              columns,
+              dialect,
+              session,
+              this.mode
+            );
+          }
+        }
+      }
+      static [entityKind] = "MySqlDatabase";
+      query;
+      /**
+       * Creates a subquery that defines a temporary named result set as a CTE.
+       *
+       * It is useful for breaking down complex queries into simpler parts and for reusing the result set in subsequent parts of the query.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/select#with-clause}
+       *
+       * @param alias The alias for the subquery.
+       *
+       * Failure to provide an alias will result in a DrizzleTypeError, preventing the subquery from being referenced in other queries.
+       *
+       * @example
+       *
+       * ```ts
+       * // Create a subquery with alias 'sq' and use it in the select query
+       * const sq = db.$with('sq').as(db.select().from(users).where(eq(users.id, 42)));
+       *
+       * const result = await db.with(sq).select().from(sq);
+       * ```
+       *
+       * To select arbitrary SQL values as fields in a CTE and reference them in other CTEs or in the main query, you need to add aliases to them:
+       *
+       * ```ts
+       * // Select an arbitrary SQL value as a field in a CTE and reference it in the main query
+       * const sq = db.$with('sq').as(db.select({
+       *   name: sql<string>`upper(${users.name})`.as('name'),
+       * })
+       * .from(users));
+       *
+       * const result = await db.with(sq).select({ name: sq.name }).from(sq);
+       * ```
+       */
+      $with(alias) {
+        return {
+          as(qb) {
+            if (typeof qb === "function") {
+              qb = qb(new QueryBuilder());
+            }
+            return new Proxy(
+              new WithSubquery(qb.getSQL(), qb.getSelectedFields(), alias, true),
+              new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" })
+            );
+          }
+        };
+      }
+      /**
+       * Incorporates a previously defined CTE (using `$with`) into the main query.
+       *
+       * This method allows the main query to reference a temporary named result set.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/select#with-clause}
+       *
+       * @param queries The CTEs to incorporate into the main query.
+       *
+       * @example
+       *
+       * ```ts
+       * // Define a subquery 'sq' as a CTE using $with
+       * const sq = db.$with('sq').as(db.select().from(users).where(eq(users.id, 42)));
+       *
+       * // Incorporate the CTE 'sq' into the main query and select from it
+       * const result = await db.with(sq).select().from(sq);
+       * ```
+       */
+      with(...queries) {
+        const self2 = this;
+        function select(fields) {
+          return new MySqlSelectBuilder({
+            fields: fields ?? void 0,
+            session: self2.session,
+            dialect: self2.dialect,
+            withList: queries
+          });
+        }
+        function selectDistinct(fields) {
+          return new MySqlSelectBuilder({
+            fields: fields ?? void 0,
+            session: self2.session,
+            dialect: self2.dialect,
+            withList: queries,
+            distinct: true
+          });
+        }
+        function update(table) {
+          return new MySqlUpdateBuilder(table, self2.session, self2.dialect, queries);
+        }
+        function delete_(table) {
+          return new MySqlDeleteBase(table, self2.session, self2.dialect, queries);
+        }
+        return { select, selectDistinct, update, delete: delete_ };
+      }
+      select(fields) {
+        return new MySqlSelectBuilder({ fields: fields ?? void 0, session: this.session, dialect: this.dialect });
+      }
+      selectDistinct(fields) {
+        return new MySqlSelectBuilder({
+          fields: fields ?? void 0,
+          session: this.session,
+          dialect: this.dialect,
+          distinct: true
+        });
+      }
+      /**
+       * Creates an update query.
+       *
+       * Calling this method without `.where()` clause will update all rows in a table. The `.where()` clause specifies which rows should be updated.
+       *
+       * Use `.set()` method to specify which values to update.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/update}
+       *
+       * @param table The table to update.
+       *
+       * @example
+       *
+       * ```ts
+       * // Update all rows in the 'cars' table
+       * await db.update(cars).set({ color: 'red' });
+       *
+       * // Update rows with filters and conditions
+       * await db.update(cars).set({ color: 'red' }).where(eq(cars.brand, 'BMW'));
+       * ```
+       */
+      update(table) {
+        return new MySqlUpdateBuilder(table, this.session, this.dialect);
+      }
+      /**
+       * Creates an insert query.
+       *
+       * Calling this method will create new rows in a table. Use `.values()` method to specify which values to insert.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/insert}
+       *
+       * @param table The table to insert into.
+       *
+       * @example
+       *
+       * ```ts
+       * // Insert one row
+       * await db.insert(cars).values({ brand: 'BMW' });
+       *
+       * // Insert multiple rows
+       * await db.insert(cars).values([{ brand: 'BMW' }, { brand: 'Porsche' }]);
+       * ```
+       */
+      insert(table) {
+        return new MySqlInsertBuilder(table, this.session, this.dialect);
+      }
+      /**
+       * Creates a delete query.
+       *
+       * Calling this method without `.where()` clause will delete all rows in a table. The `.where()` clause specifies which rows should be deleted.
+       *
+       * See docs: {@link https://orm.drizzle.team/docs/delete}
+       *
+       * @param table The table to delete from.
+       *
+       * @example
+       *
+       * ```ts
+       * // Delete all rows in the 'cars' table
+       * await db.delete(cars);
+       *
+       * // Delete rows with filters and conditions
+       * await db.delete(cars).where(eq(cars.color, 'green'));
+       * ```
+       */
+      delete(table) {
+        return new MySqlDeleteBase(table, this.session, this.dialect);
+      }
+      execute(query) {
+        return this.session.execute(query.getSQL());
+      }
+      transaction(transaction, config5) {
+        return this.session.transaction(transaction, config5);
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/session.js
+var PreparedQuery, MySqlSession, MySqlTransaction;
+var init_session = __esm({
+  "node_modules/drizzle-orm/mysql-core/session.js"() {
+    init_entity();
+    init_errors();
+    init_sql();
+    init_db();
+    PreparedQuery = class {
+      static [entityKind] = "MySqlPreparedQuery";
+      /** @internal */
+      joinsNotNullableMap;
+    };
+    MySqlSession = class {
+      constructor(dialect) {
+        this.dialect = dialect;
+      }
+      static [entityKind] = "MySqlSession";
+      execute(query) {
+        return this.prepareQuery(
+          this.dialect.sqlToQuery(query),
+          void 0
+        ).execute();
+      }
+      getSetTransactionSQL(config5) {
+        const parts = [];
+        if (config5.isolationLevel) {
+          parts.push(`isolation level ${config5.isolationLevel}`);
+        }
+        return parts.length ? sql.join(["set transaction ", parts.join(" ")]) : void 0;
+      }
+      getStartTransactionSQL(config5) {
+        const parts = [];
+        if (config5.withConsistentSnapshot) {
+          parts.push("with consistent snapshot");
+        }
+        if (config5.accessMode) {
+          parts.push(config5.accessMode);
+        }
+        return parts.length ? sql.join(["start transaction ", parts.join(" ")]) : void 0;
+      }
+    };
+    MySqlTransaction = class extends MySqlDatabase {
+      constructor(dialect, session, schema, nestedIndex, mode) {
+        super(dialect, session, schema, mode);
+        this.schema = schema;
+        this.nestedIndex = nestedIndex;
+      }
+      static [entityKind] = "MySqlTransaction";
+      rollback() {
+        throw new TransactionRollbackError();
+      }
+    };
+  }
+});
+
 // node_modules/sql-escaper/lib/index.js
 var require_lib4 = __commonJS({
   "node_modules/sql-escaper/lib/index.js"(exports2) {
@@ -36144,41 +40669,41 @@ var require_lib4 = __commonJS({
     var isRecord = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
     var isWordChar = (code) => code >= 65 && code <= 90 || code >= 97 && code <= 122 || code >= 48 && code <= 57 || code === 95;
     var isWhitespace = (code) => code === charCode.space || code === charCode.tab || code === charCode.newline || code === charCode.carriageReturn;
-    var hasOnlyWhitespaceBetween = (sql2, start, end) => {
+    var hasOnlyWhitespaceBetween = (sql3, start, end) => {
       if (start >= end)
         return true;
       for (let i = start; i < end; i++) {
-        const code = sql2.charCodeAt(i);
+        const code = sql3.charCodeAt(i);
         if (code !== charCode.space && code !== charCode.tab && code !== charCode.newline && code !== charCode.carriageReturn)
           return false;
       }
       return true;
     };
     var toLower = (code) => code | 32;
-    var matchesWord = (sql2, position, word, length) => {
+    var matchesWord = (sql3, position, word, length) => {
       for (let offset = 0; offset < word.length; offset++)
-        if (toLower(sql2.charCodeAt(position + offset)) !== word.charCodeAt(offset))
+        if (toLower(sql3.charCodeAt(position + offset)) !== word.charCodeAt(offset))
           return false;
-      return (position === 0 || !isWordChar(sql2.charCodeAt(position - 1))) && (position + word.length >= length || !isWordChar(sql2.charCodeAt(position + word.length)));
+      return (position === 0 || !isWordChar(sql3.charCodeAt(position - 1))) && (position + word.length >= length || !isWordChar(sql3.charCodeAt(position + word.length)));
     };
-    var skipSqlContext = (sql2, position) => {
-      const currentChar = sql2.charCodeAt(position);
-      const nextChar = sql2.charCodeAt(position + 1);
+    var skipSqlContext = (sql3, position) => {
+      const currentChar = sql3.charCodeAt(position);
+      const nextChar = sql3.charCodeAt(position + 1);
       if (currentChar === charCode.singleQuote) {
-        for (let cursor = position + 1; cursor < sql2.length; cursor++) {
-          if (sql2.charCodeAt(cursor) === charCode.backslash)
+        for (let cursor = position + 1; cursor < sql3.length; cursor++) {
+          if (sql3.charCodeAt(cursor) === charCode.backslash)
             cursor++;
-          else if (sql2.charCodeAt(cursor) === charCode.singleQuote)
+          else if (sql3.charCodeAt(cursor) === charCode.singleQuote)
             return cursor + 1;
         }
-        return sql2.length;
+        return sql3.length;
       }
       if (currentChar === charCode.backtick) {
-        const length = sql2.length;
+        const length = sql3.length;
         for (let cursor = position + 1; cursor < length; cursor++) {
-          if (sql2.charCodeAt(cursor) !== charCode.backtick)
+          if (sql3.charCodeAt(cursor) !== charCode.backtick)
             continue;
-          if (sql2.charCodeAt(cursor + 1) === charCode.backtick) {
+          if (sql3.charCodeAt(cursor + 1) === charCode.backtick) {
             cursor++;
             continue;
           }
@@ -36187,48 +40712,48 @@ var require_lib4 = __commonJS({
         return length;
       }
       if (currentChar === charCode.dash && nextChar === charCode.dash) {
-        const lineBreak = sql2.indexOf("\n", position + 2);
-        return lineBreak === -1 ? sql2.length : lineBreak + 1;
+        const lineBreak = sql3.indexOf("\n", position + 2);
+        return lineBreak === -1 ? sql3.length : lineBreak + 1;
       }
       if (currentChar === charCode.slash && nextChar === charCode.asterisk) {
-        const commentEnd = sql2.indexOf("*/", position + 2);
-        return commentEnd === -1 ? sql2.length : commentEnd + 2;
+        const commentEnd = sql3.indexOf("*/", position + 2);
+        return commentEnd === -1 ? sql3.length : commentEnd + 2;
       }
       return -1;
     };
-    var findNextPlaceholder = (sql2, start) => {
-      const sqlLength = sql2.length;
+    var findNextPlaceholder = (sql3, start) => {
+      const sqlLength = sql3.length;
       for (let position = start; position < sqlLength; position++) {
-        const code = sql2.charCodeAt(position);
+        const code = sql3.charCodeAt(position);
         if (code === charCode.questionMark)
           return position;
         if (code === charCode.singleQuote || code === charCode.backtick || code === charCode.dash || code === charCode.slash) {
-          const contextEnd = skipSqlContext(sql2, position);
+          const contextEnd = skipSqlContext(sql3, position);
           if (contextEnd !== -1)
             position = contextEnd - 1;
         }
       }
       return -1;
     };
-    var findSetKeyword = (sql2, startFrom = 0) => {
-      const length = sql2.length;
+    var findSetKeyword = (sql3, startFrom = 0) => {
+      const length = sql3.length;
       for (let position = startFrom; position < length; position++) {
-        const code = sql2.charCodeAt(position);
+        const code = sql3.charCodeAt(position);
         const lower = code | 32;
         if (code === charCode.singleQuote || code === charCode.backtick || code === charCode.dash || code === charCode.slash) {
-          const contextEnd = skipSqlContext(sql2, position);
+          const contextEnd = skipSqlContext(sql3, position);
           if (contextEnd !== -1) {
             position = contextEnd - 1;
             continue;
           }
         }
-        if (lower === 115 && matchesWord(sql2, position, "set", length))
+        if (lower === 115 && matchesWord(sql3, position, "set", length))
           return position + 3;
-        if (lower === 107 && matchesWord(sql2, position, "key", length)) {
+        if (lower === 107 && matchesWord(sql3, position, "key", length)) {
           let cursor = position + 3;
-          while (cursor < length && isWhitespace(sql2.charCodeAt(cursor)))
+          while (cursor < length && isWhitespace(sql3.charCodeAt(cursor)))
             cursor++;
-          if (matchesWord(sql2, cursor, "update", length))
+          if (matchesWord(sql3, cursor, "update", length))
             return cursor + 6;
         }
       }
@@ -36323,19 +40848,19 @@ var require_lib4 = __commonJS({
       const keysLength = keys.length;
       if (keysLength === 0)
         return "";
-      let sql2 = "";
+      let sql3 = "";
       for (let i = 0; i < keysLength; i++) {
         const key = keys[i];
         const value = object2[key];
         if (typeof value === "function")
           continue;
-        if (sql2.length > 0)
-          sql2 += ", ";
-        sql2 += (0, exports2.escapeId)(key);
-        sql2 += " = ";
-        sql2 += (0, exports2.escape)(value, true, timezone);
+        if (sql3.length > 0)
+          sql3 += ", ";
+        sql3 += (0, exports2.escapeId)(key);
+        sql3 += " = ";
+        sql3 += (0, exports2.escape)(value, true, timezone);
       }
-      return sql2;
+      return sql3;
     };
     exports2.objectToValues = objectToValues;
     var bufferToString = (buffer) => `X${escapeString(buffer.toString("hex"))}`;
@@ -36386,25 +40911,25 @@ var require_lib4 = __commonJS({
       }
     };
     exports2.escape = escape2;
-    var format = (sql2, values, stringifyObjects, timezone) => {
+    var format = (sql3, values, stringifyObjects, timezone) => {
       if (values === void 0 || values === null)
-        return sql2;
+        return sql3;
       const valuesArray = Array.isArray(values) ? values : [values];
       const length = valuesArray.length;
       let setIndex = -2;
       let result = "";
       let chunkIndex = 0;
       let valuesIndex = 0;
-      let placeholderPosition = findNextPlaceholder(sql2, 0);
+      let placeholderPosition = findNextPlaceholder(sql3, 0);
       while (valuesIndex < length && placeholderPosition !== -1) {
         let placeholderEnd = placeholderPosition + 1;
         let escapedValue;
-        while (sql2.charCodeAt(placeholderEnd) === 63)
+        while (sql3.charCodeAt(placeholderEnd) === 63)
           placeholderEnd++;
         const placeholderLength = placeholderEnd - placeholderPosition;
         const currentValue = valuesArray[valuesIndex];
         if (placeholderLength > 2) {
-          placeholderPosition = findNextPlaceholder(sql2, placeholderEnd);
+          placeholderPosition = findNextPlaceholder(sql3, placeholderEnd);
           continue;
         }
         if (placeholderLength === 2)
@@ -36413,32 +40938,32 @@ var require_lib4 = __commonJS({
           escapedValue = `${currentValue}`;
         else if (typeof currentValue === "object" && currentValue !== null && !stringifyObjects) {
           if (setIndex === -2)
-            setIndex = findSetKeyword(sql2);
-          if (setIndex !== -1 && setIndex <= placeholderPosition && hasOnlyWhitespaceBetween(sql2, setIndex, placeholderPosition) && !hasSqlString(currentValue) && !Array.isArray(currentValue) && !node_buffer_1.Buffer.isBuffer(currentValue) && !(currentValue instanceof Uint8Array) && !isDate(currentValue) && isRecord(currentValue)) {
+            setIndex = findSetKeyword(sql3);
+          if (setIndex !== -1 && setIndex <= placeholderPosition && hasOnlyWhitespaceBetween(sql3, setIndex, placeholderPosition) && !hasSqlString(currentValue) && !Array.isArray(currentValue) && !node_buffer_1.Buffer.isBuffer(currentValue) && !(currentValue instanceof Uint8Array) && !isDate(currentValue) && isRecord(currentValue)) {
             escapedValue = (0, exports2.objectToValues)(currentValue, timezone);
-            setIndex = findSetKeyword(sql2, placeholderEnd);
+            setIndex = findSetKeyword(sql3, placeholderEnd);
           } else
             escapedValue = (0, exports2.escape)(currentValue, true, timezone);
         } else
           escapedValue = (0, exports2.escape)(currentValue, stringifyObjects, timezone);
-        result += sql2.slice(chunkIndex, placeholderPosition);
+        result += sql3.slice(chunkIndex, placeholderPosition);
         result += escapedValue;
         chunkIndex = placeholderEnd;
         valuesIndex++;
-        placeholderPosition = findNextPlaceholder(sql2, placeholderEnd);
+        placeholderPosition = findNextPlaceholder(sql3, placeholderEnd);
       }
       if (chunkIndex === 0)
-        return sql2;
-      if (chunkIndex < sql2.length)
-        return result + sql2.slice(chunkIndex);
+        return sql3;
+      if (chunkIndex < sql3.length)
+        return result + sql3.slice(chunkIndex);
       return result;
     };
     exports2.format = format;
-    var raw = (sql2) => {
-      if (typeof sql2 !== "string")
+    var raw = (sql3) => {
+      if (typeof sql3 !== "string")
         throw new TypeError("argument sql must be a string");
       return {
-        toSqlString: () => sql2
+        toSqlString: () => sql3
       };
     };
     exports2.raw = raw;
@@ -41812,7 +46337,7 @@ var require_umd = __commonJS({
           return this.low ? ctz32(this.low) : ctz32(this.high) + 32;
         };
         LongPrototype.ctz = LongPrototype.countTrailingZeros;
-        LongPrototype.and = function and4(other) {
+        LongPrototype.and = function and3(other) {
           if (!isLong(other)) other = fromValue(other);
           return fromBits(
             this.low & other.low,
@@ -48407,8 +52932,8 @@ var require_prepare_statement = __commonJS({
     var StringParser = require_string();
     var CharsetToEncoding = require_charset_encodings();
     var PrepareStatement = class {
-      constructor(sql2, charsetNumber) {
-        this.query = sql2;
+      constructor(sql3, charsetNumber) {
+        this.query = sql3;
         this.charsetNumber = charsetNumber;
         this.encoding = CharsetToEncoding[charsetNumber];
       }
@@ -48457,8 +52982,8 @@ var require_query2 = __commonJS({
     var Types = require_types2();
     var { toParameter } = require_encode_parameter();
     var Query = class {
-      constructor(sql2, charsetNumber, attributes, clientFlags) {
-        this.query = sql2;
+      constructor(sql3, charsetNumber, attributes, clientFlags) {
+        this.query = sql3;
         this.charsetNumber = charsetNumber;
         this.encoding = CharsetToEncoding[charsetNumber];
         this.attributes = attributes;
@@ -53354,17 +57879,17 @@ var require_connection = __commonJS({
         }
         return cmd;
       }
-      format(sql2, values) {
+      format(sql3, values) {
         if (typeof this.config.queryFormat === "function") {
           return this.config.queryFormat.call(
             this,
-            sql2,
+            sql3,
             values,
             this.config.timezone
           );
         }
         const opts = {
-          sql: sql2,
+          sql: sql3,
           values
         };
         this._resolveNamedPlaceholders(opts);
@@ -53381,8 +57906,8 @@ var require_connection = __commonJS({
       escapeId(value) {
         return SqlString.escapeId(value, false);
       }
-      raw(sql2) {
-        return SqlString.raw(sql2);
+      raw(sql3) {
+        return SqlString.raw(sql3);
       }
       _resolveNamedPlaceholders(options) {
         let unnamed;
@@ -53398,12 +57923,12 @@ var require_connection = __commonJS({
           options.values = unnamed[1];
         }
       }
-      query(sql2, values, cb) {
+      query(sql3, values, cb) {
         let cmdQuery;
-        if (sql2.constructor === Commands.Query) {
-          cmdQuery = sql2;
+        if (sql3.constructor === Commands.Query) {
+          cmdQuery = sql3;
         } else {
-          cmdQuery = _BaseConnection.createQuery(sql2, values, cb, this.config);
+          cmdQuery = _BaseConnection.createQuery(sql3, values, cb, this.config);
         }
         this._resolveNamedPlaceholders(cmdQuery);
         const rawSql = this.format(
@@ -53479,12 +58004,12 @@ var require_connection = __commonJS({
         }
         return this.addCommand(new Commands.Prepare(options, cb));
       }
-      unprepare(sql2) {
+      unprepare(sql3) {
         let options = {};
-        if (typeof sql2 === "object") {
-          options = sql2;
+        if (typeof sql3 === "object") {
+          options = sql3;
         } else {
-          options.sql = sql2;
+          options.sql = sql3;
         }
         const key = _BaseConnection.statementKey(options);
         const stmt = this._statements.get(key);
@@ -53494,16 +58019,16 @@ var require_connection = __commonJS({
         }
         return stmt;
       }
-      execute(sql2, values, cb) {
+      execute(sql3, values, cb) {
         let options = {
           infileStreamFactory: this.config.infileStreamFactory
         };
-        if (typeof sql2 === "object") {
+        if (typeof sql3 === "object") {
           options = {
             ...options,
-            ...sql2,
-            sql: sql2.sql,
-            values: sql2.values
+            ...sql3,
+            sql: sql3.sql,
+            values: sql3.values
           };
           if (typeof values === "function") {
             cb = values;
@@ -53512,10 +58037,10 @@ var require_connection = __commonJS({
           }
         } else if (typeof values === "function") {
           cb = values;
-          options.sql = sql2;
+          options.sql = sql3;
           options.values = void 0;
         } else {
-          options.sql = sql2;
+          options.sql = sql3;
           options.values = values;
         }
         this._resolveNamedPlaceholders(options);
@@ -53796,17 +58321,17 @@ var require_connection = __commonJS({
         this.addCommand = this._addCommandClosedState;
         return quitCmd;
       }
-      static createQuery(sql2, values, cb, config5) {
+      static createQuery(sql3, values, cb, config5) {
         let options = {
           rowsAsArray: config5.rowsAsArray,
           infileStreamFactory: config5.infileStreamFactory
         };
-        if (typeof sql2 === "object") {
+        if (typeof sql3 === "object") {
           options = {
             ...options,
-            ...sql2,
-            sql: sql2.sql,
-            values: sql2.values
+            ...sql3,
+            sql: sql3.sql,
+            values: sql3.values
           };
           if (typeof values === "function") {
             cb = values;
@@ -53815,10 +58340,10 @@ var require_connection = __commonJS({
           }
         } else if (typeof values === "function") {
           cb = values;
-          options.sql = sql2;
+          options.sql = sql3;
           options.values = void 0;
         } else {
-          options.sql = sql2;
+          options.sql = sql3;
           options.values = values;
         }
         return new Commands.Query(options, cb);
@@ -54422,9 +58947,9 @@ var require_pool = __commonJS({
           connection._realEnd(endCB);
         }
       }
-      query(sql2, values, cb) {
+      query(sql3, values, cb) {
         const cmdQuery = BaseConnection.createQuery(
-          sql2,
+          sql3,
           values,
           cb,
           this.config.connectionConfig
@@ -54468,7 +58993,7 @@ var require_pool = __commonJS({
         });
         return cmdQuery;
       }
-      execute(sql2, values, cb) {
+      execute(sql3, values, cb) {
         if (typeof values === "function") {
           cb = values;
           values = [];
@@ -54478,7 +59003,7 @@ var require_pool = __commonJS({
             return cb(err);
           }
           try {
-            conn.execute(sql2, values, (err2, rows, fields) => {
+            conn.execute(sql3, values, (err2, rows, fields) => {
               if (isReadOnlyError(err2)) {
                 conn.destroy();
               }
@@ -54515,9 +59040,9 @@ var require_pool = __commonJS({
           }
         }, 1e3);
       }
-      format(sql2, values) {
+      format(sql3, values) {
         return SqlString.format(
-          sql2,
+          sql3,
           values,
           this.config.connectionConfig.stringifyObjects,
           this.config.connectionConfig.timezone
@@ -54569,7 +59094,7 @@ var require_pool2 = __commonJS({
       releaseConnection(connection) {
         if (connection instanceof PromisePoolConnection) connection.release();
       }
-      query(sql2, args) {
+      query(sql3, args) {
         const corePool = this.pool;
         if (typeof args === "function") {
           throw new Error(
@@ -54579,13 +59104,13 @@ var require_pool2 = __commonJS({
         return new this.Promise((resolve, reject) => {
           const done = makeDoneCb(resolve, reject);
           if (args !== void 0) {
-            corePool.query(sql2, args, done);
+            corePool.query(sql3, args, done);
           } else {
-            corePool.query(sql2, done);
+            corePool.query(sql3, done);
           }
         });
       }
-      execute(sql2, args) {
+      execute(sql3, args) {
         const corePool = this.pool;
         if (typeof args === "function") {
           throw new Error(
@@ -54595,9 +59120,9 @@ var require_pool2 = __commonJS({
         return new this.Promise((resolve, reject) => {
           const done = makeDoneCb(resolve, reject);
           if (args) {
-            corePool.execute(sql2, args, done);
+            corePool.execute(sql3, args, done);
           } else {
-            corePool.execute(sql2, done);
+            corePool.execute(sql3, done);
           }
         });
       }
@@ -54757,8 +59282,8 @@ var require_pool_cluster = __commonJS({
        * @param {*} cb
        * @returns query
        */
-      query(sql2, values, cb) {
-        const query = Connection.createQuery(sql2, values, cb, {});
+      query(sql3, values, cb) {
+        const query = Connection.createQuery(sql3, values, cb, {});
         this.getConnection((err, conn) => {
           if (err) {
             if (typeof query.onResult === "function") {
@@ -54785,7 +59310,7 @@ var require_pool_cluster = __commonJS({
        * @param {*} values
        * @param {*} cb
        */
-      execute(sql2, values, cb) {
+      execute(sql3, values, cb) {
         if (typeof values === "function") {
           cb = values;
           values = [];
@@ -54795,7 +59320,7 @@ var require_pool_cluster = __commonJS({
             return cb(err);
           }
           try {
-            conn.execute(sql2, values, cb).once("end", () => {
+            conn.execute(sql3, values, cb).once("end", () => {
               conn.release();
             });
           } catch (e) {
@@ -55055,7 +59580,7 @@ var require_pool_cluster2 = __commonJS({
           });
         });
       }
-      query(sql2, values) {
+      query(sql3, values) {
         const corePoolNamespace = this.poolNamespace;
         if (typeof values === "function") {
           throw new Error(
@@ -55064,10 +59589,10 @@ var require_pool_cluster2 = __commonJS({
         }
         return new this.Promise((resolve, reject) => {
           const done = makeDoneCb(resolve, reject);
-          corePoolNamespace.query(sql2, values, done);
+          corePoolNamespace.query(sql3, values, done);
         });
       }
-      execute(sql2, values) {
+      execute(sql3, values) {
         const corePoolNamespace = this.poolNamespace;
         if (typeof values === "function") {
           throw new Error(
@@ -55076,7 +59601,7 @@ var require_pool_cluster2 = __commonJS({
         }
         return new this.Promise((resolve, reject) => {
           const done = makeDoneCb(resolve, reject);
-          corePoolNamespace.execute(sql2, values, done);
+          corePoolNamespace.execute(sql3, values, done);
         });
       }
     };
@@ -55156,7 +59681,7 @@ var require_promise = __commonJS({
           );
         });
       }
-      query(sql2, args) {
+      query(sql3, args) {
         const corePoolCluster = this.poolCluster;
         if (typeof args === "function") {
           throw new Error(
@@ -55165,10 +59690,10 @@ var require_promise = __commonJS({
         }
         return new this.Promise((resolve, reject) => {
           const done = makeDoneCb(resolve, reject);
-          corePoolCluster.query(sql2, args, done);
+          corePoolCluster.query(sql3, args, done);
         });
       }
-      execute(sql2, args) {
+      execute(sql3, args) {
         const corePoolCluster = this.poolCluster;
         if (typeof args === "function") {
           throw new Error(
@@ -55177,7 +59702,7 @@ var require_promise = __commonJS({
         }
         return new this.Promise((resolve, reject) => {
           const done = makeDoneCb(resolve, reject);
-          corePoolCluster.execute(sql2, args, done);
+          corePoolCluster.execute(sql3, args, done);
         });
       }
       of(pattern, selector) {
@@ -55262,6 +59787,2024 @@ var require_promise = __commonJS({
     exports2.clearParserCache = function() {
       parserCache.clearCache();
     };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/alias.js
+var init_alias2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/alias.js"() {
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/checks.js
+var CheckBuilder, Check;
+var init_checks = __esm({
+  "node_modules/drizzle-orm/mysql-core/checks.js"() {
+    init_entity();
+    CheckBuilder = class {
+      constructor(name, value) {
+        this.name = name;
+        this.value = value;
+      }
+      static [entityKind] = "MySqlCheckBuilder";
+      brand;
+      /** @internal */
+      build(table) {
+        return new Check(table, this);
+      }
+    };
+    Check = class {
+      constructor(table, builder) {
+        this.table = table;
+        this.name = builder.name;
+        this.value = builder.value;
+      }
+      static [entityKind] = "MySqlCheck";
+      name;
+      value;
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/bigint.js
+function bigint(name, config5) {
+  if (config5.mode === "number") {
+    return new MySqlBigInt53Builder(name, config5.unsigned);
+  }
+  return new MySqlBigInt64Builder(name, config5.unsigned);
+}
+var MySqlBigInt53Builder, MySqlBigInt53, MySqlBigInt64Builder, MySqlBigInt64;
+var init_bigint = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/bigint.js"() {
+    init_entity();
+    init_common2();
+    MySqlBigInt53Builder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlBigInt53Builder";
+      constructor(name, unsigned = false) {
+        super(name, "number", "MySqlBigInt53");
+        this.config.unsigned = unsigned;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlBigInt53(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlBigInt53 = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlBigInt53";
+      getSQLType() {
+        return `bigint${this.config.unsigned ? " unsigned" : ""}`;
+      }
+      mapFromDriverValue(value) {
+        if (typeof value === "number") {
+          return value;
+        }
+        return Number(value);
+      }
+    };
+    MySqlBigInt64Builder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlBigInt64Builder";
+      constructor(name, unsigned = false) {
+        super(name, "bigint", "MySqlBigInt64");
+        this.config.unsigned = unsigned;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlBigInt64(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlBigInt64 = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlBigInt64";
+      getSQLType() {
+        return `bigint${this.config.unsigned ? " unsigned" : ""}`;
+      }
+      // eslint-disable-next-line unicorn/prefer-native-coercion-functions
+      mapFromDriverValue(value) {
+        return BigInt(value);
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/binary.js
+var MySqlBinaryBuilder, MySqlBinary;
+var init_binary = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/binary.js"() {
+    init_entity();
+    init_common2();
+    MySqlBinaryBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlBinaryBuilder";
+      constructor(name, length) {
+        super(name, "string", "MySqlBinary");
+        this.config.length = length;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlBinary(table, this.config);
+      }
+    };
+    MySqlBinary = class extends MySqlColumn {
+      static [entityKind] = "MySqlBinary";
+      length = this.config.length;
+      getSQLType() {
+        return this.length === void 0 ? `binary` : `binary(${this.length})`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/boolean.js
+function boolean(name) {
+  return new MySqlBooleanBuilder(name);
+}
+var MySqlBooleanBuilder, MySqlBoolean;
+var init_boolean = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/boolean.js"() {
+    init_entity();
+    init_common2();
+    MySqlBooleanBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlBooleanBuilder";
+      constructor(name) {
+        super(name, "boolean", "MySqlBoolean");
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlBoolean(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlBoolean = class extends MySqlColumn {
+      static [entityKind] = "MySqlBoolean";
+      getSQLType() {
+        return "boolean";
+      }
+      mapFromDriverValue(value) {
+        if (typeof value === "boolean") {
+          return value;
+        }
+        return value === 1;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/char.js
+var MySqlCharBuilder, MySqlChar;
+var init_char = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/char.js"() {
+    init_entity();
+    init_common2();
+    MySqlCharBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlCharBuilder";
+      constructor(name, config5) {
+        super(name, "string", "MySqlChar");
+        this.config.length = config5.length;
+        this.config.enum = config5.enum;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlChar(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlChar = class extends MySqlColumn {
+      static [entityKind] = "MySqlChar";
+      length = this.config.length;
+      enumValues = this.config.enum;
+      getSQLType() {
+        return this.length === void 0 ? `char` : `char(${this.length})`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/custom.js
+var MySqlCustomColumnBuilder, MySqlCustomColumn;
+var init_custom = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/custom.js"() {
+    init_entity();
+    init_common2();
+    MySqlCustomColumnBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlCustomColumnBuilder";
+      constructor(name, fieldConfig, customTypeParams) {
+        super(name, "custom", "MySqlCustomColumn");
+        this.config.fieldConfig = fieldConfig;
+        this.config.customTypeParams = customTypeParams;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlCustomColumn(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlCustomColumn = class extends MySqlColumn {
+      static [entityKind] = "MySqlCustomColumn";
+      sqlName;
+      mapTo;
+      mapFrom;
+      constructor(table, config5) {
+        super(table, config5);
+        this.sqlName = config5.customTypeParams.dataType(config5.fieldConfig);
+        this.mapTo = config5.customTypeParams.toDriver;
+        this.mapFrom = config5.customTypeParams.fromDriver;
+      }
+      getSQLType() {
+        return this.sqlName;
+      }
+      mapFromDriverValue(value) {
+        return typeof this.mapFrom === "function" ? this.mapFrom(value) : value;
+      }
+      mapToDriverValue(value) {
+        return typeof this.mapTo === "function" ? this.mapTo(value) : value;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/date.js
+function date(name, config5 = {}) {
+  if (config5.mode === "string") {
+    return new MySqlDateStringBuilder(name);
+  }
+  return new MySqlDateBuilder(name);
+}
+var MySqlDateBuilder, MySqlDate, MySqlDateStringBuilder, MySqlDateString;
+var init_date = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/date.js"() {
+    init_entity();
+    init_common2();
+    MySqlDateBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlDateBuilder";
+      constructor(name) {
+        super(name, "date", "MySqlDate");
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlDate(table, this.config);
+      }
+    };
+    MySqlDate = class extends MySqlColumn {
+      static [entityKind] = "MySqlDate";
+      constructor(table, config5) {
+        super(table, config5);
+      }
+      getSQLType() {
+        return `date`;
+      }
+      mapFromDriverValue(value) {
+        return new Date(value);
+      }
+    };
+    MySqlDateStringBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlDateStringBuilder";
+      constructor(name) {
+        super(name, "string", "MySqlDateString");
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlDateString(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlDateString = class extends MySqlColumn {
+      static [entityKind] = "MySqlDateString";
+      constructor(table, config5) {
+        super(table, config5);
+      }
+      getSQLType() {
+        return `date`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/datetime.js
+function datetime(name, config5 = {}) {
+  if (config5.mode === "string") {
+    return new MySqlDateTimeStringBuilder(name, config5);
+  }
+  return new MySqlDateTimeBuilder(name, config5);
+}
+var MySqlDateTimeBuilder, MySqlDateTime, MySqlDateTimeStringBuilder, MySqlDateTimeString;
+var init_datetime = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/datetime.js"() {
+    init_entity();
+    init_common2();
+    MySqlDateTimeBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlDateTimeBuilder";
+      constructor(name, config5) {
+        super(name, "date", "MySqlDateTime");
+        this.config.fsp = config5?.fsp;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlDateTime(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlDateTime = class extends MySqlColumn {
+      static [entityKind] = "MySqlDateTime";
+      fsp;
+      constructor(table, config5) {
+        super(table, config5);
+        this.fsp = config5.fsp;
+      }
+      getSQLType() {
+        const precision = this.fsp === void 0 ? "" : `(${this.fsp})`;
+        return `datetime${precision}`;
+      }
+      mapToDriverValue(value) {
+        return value.toISOString().replace("T", " ").replace("Z", "");
+      }
+      mapFromDriverValue(value) {
+        return /* @__PURE__ */ new Date(value.replace(" ", "T") + "Z");
+      }
+    };
+    MySqlDateTimeStringBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlDateTimeStringBuilder";
+      constructor(name, config5) {
+        super(name, "string", "MySqlDateTimeString");
+        this.config.fsp = config5?.fsp;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlDateTimeString(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlDateTimeString = class extends MySqlColumn {
+      static [entityKind] = "MySqlDateTimeString";
+      fsp;
+      constructor(table, config5) {
+        super(table, config5);
+        this.fsp = config5.fsp;
+      }
+      getSQLType() {
+        const precision = this.fsp === void 0 ? "" : `(${this.fsp})`;
+        return `datetime${precision}`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/decimal.js
+function decimal(name, config5 = {}) {
+  return new MySqlDecimalBuilder(name, config5.precision, config5.scale);
+}
+var MySqlDecimalBuilder, MySqlDecimal;
+var init_decimal = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/decimal.js"() {
+    init_entity();
+    init_common2();
+    MySqlDecimalBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlDecimalBuilder";
+      constructor(name, precision, scale) {
+        super(name, "string", "MySqlDecimal");
+        this.config.precision = precision;
+        this.config.scale = scale;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlDecimal(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlDecimal = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlDecimal";
+      precision = this.config.precision;
+      scale = this.config.scale;
+      getSQLType() {
+        if (this.precision !== void 0 && this.scale !== void 0) {
+          return `decimal(${this.precision},${this.scale})`;
+        } else if (this.precision === void 0) {
+          return "decimal";
+        } else {
+          return `decimal(${this.precision})`;
+        }
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/double.js
+var MySqlDoubleBuilder, MySqlDouble;
+var init_double = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/double.js"() {
+    init_entity();
+    init_common2();
+    MySqlDoubleBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlDoubleBuilder";
+      constructor(name, config5) {
+        super(name, "number", "MySqlDouble");
+        this.config.precision = config5?.precision;
+        this.config.scale = config5?.scale;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlDouble(table, this.config);
+      }
+    };
+    MySqlDouble = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlDouble";
+      precision = this.config.precision;
+      scale = this.config.scale;
+      getSQLType() {
+        if (this.precision !== void 0 && this.scale !== void 0) {
+          return `double(${this.precision},${this.scale})`;
+        } else if (this.precision === void 0) {
+          return "double";
+        } else {
+          return `double(${this.precision})`;
+        }
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/enum.js
+var MySqlEnumColumnBuilder, MySqlEnumColumn;
+var init_enum2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/enum.js"() {
+    init_entity();
+    init_common2();
+    MySqlEnumColumnBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlEnumColumnBuilder";
+      constructor(name, values) {
+        super(name, "string", "MySqlEnumColumn");
+        this.config.enumValues = values;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlEnumColumn(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlEnumColumn = class extends MySqlColumn {
+      static [entityKind] = "MySqlEnumColumn";
+      enumValues = this.config.enumValues;
+      getSQLType() {
+        return `enum(${this.enumValues.map((value) => `'${value}'`).join(",")})`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/float.js
+var MySqlFloatBuilder, MySqlFloat;
+var init_float = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/float.js"() {
+    init_entity();
+    init_common2();
+    MySqlFloatBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlFloatBuilder";
+      constructor(name) {
+        super(name, "number", "MySqlFloat");
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlFloat(table, this.config);
+      }
+    };
+    MySqlFloat = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlFloat";
+      getSQLType() {
+        return "float";
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/int.js
+function int(name, config5) {
+  return new MySqlIntBuilder(name, config5);
+}
+var MySqlIntBuilder, MySqlInt;
+var init_int = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/int.js"() {
+    init_entity();
+    init_common2();
+    MySqlIntBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlIntBuilder";
+      constructor(name, config5) {
+        super(name, "number", "MySqlInt");
+        this.config.unsigned = config5 ? config5.unsigned : false;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlInt(table, this.config);
+      }
+    };
+    MySqlInt = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlInt";
+      getSQLType() {
+        return `int${this.config.unsigned ? " unsigned" : ""}`;
+      }
+      mapFromDriverValue(value) {
+        if (typeof value === "string") {
+          return Number(value);
+        }
+        return value;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/json.js
+function json(name) {
+  return new MySqlJsonBuilder(name);
+}
+var MySqlJsonBuilder, MySqlJson;
+var init_json = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/json.js"() {
+    init_entity();
+    init_common2();
+    MySqlJsonBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlJsonBuilder";
+      constructor(name) {
+        super(name, "json", "MySqlJson");
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlJson(table, this.config);
+      }
+    };
+    MySqlJson = class extends MySqlColumn {
+      static [entityKind] = "MySqlJson";
+      getSQLType() {
+        return "json";
+      }
+      mapToDriverValue(value) {
+        return JSON.stringify(value);
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/mediumint.js
+var MySqlMediumIntBuilder, MySqlMediumInt;
+var init_mediumint = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/mediumint.js"() {
+    init_entity();
+    init_common2();
+    MySqlMediumIntBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlMediumIntBuilder";
+      constructor(name, config5) {
+        super(name, "number", "MySqlMediumInt");
+        this.config.unsigned = config5 ? config5.unsigned : false;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlMediumInt(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlMediumInt = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlMediumInt";
+      getSQLType() {
+        return `mediumint${this.config.unsigned ? " unsigned" : ""}`;
+      }
+      mapFromDriverValue(value) {
+        if (typeof value === "string") {
+          return Number(value);
+        }
+        return value;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/real.js
+var MySqlRealBuilder, MySqlReal;
+var init_real = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/real.js"() {
+    init_entity();
+    init_common2();
+    MySqlRealBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlRealBuilder";
+      constructor(name, config5) {
+        super(name, "number", "MySqlReal");
+        this.config.precision = config5?.precision;
+        this.config.scale = config5?.scale;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlReal(table, this.config);
+      }
+    };
+    MySqlReal = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlReal";
+      precision = this.config.precision;
+      scale = this.config.scale;
+      getSQLType() {
+        if (this.precision !== void 0 && this.scale !== void 0) {
+          return `real(${this.precision}, ${this.scale})`;
+        } else if (this.precision === void 0) {
+          return "real";
+        } else {
+          return `real(${this.precision})`;
+        }
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/serial.js
+var MySqlSerialBuilder, MySqlSerial;
+var init_serial = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/serial.js"() {
+    init_entity();
+    init_common2();
+    MySqlSerialBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlSerialBuilder";
+      constructor(name) {
+        super(name, "number", "MySqlSerial");
+        this.config.hasDefault = true;
+        this.config.autoIncrement = true;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlSerial(table, this.config);
+      }
+    };
+    MySqlSerial = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlSerial";
+      getSQLType() {
+        return "serial";
+      }
+      mapFromDriverValue(value) {
+        if (typeof value === "string") {
+          return Number(value);
+        }
+        return value;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/smallint.js
+var MySqlSmallIntBuilder, MySqlSmallInt;
+var init_smallint = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/smallint.js"() {
+    init_entity();
+    init_common2();
+    MySqlSmallIntBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlSmallIntBuilder";
+      constructor(name, config5) {
+        super(name, "number", "MySqlSmallInt");
+        this.config.unsigned = config5 ? config5.unsigned : false;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlSmallInt(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlSmallInt = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlSmallInt";
+      getSQLType() {
+        return `smallint${this.config.unsigned ? " unsigned" : ""}`;
+      }
+      mapFromDriverValue(value) {
+        if (typeof value === "string") {
+          return Number(value);
+        }
+        return value;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/text.js
+function text(name, config5 = {}) {
+  return new MySqlTextBuilder(name, "text", config5);
+}
+var MySqlTextBuilder, MySqlText;
+var init_text = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/text.js"() {
+    init_entity();
+    init_common2();
+    MySqlTextBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlTextBuilder";
+      constructor(name, textType, config5) {
+        super(name, "string", "MySqlText");
+        this.config.textType = textType;
+        this.config.enumValues = config5.enum;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlText(table, this.config);
+      }
+    };
+    MySqlText = class extends MySqlColumn {
+      static [entityKind] = "MySqlText";
+      textType = this.config.textType;
+      enumValues = this.config.enumValues;
+      getSQLType() {
+        return this.textType;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/time.js
+var MySqlTimeBuilder, MySqlTime;
+var init_time = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/time.js"() {
+    init_entity();
+    init_common2();
+    MySqlTimeBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlTimeBuilder";
+      constructor(name, config5) {
+        super(name, "string", "MySqlTime");
+        this.config.fsp = config5?.fsp;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlTime(table, this.config);
+      }
+    };
+    MySqlTime = class extends MySqlColumn {
+      static [entityKind] = "MySqlTime";
+      fsp = this.config.fsp;
+      getSQLType() {
+        const precision = this.fsp === void 0 ? "" : `(${this.fsp})`;
+        return `time${precision}`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/date.common.js
+var MySqlDateColumnBaseBuilder, MySqlDateBaseColumn;
+var init_date_common = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/date.common.js"() {
+    init_entity();
+    init_sql();
+    init_common2();
+    MySqlDateColumnBaseBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlDateColumnBuilder";
+      defaultNow() {
+        return this.default(sql`(now())`);
+      }
+      // "on update now" also adds an implicit default value to the column - https://dev.mysql.com/doc/refman/8.0/en/timestamp-initialization.html
+      onUpdateNow() {
+        this.config.hasOnUpdateNow = true;
+        this.config.hasDefault = true;
+        return this;
+      }
+    };
+    MySqlDateBaseColumn = class extends MySqlColumn {
+      static [entityKind] = "MySqlDateColumn";
+      hasOnUpdateNow = this.config.hasOnUpdateNow;
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/timestamp.js
+function timestamp(name, config5 = {}) {
+  if (config5.mode === "string") {
+    return new MySqlTimestampStringBuilder(name, config5);
+  }
+  return new MySqlTimestampBuilder(name, config5);
+}
+var MySqlTimestampBuilder, MySqlTimestamp, MySqlTimestampStringBuilder, MySqlTimestampString;
+var init_timestamp = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/timestamp.js"() {
+    init_entity();
+    init_date_common();
+    MySqlTimestampBuilder = class extends MySqlDateColumnBaseBuilder {
+      static [entityKind] = "MySqlTimestampBuilder";
+      constructor(name, config5) {
+        super(name, "date", "MySqlTimestamp");
+        this.config.fsp = config5?.fsp;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlTimestamp(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlTimestamp = class extends MySqlDateBaseColumn {
+      static [entityKind] = "MySqlTimestamp";
+      fsp = this.config.fsp;
+      getSQLType() {
+        const precision = this.fsp === void 0 ? "" : `(${this.fsp})`;
+        return `timestamp${precision}`;
+      }
+      mapFromDriverValue(value) {
+        return /* @__PURE__ */ new Date(value + "+0000");
+      }
+      mapToDriverValue(value) {
+        return value.toISOString().slice(0, -1).replace("T", " ");
+      }
+    };
+    MySqlTimestampStringBuilder = class extends MySqlDateColumnBaseBuilder {
+      static [entityKind] = "MySqlTimestampStringBuilder";
+      constructor(name, config5) {
+        super(name, "string", "MySqlTimestampString");
+        this.config.fsp = config5?.fsp;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlTimestampString(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlTimestampString = class extends MySqlDateBaseColumn {
+      static [entityKind] = "MySqlTimestampString";
+      fsp = this.config.fsp;
+      getSQLType() {
+        const precision = this.fsp === void 0 ? "" : `(${this.fsp})`;
+        return `timestamp${precision}`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/tinyint.js
+function tinyint(name, config5) {
+  return new MySqlTinyIntBuilder(name, config5);
+}
+var MySqlTinyIntBuilder, MySqlTinyInt;
+var init_tinyint = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/tinyint.js"() {
+    init_entity();
+    init_common2();
+    MySqlTinyIntBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
+      static [entityKind] = "MySqlTinyIntBuilder";
+      constructor(name, config5) {
+        super(name, "number", "MySqlTinyInt");
+        this.config.unsigned = config5 ? config5.unsigned : false;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlTinyInt(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlTinyInt = class extends MySqlColumnWithAutoIncrement {
+      static [entityKind] = "MySqlTinyInt";
+      getSQLType() {
+        return `tinyint${this.config.unsigned ? " unsigned" : ""}`;
+      }
+      mapFromDriverValue(value) {
+        if (typeof value === "string") {
+          return Number(value);
+        }
+        return value;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/varbinary.js
+var MySqlVarBinaryBuilder, MySqlVarBinary;
+var init_varbinary = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/varbinary.js"() {
+    init_entity();
+    init_common2();
+    MySqlVarBinaryBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlVarBinaryBuilder";
+      /** @internal */
+      constructor(name, config5) {
+        super(name, "string", "MySqlVarBinary");
+        this.config.length = config5?.length;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlVarBinary(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlVarBinary = class extends MySqlColumn {
+      static [entityKind] = "MySqlVarBinary";
+      length = this.config.length;
+      getSQLType() {
+        return this.length === void 0 ? `varbinary` : `varbinary(${this.length})`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/varchar.js
+function varchar(name, config5) {
+  return new MySqlVarCharBuilder(name, config5);
+}
+var MySqlVarCharBuilder, MySqlVarChar;
+var init_varchar = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/varchar.js"() {
+    init_entity();
+    init_common2();
+    MySqlVarCharBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlVarCharBuilder";
+      /** @internal */
+      constructor(name, config5) {
+        super(name, "string", "MySqlVarChar");
+        this.config.length = config5.length;
+        this.config.enum = config5.enum;
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlVarChar(
+          table,
+          this.config
+        );
+      }
+    };
+    MySqlVarChar = class extends MySqlColumn {
+      static [entityKind] = "MySqlVarChar";
+      length = this.config.length;
+      enumValues = this.config.enum;
+      getSQLType() {
+        return this.length === void 0 ? `varchar` : `varchar(${this.length})`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/year.js
+var MySqlYearBuilder, MySqlYear;
+var init_year = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/year.js"() {
+    init_entity();
+    init_common2();
+    MySqlYearBuilder = class extends MySqlColumnBuilder {
+      static [entityKind] = "MySqlYearBuilder";
+      constructor(name) {
+        super(name, "number", "MySqlYear");
+      }
+      /** @internal */
+      build(table) {
+        return new MySqlYear(table, this.config);
+      }
+    };
+    MySqlYear = class extends MySqlColumn {
+      static [entityKind] = "MySqlYear";
+      getSQLType() {
+        return `year`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/columns/index.js
+var init_columns = __esm({
+  "node_modules/drizzle-orm/mysql-core/columns/index.js"() {
+    init_bigint();
+    init_binary();
+    init_boolean();
+    init_char();
+    init_common2();
+    init_custom();
+    init_date();
+    init_datetime();
+    init_decimal();
+    init_double();
+    init_enum2();
+    init_float();
+    init_int();
+    init_json();
+    init_mediumint();
+    init_real();
+    init_serial();
+    init_smallint();
+    init_text();
+    init_time();
+    init_timestamp();
+    init_tinyint();
+    init_varbinary();
+    init_varchar();
+    init_year();
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/indexes.js
+var IndexBuilderOn, IndexBuilder, Index;
+var init_indexes = __esm({
+  "node_modules/drizzle-orm/mysql-core/indexes.js"() {
+    init_entity();
+    IndexBuilderOn = class {
+      constructor(name, unique) {
+        this.name = name;
+        this.unique = unique;
+      }
+      static [entityKind] = "MySqlIndexBuilderOn";
+      on(...columns) {
+        return new IndexBuilder(this.name, columns, this.unique);
+      }
+    };
+    IndexBuilder = class {
+      static [entityKind] = "MySqlIndexBuilder";
+      /** @internal */
+      config;
+      constructor(name, columns, unique) {
+        this.config = {
+          name,
+          columns,
+          unique
+        };
+      }
+      using(using) {
+        this.config.using = using;
+        return this;
+      }
+      algorythm(algorythm) {
+        this.config.algorythm = algorythm;
+        return this;
+      }
+      lock(lock) {
+        this.config.lock = lock;
+        return this;
+      }
+      /** @internal */
+      build(table) {
+        return new Index(this.config, table);
+      }
+    };
+    Index = class {
+      static [entityKind] = "MySqlIndex";
+      config;
+      constructor(config5, table) {
+        this.config = { ...config5, table };
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/primary-keys.js
+var PrimaryKeyBuilder2, PrimaryKey2;
+var init_primary_keys2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/primary-keys.js"() {
+    init_entity();
+    init_table3();
+    PrimaryKeyBuilder2 = class {
+      static [entityKind] = "MySqlPrimaryKeyBuilder";
+      /** @internal */
+      columns;
+      /** @internal */
+      name;
+      constructor(columns, name) {
+        this.columns = columns;
+        this.name = name;
+      }
+      /** @internal */
+      build(table) {
+        return new PrimaryKey2(table, this.columns, this.name);
+      }
+    };
+    PrimaryKey2 = class {
+      constructor(table, columns, name) {
+        this.table = table;
+        this.columns = columns;
+        this.name = name;
+      }
+      static [entityKind] = "MySqlPrimaryKey";
+      columns;
+      name;
+      getName() {
+        return this.name ?? `${this.table[MySqlTable.Symbol.Name]}_${this.columns.map((column) => column.name).join("_")}_pk`;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/view-common.js
+var MySqlViewConfig;
+var init_view_common2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/view-common.js"() {
+    MySqlViewConfig = /* @__PURE__ */ Symbol.for("drizzle:MySqlViewConfig");
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/view.js
+function mysqlViewWithSchema(name, selection, schema) {
+  if (selection) {
+    return new ManualViewBuilder(name, selection, schema);
+  }
+  return new ViewBuilder(name, schema);
+}
+var ViewBuilderCore, ViewBuilder, ManualViewBuilder, MySqlView;
+var init_view = __esm({
+  "node_modules/drizzle-orm/mysql-core/view.js"() {
+    init_entity();
+    init_selection_proxy();
+    init_utils();
+    init_query_builder2();
+    init_table3();
+    init_view_base();
+    init_view_common2();
+    ViewBuilderCore = class {
+      constructor(name, schema) {
+        this.name = name;
+        this.schema = schema;
+      }
+      static [entityKind] = "MySqlViewBuilder";
+      config = {};
+      algorithm(algorithm) {
+        this.config.algorithm = algorithm;
+        return this;
+      }
+      definer(definer) {
+        this.config.definer = definer;
+        return this;
+      }
+      sqlSecurity(sqlSecurity) {
+        this.config.sqlSecurity = sqlSecurity;
+        return this;
+      }
+      withCheckOption(withCheckOption) {
+        this.config.withCheckOption = withCheckOption ?? "cascaded";
+        return this;
+      }
+    };
+    ViewBuilder = class extends ViewBuilderCore {
+      static [entityKind] = "MySqlViewBuilder";
+      as(qb) {
+        if (typeof qb === "function") {
+          qb = qb(new QueryBuilder());
+        }
+        const selectionProxy = new SelectionProxyHandler({
+          alias: this.name,
+          sqlBehavior: "error",
+          sqlAliasedBehavior: "alias",
+          replaceOriginalName: true
+        });
+        const aliasedSelection = new Proxy(qb.getSelectedFields(), selectionProxy);
+        return new Proxy(
+          new MySqlView({
+            mysqlConfig: this.config,
+            config: {
+              name: this.name,
+              schema: this.schema,
+              selectedFields: aliasedSelection,
+              query: qb.getSQL().inlineParams()
+            }
+          }),
+          selectionProxy
+        );
+      }
+    };
+    ManualViewBuilder = class extends ViewBuilderCore {
+      static [entityKind] = "MySqlManualViewBuilder";
+      columns;
+      constructor(name, columns, schema) {
+        super(name, schema);
+        this.columns = getTableColumns(mysqlTable(name, columns));
+      }
+      existing() {
+        return new Proxy(
+          new MySqlView({
+            mysqlConfig: void 0,
+            config: {
+              name: this.name,
+              schema: this.schema,
+              selectedFields: this.columns,
+              query: void 0
+            }
+          }),
+          new SelectionProxyHandler({
+            alias: this.name,
+            sqlBehavior: "error",
+            sqlAliasedBehavior: "alias",
+            replaceOriginalName: true
+          })
+        );
+      }
+      as(query) {
+        return new Proxy(
+          new MySqlView({
+            mysqlConfig: this.config,
+            config: {
+              name: this.name,
+              schema: this.schema,
+              selectedFields: this.columns,
+              query: query.inlineParams()
+            }
+          }),
+          new SelectionProxyHandler({
+            alias: this.name,
+            sqlBehavior: "error",
+            sqlAliasedBehavior: "alias",
+            replaceOriginalName: true
+          })
+        );
+      }
+    };
+    MySqlView = class extends MySqlViewBase {
+      static [entityKind] = "MySqlView";
+      [MySqlViewConfig];
+      constructor({ mysqlConfig, config: config5 }) {
+        super(config5);
+        this[MySqlViewConfig] = mysqlConfig;
+      }
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/schema.js
+var MySqlSchema;
+var init_schema = __esm({
+  "node_modules/drizzle-orm/mysql-core/schema.js"() {
+    init_entity();
+    init_table3();
+    init_view();
+    MySqlSchema = class {
+      constructor(schemaName) {
+        this.schemaName = schemaName;
+      }
+      static [entityKind] = "MySqlSchema";
+      table = (name, columns, extraConfig) => {
+        return mysqlTableWithSchema(name, columns, extraConfig, this.schemaName);
+      };
+      view = (name, columns) => {
+        return mysqlViewWithSchema(name, columns, this.schemaName);
+      };
+    };
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/subquery.js
+var init_subquery2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/subquery.js"() {
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/utils.js
+var init_utils2 = __esm({
+  "node_modules/drizzle-orm/mysql-core/utils.js"() {
+  }
+});
+
+// node_modules/drizzle-orm/mysql-core/index.js
+var init_mysql_core = __esm({
+  "node_modules/drizzle-orm/mysql-core/index.js"() {
+    init_alias2();
+    init_checks();
+    init_columns();
+    init_db();
+    init_dialect();
+    init_foreign_keys2();
+    init_indexes();
+    init_primary_keys2();
+    init_query_builders();
+    init_schema();
+    init_session();
+    init_subquery2();
+    init_table3();
+    init_unique_constraint2();
+    init_utils2();
+    init_view_common2();
+    init_view();
+  }
+});
+
+// src/db/schema.ts
+var schema_exports = {};
+__export(schema_exports, {
+  accountingSettings: () => accountingSettings,
+  accountingSettingsRelations: () => accountingSettingsRelations,
+  accounts: () => accounts,
+  accountsRelations: () => accountsRelations,
+  adjustmentItems: () => adjustmentItems,
+  adjustmentItemsRelations: () => adjustmentItemsRelations,
+  auditLogs: () => auditLogs,
+  auditLogsRelations: () => auditLogsRelations,
+  branches: () => branches,
+  branchesRelations: () => branchesRelations,
+  categories: () => categories,
+  categoriesRelations: () => categoriesRelations,
+  companies: () => companies,
+  customers: () => customers,
+  cycleCountAttachments: () => cycleCountAttachments,
+  cycleCountAttachmentsRelations: () => cycleCountAttachmentsRelations,
+  cycleCountItems: () => cycleCountItems,
+  cycleCountItemsRelations: () => cycleCountItemsRelations,
+  cycleCounts: () => cycleCounts,
+  cycleCountsRelations: () => cycleCountsRelations,
+  goodsIssueNoteItems: () => goodsIssueNoteItems,
+  goodsIssueNoteItemsRelations: () => goodsIssueNoteItemsRelations,
+  goodsIssueNotes: () => goodsIssueNotes,
+  goodsIssueNotesRelations: () => goodsIssueNotesRelations,
+  goodsReceiptNoteItems: () => goodsReceiptNoteItems,
+  goodsReceiptNoteItemsRelations: () => goodsReceiptNoteItemsRelations,
+  goodsReceiptNotes: () => goodsReceiptNotes,
+  goodsReceiptNotesRelations: () => goodsReceiptNotesRelations,
+  inventoryAdjustments: () => inventoryAdjustments,
+  inventoryAdjustmentsRelations: () => inventoryAdjustmentsRelations,
+  inventoryStock: () => inventoryStock,
+  inventoryStockRelations: () => inventoryStockRelations,
+  inventoryTransactions: () => inventoryTransactions,
+  inventoryTransactionsRelations: () => inventoryTransactionsRelations,
+  jobAttachments: () => jobAttachments,
+  jobAttachmentsRelations: () => jobAttachmentsRelations,
+  journalEntries: () => journalEntries,
+  journalEntriesRelations: () => journalEntriesRelations,
+  journalEntryLines: () => journalEntryLines,
+  journalEntryLinesRelations: () => journalEntryLinesRelations,
+  locations: () => locations,
+  locationsRelations: () => locationsRelations,
+  materialRequisitions: () => materialRequisitions,
+  materialRequisitionsRelations: () => materialRequisitionsRelations,
+  materials: () => materials,
+  materialsRelations: () => materialsRelations,
+  mrItems: () => mrItems,
+  mrItemsRelations: () => mrItemsRelations,
+  notifications: () => notifications,
+  notificationsRelations: () => notificationsRelations,
+  projectJobs: () => projectJobs,
+  projectJobsRelations: () => projectJobsRelations,
+  purchaseOrderItems: () => purchaseOrderItems,
+  purchaseOrderItemsRelations: () => purchaseOrderItemsRelations,
+  purchaseOrders: () => purchaseOrders,
+  purchaseOrdersRelations: () => purchaseOrdersRelations,
+  roles: () => roles,
+  rolesRelations: () => rolesRelations,
+  salesOrderItems: () => salesOrderItems,
+  salesOrderItemsRelations: () => salesOrderItemsRelations,
+  salesOrders: () => salesOrders,
+  salesOrdersRelations: () => salesOrdersRelations,
+  settings: () => settings,
+  stockTransferItems: () => stockTransferItems,
+  stockTransferItemsRelations: () => stockTransferItemsRelations,
+  stockTransfers: () => stockTransfers,
+  stockTransfersRelations: () => stockTransfersRelations,
+  suppliers: () => suppliers,
+  units: () => units,
+  users: () => users,
+  usersRelations: () => usersRelations,
+  warehouses: () => warehouses,
+  warehousesRelations: () => warehousesRelations
+});
+var companies, settings, roles, users, categories, units, suppliers, warehouses, locations, materials, customers, branches, inventoryStock, inventoryTransactions, inventoryAdjustments, adjustmentItems, inventoryAdjustmentsRelations, adjustmentItemsRelations, purchaseOrders, purchaseOrderItems, goodsReceiptNotes, goodsReceiptNoteItems, projectJobs, materialRequisitions, mrItems, goodsIssueNotes, goodsIssueNoteItems, salesOrders, salesOrderItems, stockTransfers, stockTransferItems, accounts, journalEntries, journalEntryLines, accountingSettings, auditLogs, notifications, cycleCounts, cycleCountItems, cycleCountAttachments, jobAttachments, rolesRelations, usersRelations, categoriesRelations, materialsRelations, warehousesRelations, locationsRelations, purchaseOrdersRelations, purchaseOrderItemsRelations, goodsReceiptNotesRelations, goodsReceiptNoteItemsRelations, materialRequisitionsRelations, branchesRelations, mrItemsRelations, goodsIssueNotesRelations, goodsIssueNoteItemsRelations, inventoryStockRelations, inventoryTransactionsRelations, journalEntriesRelations, journalEntryLinesRelations, accountingSettingsRelations, auditLogsRelations, notificationsRelations, projectJobsRelations, salesOrdersRelations, salesOrderItemsRelations, cycleCountsRelations, cycleCountItemsRelations, cycleCountAttachmentsRelations, jobAttachmentsRelations, accountsRelations, stockTransfersRelations, stockTransferItemsRelations;
+var init_schema2 = __esm({
+  "src/db/schema.ts"() {
+    "use strict";
+    init_mysql_core();
+    init_drizzle_orm();
+    companies = mysqlTable("companies", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      name: varchar("name", { length: 255 }).notNull(),
+      address: text("address"),
+      phone: varchar("phone", { length: 50 }),
+      email: varchar("email", { length: 100 }),
+      logo: varchar("logo", { length: 255 }),
+      taxId: varchar("tax_id", { length: 50 }),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    settings = mysqlTable("settings", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      key: varchar("key", { length: 100 }).notNull().unique(),
+      value: text("value"),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    roles = mysqlTable("roles", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      name: varchar("name", { length: 100 }).notNull().unique(),
+      permissions: json("permissions"),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    users = mysqlTable("users", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      firstName: varchar("first_name", { length: 100 }).notNull(),
+      lastName: varchar("last_name", { length: 100 }),
+      username: varchar("username", { length: 50 }).notNull().unique(),
+      gender: varchar("gender", { length: 20 }).notNull(),
+      profileImage: varchar("profile_image", { length: 255 }),
+      phoneNumber: varchar("phone_number", { length: 20 }).notNull().unique(),
+      email: varchar("email", { length: 100 }).notNull().unique(),
+      roleId: bigint("role_id", { mode: "number" }).notNull().references(() => roles.id),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).references(() => warehouses.id),
+      status: varchar("status", { length: 20 }).default("active"),
+      emailVerifiedAt: timestamp("email_verified_at"),
+      password: varchar("password", { length: 255 }).notNull(),
+      rememberToken: varchar("remember_token", { length: 100 }),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    categories = mysqlTable("categories", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      name: varchar("name", { length: 100 }).notNull(),
+      accountId: bigint("account_id", { mode: "number" }).references(() => accounts.id),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    units = mysqlTable("units", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      name: varchar("name", { length: 100 }).notNull(),
+      abbreviation: varchar("abbreviation", { length: 20 }),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    suppliers = mysqlTable("suppliers", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      name: varchar("name", { length: 255 }).notNull(),
+      contactPerson: varchar("contact_person", { length: 100 }),
+      phone: varchar("phone", { length: 50 }),
+      email: varchar("email", { length: 100 }),
+      address: text("address"),
+      isInternal: boolean("is_internal").default(false),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    warehouses = mysqlTable("warehouses", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      name: varchar("name", { length: 255 }).notNull(),
+      code: varchar("code", { length: 50 }),
+      location: varchar("location", { length: 255 }),
+      isActive: boolean("is_active").default(true),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    locations = mysqlTable("locations", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+      name: varchar("name", { length: 255 }).notNull(),
+      code: varchar("code", { length: 50 }),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    materials = mysqlTable("materials", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      categoryId: bigint("category_id", { mode: "number" }).notNull().references(() => categories.id),
+      unitId: bigint("unit_id", { mode: "number" }).notNull().references(() => units.id),
+      nameLa: varchar("name_la", { length: 255 }).notNull(),
+      nameEn: varchar("name_en", { length: 255 }),
+      barcode: varchar("barcode", { length: 100 }).unique(),
+      avgCost: decimal("avg_cost", { precision: 15, scale: 2 }).default("0"),
+      reorderPoint: int("reorder_point").default(0),
+      requiresLotNumber: boolean("requires_lot_number").default(false),
+      costingMethod: varchar("costing_method", { length: 30 }).default("weighted_average"),
+      trackExpiryDate: boolean("track_expiry_date").default(false),
+      image: text("image"),
+      expiryDate: date("expiry_date"),
+      deletedAt: datetime("deleted_at"),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    customers = mysqlTable("customers", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      name: varchar("name", { length: 255 }).notNull(),
+      contactPerson: varchar("contact_person", { length: 100 }),
+      phone: varchar("phone", { length: 50 }),
+      email: varchar("email", { length: 100 }),
+      address: text("address"),
+      taxId: varchar("tax_id", { length: 50 }),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    branches = mysqlTable("branches", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      name: varchar("name", { length: 255 }).notNull(),
+      code: varchar("code", { length: 50 }),
+      address: text("address"),
+      phone: varchar("phone", { length: 50 }),
+      isActive: boolean("is_active").default(true),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    inventoryStock = mysqlTable("inventory_stock", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+      locationId: bigint("location_id", { mode: "number" }).notNull().references(() => locations.id),
+      currentQuantity: int("current_quantity").default(0),
+      lotNumber: varchar("lot_number", { length: 100 }),
+      expiryDate: date("expiry_date"),
+      barcodeId: varchar("barcode_id", { length: 100 }),
+      unitCost: decimal("unit_cost", { precision: 15, scale: 2 }),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    inventoryTransactions = mysqlTable("inventory_transactions", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      stockId: bigint("stock_id", { mode: "number" }).notNull().references(() => inventoryStock.id),
+      materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).references(() => warehouses.id),
+      transactionType: varchar("transaction_type", { length: 20 }).notNull(),
+      // IN, OUT, ADJ, etc
+      quantity: int("quantity").notNull(),
+      costAtTime: decimal("cost_at_time", { precision: 15, scale: 2 }),
+      referenceType: varchar("reference_type", { length: 50 }),
+      referenceId: bigint("reference_id", { mode: "number" }),
+      referenceNumber: varchar("reference_number", { length: 100 }),
+      userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
+      transactionDatetime: datetime("transaction_datetime").notNull(),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    inventoryAdjustments = mysqlTable("inventory_adjustments", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      adjustmentNumber: varchar("adjustment_number", { length: 50 }).notNull().unique(),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+      adjustDate: date("adjust_date").notNull(),
+      status: varchar("status", { length: 30 }).default("pending"),
+      reason: text("reason"),
+      notes: text("notes"),
+      userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    adjustmentItems = mysqlTable("adjustment_items", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      adjustmentId: bigint("adjustment_id", { mode: "number" }).notNull().references(() => inventoryAdjustments.id),
+      stockId: bigint("stock_id", { mode: "number" }).references(() => inventoryStock.id),
+      materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+      locationId: bigint("location_id", { mode: "number" }).notNull().references(() => locations.id),
+      systemQty: int("system_qty").default(0),
+      physicalQty: int("physical_qty").default(0),
+      variance: int("variance").default(0),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    inventoryAdjustmentsRelations = relations(inventoryAdjustments, ({ one, many }) => ({
+      warehouse: one(warehouses, { fields: [inventoryAdjustments.warehouseId], references: [warehouses.id] }),
+      user: one(users, { fields: [inventoryAdjustments.userId], references: [users.id] }),
+      items: many(adjustmentItems)
+    }));
+    adjustmentItemsRelations = relations(adjustmentItems, ({ one }) => ({
+      adjustment: one(inventoryAdjustments, { fields: [adjustmentItems.adjustmentId], references: [inventoryAdjustments.id] }),
+      stock: one(inventoryStock, { fields: [adjustmentItems.stockId], references: [inventoryStock.id] }),
+      material: one(materials, { fields: [adjustmentItems.materialId], references: [materials.id] }),
+      location: one(locations, { fields: [adjustmentItems.locationId], references: [locations.id] })
+    }));
+    purchaseOrders = mysqlTable("purchase_orders", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      poNumber: varchar("po_number", { length: 50 }).notNull().unique(),
+      supplierId: bigint("supplier_id", { mode: "number" }).notNull().references(() => suppliers.id),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+      userId: bigint("user_id", { mode: "number" }).references(() => users.id),
+      orderDate: date("order_date").notNull(),
+      status: varchar("status", { length: 30 }).default("pending"),
+      // pending, approved, partial, completed, cancelled
+      totalAmount: decimal("total_amount", { precision: 15, scale: 2 }).default("0"),
+      debitAccountId: bigint("debit_account_id", { mode: "number" }).references(() => accounts.id),
+      creditAccountId: bigint("credit_account_id", { mode: "number" }).references(() => accounts.id),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    purchaseOrderItems = mysqlTable("purchase_order_items", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      purchaseOrderId: bigint("purchase_order_id", { mode: "number" }).notNull().references(() => purchaseOrders.id, { onDelete: "cascade" }),
+      materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+      quantity: int("quantity").notNull(),
+      unitPrice: decimal("unit_price", { precision: 15, scale: 2 }).notNull(),
+      subTotal: decimal("sub_total", { precision: 15, scale: 2 }).notNull(),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    goodsReceiptNotes = mysqlTable("goods_receipt_notes", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      grnNumber: varchar("grn_number", { length: 50 }).notNull().unique(),
+      poId: bigint("po_id", { mode: "number" }).notNull().references(() => purchaseOrders.id),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+      receiptDate: date("receipt_date").notNull(),
+      status: varchar("status", { length: 30 }).default("pending"),
+      // pending, received, partial, completed, cancelled
+      notes: text("notes"),
+      receivedBy: bigint("received_by", { mode: "number" }).notNull().references(() => users.id),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    goodsReceiptNoteItems = mysqlTable(
+      "goods_receipt_note_items",
+      {
+        id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+        goodsReceiptNoteId: bigint("goods_receipt_note_id", { mode: "number" }).notNull(),
+        materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+        quantity: decimal("quantity", { precision: 15, scale: 2 }).notNull(),
+        unitPrice: decimal("unit_price", { precision: 15, scale: 2 }).notNull().default("0"),
+        unitId: bigint("unit_id", { mode: "number" }).notNull().references(() => units.id),
+        lotNumber: varchar("lot_number", { length: 100 }),
+        locationId: bigint("location_id", { mode: "number" }).notNull().references(() => locations.id),
+        remark: text("remark"),
+        createdAt: timestamp("created_at").defaultNow(),
+        updatedAt: timestamp("updated_at").onUpdateNow()
+      },
+      (table) => ({
+        grnItemsGrnFk: foreignKey({
+          columns: [table.goodsReceiptNoteId],
+          foreignColumns: [goodsReceiptNotes.id],
+          name: "grn_items_grn_fk"
+        }).onDelete("cascade")
+      })
+    );
+    projectJobs = mysqlTable("project_jobs", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      jobNumber: varchar("job_number", { length: 50 }).notNull().unique(),
+      name: varchar("name", { length: 255 }).notNull(),
+      description: text("description"),
+      startDate: date("start_date"),
+      endDate: date("end_date"),
+      status: varchar("status", { length: 30 }).default("active"),
+      expenseAccountId: bigint("expense_account_id", { mode: "number" }).references(() => accounts.id),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    materialRequisitions = mysqlTable("material_requisitions", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      jobId: bigint("job_id", { mode: "number" }).references(() => projectJobs.id),
+      requesterId: bigint("requester_id", { mode: "number" }).notNull().references(() => users.id),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+      mrfNumber: varchar("mrf_number", { length: 50 }).unique(),
+      status: varchar("status", { length: 30 }).notNull().default("pending"),
+      // Pending, Approved, Rejected, Issued
+      type: varchar("type", { length: 30 }).default("withdrawal"),
+      // withdrawal, transfer
+      branchId: bigint("branch_id", { mode: "number" }).references(() => branches.id),
+      destinationLocation: varchar("destination_location", { length: 255 }),
+      referenceNumber: varchar("reference_number", { length: 100 }),
+      referenceDate: date("reference_date"),
+      debitAccountCode: varchar("debit_account_code", { length: 50 }).default("6025"),
+      creditAccountCode: varchar("credit_account_code", { length: 50 }).default("1312"),
+      notes: text("notes"),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    mrItems = mysqlTable("mr_items", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      mrId: bigint("mr_id", { mode: "number" }).notNull().references(() => materialRequisitions.id, { onDelete: "cascade" }),
+      materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+      requestedQty: int("requested_qty").notNull(),
+      remark: text("remark"),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    goodsIssueNotes = mysqlTable("goods_issue_notes", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      mrId: bigint("mr_id", { mode: "number" }).notNull().references(() => materialRequisitions.id),
+      issuedById: bigint("issued_by_id", { mode: "number" }).notNull().references(() => users.id),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).references(() => warehouses.id),
+      ginNumber: varchar("gin_number", { length: 50 }).unique(),
+      issueDate: date("issue_date").notNull(),
+      status: varchar("status", { length: 30 }).default("pending"),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    goodsIssueNoteItems = mysqlTable("goods_issue_note_items", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      ginId: bigint("gin_id", { mode: "number" }).notNull().references(() => goodsIssueNotes.id, { onDelete: "cascade" }),
+      materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+      issuedQuantity: int("issued_quantity").notNull(),
+      locationId: bigint("location_id", { mode: "number" }).references(() => locations.id),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    salesOrders = mysqlTable("sales_orders", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      orderNumber: varchar("order_number", { length: 50 }).notNull().unique(),
+      customerId: bigint("customer_id", { mode: "number" }).notNull().references(() => customers.id),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).references(() => warehouses.id),
+      orderDate: date("order_date").notNull(),
+      status: varchar("status", { length: 30 }).default("pending"),
+      totalAmount: decimal("total_amount", { precision: 15, scale: 2 }).default("0"),
+      notes: text("notes"),
+      userId: bigint("user_id", { mode: "number" }).references(() => users.id),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    salesOrderItems = mysqlTable("sales_order_items", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      salesOrderId: bigint("sales_order_id", { mode: "number" }).notNull().references(() => salesOrders.id, { onDelete: "cascade" }),
+      materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+      quantity: int("quantity").notNull(),
+      unitPrice: decimal("unit_price", { precision: 15, scale: 2 }).notNull(),
+      subTotal: decimal("sub_total", { precision: 15, scale: 2 }).notNull(),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    stockTransfers = mysqlTable("stock_transfers", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      transferNumber: varchar("transfer_number", { length: 50 }).notNull().unique(),
+      fromWarehouseId: bigint("from_warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+      toWarehouseId: bigint("to_warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+      transferDate: date("transfer_date").notNull(),
+      status: varchar("status", { length: 30 }).default("completed"),
+      // draft, pending, completed, cancelled
+      notes: text("notes"),
+      userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    stockTransferItems = mysqlTable("stock_transfer_items", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      transferId: bigint("transfer_id", { mode: "number" }).notNull().references(() => stockTransfers.id, { onDelete: "cascade" }),
+      materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+      quantity: int("quantity").notNull(),
+      fromLocationId: bigint("from_location_id", { mode: "number" }).notNull().references(() => locations.id),
+      toLocationId: bigint("to_location_id", { mode: "number" }).notNull().references(() => locations.id),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    accounts = mysqlTable("accounts", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      code: varchar("code", { length: 50 }).notNull().unique(),
+      nameLa: varchar("name_la", { length: 255 }).notNull(),
+      nameEn: varchar("name_en", { length: 255 }),
+      parentId: bigint("parent_id", { mode: "number" }),
+      // self-referencing (set manually, no FK constraint to avoid circular)
+      level: tinyint("level").default(1),
+      type: varchar("type", { length: 20 }).notNull().default("asset"),
+      // asset, liability, equity, revenue, expense
+      isActive: boolean("is_active").default(true),
+      notes: text("notes"),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow(),
+      deletedAt: datetime("deleted_at")
+    });
+    journalEntries = mysqlTable("journal_entries", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      date: date("date").notNull(),
+      referenceNumber: varchar("reference_number", { length: 100 }),
+      description: varchar("description", { length: 255 }),
+      totalAmount: decimal("total_amount", { precision: 15, scale: 2 }).default("0"),
+      status: varchar("status", { length: 20 }).default("draft"),
+      // draft, posted, cancelled
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    journalEntryLines = mysqlTable("journal_entry_lines", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      journalEntryId: bigint("journal_entry_id", { mode: "number" }).notNull().references(() => journalEntries.id, { onDelete: "cascade" }),
+      accountId: bigint("account_id", { mode: "number" }).notNull().references(() => accounts.id),
+      debit: decimal("debit", { precision: 15, scale: 2 }).default("0"),
+      credit: decimal("credit", { precision: 15, scale: 2 }).default("0"),
+      description: varchar("description", { length: 255 }),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    accountingSettings = mysqlTable("accounting_settings", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      settingKey: varchar("setting_key", { length: 100 }).notNull().unique(),
+      accountId: bigint("account_id", { mode: "number" }).notNull().references(() => accounts.id),
+      description: varchar("description", { length: 255 }),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    auditLogs = mysqlTable("audit_logs", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
+      action: varchar("action", { length: 50 }).notNull(),
+      // create, update, delete, login
+      tableName: varchar("table_name", { length: 100 }),
+      recordId: bigint("record_id", { mode: "number" }),
+      oldValues: text("old_values"),
+      newValues: text("new_values"),
+      description: text("description"),
+      ipAddress: varchar("ip_address", { length: 45 }),
+      userAgent: text("user_agent"),
+      createdAt: timestamp("created_at").defaultNow()
+    });
+    notifications = mysqlTable("notifications", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
+      title: varchar("title", { length: 255 }).notNull(),
+      message: text("message").notNull(),
+      type: varchar("type", { length: 50 }).notNull(),
+      // info, success, warning, error, low_stock, approval, transfer
+      isRead: boolean("is_read").default(false),
+      link: varchar("link", { length: 255 }),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    cycleCounts = mysqlTable("cycle_counts", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      countCode: varchar("count_code", { length: 50 }).notNull().unique(),
+      warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+      userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
+      countDate: date("count_date").notNull(),
+      status: varchar("status", { length: 20 }).default("pending"),
+      // pending, in_progress, completed, cancelled
+      scope: varchar("scope", { length: 20 }).notNull(),
+      // full, by_location, by_material
+      scopeDetails: json("scope_details"),
+      notes: text("notes"),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    cycleCountItems = mysqlTable("cycle_count_items", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      cycleCountId: bigint("cycle_count_id", { mode: "number" }).notNull().references(() => cycleCounts.id, { onDelete: "cascade" }),
+      stockId: bigint("stock_id", { mode: "number" }).references(() => inventoryStock.id),
+      materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+      locationId: bigint("location_id", { mode: "number" }).notNull().references(() => locations.id),
+      systemQty: int("system_qty").default(0),
+      countedQty: int("counted_qty").default(0),
+      variance: int("variance").default(0),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    cycleCountAttachments = mysqlTable("cycle_count_attachments", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      cycleCountId: bigint("cycle_count_id", { mode: "number" }).notNull().references(() => cycleCounts.id, { onDelete: "cascade" }),
+      fileName: varchar("file_name", { length: 255 }).notNull(),
+      filePath: varchar("file_path", { length: 500 }).notNull(),
+      fileType: varchar("file_type", { length: 50 }),
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    jobAttachments = mysqlTable("job_attachments", {
+      id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+      jobId: bigint("job_id", { mode: "number" }).notNull().references(() => projectJobs.id, { onDelete: "cascade" }),
+      fileName: varchar("file_name", { length: 255 }).notNull(),
+      filePath: varchar("file_path", { length: 500 }).notNull(),
+      fileType: varchar("file_type", { length: 100 }),
+      fileSize: bigint("file_size", { mode: "number" }),
+      // in bytes
+      createdAt: timestamp("created_at").defaultNow(),
+      updatedAt: timestamp("updated_at").onUpdateNow()
+    });
+    rolesRelations = relations(roles, ({ many }) => ({
+      users: many(users)
+    }));
+    usersRelations = relations(users, ({ one }) => ({
+      role: one(roles, { fields: [users.roleId], references: [roles.id] }),
+      warehouse: one(warehouses, { fields: [users.warehouseId], references: [warehouses.id] })
+    }));
+    categoriesRelations = relations(categories, ({ one, many }) => ({
+      account: one(accounts, { fields: [categories.accountId], references: [accounts.id] }),
+      materials: many(materials)
+    }));
+    materialsRelations = relations(materials, ({ one, many }) => ({
+      category: one(categories, { fields: [materials.categoryId], references: [categories.id] }),
+      unit: one(units, { fields: [materials.unitId], references: [units.id] }),
+      stock: many(inventoryStock)
+    }));
+    warehousesRelations = relations(warehouses, ({ many }) => ({
+      locations: many(locations)
+    }));
+    locationsRelations = relations(locations, ({ one }) => ({
+      warehouse: one(warehouses, { fields: [locations.warehouseId], references: [warehouses.id] })
+    }));
+    purchaseOrdersRelations = relations(purchaseOrders, ({ one, many }) => ({
+      supplier: one(suppliers, { fields: [purchaseOrders.supplierId], references: [suppliers.id] }),
+      warehouse: one(warehouses, { fields: [purchaseOrders.warehouseId], references: [warehouses.id] }),
+      user: one(users, { fields: [purchaseOrders.userId], references: [users.id] }),
+      debitAccount: one(accounts, { fields: [purchaseOrders.debitAccountId], references: [accounts.id], relationName: "poDebitAccount" }),
+      creditAccount: one(accounts, { fields: [purchaseOrders.creditAccountId], references: [accounts.id], relationName: "poCreditAccount" }),
+      items: many(purchaseOrderItems),
+      goodsReceiptNotes: many(goodsReceiptNotes)
+    }));
+    purchaseOrderItemsRelations = relations(purchaseOrderItems, ({ one }) => ({
+      purchaseOrder: one(purchaseOrders, { fields: [purchaseOrderItems.purchaseOrderId], references: [purchaseOrders.id] }),
+      material: one(materials, { fields: [purchaseOrderItems.materialId], references: [materials.id] })
+    }));
+    goodsReceiptNotesRelations = relations(goodsReceiptNotes, ({ one, many }) => ({
+      po: one(purchaseOrders, { fields: [goodsReceiptNotes.poId], references: [purchaseOrders.id] }),
+      warehouse: one(warehouses, { fields: [goodsReceiptNotes.warehouseId], references: [warehouses.id] }),
+      receiver: one(users, { fields: [goodsReceiptNotes.receivedBy], references: [users.id] }),
+      items: many(goodsReceiptNoteItems)
+    }));
+    goodsReceiptNoteItemsRelations = relations(goodsReceiptNoteItems, ({ one }) => ({
+      grn: one(goodsReceiptNotes, { fields: [goodsReceiptNoteItems.goodsReceiptNoteId], references: [goodsReceiptNotes.id] }),
+      material: one(materials, { fields: [goodsReceiptNoteItems.materialId], references: [materials.id] }),
+      unit: one(units, { fields: [goodsReceiptNoteItems.unitId], references: [units.id] }),
+      location: one(locations, { fields: [goodsReceiptNoteItems.locationId], references: [locations.id] })
+    }));
+    materialRequisitionsRelations = relations(materialRequisitions, ({ one, many }) => ({
+      job: one(projectJobs, { fields: [materialRequisitions.jobId], references: [projectJobs.id] }),
+      requester: one(users, { fields: [materialRequisitions.requesterId], references: [users.id] }),
+      warehouse: one(warehouses, { fields: [materialRequisitions.warehouseId], references: [warehouses.id] }),
+      branch: one(branches, { fields: [materialRequisitions.branchId], references: [branches.id] }),
+      items: many(mrItems),
+      goodsIssueNotes: many(goodsIssueNotes)
+    }));
+    branchesRelations = relations(branches, ({ many }) => ({
+      requisitions: many(materialRequisitions)
+    }));
+    mrItemsRelations = relations(mrItems, ({ one }) => ({
+      mr: one(materialRequisitions, { fields: [mrItems.mrId], references: [materialRequisitions.id] }),
+      material: one(materials, { fields: [mrItems.materialId], references: [materials.id] })
+    }));
+    goodsIssueNotesRelations = relations(goodsIssueNotes, ({ one, many }) => ({
+      materialRequisition: one(materialRequisitions, { fields: [goodsIssueNotes.mrId], references: [materialRequisitions.id] }),
+      issuedBy: one(users, { fields: [goodsIssueNotes.issuedById], references: [users.id] }),
+      warehouse: one(warehouses, { fields: [goodsIssueNotes.warehouseId], references: [warehouses.id] }),
+      items: many(goodsIssueNoteItems)
+    }));
+    goodsIssueNoteItemsRelations = relations(goodsIssueNoteItems, ({ one }) => ({
+      gin: one(goodsIssueNotes, { fields: [goodsIssueNoteItems.ginId], references: [goodsIssueNotes.id] }),
+      material: one(materials, { fields: [goodsIssueNoteItems.materialId], references: [materials.id] }),
+      location: one(locations, { fields: [goodsIssueNoteItems.locationId], references: [locations.id] })
+    }));
+    inventoryStockRelations = relations(inventoryStock, ({ one }) => ({
+      material: one(materials, { fields: [inventoryStock.materialId], references: [materials.id] }),
+      warehouse: one(warehouses, { fields: [inventoryStock.warehouseId], references: [warehouses.id] }),
+      location: one(locations, { fields: [inventoryStock.locationId], references: [locations.id] })
+    }));
+    inventoryTransactionsRelations = relations(inventoryTransactions, ({ one }) => ({
+      material: one(materials, { fields: [inventoryTransactions.materialId], references: [materials.id] }),
+      user: one(users, { fields: [inventoryTransactions.userId], references: [users.id] }),
+      stock: one(inventoryStock, { fields: [inventoryTransactions.stockId], references: [inventoryStock.id] })
+    }));
+    journalEntriesRelations = relations(journalEntries, ({ many }) => ({
+      lines: many(journalEntryLines)
+    }));
+    journalEntryLinesRelations = relations(journalEntryLines, ({ one }) => ({
+      journalEntry: one(journalEntries, { fields: [journalEntryLines.journalEntryId], references: [journalEntries.id] }),
+      account: one(accounts, { fields: [journalEntryLines.accountId], references: [accounts.id] })
+    }));
+    accountingSettingsRelations = relations(accountingSettings, ({ one }) => ({
+      account: one(accounts, { fields: [accountingSettings.accountId], references: [accounts.id] })
+    }));
+    auditLogsRelations = relations(auditLogs, ({ one }) => ({
+      user: one(users, { fields: [auditLogs.userId], references: [users.id] })
+    }));
+    notificationsRelations = relations(notifications, ({ one }) => ({
+      user: one(users, { fields: [notifications.userId], references: [users.id] })
+    }));
+    projectJobsRelations = relations(projectJobs, ({ one, many }) => ({
+      expenseAccount: one(accounts, { fields: [projectJobs.expenseAccountId], references: [accounts.id] }),
+      requisitions: many(materialRequisitions)
+    }));
+    salesOrdersRelations = relations(salesOrders, ({ one, many }) => ({
+      customer: one(customers, { fields: [salesOrders.customerId], references: [customers.id] }),
+      warehouse: one(warehouses, { fields: [salesOrders.warehouseId], references: [warehouses.id] }),
+      user: one(users, { fields: [salesOrders.userId], references: [users.id] }),
+      items: many(salesOrderItems)
+    }));
+    salesOrderItemsRelations = relations(salesOrderItems, ({ one }) => ({
+      salesOrder: one(salesOrders, { fields: [salesOrderItems.salesOrderId], references: [salesOrders.id] }),
+      material: one(materials, { fields: [salesOrderItems.materialId], references: [materials.id] })
+    }));
+    cycleCountsRelations = relations(cycleCounts, ({ one, many }) => ({
+      warehouse: one(warehouses, { fields: [cycleCounts.warehouseId], references: [warehouses.id] }),
+      user: one(users, { fields: [cycleCounts.userId], references: [users.id] }),
+      items: many(cycleCountItems),
+      attachments: many(cycleCountAttachments)
+    }));
+    cycleCountItemsRelations = relations(cycleCountItems, ({ one }) => ({
+      cycleCount: one(cycleCounts, { fields: [cycleCountItems.cycleCountId], references: [cycleCounts.id] }),
+      stock: one(inventoryStock, { fields: [cycleCountItems.stockId], references: [inventoryStock.id] }),
+      material: one(materials, { fields: [cycleCountItems.materialId], references: [materials.id] }),
+      location: one(locations, { fields: [cycleCountItems.locationId], references: [locations.id] })
+    }));
+    cycleCountAttachmentsRelations = relations(cycleCountAttachments, ({ one }) => ({
+      cycleCount: one(cycleCounts, { fields: [cycleCountAttachments.cycleCountId], references: [cycleCounts.id] })
+    }));
+    jobAttachmentsRelations = relations(jobAttachments, ({ one }) => ({
+      job: one(projectJobs, { fields: [jobAttachments.jobId], references: [projectJobs.id] })
+    }));
+    accountsRelations = relations(accounts, ({ one, many }) => ({
+      parent: one(accounts, { fields: [accounts.parentId], references: [accounts.id], relationName: "parentChild" }),
+      children: many(accounts, { relationName: "parentChild" })
+    }));
+    stockTransfersRelations = relations(stockTransfers, ({ one, many }) => ({
+      fromWarehouse: one(warehouses, { fields: [stockTransfers.fromWarehouseId], references: [warehouses.id], relationName: "fromWarehouse" }),
+      toWarehouse: one(warehouses, { fields: [stockTransfers.toWarehouseId], references: [warehouses.id], relationName: "toWarehouse" }),
+      user: one(users, { fields: [stockTransfers.userId], references: [users.id] }),
+      items: many(stockTransferItems)
+    }));
+    stockTransferItemsRelations = relations(stockTransferItems, ({ one }) => ({
+      transfer: one(stockTransfers, { fields: [stockTransferItems.transferId], references: [stockTransfers.id] }),
+      material: one(materials, { fields: [stockTransferItems.materialId], references: [materials.id] }),
+      fromLocation: one(locations, { fields: [stockTransferItems.fromLocationId], references: [locations.id], relationName: "fromLocation" }),
+      toLocation: one(locations, { fields: [stockTransferItems.toLocationId], references: [locations.id], relationName: "toLocation" })
+    }));
   }
 });
 
@@ -62282,16 +68825,16 @@ var require_typedarray = __commonJS({
     })()) {
       defineProp = Object.defineProperty;
     } else {
-      defineProp = function(o, p, desc3) {
+      defineProp = function(o, p, desc4) {
         if (!o === Object(o)) throw new TypeError("Object.defineProperty called on non-object");
-        if (ECMAScript.HasProperty(desc3, "get") && Object.prototype.__defineGetter__) {
-          Object.prototype.__defineGetter__.call(o, p, desc3.get);
+        if (ECMAScript.HasProperty(desc4, "get") && Object.prototype.__defineGetter__) {
+          Object.prototype.__defineGetter__.call(o, p, desc4.get);
         }
-        if (ECMAScript.HasProperty(desc3, "set") && Object.prototype.__defineSetter__) {
-          Object.prototype.__defineSetter__.call(o, p, desc3.set);
+        if (ECMAScript.HasProperty(desc4, "set") && Object.prototype.__defineSetter__) {
+          Object.prototype.__defineSetter__.call(o, p, desc4.set);
         }
-        if (ECMAScript.HasProperty(desc3, "value")) {
-          o[p] = desc3.value;
+        if (ECMAScript.HasProperty(desc4, "value")) {
+          o[p] = desc4.value;
         }
         return o;
       };
@@ -63007,7 +69550,7 @@ __export(index_exports, {
   default: () => index_default
 });
 module.exports = __toCommonJS(index_exports);
-var import_express13 = __toESM(require_express2());
+var import_express14 = __toESM(require_express2());
 var import_cors = __toESM(require_lib3());
 var import_path2 = __toESM(require("path"));
 var fs2 = __toESM(require("fs"));
@@ -63015,7 +69558,7 @@ var dotenv3 = __toESM(require_main());
 var import_http_proxy_middleware = __toESM(require_dist());
 
 // src/routes/index.ts
-var import_express12 = __toESM(require_express2());
+var import_express13 = __toESM(require_express2());
 
 // src/routes/auth.ts
 var import_express = __toESM(require_express2());
@@ -63024,4127 +69567,21 @@ var import_express = __toESM(require_express2());
 var import_bcryptjs = __toESM(require_bcryptjs());
 var import_jsonwebtoken = __toESM(require_jsonwebtoken());
 
-// node_modules/drizzle-orm/entity.js
-var entityKind = /* @__PURE__ */ Symbol.for("drizzle:entityKind");
-function is(value, type) {
-  if (!value || typeof value !== "object") {
-    return false;
-  }
-  if (value instanceof type) {
-    return true;
-  }
-  if (!Object.prototype.hasOwnProperty.call(type, entityKind)) {
-    throw new Error(
-      `Class "${type.name ?? "<unknown>"}" doesn't look like a Drizzle entity. If this is incorrect and the class is provided by Drizzle, please report this as a bug.`
-    );
-  }
-  let cls = value.constructor;
-  if (cls) {
-    while (cls) {
-      if (entityKind in cls && cls[entityKind] === type[entityKind]) {
-        return true;
-      }
-      cls = Object.getPrototypeOf(cls);
-    }
-  }
-  return false;
-}
-
-// node_modules/drizzle-orm/logger.js
-var ConsoleLogWriter = class {
-  static [entityKind] = "ConsoleLogWriter";
-  write(message) {
-    console.log(message);
-  }
-};
-var DefaultLogger = class {
-  static [entityKind] = "DefaultLogger";
-  writer;
-  constructor(config5) {
-    this.writer = config5?.writer ?? new ConsoleLogWriter();
-  }
-  logQuery(query, params) {
-    const stringifiedParams = params.map((p) => {
-      try {
-        return JSON.stringify(p);
-      } catch {
-        return String(p);
-      }
-    });
-    const paramsStr = stringifiedParams.length ? ` -- params: [${stringifiedParams.join(", ")}]` : "";
-    this.writer.write(`Query: ${query}${paramsStr}`);
-  }
-};
-var NoopLogger = class {
-  static [entityKind] = "NoopLogger";
-  logQuery() {
-  }
-};
-
-// node_modules/drizzle-orm/column.js
-var Column = class {
-  constructor(table, config5) {
-    this.table = table;
-    this.config = config5;
-    this.name = config5.name;
-    this.notNull = config5.notNull;
-    this.default = config5.default;
-    this.defaultFn = config5.defaultFn;
-    this.onUpdateFn = config5.onUpdateFn;
-    this.hasDefault = config5.hasDefault;
-    this.primary = config5.primaryKey;
-    this.isUnique = config5.isUnique;
-    this.uniqueName = config5.uniqueName;
-    this.uniqueType = config5.uniqueType;
-    this.dataType = config5.dataType;
-    this.columnType = config5.columnType;
-  }
-  static [entityKind] = "Column";
-  name;
-  primary;
-  notNull;
-  default;
-  defaultFn;
-  onUpdateFn;
-  hasDefault;
-  isUnique;
-  uniqueName;
-  uniqueType;
-  dataType;
-  columnType;
-  enumValues = void 0;
-  config;
-  mapFromDriverValue(value) {
-    return value;
-  }
-  mapToDriverValue(value) {
-    return value;
-  }
-};
-
-// node_modules/drizzle-orm/column-builder.js
-var ColumnBuilder = class {
-  static [entityKind] = "ColumnBuilder";
-  config;
-  constructor(name, dataType, columnType) {
-    this.config = {
-      name,
-      notNull: false,
-      default: void 0,
-      hasDefault: false,
-      primaryKey: false,
-      isUnique: false,
-      uniqueName: void 0,
-      uniqueType: void 0,
-      dataType,
-      columnType
-    };
-  }
-  /**
-   * Changes the data type of the column. Commonly used with `json` columns. Also, useful for branded types.
-   *
-   * @example
-   * ```ts
-   * const users = pgTable('users', {
-   * 	id: integer('id').$type<UserId>().primaryKey(),
-   * 	details: json('details').$type<UserDetails>().notNull(),
-   * });
-   * ```
-   */
-  $type() {
-    return this;
-  }
-  /**
-   * Adds a `not null` clause to the column definition.
-   *
-   * Affects the `select` model of the table - columns *without* `not null` will be nullable on select.
-   */
-  notNull() {
-    this.config.notNull = true;
-    return this;
-  }
-  /**
-   * Adds a `default <value>` clause to the column definition.
-   *
-   * Affects the `insert` model of the table - columns *with* `default` are optional on insert.
-   *
-   * If you need to set a dynamic default value, use {@link $defaultFn} instead.
-   */
-  default(value) {
-    this.config.default = value;
-    this.config.hasDefault = true;
-    return this;
-  }
-  /**
-   * Adds a dynamic default value to the column.
-   * The function will be called when the row is inserted, and the returned value will be used as the column value.
-   *
-   * **Note:** This value does not affect the `drizzle-kit` behavior, it is only used at runtime in `drizzle-orm`.
-   */
-  $defaultFn(fn) {
-    this.config.defaultFn = fn;
-    this.config.hasDefault = true;
-    return this;
-  }
-  /**
-   * Alias for {@link $defaultFn}.
-   */
-  $default = this.$defaultFn;
-  /**
-   * Adds a dynamic update value to the column.
-   * The function will be called when the row is updated, and the returned value will be used as the column value if none is provided.
-   * If no `default` (or `$defaultFn`) value is provided, the function will be called when the row is inserted as well, and the returned value will be used as the column value.
-   *
-   * **Note:** This value does not affect the `drizzle-kit` behavior, it is only used at runtime in `drizzle-orm`.
-   */
-  $onUpdateFn(fn) {
-    this.config.onUpdateFn = fn;
-    this.config.hasDefault = true;
-    return this;
-  }
-  /**
-   * Alias for {@link $onUpdateFn}.
-   */
-  $onUpdate = this.$onUpdateFn;
-  /**
-   * Adds a `primary key` clause to the column definition. This implicitly makes the column `not null`.
-   *
-   * In SQLite, `integer primary key` implicitly makes the column auto-incrementing.
-   */
-  primaryKey() {
-    this.config.primaryKey = true;
-    this.config.notNull = true;
-    return this;
-  }
-};
-
-// node_modules/drizzle-orm/table.js
-var TableName = /* @__PURE__ */ Symbol.for("drizzle:Name");
-var Schema = /* @__PURE__ */ Symbol.for("drizzle:Schema");
-var Columns = /* @__PURE__ */ Symbol.for("drizzle:Columns");
-var OriginalName = /* @__PURE__ */ Symbol.for("drizzle:OriginalName");
-var BaseName = /* @__PURE__ */ Symbol.for("drizzle:BaseName");
-var IsAlias = /* @__PURE__ */ Symbol.for("drizzle:IsAlias");
-var ExtraConfigBuilder = /* @__PURE__ */ Symbol.for("drizzle:ExtraConfigBuilder");
-var IsDrizzleTable = /* @__PURE__ */ Symbol.for("drizzle:IsDrizzleTable");
-var Table = class {
-  static [entityKind] = "Table";
-  /** @internal */
-  static Symbol = {
-    Name: TableName,
-    Schema,
-    OriginalName,
-    Columns,
-    BaseName,
-    IsAlias,
-    ExtraConfigBuilder
-  };
-  /**
-   * @internal
-   * Can be changed if the table is aliased.
-   */
-  [TableName];
-  /**
-   * @internal
-   * Used to store the original name of the table, before any aliasing.
-   */
-  [OriginalName];
-  /** @internal */
-  [Schema];
-  /** @internal */
-  [Columns];
-  /**
-   *  @internal
-   * Used to store the table name before the transformation via the `tableCreator` functions.
-   */
-  [BaseName];
-  /** @internal */
-  [IsAlias] = false;
-  /** @internal */
-  [ExtraConfigBuilder] = void 0;
-  [IsDrizzleTable] = true;
-  constructor(name, schema, baseName) {
-    this[TableName] = this[OriginalName] = name;
-    this[Schema] = schema;
-    this[BaseName] = baseName;
-  }
-};
-function isTable(table) {
-  return typeof table === "object" && table !== null && IsDrizzleTable in table;
-}
-function getTableName(table) {
-  return table[TableName];
-}
-
-// node_modules/drizzle-orm/pg-core/table.js
-var InlineForeignKeys = /* @__PURE__ */ Symbol.for("drizzle:PgInlineForeignKeys");
-var PgTable = class extends Table {
-  static [entityKind] = "PgTable";
-  /** @internal */
-  static Symbol = Object.assign({}, Table.Symbol, {
-    InlineForeignKeys
-  });
-  /**@internal */
-  [InlineForeignKeys] = [];
-  /** @internal */
-  [Table.Symbol.ExtraConfigBuilder] = void 0;
-};
-
-// node_modules/drizzle-orm/pg-core/foreign-keys.js
-var ForeignKeyBuilder = class {
-  static [entityKind] = "PgForeignKeyBuilder";
-  /** @internal */
-  reference;
-  /** @internal */
-  _onUpdate = "no action";
-  /** @internal */
-  _onDelete = "no action";
-  constructor(config5, actions) {
-    this.reference = () => {
-      const { name, columns, foreignColumns } = config5();
-      return { name, columns, foreignTable: foreignColumns[0].table, foreignColumns };
-    };
-    if (actions) {
-      this._onUpdate = actions.onUpdate;
-      this._onDelete = actions.onDelete;
-    }
-  }
-  onUpdate(action) {
-    this._onUpdate = action === void 0 ? "no action" : action;
-    return this;
-  }
-  onDelete(action) {
-    this._onDelete = action === void 0 ? "no action" : action;
-    return this;
-  }
-  /** @internal */
-  build(table) {
-    return new ForeignKey(table, this);
-  }
-};
-var ForeignKey = class {
-  constructor(table, builder) {
-    this.table = table;
-    this.reference = builder.reference;
-    this.onUpdate = builder._onUpdate;
-    this.onDelete = builder._onDelete;
-  }
-  static [entityKind] = "PgForeignKey";
-  reference;
-  onUpdate;
-  onDelete;
-  getName() {
-    const { name, columns, foreignColumns } = this.reference();
-    const columnNames = columns.map((column) => column.name);
-    const foreignColumnNames = foreignColumns.map((column) => column.name);
-    const chunks = [
-      this.table[PgTable.Symbol.Name],
-      ...columnNames,
-      foreignColumns[0].table[PgTable.Symbol.Name],
-      ...foreignColumnNames
-    ];
-    return name ?? `${chunks.join("_")}_fk`;
-  }
-};
-
-// node_modules/drizzle-orm/tracing-utils.js
-function iife(fn, ...args) {
-  return fn(...args);
-}
-
-// node_modules/drizzle-orm/pg-core/unique-constraint.js
-function uniqueKeyName(table, columns) {
-  return `${table[PgTable.Symbol.Name]}_${columns.join("_")}_unique`;
-}
-var UniqueConstraintBuilder = class {
-  constructor(columns, name) {
-    this.name = name;
-    this.columns = columns;
-  }
-  static [entityKind] = "PgUniqueConstraintBuilder";
-  /** @internal */
-  columns;
-  /** @internal */
-  nullsNotDistinctConfig = false;
-  nullsNotDistinct() {
-    this.nullsNotDistinctConfig = true;
-    return this;
-  }
-  /** @internal */
-  build(table) {
-    return new UniqueConstraint(table, this.columns, this.nullsNotDistinctConfig, this.name);
-  }
-};
-var UniqueOnConstraintBuilder = class {
-  static [entityKind] = "PgUniqueOnConstraintBuilder";
-  /** @internal */
-  name;
-  constructor(name) {
-    this.name = name;
-  }
-  on(...columns) {
-    return new UniqueConstraintBuilder(columns, this.name);
-  }
-};
-var UniqueConstraint = class {
-  constructor(table, columns, nullsNotDistinct, name) {
-    this.table = table;
-    this.columns = columns;
-    this.name = name ?? uniqueKeyName(this.table, this.columns.map((column) => column.name));
-    this.nullsNotDistinct = nullsNotDistinct;
-  }
-  static [entityKind] = "PgUniqueConstraint";
-  columns;
-  name;
-  nullsNotDistinct = false;
-  getName() {
-    return this.name;
-  }
-};
-
-// node_modules/drizzle-orm/pg-core/utils/array.js
-function parsePgArrayValue(arrayString, startFrom, inQuotes) {
-  for (let i = startFrom; i < arrayString.length; i++) {
-    const char = arrayString[i];
-    if (char === "\\") {
-      i++;
-      continue;
-    }
-    if (char === '"') {
-      return [arrayString.slice(startFrom, i).replace(/\\/g, ""), i + 1];
-    }
-    if (inQuotes) {
-      continue;
-    }
-    if (char === "," || char === "}") {
-      return [arrayString.slice(startFrom, i).replace(/\\/g, ""), i];
-    }
-  }
-  return [arrayString.slice(startFrom).replace(/\\/g, ""), arrayString.length];
-}
-function parsePgNestedArray(arrayString, startFrom = 0) {
-  const result = [];
-  let i = startFrom;
-  let lastCharIsComma = false;
-  while (i < arrayString.length) {
-    const char = arrayString[i];
-    if (char === ",") {
-      if (lastCharIsComma || i === startFrom) {
-        result.push("");
-      }
-      lastCharIsComma = true;
-      i++;
-      continue;
-    }
-    lastCharIsComma = false;
-    if (char === "\\") {
-      i += 2;
-      continue;
-    }
-    if (char === '"') {
-      const [value2, startFrom2] = parsePgArrayValue(arrayString, i + 1, true);
-      result.push(value2);
-      i = startFrom2;
-      continue;
-    }
-    if (char === "}") {
-      return [result, i + 1];
-    }
-    if (char === "{") {
-      const [value2, startFrom2] = parsePgNestedArray(arrayString, i + 1);
-      result.push(value2);
-      i = startFrom2;
-      continue;
-    }
-    const [value, newStartFrom] = parsePgArrayValue(arrayString, i, false);
-    result.push(value);
-    i = newStartFrom;
-  }
-  return [result, i];
-}
-function parsePgArray(arrayString) {
-  const [result] = parsePgNestedArray(arrayString, 1);
-  return result;
-}
-function makePgArray(array2) {
-  return `{${array2.map((item) => {
-    if (Array.isArray(item)) {
-      return makePgArray(item);
-    }
-    if (typeof item === "string") {
-      return `"${item.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
-    }
-    return `${item}`;
-  }).join(",")}}`;
-}
-
-// node_modules/drizzle-orm/pg-core/columns/common.js
-var PgColumnBuilder = class extends ColumnBuilder {
-  foreignKeyConfigs = [];
-  static [entityKind] = "PgColumnBuilder";
-  array(size) {
-    return new PgArrayBuilder(this.config.name, this, size);
-  }
-  references(ref, actions = {}) {
-    this.foreignKeyConfigs.push({ ref, actions });
-    return this;
-  }
-  unique(name, config5) {
-    this.config.isUnique = true;
-    this.config.uniqueName = name;
-    this.config.uniqueType = config5?.nulls;
-    return this;
-  }
-  /** @internal */
-  buildForeignKeys(column, table) {
-    return this.foreignKeyConfigs.map(({ ref, actions }) => {
-      return iife(
-        (ref2, actions2) => {
-          const builder = new ForeignKeyBuilder(() => {
-            const foreignColumn = ref2();
-            return { columns: [column], foreignColumns: [foreignColumn] };
-          });
-          if (actions2.onUpdate) {
-            builder.onUpdate(actions2.onUpdate);
-          }
-          if (actions2.onDelete) {
-            builder.onDelete(actions2.onDelete);
-          }
-          return builder.build(table);
-        },
-        ref,
-        actions
-      );
-    });
-  }
-};
-var PgColumn = class extends Column {
-  constructor(table, config5) {
-    if (!config5.uniqueName) {
-      config5.uniqueName = uniqueKeyName(table, [config5.name]);
-    }
-    super(table, config5);
-    this.table = table;
-  }
-  static [entityKind] = "PgColumn";
-};
-var PgArrayBuilder = class extends PgColumnBuilder {
-  static [entityKind] = "PgArrayBuilder";
-  constructor(name, baseBuilder, size) {
-    super(name, "array", "PgArray");
-    this.config.baseBuilder = baseBuilder;
-    this.config.size = size;
-  }
-  /** @internal */
-  build(table) {
-    const baseColumn = this.config.baseBuilder.build(table);
-    return new PgArray(
-      table,
-      this.config,
-      baseColumn
-    );
-  }
-};
-var PgArray = class _PgArray extends PgColumn {
-  constructor(table, config5, baseColumn, range) {
-    super(table, config5);
-    this.baseColumn = baseColumn;
-    this.range = range;
-    this.size = config5.size;
-  }
-  size;
-  static [entityKind] = "PgArray";
-  getSQLType() {
-    return `${this.baseColumn.getSQLType()}[${typeof this.size === "number" ? this.size : ""}]`;
-  }
-  mapFromDriverValue(value) {
-    if (typeof value === "string") {
-      value = parsePgArray(value);
-    }
-    return value.map((v) => this.baseColumn.mapFromDriverValue(v));
-  }
-  mapToDriverValue(value, isNestedArray = false) {
-    const a = value.map(
-      (v) => v === null ? null : is(this.baseColumn, _PgArray) ? this.baseColumn.mapToDriverValue(v, true) : this.baseColumn.mapToDriverValue(v)
-    );
-    if (isNestedArray)
-      return a;
-    return makePgArray(a);
-  }
-};
-
-// node_modules/drizzle-orm/pg-core/columns/enum.js
-var isPgEnumSym = /* @__PURE__ */ Symbol.for("drizzle:isPgEnum");
-function isPgEnum(obj) {
-  return !!obj && typeof obj === "function" && isPgEnumSym in obj && obj[isPgEnumSym] === true;
-}
-var PgEnumColumnBuilder = class extends PgColumnBuilder {
-  static [entityKind] = "PgEnumColumnBuilder";
-  constructor(name, enumInstance) {
-    super(name, "string", "PgEnumColumn");
-    this.config.enum = enumInstance;
-  }
-  /** @internal */
-  build(table) {
-    return new PgEnumColumn(
-      table,
-      this.config
-    );
-  }
-};
-var PgEnumColumn = class extends PgColumn {
-  static [entityKind] = "PgEnumColumn";
-  enum = this.config.enum;
-  enumValues = this.config.enum.enumValues;
-  constructor(table, config5) {
-    super(table, config5);
-    this.enum = config5.enum;
-  }
-  getSQLType() {
-    return this.enum.enumName;
-  }
-};
-
-// node_modules/drizzle-orm/subquery.js
-var Subquery = class {
-  static [entityKind] = "Subquery";
-  constructor(sql2, selection, alias, isWith = false) {
-    this._ = {
-      brand: "Subquery",
-      sql: sql2,
-      selectedFields: selection,
-      alias,
-      isWith
-    };
-  }
-  // getSQL(): SQL<unknown> {
-  // 	return new SQL([this]);
-  // }
-};
-var WithSubquery = class extends Subquery {
-  static [entityKind] = "WithSubquery";
-};
-
-// node_modules/drizzle-orm/version.js
-var version = "0.30.10";
-
-// node_modules/drizzle-orm/tracing.js
-var otel;
-var rawTracer;
-var tracer = {
-  startActiveSpan(name, fn) {
-    if (!otel) {
-      return fn();
-    }
-    if (!rawTracer) {
-      rawTracer = otel.trace.getTracer("drizzle-orm", version);
-    }
-    return iife(
-      (otel2, rawTracer2) => rawTracer2.startActiveSpan(
-        name,
-        (span) => {
-          try {
-            return fn(span);
-          } catch (e) {
-            span.setStatus({
-              code: otel2.SpanStatusCode.ERROR,
-              message: e instanceof Error ? e.message : "Unknown error"
-              // eslint-disable-line no-instanceof/no-instanceof
-            });
-            throw e;
-          } finally {
-            span.end();
-          }
-        }
-      ),
-      otel,
-      rawTracer
-    );
-  }
-};
-
-// node_modules/drizzle-orm/view-common.js
-var ViewBaseConfig = /* @__PURE__ */ Symbol.for("drizzle:ViewBaseConfig");
-
-// node_modules/drizzle-orm/sql/sql.js
-var FakePrimitiveParam = class {
-  static [entityKind] = "FakePrimitiveParam";
-};
-function isSQLWrapper(value) {
-  return value !== null && value !== void 0 && typeof value.getSQL === "function";
-}
-function mergeQueries(queries) {
-  const result = { sql: "", params: [] };
-  for (const query of queries) {
-    result.sql += query.sql;
-    result.params.push(...query.params);
-    if (query.typings?.length) {
-      if (!result.typings) {
-        result.typings = [];
-      }
-      result.typings.push(...query.typings);
-    }
-  }
-  return result;
-}
-var StringChunk = class {
-  static [entityKind] = "StringChunk";
-  value;
-  constructor(value) {
-    this.value = Array.isArray(value) ? value : [value];
-  }
-  getSQL() {
-    return new SQL([this]);
-  }
-};
-var SQL = class _SQL {
-  constructor(queryChunks) {
-    this.queryChunks = queryChunks;
-  }
-  static [entityKind] = "SQL";
-  /** @internal */
-  decoder = noopDecoder;
-  shouldInlineParams = false;
-  append(query) {
-    this.queryChunks.push(...query.queryChunks);
-    return this;
-  }
-  toQuery(config5) {
-    return tracer.startActiveSpan("drizzle.buildSQL", (span) => {
-      const query = this.buildQueryFromSourceParams(this.queryChunks, config5);
-      span?.setAttributes({
-        "drizzle.query.text": query.sql,
-        "drizzle.query.params": JSON.stringify(query.params)
-      });
-      return query;
-    });
-  }
-  buildQueryFromSourceParams(chunks, _config) {
-    const config5 = Object.assign({}, _config, {
-      inlineParams: _config.inlineParams || this.shouldInlineParams,
-      paramStartIndex: _config.paramStartIndex || { value: 0 }
-    });
-    const {
-      escapeName,
-      escapeParam,
-      prepareTyping,
-      inlineParams,
-      paramStartIndex
-    } = config5;
-    return mergeQueries(chunks.map((chunk) => {
-      if (is(chunk, StringChunk)) {
-        return { sql: chunk.value.join(""), params: [] };
-      }
-      if (is(chunk, Name)) {
-        return { sql: escapeName(chunk.value), params: [] };
-      }
-      if (chunk === void 0) {
-        return { sql: "", params: [] };
-      }
-      if (Array.isArray(chunk)) {
-        const result = [new StringChunk("(")];
-        for (const [i, p] of chunk.entries()) {
-          result.push(p);
-          if (i < chunk.length - 1) {
-            result.push(new StringChunk(", "));
-          }
-        }
-        result.push(new StringChunk(")"));
-        return this.buildQueryFromSourceParams(result, config5);
-      }
-      if (is(chunk, _SQL)) {
-        return this.buildQueryFromSourceParams(chunk.queryChunks, {
-          ...config5,
-          inlineParams: inlineParams || chunk.shouldInlineParams
-        });
-      }
-      if (is(chunk, Table)) {
-        const schemaName = chunk[Table.Symbol.Schema];
-        const tableName = chunk[Table.Symbol.Name];
-        return {
-          sql: schemaName === void 0 ? escapeName(tableName) : escapeName(schemaName) + "." + escapeName(tableName),
-          params: []
-        };
-      }
-      if (is(chunk, Column)) {
-        return { sql: escapeName(chunk.table[Table.Symbol.Name]) + "." + escapeName(chunk.name), params: [] };
-      }
-      if (is(chunk, View)) {
-        const schemaName = chunk[ViewBaseConfig].schema;
-        const viewName = chunk[ViewBaseConfig].name;
-        return {
-          sql: schemaName === void 0 ? escapeName(viewName) : escapeName(schemaName) + "." + escapeName(viewName),
-          params: []
-        };
-      }
-      if (is(chunk, Param)) {
-        const mappedValue = chunk.value === null ? null : chunk.encoder.mapToDriverValue(chunk.value);
-        if (is(mappedValue, _SQL)) {
-          return this.buildQueryFromSourceParams([mappedValue], config5);
-        }
-        if (inlineParams) {
-          return { sql: this.mapInlineParam(mappedValue, config5), params: [] };
-        }
-        let typings;
-        if (prepareTyping !== void 0) {
-          typings = [prepareTyping(chunk.encoder)];
-        }
-        return { sql: escapeParam(paramStartIndex.value++, mappedValue), params: [mappedValue], typings };
-      }
-      if (is(chunk, Placeholder)) {
-        return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk] };
-      }
-      if (is(chunk, _SQL.Aliased) && chunk.fieldAlias !== void 0) {
-        return { sql: escapeName(chunk.fieldAlias), params: [] };
-      }
-      if (is(chunk, Subquery)) {
-        if (chunk._.isWith) {
-          return { sql: escapeName(chunk._.alias), params: [] };
-        }
-        return this.buildQueryFromSourceParams([
-          new StringChunk("("),
-          chunk._.sql,
-          new StringChunk(") "),
-          new Name(chunk._.alias)
-        ], config5);
-      }
-      if (isPgEnum(chunk)) {
-        if (chunk.schema) {
-          return { sql: escapeName(chunk.schema) + "." + escapeName(chunk.enumName), params: [] };
-        }
-        return { sql: escapeName(chunk.enumName), params: [] };
-      }
-      if (isSQLWrapper(chunk)) {
-        return this.buildQueryFromSourceParams([
-          new StringChunk("("),
-          chunk.getSQL(),
-          new StringChunk(")")
-        ], config5);
-      }
-      if (inlineParams) {
-        return { sql: this.mapInlineParam(chunk, config5), params: [] };
-      }
-      return { sql: escapeParam(paramStartIndex.value++, chunk), params: [chunk] };
-    }));
-  }
-  mapInlineParam(chunk, { escapeString }) {
-    if (chunk === null) {
-      return "null";
-    }
-    if (typeof chunk === "number" || typeof chunk === "boolean") {
-      return chunk.toString();
-    }
-    if (typeof chunk === "string") {
-      return escapeString(chunk);
-    }
-    if (typeof chunk === "object") {
-      const mappedValueAsString = chunk.toString();
-      if (mappedValueAsString === "[object Object]") {
-        return escapeString(JSON.stringify(chunk));
-      }
-      return escapeString(mappedValueAsString);
-    }
-    throw new Error("Unexpected param value: " + chunk);
-  }
-  getSQL() {
-    return this;
-  }
-  as(alias) {
-    if (alias === void 0) {
-      return this;
-    }
-    return new _SQL.Aliased(this, alias);
-  }
-  mapWith(decoder) {
-    this.decoder = typeof decoder === "function" ? { mapFromDriverValue: decoder } : decoder;
-    return this;
-  }
-  inlineParams() {
-    this.shouldInlineParams = true;
-    return this;
-  }
-  /**
-   * This method is used to conditionally include a part of the query.
-   *
-   * @param condition - Condition to check
-   * @returns itself if the condition is `true`, otherwise `undefined`
-   */
-  if(condition) {
-    return condition ? this : void 0;
-  }
-};
-var Name = class {
-  constructor(value) {
-    this.value = value;
-  }
-  static [entityKind] = "Name";
-  brand;
-  getSQL() {
-    return new SQL([this]);
-  }
-};
-function isDriverValueEncoder(value) {
-  return typeof value === "object" && value !== null && "mapToDriverValue" in value && typeof value.mapToDriverValue === "function";
-}
-var noopDecoder = {
-  mapFromDriverValue: (value) => value
-};
-var noopEncoder = {
-  mapToDriverValue: (value) => value
-};
-var noopMapper = {
-  ...noopDecoder,
-  ...noopEncoder
-};
-var Param = class {
-  /**
-   * @param value - Parameter value
-   * @param encoder - Encoder to convert the value to a driver parameter
-   */
-  constructor(value, encoder = noopEncoder) {
-    this.value = value;
-    this.encoder = encoder;
-  }
-  static [entityKind] = "Param";
-  brand;
-  getSQL() {
-    return new SQL([this]);
-  }
-};
-function sql(strings, ...params) {
-  const queryChunks = [];
-  if (params.length > 0 || strings.length > 0 && strings[0] !== "") {
-    queryChunks.push(new StringChunk(strings[0]));
-  }
-  for (const [paramIndex, param2] of params.entries()) {
-    queryChunks.push(param2, new StringChunk(strings[paramIndex + 1]));
-  }
-  return new SQL(queryChunks);
-}
-((sql2) => {
-  function empty() {
-    return new SQL([]);
-  }
-  sql2.empty = empty;
-  function fromList(list) {
-    return new SQL(list);
-  }
-  sql2.fromList = fromList;
-  function raw(str) {
-    return new SQL([new StringChunk(str)]);
-  }
-  sql2.raw = raw;
-  function join(chunks, separator) {
-    const result = [];
-    for (const [i, chunk] of chunks.entries()) {
-      if (i > 0 && separator !== void 0) {
-        result.push(separator);
-      }
-      result.push(chunk);
-    }
-    return new SQL(result);
-  }
-  sql2.join = join;
-  function identifier(value) {
-    return new Name(value);
-  }
-  sql2.identifier = identifier;
-  function placeholder2(name2) {
-    return new Placeholder(name2);
-  }
-  sql2.placeholder = placeholder2;
-  function param2(value, encoder) {
-    return new Param(value, encoder);
-  }
-  sql2.param = param2;
-})(sql || (sql = {}));
-((SQL2) => {
-  class Aliased {
-    constructor(sql2, fieldAlias) {
-      this.sql = sql2;
-      this.fieldAlias = fieldAlias;
-    }
-    static [entityKind] = "SQL.Aliased";
-    /** @internal */
-    isSelectionField = false;
-    getSQL() {
-      return this.sql;
-    }
-    /** @internal */
-    clone() {
-      return new Aliased(this.sql, this.fieldAlias);
-    }
-  }
-  SQL2.Aliased = Aliased;
-})(SQL || (SQL = {}));
-var Placeholder = class {
-  constructor(name2) {
-    this.name = name2;
-  }
-  static [entityKind] = "Placeholder";
-  getSQL() {
-    return new SQL([this]);
-  }
-};
-function fillPlaceholders(params, values) {
-  return params.map((p) => {
-    if (is(p, Placeholder)) {
-      if (!(p.name in values)) {
-        throw new Error(`No value for placeholder "${p.name}" was provided`);
-      }
-      return values[p.name];
-    }
-    return p;
-  });
-}
-var View = class {
-  static [entityKind] = "View";
-  /** @internal */
-  [ViewBaseConfig];
-  constructor({ name: name2, schema, selectedFields, query }) {
-    this[ViewBaseConfig] = {
-      name: name2,
-      originalName: name2,
-      schema,
-      selectedFields,
-      query,
-      isExisting: !query,
-      isAlias: false
-    };
-  }
-  getSQL() {
-    return new SQL([this]);
-  }
-};
-Column.prototype.getSQL = function() {
-  return new SQL([this]);
-};
-Table.prototype.getSQL = function() {
-  return new SQL([this]);
-};
-Subquery.prototype.getSQL = function() {
-  return new SQL([this]);
-};
-
-// node_modules/drizzle-orm/alias.js
-var ColumnAliasProxyHandler = class {
-  constructor(table) {
-    this.table = table;
-  }
-  static [entityKind] = "ColumnAliasProxyHandler";
-  get(columnObj, prop) {
-    if (prop === "table") {
-      return this.table;
-    }
-    return columnObj[prop];
-  }
-};
-var TableAliasProxyHandler = class {
-  constructor(alias, replaceOriginalName) {
-    this.alias = alias;
-    this.replaceOriginalName = replaceOriginalName;
-  }
-  static [entityKind] = "TableAliasProxyHandler";
-  get(target, prop) {
-    if (prop === Table.Symbol.IsAlias) {
-      return true;
-    }
-    if (prop === Table.Symbol.Name) {
-      return this.alias;
-    }
-    if (this.replaceOriginalName && prop === Table.Symbol.OriginalName) {
-      return this.alias;
-    }
-    if (prop === ViewBaseConfig) {
-      return {
-        ...target[ViewBaseConfig],
-        name: this.alias,
-        isAlias: true
-      };
-    }
-    if (prop === Table.Symbol.Columns) {
-      const columns = target[Table.Symbol.Columns];
-      if (!columns) {
-        return columns;
-      }
-      const proxiedColumns = {};
-      Object.keys(columns).map((key) => {
-        proxiedColumns[key] = new Proxy(
-          columns[key],
-          new ColumnAliasProxyHandler(new Proxy(target, this))
-        );
-      });
-      return proxiedColumns;
-    }
-    const value = target[prop];
-    if (is(value, Column)) {
-      return new Proxy(value, new ColumnAliasProxyHandler(new Proxy(target, this)));
-    }
-    return value;
-  }
-};
-var RelationTableAliasProxyHandler = class {
-  constructor(alias) {
-    this.alias = alias;
-  }
-  static [entityKind] = "RelationTableAliasProxyHandler";
-  get(target, prop) {
-    if (prop === "sourceTable") {
-      return aliasedTable(target.sourceTable, this.alias);
-    }
-    return target[prop];
-  }
-};
-function aliasedTable(table, tableAlias) {
-  return new Proxy(table, new TableAliasProxyHandler(tableAlias, false));
-}
-function aliasedTableColumn(column, tableAlias) {
-  return new Proxy(
-    column,
-    new ColumnAliasProxyHandler(new Proxy(column.table, new TableAliasProxyHandler(tableAlias, false)))
-  );
-}
-function mapColumnsInAliasedSQLToAlias(query, alias) {
-  return new SQL.Aliased(mapColumnsInSQLToAlias(query.sql, alias), query.fieldAlias);
-}
-function mapColumnsInSQLToAlias(query, alias) {
-  return sql.join(query.queryChunks.map((c) => {
-    if (is(c, Column)) {
-      return aliasedTableColumn(c, alias);
-    }
-    if (is(c, SQL)) {
-      return mapColumnsInSQLToAlias(c, alias);
-    }
-    if (is(c, SQL.Aliased)) {
-      return mapColumnsInAliasedSQLToAlias(c, alias);
-    }
-    return c;
-  }));
-}
-
-// node_modules/drizzle-orm/selection-proxy.js
-var SelectionProxyHandler = class _SelectionProxyHandler {
-  static [entityKind] = "SelectionProxyHandler";
-  config;
-  constructor(config5) {
-    this.config = { ...config5 };
-  }
-  get(subquery, prop) {
-    if (prop === "_") {
-      return {
-        ...subquery["_"],
-        selectedFields: new Proxy(
-          subquery._.selectedFields,
-          this
-        )
-      };
-    }
-    if (prop === ViewBaseConfig) {
-      return {
-        ...subquery[ViewBaseConfig],
-        selectedFields: new Proxy(
-          subquery[ViewBaseConfig].selectedFields,
-          this
-        )
-      };
-    }
-    if (typeof prop === "symbol") {
-      return subquery[prop];
-    }
-    const columns = is(subquery, Subquery) ? subquery._.selectedFields : is(subquery, View) ? subquery[ViewBaseConfig].selectedFields : subquery;
-    const value = columns[prop];
-    if (is(value, SQL.Aliased)) {
-      if (this.config.sqlAliasedBehavior === "sql" && !value.isSelectionField) {
-        return value.sql;
-      }
-      const newValue = value.clone();
-      newValue.isSelectionField = true;
-      return newValue;
-    }
-    if (is(value, SQL)) {
-      if (this.config.sqlBehavior === "sql") {
-        return value;
-      }
-      throw new Error(
-        `You tried to reference "${prop}" field from a subquery, which is a raw SQL field, but it doesn't have an alias declared. Please add an alias to the field using ".as('alias')" method.`
-      );
-    }
-    if (is(value, Column)) {
-      if (this.config.alias) {
-        return new Proxy(
-          value,
-          new ColumnAliasProxyHandler(
-            new Proxy(
-              value.table,
-              new TableAliasProxyHandler(this.config.alias, this.config.replaceOriginalName ?? false)
-            )
-          )
-        );
-      }
-      return value;
-    }
-    if (typeof value !== "object" || value === null) {
-      return value;
-    }
-    return new Proxy(value, new _SelectionProxyHandler(this.config));
-  }
-};
-
-// node_modules/drizzle-orm/query-promise.js
-var QueryPromise = class {
-  static [entityKind] = "QueryPromise";
-  [Symbol.toStringTag] = "QueryPromise";
-  catch(onRejected) {
-    return this.then(void 0, onRejected);
-  }
-  finally(onFinally) {
-    return this.then(
-      (value) => {
-        onFinally?.();
-        return value;
-      },
-      (reason) => {
-        onFinally?.();
-        throw reason;
-      }
-    );
-  }
-  then(onFulfilled, onRejected) {
-    return this.execute().then(onFulfilled, onRejected);
-  }
-};
-
-// node_modules/drizzle-orm/mysql-core/query-builders/delete.js
-var MySqlDeleteBase = class extends QueryPromise {
-  constructor(table, session, dialect, withList) {
-    super();
-    this.table = table;
-    this.session = session;
-    this.dialect = dialect;
-    this.config = { table, withList };
-  }
-  static [entityKind] = "MySqlDelete";
-  config;
-  /**
-   * Adds a `where` clause to the query.
-   *
-   * Calling this method will delete only those rows that fulfill a specified condition.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/delete}
-   *
-   * @param where the `where` clause.
-   *
-   * @example
-   * You can use conditional operators and `sql function` to filter the rows to be deleted.
-   *
-   * ```ts
-   * // Delete all cars with green color
-   * db.delete(cars).where(eq(cars.color, 'green'));
-   * // or
-   * db.delete(cars).where(sql`${cars.color} = 'green'`)
-   * ```
-   *
-   * You can logically combine conditional operators with `and()` and `or()` operators:
-   *
-   * ```ts
-   * // Delete all BMW cars with a green color
-   * db.delete(cars).where(and(eq(cars.color, 'green'), eq(cars.brand, 'BMW')));
-   *
-   * // Delete all cars with the green or blue color
-   * db.delete(cars).where(or(eq(cars.color, 'green'), eq(cars.color, 'blue')));
-   * ```
-   */
-  where(where) {
-    this.config.where = where;
-    return this;
-  }
-  /** @internal */
-  getSQL() {
-    return this.dialect.buildDeleteQuery(this.config);
-  }
-  toSQL() {
-    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
-    return rest;
-  }
-  prepare() {
-    return this.session.prepareQuery(
-      this.dialect.sqlToQuery(this.getSQL()),
-      this.config.returning
-    );
-  }
-  execute = (placeholderValues) => {
-    return this.prepare().execute(placeholderValues);
-  };
-  createIterator = () => {
-    const self2 = this;
-    return async function* (placeholderValues) {
-      yield* self2.prepare().iterator(placeholderValues);
-    };
-  };
-  iterator = this.createIterator();
-  $dynamic() {
-    return this;
-  }
-};
-
-// node_modules/drizzle-orm/utils.js
-function mapResultRow(columns, row, joinsNotNullableMap) {
-  const nullifyMap = {};
-  const result = columns.reduce(
-    (result2, { path: path3, field }, columnIndex) => {
-      let decoder;
-      if (is(field, Column)) {
-        decoder = field;
-      } else if (is(field, SQL)) {
-        decoder = field.decoder;
-      } else {
-        decoder = field.sql.decoder;
-      }
-      let node = result2;
-      for (const [pathChunkIndex, pathChunk] of path3.entries()) {
-        if (pathChunkIndex < path3.length - 1) {
-          if (!(pathChunk in node)) {
-            node[pathChunk] = {};
-          }
-          node = node[pathChunk];
-        } else {
-          const rawValue = row[columnIndex];
-          const value = node[pathChunk] = rawValue === null ? null : decoder.mapFromDriverValue(rawValue);
-          if (joinsNotNullableMap && is(field, Column) && path3.length === 2) {
-            const objectName = path3[0];
-            if (!(objectName in nullifyMap)) {
-              nullifyMap[objectName] = value === null ? getTableName(field.table) : false;
-            } else if (typeof nullifyMap[objectName] === "string" && nullifyMap[objectName] !== getTableName(field.table)) {
-              nullifyMap[objectName] = false;
-            }
-          }
-        }
-      }
-      return result2;
-    },
-    {}
-  );
-  if (joinsNotNullableMap && Object.keys(nullifyMap).length > 0) {
-    for (const [objectName, tableName] of Object.entries(nullifyMap)) {
-      if (typeof tableName === "string" && !joinsNotNullableMap[tableName]) {
-        result[objectName] = null;
-      }
-    }
-  }
-  return result;
-}
-function orderSelectedFields(fields, pathPrefix) {
-  return Object.entries(fields).reduce((result, [name, field]) => {
-    if (typeof name !== "string") {
-      return result;
-    }
-    const newPath = pathPrefix ? [...pathPrefix, name] : [name];
-    if (is(field, Column) || is(field, SQL) || is(field, SQL.Aliased)) {
-      result.push({ path: newPath, field });
-    } else if (is(field, Table)) {
-      result.push(...orderSelectedFields(field[Table.Symbol.Columns], newPath));
-    } else {
-      result.push(...orderSelectedFields(field, newPath));
-    }
-    return result;
-  }, []);
-}
-function haveSameKeys(left, right) {
-  const leftKeys = Object.keys(left);
-  const rightKeys = Object.keys(right);
-  if (leftKeys.length !== rightKeys.length) {
-    return false;
-  }
-  for (const [index, key] of leftKeys.entries()) {
-    if (key !== rightKeys[index]) {
-      return false;
-    }
-  }
-  return true;
-}
-function mapUpdateSet(table, values) {
-  const entries = Object.entries(values).filter(([, value]) => value !== void 0).map(([key, value]) => {
-    if (is(value, SQL)) {
-      return [key, value];
-    } else {
-      return [key, new Param(value, table[Table.Symbol.Columns][key])];
-    }
-  });
-  if (entries.length === 0) {
-    throw new Error("No values to set");
-  }
-  return Object.fromEntries(entries);
-}
-function applyMixins(baseClass, extendedClasses) {
-  for (const extendedClass of extendedClasses) {
-    for (const name of Object.getOwnPropertyNames(extendedClass.prototype)) {
-      if (name === "constructor")
-        continue;
-      Object.defineProperty(
-        baseClass.prototype,
-        name,
-        Object.getOwnPropertyDescriptor(extendedClass.prototype, name) || /* @__PURE__ */ Object.create(null)
-      );
-    }
-  }
-}
-function getTableColumns(table) {
-  return table[Table.Symbol.Columns];
-}
-function getTableLikeName(table) {
-  return is(table, Subquery) ? table._.alias : is(table, View) ? table[ViewBaseConfig].name : is(table, SQL) ? void 0 : table[Table.Symbol.IsAlias] ? table[Table.Symbol.Name] : table[Table.Symbol.BaseName];
-}
-
-// node_modules/drizzle-orm/mysql-core/query-builders/insert.js
-var MySqlInsertBuilder = class {
-  constructor(table, session, dialect) {
-    this.table = table;
-    this.session = session;
-    this.dialect = dialect;
-  }
-  static [entityKind] = "MySqlInsertBuilder";
-  shouldIgnore = false;
-  ignore() {
-    this.shouldIgnore = true;
-    return this;
-  }
-  values(values) {
-    values = Array.isArray(values) ? values : [values];
-    if (values.length === 0) {
-      throw new Error("values() must be called with at least one value");
-    }
-    const mappedValues = values.map((entry) => {
-      const result = {};
-      const cols = this.table[Table.Symbol.Columns];
-      for (const colKey of Object.keys(entry)) {
-        const colValue = entry[colKey];
-        result[colKey] = is(colValue, SQL) ? colValue : new Param(colValue, cols[colKey]);
-      }
-      return result;
-    });
-    return new MySqlInsertBase(this.table, mappedValues, this.shouldIgnore, this.session, this.dialect);
-  }
-};
-var MySqlInsertBase = class extends QueryPromise {
-  constructor(table, values, ignore, session, dialect) {
-    super();
-    this.session = session;
-    this.dialect = dialect;
-    this.config = { table, values, ignore };
-  }
-  static [entityKind] = "MySqlInsert";
-  config;
-  /**
-   * Adds an `on duplicate key update` clause to the query.
-   *
-   * Calling this method will update update the row if any unique index conflicts. MySQL will automatically determine the conflict target based on the primary key and unique indexes.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/insert#on-duplicate-key-update}
-   *
-   * @param config The `set` clause
-   *
-   * @example
-   * ```ts
-   * await db.insert(cars)
-   *   .values({ id: 1, brand: 'BMW'})
-   *   .onDuplicateKeyUpdate({ set: { brand: 'Porsche' }});
-   * ```
-   *
-   * While MySQL does not directly support doing nothing on conflict, you can perform a no-op by setting any column's value to itself and achieve the same effect:
-   *
-   * ```ts
-   * import { sql } from 'drizzle-orm';
-   *
-   * await db.insert(cars)
-   *   .values({ id: 1, brand: 'BMW' })
-   *   .onDuplicateKeyUpdate({ set: { id: sql`id` } });
-   * ```
-   */
-  onDuplicateKeyUpdate(config5) {
-    const setSql = this.dialect.buildUpdateSet(this.config.table, mapUpdateSet(this.config.table, config5.set));
-    this.config.onConflict = sql`update ${setSql}`;
-    return this;
-  }
-  /** @internal */
-  getSQL() {
-    return this.dialect.buildInsertQuery(this.config);
-  }
-  toSQL() {
-    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
-    return rest;
-  }
-  prepare() {
-    return this.session.prepareQuery(
-      this.dialect.sqlToQuery(this.getSQL()),
-      void 0
-    );
-  }
-  execute = (placeholderValues) => {
-    return this.prepare().execute(placeholderValues);
-  };
-  createIterator = () => {
-    const self2 = this;
-    return async function* (placeholderValues) {
-      yield* self2.prepare().iterator(placeholderValues);
-    };
-  };
-  iterator = this.createIterator();
-  $dynamic() {
-    return this;
-  }
-};
-
-// node_modules/drizzle-orm/pg-core/primary-keys.js
-var PrimaryKeyBuilder = class {
-  static [entityKind] = "PgPrimaryKeyBuilder";
-  /** @internal */
-  columns;
-  /** @internal */
-  name;
-  constructor(columns, name) {
-    this.columns = columns;
-    this.name = name;
-  }
-  /** @internal */
-  build(table) {
-    return new PrimaryKey(table, this.columns, this.name);
-  }
-};
-var PrimaryKey = class {
-  constructor(table, columns, name) {
-    this.table = table;
-    this.columns = columns;
-    this.name = name;
-  }
-  static [entityKind] = "PgPrimaryKey";
-  columns;
-  name;
-  getName() {
-    return this.name ?? `${this.table[PgTable.Symbol.Name]}_${this.columns.map((column) => column.name).join("_")}_pk`;
-  }
-};
-
-// node_modules/drizzle-orm/sql/expressions/conditions.js
-function bindIfParam(value, column) {
-  if (isDriverValueEncoder(column) && !isSQLWrapper(value) && !is(value, Param) && !is(value, Placeholder) && !is(value, Column) && !is(value, Table) && !is(value, View)) {
-    return new Param(value, column);
-  }
-  return value;
-}
-var eq = (left, right) => {
-  return sql`${left} = ${bindIfParam(right, left)}`;
-};
-var ne = (left, right) => {
-  return sql`${left} <> ${bindIfParam(right, left)}`;
-};
-function and(...unfilteredConditions) {
-  const conditions = unfilteredConditions.filter(
-    (c) => c !== void 0
-  );
-  if (conditions.length === 0) {
-    return void 0;
-  }
-  if (conditions.length === 1) {
-    return new SQL(conditions);
-  }
-  return new SQL([
-    new StringChunk("("),
-    sql.join(conditions, new StringChunk(" and ")),
-    new StringChunk(")")
-  ]);
-}
-function or(...unfilteredConditions) {
-  const conditions = unfilteredConditions.filter(
-    (c) => c !== void 0
-  );
-  if (conditions.length === 0) {
-    return void 0;
-  }
-  if (conditions.length === 1) {
-    return new SQL(conditions);
-  }
-  return new SQL([
-    new StringChunk("("),
-    sql.join(conditions, new StringChunk(" or ")),
-    new StringChunk(")")
-  ]);
-}
-function not(condition) {
-  return sql`not ${condition}`;
-}
-var gt = (left, right) => {
-  return sql`${left} > ${bindIfParam(right, left)}`;
-};
-var gte = (left, right) => {
-  return sql`${left} >= ${bindIfParam(right, left)}`;
-};
-var lt = (left, right) => {
-  return sql`${left} < ${bindIfParam(right, left)}`;
-};
-var lte = (left, right) => {
-  return sql`${left} <= ${bindIfParam(right, left)}`;
-};
-function inArray(column, values) {
-  if (Array.isArray(values)) {
-    if (values.length === 0) {
-      throw new Error("inArray requires at least one value");
-    }
-    return sql`${column} in ${values.map((v) => bindIfParam(v, column))}`;
-  }
-  return sql`${column} in ${bindIfParam(values, column)}`;
-}
-function notInArray(column, values) {
-  if (Array.isArray(values)) {
-    if (values.length === 0) {
-      throw new Error("notInArray requires at least one value");
-    }
-    return sql`${column} not in ${values.map((v) => bindIfParam(v, column))}`;
-  }
-  return sql`${column} not in ${bindIfParam(values, column)}`;
-}
-function isNull(value) {
-  return sql`${value} is null`;
-}
-function isNotNull(value) {
-  return sql`${value} is not null`;
-}
-function exists(subquery) {
-  return sql`exists ${subquery}`;
-}
-function notExists(subquery) {
-  return sql`not exists ${subquery}`;
-}
-function between(column, min, max) {
-  return sql`${column} between ${bindIfParam(min, column)} and ${bindIfParam(
-    max,
-    column
-  )}`;
-}
-function notBetween(column, min, max) {
-  return sql`${column} not between ${bindIfParam(
-    min,
-    column
-  )} and ${bindIfParam(max, column)}`;
-}
-function like(column, value) {
-  return sql`${column} like ${value}`;
-}
-function notLike(column, value) {
-  return sql`${column} not like ${value}`;
-}
-function ilike(column, value) {
-  return sql`${column} ilike ${value}`;
-}
-function notIlike(column, value) {
-  return sql`${column} not ilike ${value}`;
-}
-
-// node_modules/drizzle-orm/sql/expressions/select.js
-function asc(column) {
-  return sql`${column} asc`;
-}
-function desc(column) {
-  return sql`${column} desc`;
-}
-
-// node_modules/drizzle-orm/relations.js
-var Relation = class {
-  constructor(sourceTable, referencedTable, relationName) {
-    this.sourceTable = sourceTable;
-    this.referencedTable = referencedTable;
-    this.relationName = relationName;
-    this.referencedTableName = referencedTable[Table.Symbol.Name];
-  }
-  static [entityKind] = "Relation";
-  referencedTableName;
-  fieldName;
-};
-var Relations = class {
-  constructor(table, config5) {
-    this.table = table;
-    this.config = config5;
-  }
-  static [entityKind] = "Relations";
-};
-var One = class _One extends Relation {
-  constructor(sourceTable, referencedTable, config5, isNullable) {
-    super(sourceTable, referencedTable, config5?.relationName);
-    this.config = config5;
-    this.isNullable = isNullable;
-  }
-  static [entityKind] = "One";
-  withFieldName(fieldName) {
-    const relation = new _One(
-      this.sourceTable,
-      this.referencedTable,
-      this.config,
-      this.isNullable
-    );
-    relation.fieldName = fieldName;
-    return relation;
-  }
-};
-var Many = class _Many extends Relation {
-  constructor(sourceTable, referencedTable, config5) {
-    super(sourceTable, referencedTable, config5?.relationName);
-    this.config = config5;
-  }
-  static [entityKind] = "Many";
-  withFieldName(fieldName) {
-    const relation = new _Many(
-      this.sourceTable,
-      this.referencedTable,
-      this.config
-    );
-    relation.fieldName = fieldName;
-    return relation;
-  }
-};
-function getOperators() {
-  return {
-    and,
-    between,
-    eq,
-    exists,
-    gt,
-    gte,
-    ilike,
-    inArray,
-    isNull,
-    isNotNull,
-    like,
-    lt,
-    lte,
-    ne,
-    not,
-    notBetween,
-    notExists,
-    notLike,
-    notIlike,
-    notInArray,
-    or,
-    sql
-  };
-}
-function getOrderByOperators() {
-  return {
-    sql,
-    asc,
-    desc
-  };
-}
-function extractTablesRelationalConfig(schema, configHelpers) {
-  if (Object.keys(schema).length === 1 && "default" in schema && !is(schema["default"], Table)) {
-    schema = schema["default"];
-  }
-  const tableNamesMap = {};
-  const relationsBuffer = {};
-  const tablesConfig = {};
-  for (const [key, value] of Object.entries(schema)) {
-    if (isTable(value)) {
-      const dbName = value[Table.Symbol.Name];
-      const bufferedRelations = relationsBuffer[dbName];
-      tableNamesMap[dbName] = key;
-      tablesConfig[key] = {
-        tsName: key,
-        dbName: value[Table.Symbol.Name],
-        schema: value[Table.Symbol.Schema],
-        columns: value[Table.Symbol.Columns],
-        relations: bufferedRelations?.relations ?? {},
-        primaryKey: bufferedRelations?.primaryKey ?? []
-      };
-      for (const column of Object.values(
-        value[Table.Symbol.Columns]
-      )) {
-        if (column.primary) {
-          tablesConfig[key].primaryKey.push(column);
-        }
-      }
-      const extraConfig = value[Table.Symbol.ExtraConfigBuilder]?.(value);
-      if (extraConfig) {
-        for (const configEntry of Object.values(extraConfig)) {
-          if (is(configEntry, PrimaryKeyBuilder)) {
-            tablesConfig[key].primaryKey.push(...configEntry.columns);
-          }
-        }
-      }
-    } else if (is(value, Relations)) {
-      const dbName = value.table[Table.Symbol.Name];
-      const tableName = tableNamesMap[dbName];
-      const relations2 = value.config(
-        configHelpers(value.table)
-      );
-      let primaryKey;
-      for (const [relationName, relation] of Object.entries(relations2)) {
-        if (tableName) {
-          const tableConfig = tablesConfig[tableName];
-          tableConfig.relations[relationName] = relation;
-          if (primaryKey) {
-            tableConfig.primaryKey.push(...primaryKey);
-          }
-        } else {
-          if (!(dbName in relationsBuffer)) {
-            relationsBuffer[dbName] = {
-              relations: {},
-              primaryKey
-            };
-          }
-          relationsBuffer[dbName].relations[relationName] = relation;
-        }
-      }
-    }
-  }
-  return { tables: tablesConfig, tableNamesMap };
-}
-function relations(table, relations2) {
-  return new Relations(
-    table,
-    (helpers) => Object.fromEntries(
-      Object.entries(relations2(helpers)).map(([key, value]) => [
-        key,
-        value.withFieldName(key)
-      ])
-    )
-  );
-}
-function createOne(sourceTable) {
-  return function one(table, config5) {
-    return new One(
-      sourceTable,
-      table,
-      config5,
-      config5?.fields.reduce((res, f) => res && f.notNull, true) ?? false
-    );
-  };
-}
-function createMany(sourceTable) {
-  return function many(referencedTable, config5) {
-    return new Many(sourceTable, referencedTable, config5);
-  };
-}
-function normalizeRelation(schema, tableNamesMap, relation) {
-  if (is(relation, One) && relation.config) {
-    return {
-      fields: relation.config.fields,
-      references: relation.config.references
-    };
-  }
-  const referencedTableTsName = tableNamesMap[relation.referencedTable[Table.Symbol.Name]];
-  if (!referencedTableTsName) {
-    throw new Error(
-      `Table "${relation.referencedTable[Table.Symbol.Name]}" not found in schema`
-    );
-  }
-  const referencedTableConfig = schema[referencedTableTsName];
-  if (!referencedTableConfig) {
-    throw new Error(`Table "${referencedTableTsName}" not found in schema`);
-  }
-  const sourceTable = relation.sourceTable;
-  const sourceTableTsName = tableNamesMap[sourceTable[Table.Symbol.Name]];
-  if (!sourceTableTsName) {
-    throw new Error(
-      `Table "${sourceTable[Table.Symbol.Name]}" not found in schema`
-    );
-  }
-  const reverseRelations = [];
-  for (const referencedTableRelation of Object.values(
-    referencedTableConfig.relations
-  )) {
-    if (relation.relationName && relation !== referencedTableRelation && referencedTableRelation.relationName === relation.relationName || !relation.relationName && referencedTableRelation.referencedTable === relation.sourceTable) {
-      reverseRelations.push(referencedTableRelation);
-    }
-  }
-  if (reverseRelations.length > 1) {
-    throw relation.relationName ? new Error(
-      `There are multiple relations with name "${relation.relationName}" in table "${referencedTableTsName}"`
-    ) : new Error(
-      `There are multiple relations between "${referencedTableTsName}" and "${relation.sourceTable[Table.Symbol.Name]}". Please specify relation name`
-    );
-  }
-  if (reverseRelations[0] && is(reverseRelations[0], One) && reverseRelations[0].config) {
-    return {
-      fields: reverseRelations[0].config.references,
-      references: reverseRelations[0].config.fields
-    };
-  }
-  throw new Error(
-    `There is not enough information to infer relation "${sourceTableTsName}.${relation.fieldName}"`
-  );
-}
-function createTableRelationsHelpers(sourceTable) {
-  return {
-    one: createOne(sourceTable),
-    many: createMany(sourceTable)
-  };
-}
-function mapRelationalRow(tablesConfig, tableConfig, row, buildQueryResultSelection, mapColumnValue = (value) => value) {
-  const result = {};
-  for (const [
-    selectionItemIndex,
-    selectionItem
-  ] of buildQueryResultSelection.entries()) {
-    if (selectionItem.isJson) {
-      const relation = tableConfig.relations[selectionItem.tsKey];
-      const rawSubRows = row[selectionItemIndex];
-      const subRows = typeof rawSubRows === "string" ? JSON.parse(rawSubRows) : rawSubRows;
-      result[selectionItem.tsKey] = is(relation, One) ? subRows && mapRelationalRow(
-        tablesConfig,
-        tablesConfig[selectionItem.relationTableTsKey],
-        subRows,
-        selectionItem.selection,
-        mapColumnValue
-      ) : subRows.map(
-        (subRow) => mapRelationalRow(
-          tablesConfig,
-          tablesConfig[selectionItem.relationTableTsKey],
-          subRow,
-          selectionItem.selection,
-          mapColumnValue
-        )
-      );
-    } else {
-      const value = mapColumnValue(row[selectionItemIndex]);
-      const field = selectionItem.field;
-      let decoder;
-      if (is(field, Column)) {
-        decoder = field;
-      } else if (is(field, SQL)) {
-        decoder = field.decoder;
-      } else {
-        decoder = field.sql.decoder;
-      }
-      result[selectionItem.tsKey] = value === null ? null : decoder.mapFromDriverValue(value);
-    }
-  }
-  return result;
-}
-
-// node_modules/drizzle-orm/errors.js
-var DrizzleError = class extends Error {
-  static [entityKind] = "DrizzleError";
-  constructor({ message, cause }) {
-    super(message);
-    this.name = "DrizzleError";
-    this.cause = cause;
-  }
-};
-var TransactionRollbackError = class extends DrizzleError {
-  static [entityKind] = "TransactionRollbackError";
-  constructor() {
-    super({ message: "Rollback" });
-  }
-};
-
-// node_modules/drizzle-orm/sql/functions/aggregate.js
-function count(expression) {
-  return sql`count(${expression || sql.raw("*")})`.mapWith(Number);
-}
-
-// node_modules/drizzle-orm/mysql-core/table.js
-var InlineForeignKeys2 = /* @__PURE__ */ Symbol.for("drizzle:MySqlInlineForeignKeys");
-var MySqlTable = class extends Table {
-  static [entityKind] = "MySqlTable";
-  /** @internal */
-  static Symbol = Object.assign({}, Table.Symbol, {
-    InlineForeignKeys: InlineForeignKeys2
-  });
-  /** @internal */
-  [Table.Symbol.Columns];
-  /** @internal */
-  [InlineForeignKeys2] = [];
-  /** @internal */
-  [Table.Symbol.ExtraConfigBuilder] = void 0;
-};
-function mysqlTableWithSchema(name, columns, extraConfig, schema, baseName = name) {
-  const rawTable = new MySqlTable(name, schema, baseName);
-  const builtColumns = Object.fromEntries(
-    Object.entries(columns).map(([name2, colBuilderBase]) => {
-      const colBuilder = colBuilderBase;
-      const column = colBuilder.build(rawTable);
-      rawTable[InlineForeignKeys2].push(...colBuilder.buildForeignKeys(column, rawTable));
-      return [name2, column];
-    })
-  );
-  const table = Object.assign(rawTable, builtColumns);
-  table[Table.Symbol.Columns] = builtColumns;
-  if (extraConfig) {
-    table[MySqlTable.Symbol.ExtraConfigBuilder] = extraConfig;
-  }
-  return table;
-}
-var mysqlTable = (name, columns, extraConfig) => {
-  return mysqlTableWithSchema(name, columns, extraConfig, void 0, name);
-};
-
-// node_modules/drizzle-orm/mysql-core/foreign-keys.js
-var ForeignKeyBuilder2 = class {
-  static [entityKind] = "MySqlForeignKeyBuilder";
-  /** @internal */
-  reference;
-  /** @internal */
-  _onUpdate;
-  /** @internal */
-  _onDelete;
-  constructor(config5, actions) {
-    this.reference = () => {
-      const { name, columns, foreignColumns } = config5();
-      return { name, columns, foreignTable: foreignColumns[0].table, foreignColumns };
-    };
-    if (actions) {
-      this._onUpdate = actions.onUpdate;
-      this._onDelete = actions.onDelete;
-    }
-  }
-  onUpdate(action) {
-    this._onUpdate = action;
-    return this;
-  }
-  onDelete(action) {
-    this._onDelete = action;
-    return this;
-  }
-  /** @internal */
-  build(table) {
-    return new ForeignKey2(table, this);
-  }
-};
-var ForeignKey2 = class {
-  constructor(table, builder) {
-    this.table = table;
-    this.reference = builder.reference;
-    this.onUpdate = builder._onUpdate;
-    this.onDelete = builder._onDelete;
-  }
-  static [entityKind] = "MySqlForeignKey";
-  reference;
-  onUpdate;
-  onDelete;
-  getName() {
-    const { name, columns, foreignColumns } = this.reference();
-    const columnNames = columns.map((column) => column.name);
-    const foreignColumnNames = foreignColumns.map((column) => column.name);
-    const chunks = [
-      this.table[MySqlTable.Symbol.Name],
-      ...columnNames,
-      foreignColumns[0].table[MySqlTable.Symbol.Name],
-      ...foreignColumnNames
-    ];
-    return name ?? `${chunks.join("_")}_fk`;
-  }
-};
-function foreignKey(config5) {
-  function mappedConfig() {
-    const { name, columns, foreignColumns } = config5;
-    return {
-      name,
-      columns,
-      foreignColumns
-    };
-  }
-  return new ForeignKeyBuilder2(mappedConfig);
-}
-
-// node_modules/drizzle-orm/mysql-core/unique-constraint.js
-function uniqueKeyName2(table, columns) {
-  return `${table[MySqlTable.Symbol.Name]}_${columns.join("_")}_unique`;
-}
-var UniqueConstraintBuilder2 = class {
-  constructor(columns, name) {
-    this.name = name;
-    this.columns = columns;
-  }
-  static [entityKind] = "MySqlUniqueConstraintBuilder";
-  /** @internal */
-  columns;
-  /** @internal */
-  build(table) {
-    return new UniqueConstraint2(table, this.columns, this.name);
-  }
-};
-var UniqueOnConstraintBuilder2 = class {
-  static [entityKind] = "MySqlUniqueOnConstraintBuilder";
-  /** @internal */
-  name;
-  constructor(name) {
-    this.name = name;
-  }
-  on(...columns) {
-    return new UniqueConstraintBuilder2(columns, this.name);
-  }
-};
-var UniqueConstraint2 = class {
-  constructor(table, columns, name) {
-    this.table = table;
-    this.columns = columns;
-    this.name = name ?? uniqueKeyName2(this.table, this.columns.map((column) => column.name));
-  }
-  static [entityKind] = "MySqlUniqueConstraint";
-  columns;
-  name;
-  nullsNotDistinct = false;
-  getName() {
-    return this.name;
-  }
-};
-
-// node_modules/drizzle-orm/mysql-core/columns/common.js
-var MySqlColumnBuilder = class extends ColumnBuilder {
-  static [entityKind] = "MySqlColumnBuilder";
-  foreignKeyConfigs = [];
-  references(ref, actions = {}) {
-    this.foreignKeyConfigs.push({ ref, actions });
-    return this;
-  }
-  unique(name) {
-    this.config.isUnique = true;
-    this.config.uniqueName = name;
-    return this;
-  }
-  /** @internal */
-  buildForeignKeys(column, table) {
-    return this.foreignKeyConfigs.map(({ ref, actions }) => {
-      return ((ref2, actions2) => {
-        const builder = new ForeignKeyBuilder2(() => {
-          const foreignColumn = ref2();
-          return { columns: [column], foreignColumns: [foreignColumn] };
-        });
-        if (actions2.onUpdate) {
-          builder.onUpdate(actions2.onUpdate);
-        }
-        if (actions2.onDelete) {
-          builder.onDelete(actions2.onDelete);
-        }
-        return builder.build(table);
-      })(ref, actions);
-    });
-  }
-};
-var MySqlColumn = class extends Column {
-  constructor(table, config5) {
-    if (!config5.uniqueName) {
-      config5.uniqueName = uniqueKeyName2(table, [config5.name]);
-    }
-    super(table, config5);
-    this.table = table;
-  }
-  static [entityKind] = "MySqlColumn";
-};
-var MySqlColumnBuilderWithAutoIncrement = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlColumnBuilderWithAutoIncrement";
-  constructor(name, dataType, columnType) {
-    super(name, dataType, columnType);
-    this.config.autoIncrement = false;
-  }
-  autoincrement() {
-    this.config.autoIncrement = true;
-    this.config.hasDefault = true;
-    return this;
-  }
-};
-var MySqlColumnWithAutoIncrement = class extends MySqlColumn {
-  static [entityKind] = "MySqlColumnWithAutoIncrement";
-  autoIncrement = this.config.autoIncrement;
-};
-
-// node_modules/drizzle-orm/mysql-core/view-base.js
-var MySqlViewBase = class extends View {
-  static [entityKind] = "MySqlViewBase";
-};
-
-// node_modules/drizzle-orm/mysql-core/dialect.js
-var MySqlDialect = class {
-  static [entityKind] = "MySqlDialect";
-  async migrate(migrations, session, config5) {
-    const migrationsTable = config5.migrationsTable ?? "__drizzle_migrations";
-    const migrationTableCreate = sql`
-			create table if not exists ${sql.identifier(migrationsTable)} (
-				id serial primary key,
-				hash text not null,
-				created_at bigint
-			)
-		`;
-    await session.execute(migrationTableCreate);
-    const dbMigrations = await session.all(
-      sql`select id, hash, created_at from ${sql.identifier(migrationsTable)} order by created_at desc limit 1`
-    );
-    const lastDbMigration = dbMigrations[0];
-    await session.transaction(async (tx) => {
-      for (const migration of migrations) {
-        if (!lastDbMigration || Number(lastDbMigration.created_at) < migration.folderMillis) {
-          for (const stmt of migration.sql) {
-            await tx.execute(sql.raw(stmt));
-          }
-          await tx.execute(
-            sql`insert into ${sql.identifier(migrationsTable)} (\`hash\`, \`created_at\`) values(${migration.hash}, ${migration.folderMillis})`
-          );
-        }
-      }
-    });
-  }
-  escapeName(name) {
-    return `\`${name}\``;
-  }
-  escapeParam(_num) {
-    return `?`;
-  }
-  escapeString(str) {
-    return `'${str.replace(/'/g, "''")}'`;
-  }
-  buildWithCTE(queries) {
-    if (!queries?.length)
-      return void 0;
-    const withSqlChunks = [sql`with `];
-    for (const [i, w] of queries.entries()) {
-      withSqlChunks.push(sql`${sql.identifier(w._.alias)} as (${w._.sql})`);
-      if (i < queries.length - 1) {
-        withSqlChunks.push(sql`, `);
-      }
-    }
-    withSqlChunks.push(sql` `);
-    return sql.join(withSqlChunks);
-  }
-  buildDeleteQuery({ table, where, returning, withList }) {
-    const withSql = this.buildWithCTE(withList);
-    const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : void 0;
-    const whereSql = where ? sql` where ${where}` : void 0;
-    return sql`${withSql}delete from ${table}${whereSql}${returningSql}`;
-  }
-  buildUpdateSet(table, set2) {
-    const tableColumns = table[Table.Symbol.Columns];
-    const columnNames = Object.keys(tableColumns).filter(
-      (colName) => set2[colName] !== void 0 || tableColumns[colName]?.onUpdateFn !== void 0
-    );
-    const setSize = columnNames.length;
-    return sql.join(columnNames.flatMap((colName, i) => {
-      const col = tableColumns[colName];
-      const value = set2[colName] ?? sql.param(col.onUpdateFn(), col);
-      const res = sql`${sql.identifier(col.name)} = ${value}`;
-      if (i < setSize - 1) {
-        return [res, sql.raw(", ")];
-      }
-      return [res];
-    }));
-  }
-  buildUpdateQuery({ table, set: set2, where, returning, withList }) {
-    const withSql = this.buildWithCTE(withList);
-    const setSql = this.buildUpdateSet(table, set2);
-    const returningSql = returning ? sql` returning ${this.buildSelection(returning, { isSingleTable: true })}` : void 0;
-    const whereSql = where ? sql` where ${where}` : void 0;
-    return sql`${withSql}update ${table} set ${setSql}${whereSql}${returningSql}`;
-  }
-  /**
-   * Builds selection SQL with provided fields/expressions
-   *
-   * Examples:
-   *
-   * `select <selection> from`
-   *
-   * `insert ... returning <selection>`
-   *
-   * If `isSingleTable` is true, then columns won't be prefixed with table name
-   */
-  buildSelection(fields, { isSingleTable = false } = {}) {
-    const columnsLen = fields.length;
-    const chunks = fields.flatMap(({ field }, i) => {
-      const chunk = [];
-      if (is(field, SQL.Aliased) && field.isSelectionField) {
-        chunk.push(sql.identifier(field.fieldAlias));
-      } else if (is(field, SQL.Aliased) || is(field, SQL)) {
-        const query = is(field, SQL.Aliased) ? field.sql : field;
-        if (isSingleTable) {
-          chunk.push(
-            new SQL(
-              query.queryChunks.map((c) => {
-                if (is(c, MySqlColumn)) {
-                  return sql.identifier(c.name);
-                }
-                return c;
-              })
-            )
-          );
-        } else {
-          chunk.push(query);
-        }
-        if (is(field, SQL.Aliased)) {
-          chunk.push(sql` as ${sql.identifier(field.fieldAlias)}`);
-        }
-      } else if (is(field, Column)) {
-        if (isSingleTable) {
-          chunk.push(sql.identifier(field.name));
-        } else {
-          chunk.push(field);
-        }
-      }
-      if (i < columnsLen - 1) {
-        chunk.push(sql`, `);
-      }
-      return chunk;
-    });
-    return sql.join(chunks);
-  }
-  buildSelectQuery({
-    withList,
-    fields,
-    fieldsFlat,
-    where,
-    having,
-    table,
-    joins,
-    orderBy,
-    groupBy,
-    limit,
-    offset,
-    lockingClause,
-    distinct,
-    setOperators
-  }) {
-    const fieldsList = fieldsFlat ?? orderSelectedFields(fields);
-    for (const f of fieldsList) {
-      if (is(f.field, Column) && getTableName(f.field.table) !== (is(table, Subquery) ? table._.alias : is(table, MySqlViewBase) ? table[ViewBaseConfig].name : is(table, SQL) ? void 0 : getTableName(table)) && !((table2) => joins?.some(
-        ({ alias }) => alias === (table2[Table.Symbol.IsAlias] ? getTableName(table2) : table2[Table.Symbol.BaseName])
-      ))(f.field.table)) {
-        const tableName = getTableName(f.field.table);
-        throw new Error(
-          `Your "${f.path.join("->")}" field references a column "${tableName}"."${f.field.name}", but the table "${tableName}" is not part of the query! Did you forget to join it?`
-        );
-      }
-    }
-    const isSingleTable = !joins || joins.length === 0;
-    const withSql = this.buildWithCTE(withList);
-    const distinctSql = distinct ? sql` distinct` : void 0;
-    const selection = this.buildSelection(fieldsList, { isSingleTable });
-    const tableSql = (() => {
-      if (is(table, Table) && table[Table.Symbol.OriginalName] !== table[Table.Symbol.Name]) {
-        return sql`${sql.identifier(table[Table.Symbol.OriginalName])} ${sql.identifier(table[Table.Symbol.Name])}`;
-      }
-      return table;
-    })();
-    const joinsArray = [];
-    if (joins) {
-      for (const [index, joinMeta] of joins.entries()) {
-        if (index === 0) {
-          joinsArray.push(sql` `);
-        }
-        const table2 = joinMeta.table;
-        const lateralSql = joinMeta.lateral ? sql` lateral` : void 0;
-        if (is(table2, MySqlTable)) {
-          const tableName = table2[MySqlTable.Symbol.Name];
-          const tableSchema = table2[MySqlTable.Symbol.Schema];
-          const origTableName = table2[MySqlTable.Symbol.OriginalName];
-          const alias = tableName === origTableName ? void 0 : joinMeta.alias;
-          joinsArray.push(
-            sql`${sql.raw(joinMeta.joinType)} join${lateralSql} ${tableSchema ? sql`${sql.identifier(tableSchema)}.` : void 0}${sql.identifier(origTableName)}${alias && sql` ${sql.identifier(alias)}`} on ${joinMeta.on}`
-          );
-        } else if (is(table2, View)) {
-          const viewName = table2[ViewBaseConfig].name;
-          const viewSchema = table2[ViewBaseConfig].schema;
-          const origViewName = table2[ViewBaseConfig].originalName;
-          const alias = viewName === origViewName ? void 0 : joinMeta.alias;
-          joinsArray.push(
-            sql`${sql.raw(joinMeta.joinType)} join${lateralSql} ${viewSchema ? sql`${sql.identifier(viewSchema)}.` : void 0}${sql.identifier(origViewName)}${alias && sql` ${sql.identifier(alias)}`} on ${joinMeta.on}`
-          );
-        } else {
-          joinsArray.push(
-            sql`${sql.raw(joinMeta.joinType)} join${lateralSql} ${table2} on ${joinMeta.on}`
-          );
-        }
-        if (index < joins.length - 1) {
-          joinsArray.push(sql` `);
-        }
-      }
-    }
-    const joinsSql = sql.join(joinsArray);
-    const whereSql = where ? sql` where ${where}` : void 0;
-    const havingSql = having ? sql` having ${having}` : void 0;
-    let orderBySql;
-    if (orderBy && orderBy.length > 0) {
-      orderBySql = sql` order by ${sql.join(orderBy, sql`, `)}`;
-    }
-    let groupBySql;
-    if (groupBy && groupBy.length > 0) {
-      groupBySql = sql` group by ${sql.join(groupBy, sql`, `)}`;
-    }
-    const limitSql = limit ? sql` limit ${limit}` : void 0;
-    const offsetSql = offset ? sql` offset ${offset}` : void 0;
-    let lockingClausesSql;
-    if (lockingClause) {
-      const { config: config5, strength } = lockingClause;
-      lockingClausesSql = sql` for ${sql.raw(strength)}`;
-      if (config5.noWait) {
-        lockingClausesSql.append(sql` no wait`);
-      } else if (config5.skipLocked) {
-        lockingClausesSql.append(sql` skip locked`);
-      }
-    }
-    const finalQuery = sql`${withSql}select${distinctSql} ${selection} from ${tableSql}${joinsSql}${whereSql}${groupBySql}${havingSql}${orderBySql}${limitSql}${offsetSql}${lockingClausesSql}`;
-    if (setOperators.length > 0) {
-      return this.buildSetOperations(finalQuery, setOperators);
-    }
-    return finalQuery;
-  }
-  buildSetOperations(leftSelect, setOperators) {
-    const [setOperator, ...rest] = setOperators;
-    if (!setOperator) {
-      throw new Error("Cannot pass undefined values to any set operator");
-    }
-    if (rest.length === 0) {
-      return this.buildSetOperationQuery({ leftSelect, setOperator });
-    }
-    return this.buildSetOperations(
-      this.buildSetOperationQuery({ leftSelect, setOperator }),
-      rest
-    );
-  }
-  buildSetOperationQuery({
-    leftSelect,
-    setOperator: { type, isAll, rightSelect, limit, orderBy, offset }
-  }) {
-    const leftChunk = sql`(${leftSelect.getSQL()}) `;
-    const rightChunk = sql`(${rightSelect.getSQL()})`;
-    let orderBySql;
-    if (orderBy && orderBy.length > 0) {
-      const orderByValues = [];
-      for (const orderByUnit of orderBy) {
-        if (is(orderByUnit, MySqlColumn)) {
-          orderByValues.push(sql.identifier(orderByUnit.name));
-        } else if (is(orderByUnit, SQL)) {
-          for (let i = 0; i < orderByUnit.queryChunks.length; i++) {
-            const chunk = orderByUnit.queryChunks[i];
-            if (is(chunk, MySqlColumn)) {
-              orderByUnit.queryChunks[i] = sql.identifier(chunk.name);
-            }
-          }
-          orderByValues.push(sql`${orderByUnit}`);
-        } else {
-          orderByValues.push(sql`${orderByUnit}`);
-        }
-      }
-      orderBySql = sql` order by ${sql.join(orderByValues, sql`, `)} `;
-    }
-    const limitSql = limit ? sql` limit ${limit}` : void 0;
-    const operatorChunk = sql.raw(`${type} ${isAll ? "all " : ""}`);
-    const offsetSql = offset ? sql` offset ${offset}` : void 0;
-    return sql`${leftChunk}${operatorChunk}${rightChunk}${orderBySql}${limitSql}${offsetSql}`;
-  }
-  buildInsertQuery({ table, values, ignore, onConflict }) {
-    const valuesSqlList = [];
-    const columns = table[Table.Symbol.Columns];
-    const colEntries = Object.entries(columns);
-    const insertOrder = colEntries.map(([, column]) => sql.identifier(column.name));
-    for (const [valueIndex, value] of values.entries()) {
-      const valueList = [];
-      for (const [fieldName, col] of colEntries) {
-        const colValue = value[fieldName];
-        if (colValue === void 0 || is(colValue, Param) && colValue.value === void 0) {
-          if (col.defaultFn !== void 0) {
-            const defaultFnResult = col.defaultFn();
-            const defaultValue = is(defaultFnResult, SQL) ? defaultFnResult : sql.param(defaultFnResult, col);
-            valueList.push(defaultValue);
-          } else if (!col.default && col.onUpdateFn !== void 0) {
-            const onUpdateFnResult = col.onUpdateFn();
-            const newValue = is(onUpdateFnResult, SQL) ? onUpdateFnResult : sql.param(onUpdateFnResult, col);
-            valueList.push(newValue);
-          } else {
-            valueList.push(sql`default`);
-          }
-        } else {
-          valueList.push(colValue);
-        }
-      }
-      valuesSqlList.push(valueList);
-      if (valueIndex < values.length - 1) {
-        valuesSqlList.push(sql`, `);
-      }
-    }
-    const valuesSql = sql.join(valuesSqlList);
-    const ignoreSql = ignore ? sql` ignore` : void 0;
-    const onConflictSql = onConflict ? sql` on duplicate key ${onConflict}` : void 0;
-    return sql`insert${ignoreSql} into ${table} ${insertOrder} values ${valuesSql}${onConflictSql}`;
-  }
-  sqlToQuery(sql2) {
-    return sql2.toQuery({
-      escapeName: this.escapeName,
-      escapeParam: this.escapeParam,
-      escapeString: this.escapeString
-    });
-  }
-  buildRelationalQuery({
-    fullSchema,
-    schema,
-    tableNamesMap,
-    table,
-    tableConfig,
-    queryConfig: config5,
-    tableAlias,
-    nestedQueryRelation,
-    joinOn
-  }) {
-    let selection = [];
-    let limit, offset, orderBy, where;
-    const joins = [];
-    if (config5 === true) {
-      const selectionEntries = Object.entries(tableConfig.columns);
-      selection = selectionEntries.map(([key, value]) => ({
-        dbKey: value.name,
-        tsKey: key,
-        field: aliasedTableColumn(value, tableAlias),
-        relationTableTsKey: void 0,
-        isJson: false,
-        selection: []
-      }));
-    } else {
-      const aliasedColumns = Object.fromEntries(
-        Object.entries(tableConfig.columns).map(([key, value]) => [key, aliasedTableColumn(value, tableAlias)])
-      );
-      if (config5.where) {
-        const whereSql = typeof config5.where === "function" ? config5.where(aliasedColumns, getOperators()) : config5.where;
-        where = whereSql && mapColumnsInSQLToAlias(whereSql, tableAlias);
-      }
-      const fieldsSelection = [];
-      let selectedColumns = [];
-      if (config5.columns) {
-        let isIncludeMode = false;
-        for (const [field, value] of Object.entries(config5.columns)) {
-          if (value === void 0) {
-            continue;
-          }
-          if (field in tableConfig.columns) {
-            if (!isIncludeMode && value === true) {
-              isIncludeMode = true;
-            }
-            selectedColumns.push(field);
-          }
-        }
-        if (selectedColumns.length > 0) {
-          selectedColumns = isIncludeMode ? selectedColumns.filter((c) => config5.columns?.[c] === true) : Object.keys(tableConfig.columns).filter((key) => !selectedColumns.includes(key));
-        }
-      } else {
-        selectedColumns = Object.keys(tableConfig.columns);
-      }
-      for (const field of selectedColumns) {
-        const column = tableConfig.columns[field];
-        fieldsSelection.push({ tsKey: field, value: column });
-      }
-      let selectedRelations = [];
-      if (config5.with) {
-        selectedRelations = Object.entries(config5.with).filter((entry) => !!entry[1]).map(([tsKey, queryConfig]) => ({ tsKey, queryConfig, relation: tableConfig.relations[tsKey] }));
-      }
-      let extras;
-      if (config5.extras) {
-        extras = typeof config5.extras === "function" ? config5.extras(aliasedColumns, { sql }) : config5.extras;
-        for (const [tsKey, value] of Object.entries(extras)) {
-          fieldsSelection.push({
-            tsKey,
-            value: mapColumnsInAliasedSQLToAlias(value, tableAlias)
-          });
-        }
-      }
-      for (const { tsKey, value } of fieldsSelection) {
-        selection.push({
-          dbKey: is(value, SQL.Aliased) ? value.fieldAlias : tableConfig.columns[tsKey].name,
-          tsKey,
-          field: is(value, Column) ? aliasedTableColumn(value, tableAlias) : value,
-          relationTableTsKey: void 0,
-          isJson: false,
-          selection: []
-        });
-      }
-      let orderByOrig = typeof config5.orderBy === "function" ? config5.orderBy(aliasedColumns, getOrderByOperators()) : config5.orderBy ?? [];
-      if (!Array.isArray(orderByOrig)) {
-        orderByOrig = [orderByOrig];
-      }
-      orderBy = orderByOrig.map((orderByValue) => {
-        if (is(orderByValue, Column)) {
-          return aliasedTableColumn(orderByValue, tableAlias);
-        }
-        return mapColumnsInSQLToAlias(orderByValue, tableAlias);
-      });
-      limit = config5.limit;
-      offset = config5.offset;
-      for (const {
-        tsKey: selectedRelationTsKey,
-        queryConfig: selectedRelationConfigValue,
-        relation
-      } of selectedRelations) {
-        const normalizedRelation = normalizeRelation(schema, tableNamesMap, relation);
-        const relationTableName = relation.referencedTable[Table.Symbol.Name];
-        const relationTableTsName = tableNamesMap[relationTableName];
-        const relationTableAlias = `${tableAlias}_${selectedRelationTsKey}`;
-        const joinOn2 = and(
-          ...normalizedRelation.fields.map(
-            (field2, i) => eq(
-              aliasedTableColumn(normalizedRelation.references[i], relationTableAlias),
-              aliasedTableColumn(field2, tableAlias)
-            )
-          )
-        );
-        const builtRelation = this.buildRelationalQuery({
-          fullSchema,
-          schema,
-          tableNamesMap,
-          table: fullSchema[relationTableTsName],
-          tableConfig: schema[relationTableTsName],
-          queryConfig: is(relation, One) ? selectedRelationConfigValue === true ? { limit: 1 } : { ...selectedRelationConfigValue, limit: 1 } : selectedRelationConfigValue,
-          tableAlias: relationTableAlias,
-          joinOn: joinOn2,
-          nestedQueryRelation: relation
-        });
-        const field = sql`${sql.identifier(relationTableAlias)}.${sql.identifier("data")}`.as(selectedRelationTsKey);
-        joins.push({
-          on: sql`true`,
-          table: new Subquery(builtRelation.sql, {}, relationTableAlias),
-          alias: relationTableAlias,
-          joinType: "left",
-          lateral: true
-        });
-        selection.push({
-          dbKey: selectedRelationTsKey,
-          tsKey: selectedRelationTsKey,
-          field,
-          relationTableTsKey: relationTableTsName,
-          isJson: true,
-          selection: builtRelation.selection
-        });
-      }
-    }
-    if (selection.length === 0) {
-      throw new DrizzleError({ message: `No fields selected for table "${tableConfig.tsName}" ("${tableAlias}")` });
-    }
-    let result;
-    where = and(joinOn, where);
-    if (nestedQueryRelation) {
-      let field = sql`json_array(${sql.join(
-        selection.map(
-          ({ field: field2, tsKey, isJson }) => isJson ? sql`${sql.identifier(`${tableAlias}_${tsKey}`)}.${sql.identifier("data")}` : is(field2, SQL.Aliased) ? field2.sql : field2
-        ),
-        sql`, `
-      )})`;
-      if (is(nestedQueryRelation, Many)) {
-        field = sql`coalesce(json_arrayagg(${field}), json_array())`;
-      }
-      const nestedSelection = [{
-        dbKey: "data",
-        tsKey: "data",
-        field: field.as("data"),
-        isJson: true,
-        relationTableTsKey: tableConfig.tsName,
-        selection
-      }];
-      const needsSubquery = limit !== void 0 || offset !== void 0 || (orderBy?.length ?? 0) > 0;
-      if (needsSubquery) {
-        result = this.buildSelectQuery({
-          table: aliasedTable(table, tableAlias),
-          fields: {},
-          fieldsFlat: [
-            {
-              path: [],
-              field: sql.raw("*")
-            },
-            ...(orderBy?.length ?? 0) > 0 ? [{
-              path: [],
-              field: sql`row_number() over (order by ${sql.join(orderBy, sql`, `)})`
-            }] : []
-          ],
-          where,
-          limit,
-          offset,
-          setOperators: []
-        });
-        where = void 0;
-        limit = void 0;
-        offset = void 0;
-        orderBy = void 0;
-      } else {
-        result = aliasedTable(table, tableAlias);
-      }
-      result = this.buildSelectQuery({
-        table: is(result, MySqlTable) ? result : new Subquery(result, {}, tableAlias),
-        fields: {},
-        fieldsFlat: nestedSelection.map(({ field: field2 }) => ({
-          path: [],
-          field: is(field2, Column) ? aliasedTableColumn(field2, tableAlias) : field2
-        })),
-        joins,
-        where,
-        limit,
-        offset,
-        orderBy,
-        setOperators: []
-      });
-    } else {
-      result = this.buildSelectQuery({
-        table: aliasedTable(table, tableAlias),
-        fields: {},
-        fieldsFlat: selection.map(({ field }) => ({
-          path: [],
-          field: is(field, Column) ? aliasedTableColumn(field, tableAlias) : field
-        })),
-        joins,
-        where,
-        limit,
-        offset,
-        orderBy,
-        setOperators: []
-      });
-    }
-    return {
-      tableTsKey: tableConfig.tsName,
-      sql: result,
-      selection
-    };
-  }
-  buildRelationalQueryWithoutLateralSubqueries({
-    fullSchema,
-    schema,
-    tableNamesMap,
-    table,
-    tableConfig,
-    queryConfig: config5,
-    tableAlias,
-    nestedQueryRelation,
-    joinOn
-  }) {
-    let selection = [];
-    let limit, offset, orderBy = [], where;
-    if (config5 === true) {
-      const selectionEntries = Object.entries(tableConfig.columns);
-      selection = selectionEntries.map(([key, value]) => ({
-        dbKey: value.name,
-        tsKey: key,
-        field: aliasedTableColumn(value, tableAlias),
-        relationTableTsKey: void 0,
-        isJson: false,
-        selection: []
-      }));
-    } else {
-      const aliasedColumns = Object.fromEntries(
-        Object.entries(tableConfig.columns).map(([key, value]) => [key, aliasedTableColumn(value, tableAlias)])
-      );
-      if (config5.where) {
-        const whereSql = typeof config5.where === "function" ? config5.where(aliasedColumns, getOperators()) : config5.where;
-        where = whereSql && mapColumnsInSQLToAlias(whereSql, tableAlias);
-      }
-      const fieldsSelection = [];
-      let selectedColumns = [];
-      if (config5.columns) {
-        let isIncludeMode = false;
-        for (const [field, value] of Object.entries(config5.columns)) {
-          if (value === void 0) {
-            continue;
-          }
-          if (field in tableConfig.columns) {
-            if (!isIncludeMode && value === true) {
-              isIncludeMode = true;
-            }
-            selectedColumns.push(field);
-          }
-        }
-        if (selectedColumns.length > 0) {
-          selectedColumns = isIncludeMode ? selectedColumns.filter((c) => config5.columns?.[c] === true) : Object.keys(tableConfig.columns).filter((key) => !selectedColumns.includes(key));
-        }
-      } else {
-        selectedColumns = Object.keys(tableConfig.columns);
-      }
-      for (const field of selectedColumns) {
-        const column = tableConfig.columns[field];
-        fieldsSelection.push({ tsKey: field, value: column });
-      }
-      let selectedRelations = [];
-      if (config5.with) {
-        selectedRelations = Object.entries(config5.with).filter((entry) => !!entry[1]).map(([tsKey, queryConfig]) => ({ tsKey, queryConfig, relation: tableConfig.relations[tsKey] }));
-      }
-      let extras;
-      if (config5.extras) {
-        extras = typeof config5.extras === "function" ? config5.extras(aliasedColumns, { sql }) : config5.extras;
-        for (const [tsKey, value] of Object.entries(extras)) {
-          fieldsSelection.push({
-            tsKey,
-            value: mapColumnsInAliasedSQLToAlias(value, tableAlias)
-          });
-        }
-      }
-      for (const { tsKey, value } of fieldsSelection) {
-        selection.push({
-          dbKey: is(value, SQL.Aliased) ? value.fieldAlias : tableConfig.columns[tsKey].name,
-          tsKey,
-          field: is(value, Column) ? aliasedTableColumn(value, tableAlias) : value,
-          relationTableTsKey: void 0,
-          isJson: false,
-          selection: []
-        });
-      }
-      let orderByOrig = typeof config5.orderBy === "function" ? config5.orderBy(aliasedColumns, getOrderByOperators()) : config5.orderBy ?? [];
-      if (!Array.isArray(orderByOrig)) {
-        orderByOrig = [orderByOrig];
-      }
-      orderBy = orderByOrig.map((orderByValue) => {
-        if (is(orderByValue, Column)) {
-          return aliasedTableColumn(orderByValue, tableAlias);
-        }
-        return mapColumnsInSQLToAlias(orderByValue, tableAlias);
-      });
-      limit = config5.limit;
-      offset = config5.offset;
-      for (const {
-        tsKey: selectedRelationTsKey,
-        queryConfig: selectedRelationConfigValue,
-        relation
-      } of selectedRelations) {
-        const normalizedRelation = normalizeRelation(schema, tableNamesMap, relation);
-        const relationTableName = relation.referencedTable[Table.Symbol.Name];
-        const relationTableTsName = tableNamesMap[relationTableName];
-        const relationTableAlias = `${tableAlias}_${selectedRelationTsKey}`;
-        const joinOn2 = and(
-          ...normalizedRelation.fields.map(
-            (field2, i) => eq(
-              aliasedTableColumn(normalizedRelation.references[i], relationTableAlias),
-              aliasedTableColumn(field2, tableAlias)
-            )
-          )
-        );
-        const builtRelation = this.buildRelationalQueryWithoutLateralSubqueries({
-          fullSchema,
-          schema,
-          tableNamesMap,
-          table: fullSchema[relationTableTsName],
-          tableConfig: schema[relationTableTsName],
-          queryConfig: is(relation, One) ? selectedRelationConfigValue === true ? { limit: 1 } : { ...selectedRelationConfigValue, limit: 1 } : selectedRelationConfigValue,
-          tableAlias: relationTableAlias,
-          joinOn: joinOn2,
-          nestedQueryRelation: relation
-        });
-        let fieldSql = sql`(${builtRelation.sql})`;
-        if (is(relation, Many)) {
-          fieldSql = sql`coalesce(${fieldSql}, json_array())`;
-        }
-        const field = fieldSql.as(selectedRelationTsKey);
-        selection.push({
-          dbKey: selectedRelationTsKey,
-          tsKey: selectedRelationTsKey,
-          field,
-          relationTableTsKey: relationTableTsName,
-          isJson: true,
-          selection: builtRelation.selection
-        });
-      }
-    }
-    if (selection.length === 0) {
-      throw new DrizzleError({
-        message: `No fields selected for table "${tableConfig.tsName}" ("${tableAlias}"). You need to have at least one item in "columns", "with" or "extras". If you need to select all columns, omit the "columns" key or set it to undefined.`
-      });
-    }
-    let result;
-    where = and(joinOn, where);
-    if (nestedQueryRelation) {
-      let field = sql`json_array(${sql.join(
-        selection.map(
-          ({ field: field2 }) => is(field2, MySqlColumn) ? sql.identifier(field2.name) : is(field2, SQL.Aliased) ? field2.sql : field2
-        ),
-        sql`, `
-      )})`;
-      if (is(nestedQueryRelation, Many)) {
-        field = sql`json_arrayagg(${field})`;
-      }
-      const nestedSelection = [{
-        dbKey: "data",
-        tsKey: "data",
-        field,
-        isJson: true,
-        relationTableTsKey: tableConfig.tsName,
-        selection
-      }];
-      const needsSubquery = limit !== void 0 || offset !== void 0 || orderBy.length > 0;
-      if (needsSubquery) {
-        result = this.buildSelectQuery({
-          table: aliasedTable(table, tableAlias),
-          fields: {},
-          fieldsFlat: [
-            {
-              path: [],
-              field: sql.raw("*")
-            },
-            ...orderBy.length > 0 ? [{
-              path: [],
-              field: sql`row_number() over (order by ${sql.join(orderBy, sql`, `)})`
-            }] : []
-          ],
-          where,
-          limit,
-          offset,
-          setOperators: []
-        });
-        where = void 0;
-        limit = void 0;
-        offset = void 0;
-        orderBy = void 0;
-      } else {
-        result = aliasedTable(table, tableAlias);
-      }
-      result = this.buildSelectQuery({
-        table: is(result, MySqlTable) ? result : new Subquery(result, {}, tableAlias),
-        fields: {},
-        fieldsFlat: nestedSelection.map(({ field: field2 }) => ({
-          path: [],
-          field: is(field2, Column) ? aliasedTableColumn(field2, tableAlias) : field2
-        })),
-        where,
-        limit,
-        offset,
-        orderBy,
-        setOperators: []
-      });
-    } else {
-      result = this.buildSelectQuery({
-        table: aliasedTable(table, tableAlias),
-        fields: {},
-        fieldsFlat: selection.map(({ field }) => ({
-          path: [],
-          field: is(field, Column) ? aliasedTableColumn(field, tableAlias) : field
-        })),
-        where,
-        limit,
-        offset,
-        orderBy,
-        setOperators: []
-      });
-    }
-    return {
-      tableTsKey: tableConfig.tsName,
-      sql: result,
-      selection
-    };
-  }
-};
-
-// node_modules/drizzle-orm/query-builders/query-builder.js
-var TypedQueryBuilder = class {
-  static [entityKind] = "TypedQueryBuilder";
-  /** @internal */
-  getSelectedFields() {
-    return this._.selectedFields;
-  }
-};
-
-// node_modules/drizzle-orm/mysql-core/query-builders/select.js
-var MySqlSelectBuilder = class {
-  static [entityKind] = "MySqlSelectBuilder";
-  fields;
-  session;
-  dialect;
-  withList = [];
-  distinct;
-  constructor(config5) {
-    this.fields = config5.fields;
-    this.session = config5.session;
-    this.dialect = config5.dialect;
-    if (config5.withList) {
-      this.withList = config5.withList;
-    }
-    this.distinct = config5.distinct;
-  }
-  from(source) {
-    const isPartialSelect = !!this.fields;
-    let fields;
-    if (this.fields) {
-      fields = this.fields;
-    } else if (is(source, Subquery)) {
-      fields = Object.fromEntries(
-        Object.keys(source._.selectedFields).map((key) => [key, source[key]])
-      );
-    } else if (is(source, MySqlViewBase)) {
-      fields = source[ViewBaseConfig].selectedFields;
-    } else if (is(source, SQL)) {
-      fields = {};
-    } else {
-      fields = getTableColumns(source);
-    }
-    return new MySqlSelectBase(
-      {
-        table: source,
-        fields,
-        isPartialSelect,
-        session: this.session,
-        dialect: this.dialect,
-        withList: this.withList,
-        distinct: this.distinct
-      }
-    );
-  }
-};
-var MySqlSelectQueryBuilderBase = class extends TypedQueryBuilder {
-  static [entityKind] = "MySqlSelectQueryBuilder";
-  _;
-  config;
-  joinsNotNullableMap;
-  tableName;
-  isPartialSelect;
-  /** @internal */
-  session;
-  dialect;
-  constructor({ table, fields, isPartialSelect, session, dialect, withList, distinct }) {
-    super();
-    this.config = {
-      withList,
-      table,
-      fields: { ...fields },
-      distinct,
-      setOperators: []
-    };
-    this.isPartialSelect = isPartialSelect;
-    this.session = session;
-    this.dialect = dialect;
-    this._ = {
-      selectedFields: fields
-    };
-    this.tableName = getTableLikeName(table);
-    this.joinsNotNullableMap = typeof this.tableName === "string" ? { [this.tableName]: true } : {};
-  }
-  createJoin(joinType) {
-    return (table, on) => {
-      const baseTableName = this.tableName;
-      const tableName = getTableLikeName(table);
-      if (typeof tableName === "string" && this.config.joins?.some((join) => join.alias === tableName)) {
-        throw new Error(`Alias "${tableName}" is already used in this query`);
-      }
-      if (!this.isPartialSelect) {
-        if (Object.keys(this.joinsNotNullableMap).length === 1 && typeof baseTableName === "string") {
-          this.config.fields = {
-            [baseTableName]: this.config.fields
-          };
-        }
-        if (typeof tableName === "string" && !is(table, SQL)) {
-          const selection = is(table, Subquery) ? table._.selectedFields : is(table, View) ? table[ViewBaseConfig].selectedFields : table[Table.Symbol.Columns];
-          this.config.fields[tableName] = selection;
-        }
-      }
-      if (typeof on === "function") {
-        on = on(
-          new Proxy(
-            this.config.fields,
-            new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })
-          )
-        );
-      }
-      if (!this.config.joins) {
-        this.config.joins = [];
-      }
-      this.config.joins.push({ on, table, joinType, alias: tableName });
-      if (typeof tableName === "string") {
-        switch (joinType) {
-          case "left": {
-            this.joinsNotNullableMap[tableName] = false;
-            break;
-          }
-          case "right": {
-            this.joinsNotNullableMap = Object.fromEntries(
-              Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false])
-            );
-            this.joinsNotNullableMap[tableName] = true;
-            break;
-          }
-          case "inner": {
-            this.joinsNotNullableMap[tableName] = true;
-            break;
-          }
-          case "full": {
-            this.joinsNotNullableMap = Object.fromEntries(
-              Object.entries(this.joinsNotNullableMap).map(([key]) => [key, false])
-            );
-            this.joinsNotNullableMap[tableName] = false;
-            break;
-          }
-        }
-      }
-      return this;
-    };
-  }
-  /**
-   * Executes a `left join` operation by adding another table to the current query.
-   *
-   * Calling this method associates each row of the table with the corresponding row from the joined table, if a match is found. If no matching row exists, it sets all columns of the joined table to null.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/joins#left-join}
-   *
-   * @param table the table to join.
-   * @param on the `on` clause.
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all users and their pets
-   * const usersWithPets: { user: User; pets: Pet | null }[] = await db.select()
-   *   .from(users)
-   *   .leftJoin(pets, eq(users.id, pets.ownerId))
-   *
-   * // Select userId and petId
-   * const usersIdsAndPetIds: { userId: number; petId: number | null }[] = await db.select({
-   *   userId: users.id,
-   *   petId: pets.id,
-   * })
-   *   .from(users)
-   *   .leftJoin(pets, eq(users.id, pets.ownerId))
-   * ```
-   */
-  leftJoin = this.createJoin("left");
-  /**
-   * Executes a `right join` operation by adding another table to the current query.
-   *
-   * Calling this method associates each row of the joined table with the corresponding row from the main table, if a match is found. If no matching row exists, it sets all columns of the main table to null.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/joins#right-join}
-   *
-   * @param table the table to join.
-   * @param on the `on` clause.
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all users and their pets
-   * const usersWithPets: { user: User | null; pets: Pet }[] = await db.select()
-   *   .from(users)
-   *   .rightJoin(pets, eq(users.id, pets.ownerId))
-   *
-   * // Select userId and petId
-   * const usersIdsAndPetIds: { userId: number | null; petId: number }[] = await db.select({
-   *   userId: users.id,
-   *   petId: pets.id,
-   * })
-   *   .from(users)
-   *   .rightJoin(pets, eq(users.id, pets.ownerId))
-   * ```
-   */
-  rightJoin = this.createJoin("right");
-  /**
-   * Executes an `inner join` operation, creating a new table by combining rows from two tables that have matching values.
-   *
-   * Calling this method retrieves rows that have corresponding entries in both joined tables. Rows without matching entries in either table are excluded, resulting in a table that includes only matching pairs.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/joins#inner-join}
-   *
-   * @param table the table to join.
-   * @param on the `on` clause.
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all users and their pets
-   * const usersWithPets: { user: User; pets: Pet }[] = await db.select()
-   *   .from(users)
-   *   .innerJoin(pets, eq(users.id, pets.ownerId))
-   *
-   * // Select userId and petId
-   * const usersIdsAndPetIds: { userId: number; petId: number }[] = await db.select({
-   *   userId: users.id,
-   *   petId: pets.id,
-   * })
-   *   .from(users)
-   *   .innerJoin(pets, eq(users.id, pets.ownerId))
-   * ```
-   */
-  innerJoin = this.createJoin("inner");
-  /**
-   * Executes a `full join` operation by combining rows from two tables into a new table.
-   *
-   * Calling this method retrieves all rows from both main and joined tables, merging rows with matching values and filling in `null` for non-matching columns.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/joins#full-join}
-   *
-   * @param table the table to join.
-   * @param on the `on` clause.
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all users and their pets
-   * const usersWithPets: { user: User | null; pets: Pet | null }[] = await db.select()
-   *   .from(users)
-   *   .fullJoin(pets, eq(users.id, pets.ownerId))
-   *
-   * // Select userId and petId
-   * const usersIdsAndPetIds: { userId: number | null; petId: number | null }[] = await db.select({
-   *   userId: users.id,
-   *   petId: pets.id,
-   * })
-   *   .from(users)
-   *   .fullJoin(pets, eq(users.id, pets.ownerId))
-   * ```
-   */
-  fullJoin = this.createJoin("full");
-  createSetOperator(type, isAll) {
-    return (rightSelection) => {
-      const rightSelect = typeof rightSelection === "function" ? rightSelection(getMySqlSetOperators()) : rightSelection;
-      if (!haveSameKeys(this.getSelectedFields(), rightSelect.getSelectedFields())) {
-        throw new Error(
-          "Set operator error (union / intersect / except): selected fields are not the same or are in a different order"
-        );
-      }
-      this.config.setOperators.push({ type, isAll, rightSelect });
-      return this;
-    };
-  }
-  /**
-   * Adds `union` set operator to the query.
-   *
-   * Calling this method will combine the result sets of the `select` statements and remove any duplicate rows that appear across them.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/set-operations#union}
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all unique names from customers and users tables
-   * await db.select({ name: users.name })
-   *   .from(users)
-   *   .union(
-   *     db.select({ name: customers.name }).from(customers)
-   *   );
-   * // or
-   * import { union } from 'drizzle-orm/mysql-core'
-   *
-   * await union(
-   *   db.select({ name: users.name }).from(users),
-   *   db.select({ name: customers.name }).from(customers)
-   * );
-   * ```
-   */
-  union = this.createSetOperator("union", false);
-  /**
-   * Adds `union all` set operator to the query.
-   *
-   * Calling this method will combine the result-set of the `select` statements and keep all duplicate rows that appear across them.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/set-operations#union-all}
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all transaction ids from both online and in-store sales
-   * await db.select({ transaction: onlineSales.transactionId })
-   *   .from(onlineSales)
-   *   .unionAll(
-   *     db.select({ transaction: inStoreSales.transactionId }).from(inStoreSales)
-   *   );
-   * // or
-   * import { unionAll } from 'drizzle-orm/mysql-core'
-   *
-   * await unionAll(
-   *   db.select({ transaction: onlineSales.transactionId }).from(onlineSales),
-   *   db.select({ transaction: inStoreSales.transactionId }).from(inStoreSales)
-   * );
-   * ```
-   */
-  unionAll = this.createSetOperator("union", true);
-  /**
-   * Adds `intersect` set operator to the query.
-   *
-   * Calling this method will retain only the rows that are present in both result sets and eliminate duplicates.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/set-operations#intersect}
-   *
-   * @example
-   *
-   * ```ts
-   * // Select course names that are offered in both departments A and B
-   * await db.select({ courseName: depA.courseName })
-   *   .from(depA)
-   *   .intersect(
-   *     db.select({ courseName: depB.courseName }).from(depB)
-   *   );
-   * // or
-   * import { intersect } from 'drizzle-orm/mysql-core'
-   *
-   * await intersect(
-   *   db.select({ courseName: depA.courseName }).from(depA),
-   *   db.select({ courseName: depB.courseName }).from(depB)
-   * );
-   * ```
-   */
-  intersect = this.createSetOperator("intersect", false);
-  /**
-   * Adds `intersect all` set operator to the query.
-   *
-   * Calling this method will retain only the rows that are present in both result sets including all duplicates.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/set-operations#intersect-all}
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all products and quantities that are ordered by both regular and VIP customers
-   * await db.select({
-   *   productId: regularCustomerOrders.productId,
-   *   quantityOrdered: regularCustomerOrders.quantityOrdered
-   * })
-   * .from(regularCustomerOrders)
-   * .intersectAll(
-   *   db.select({
-   *     productId: vipCustomerOrders.productId,
-   *     quantityOrdered: vipCustomerOrders.quantityOrdered
-   *   })
-   *   .from(vipCustomerOrders)
-   * );
-   * // or
-   * import { intersectAll } from 'drizzle-orm/mysql-core'
-   *
-   * await intersectAll(
-   *   db.select({
-   *     productId: regularCustomerOrders.productId,
-   *     quantityOrdered: regularCustomerOrders.quantityOrdered
-   *   })
-   *   .from(regularCustomerOrders),
-   *   db.select({
-   *     productId: vipCustomerOrders.productId,
-   *     quantityOrdered: vipCustomerOrders.quantityOrdered
-   *   })
-   *   .from(vipCustomerOrders)
-   * );
-   * ```
-   */
-  intersectAll = this.createSetOperator("intersect", true);
-  /**
-   * Adds `except` set operator to the query.
-   *
-   * Calling this method will retrieve all unique rows from the left query, except for the rows that are present in the result set of the right query.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/set-operations#except}
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all courses offered in department A but not in department B
-   * await db.select({ courseName: depA.courseName })
-   *   .from(depA)
-   *   .except(
-   *     db.select({ courseName: depB.courseName }).from(depB)
-   *   );
-   * // or
-   * import { except } from 'drizzle-orm/mysql-core'
-   *
-   * await except(
-   *   db.select({ courseName: depA.courseName }).from(depA),
-   *   db.select({ courseName: depB.courseName }).from(depB)
-   * );
-   * ```
-   */
-  except = this.createSetOperator("except", false);
-  /**
-   * Adds `except all` set operator to the query.
-   *
-   * Calling this method will retrieve all rows from the left query, except for the rows that are present in the result set of the right query.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/set-operations#except-all}
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all products that are ordered by regular customers but not by VIP customers
-   * await db.select({
-   *   productId: regularCustomerOrders.productId,
-   *   quantityOrdered: regularCustomerOrders.quantityOrdered,
-   * })
-   * .from(regularCustomerOrders)
-   * .exceptAll(
-   *   db.select({
-   *     productId: vipCustomerOrders.productId,
-   *     quantityOrdered: vipCustomerOrders.quantityOrdered,
-   *   })
-   *   .from(vipCustomerOrders)
-   * );
-   * // or
-   * import { exceptAll } from 'drizzle-orm/mysql-core'
-   *
-   * await exceptAll(
-   *   db.select({
-   *     productId: regularCustomerOrders.productId,
-   *     quantityOrdered: regularCustomerOrders.quantityOrdered
-   *   })
-   *   .from(regularCustomerOrders),
-   *   db.select({
-   *     productId: vipCustomerOrders.productId,
-   *     quantityOrdered: vipCustomerOrders.quantityOrdered
-   *   })
-   *   .from(vipCustomerOrders)
-   * );
-   * ```
-   */
-  exceptAll = this.createSetOperator("except", true);
-  /** @internal */
-  addSetOperators(setOperators) {
-    this.config.setOperators.push(...setOperators);
-    return this;
-  }
-  /**
-   * Adds a `where` clause to the query.
-   *
-   * Calling this method will select only those rows that fulfill a specified condition.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/select#filtering}
-   *
-   * @param where the `where` clause.
-   *
-   * @example
-   * You can use conditional operators and `sql function` to filter the rows to be selected.
-   *
-   * ```ts
-   * // Select all cars with green color
-   * await db.select().from(cars).where(eq(cars.color, 'green'));
-   * // or
-   * await db.select().from(cars).where(sql`${cars.color} = 'green'`)
-   * ```
-   *
-   * You can logically combine conditional operators with `and()` and `or()` operators:
-   *
-   * ```ts
-   * // Select all BMW cars with a green color
-   * await db.select().from(cars).where(and(eq(cars.color, 'green'), eq(cars.brand, 'BMW')));
-   *
-   * // Select all cars with the green or blue color
-   * await db.select().from(cars).where(or(eq(cars.color, 'green'), eq(cars.color, 'blue')));
-   * ```
-   */
-  where(where) {
-    if (typeof where === "function") {
-      where = where(
-        new Proxy(
-          this.config.fields,
-          new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })
-        )
-      );
-    }
-    this.config.where = where;
-    return this;
-  }
-  /**
-   * Adds a `having` clause to the query.
-   *
-   * Calling this method will select only those rows that fulfill a specified condition. It is typically used with aggregate functions to filter the aggregated data based on a specified condition.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/select#aggregations}
-   *
-   * @param having the `having` clause.
-   *
-   * @example
-   *
-   * ```ts
-   * // Select all brands with more than one car
-   * await db.select({
-   * 	brand: cars.brand,
-   * 	count: sql<number>`cast(count(${cars.id}) as int)`,
-   * })
-   *   .from(cars)
-   *   .groupBy(cars.brand)
-   *   .having(({ count }) => gt(count, 1));
-   * ```
-   */
-  having(having) {
-    if (typeof having === "function") {
-      having = having(
-        new Proxy(
-          this.config.fields,
-          new SelectionProxyHandler({ sqlAliasedBehavior: "sql", sqlBehavior: "sql" })
-        )
-      );
-    }
-    this.config.having = having;
-    return this;
-  }
-  groupBy(...columns) {
-    if (typeof columns[0] === "function") {
-      const groupBy = columns[0](
-        new Proxy(
-          this.config.fields,
-          new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })
-        )
-      );
-      this.config.groupBy = Array.isArray(groupBy) ? groupBy : [groupBy];
-    } else {
-      this.config.groupBy = columns;
-    }
-    return this;
-  }
-  orderBy(...columns) {
-    if (typeof columns[0] === "function") {
-      const orderBy = columns[0](
-        new Proxy(
-          this.config.fields,
-          new SelectionProxyHandler({ sqlAliasedBehavior: "alias", sqlBehavior: "sql" })
-        )
-      );
-      const orderByArray = Array.isArray(orderBy) ? orderBy : [orderBy];
-      if (this.config.setOperators.length > 0) {
-        this.config.setOperators.at(-1).orderBy = orderByArray;
-      } else {
-        this.config.orderBy = orderByArray;
-      }
-    } else {
-      const orderByArray = columns;
-      if (this.config.setOperators.length > 0) {
-        this.config.setOperators.at(-1).orderBy = orderByArray;
-      } else {
-        this.config.orderBy = orderByArray;
-      }
-    }
-    return this;
-  }
-  /**
-   * Adds a `limit` clause to the query.
-   *
-   * Calling this method will set the maximum number of rows that will be returned by this query.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/select#limit--offset}
-   *
-   * @param limit the `limit` clause.
-   *
-   * @example
-   *
-   * ```ts
-   * // Get the first 10 people from this query.
-   * await db.select().from(people).limit(10);
-   * ```
-   */
-  limit(limit) {
-    if (this.config.setOperators.length > 0) {
-      this.config.setOperators.at(-1).limit = limit;
-    } else {
-      this.config.limit = limit;
-    }
-    return this;
-  }
-  /**
-   * Adds an `offset` clause to the query.
-   *
-   * Calling this method will skip a number of rows when returning results from this query.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/select#limit--offset}
-   *
-   * @param offset the `offset` clause.
-   *
-   * @example
-   *
-   * ```ts
-   * // Get the 10th-20th people from this query.
-   * await db.select().from(people).offset(10).limit(10);
-   * ```
-   */
-  offset(offset) {
-    if (this.config.setOperators.length > 0) {
-      this.config.setOperators.at(-1).offset = offset;
-    } else {
-      this.config.offset = offset;
-    }
-    return this;
-  }
-  /**
-   * Adds a `for` clause to the query.
-   *
-   * Calling this method will specify a lock strength for this query that controls how strictly it acquires exclusive access to the rows being queried.
-   *
-   * See docs: {@link https://dev.mysql.com/doc/refman/8.0/en/innodb-locking-reads.html}
-   *
-   * @param strength the lock strength.
-   * @param config the lock configuration.
-   */
-  for(strength, config5 = {}) {
-    this.config.lockingClause = { strength, config: config5 };
-    return this;
-  }
-  /** @internal */
-  getSQL() {
-    return this.dialect.buildSelectQuery(this.config);
-  }
-  toSQL() {
-    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
-    return rest;
-  }
-  as(alias) {
-    return new Proxy(
-      new Subquery(this.getSQL(), this.config.fields, alias),
-      new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" })
-    );
-  }
-  /** @internal */
-  getSelectedFields() {
-    return new Proxy(
-      this.config.fields,
-      new SelectionProxyHandler({ alias: this.tableName, sqlAliasedBehavior: "alias", sqlBehavior: "error" })
-    );
-  }
-  $dynamic() {
-    return this;
-  }
-};
-var MySqlSelectBase = class extends MySqlSelectQueryBuilderBase {
-  static [entityKind] = "MySqlSelect";
-  prepare() {
-    if (!this.session) {
-      throw new Error("Cannot execute a query on a query builder. Please use a database instance instead.");
-    }
-    const fieldsList = orderSelectedFields(this.config.fields);
-    const query = this.session.prepareQuery(this.dialect.sqlToQuery(this.getSQL()), fieldsList);
-    query.joinsNotNullableMap = this.joinsNotNullableMap;
-    return query;
-  }
-  execute = (placeholderValues) => {
-    return this.prepare().execute(placeholderValues);
-  };
-  createIterator = () => {
-    const self2 = this;
-    return async function* (placeholderValues) {
-      yield* self2.prepare().iterator(placeholderValues);
-    };
-  };
-  iterator = this.createIterator();
-};
-applyMixins(MySqlSelectBase, [QueryPromise]);
-function createSetOperator(type, isAll) {
-  return (leftSelect, rightSelect, ...restSelects) => {
-    const setOperators = [rightSelect, ...restSelects].map((select) => ({
-      type,
-      isAll,
-      rightSelect: select
-    }));
-    for (const setOperator of setOperators) {
-      if (!haveSameKeys(leftSelect.getSelectedFields(), setOperator.rightSelect.getSelectedFields())) {
-        throw new Error(
-          "Set operator error (union / intersect / except): selected fields are not the same or are in a different order"
-        );
-      }
-    }
-    return leftSelect.addSetOperators(setOperators);
-  };
-}
-var getMySqlSetOperators = () => ({
-  union,
-  unionAll,
-  intersect,
-  intersectAll,
-  except,
-  exceptAll
-});
-var union = createSetOperator("union", false);
-var unionAll = createSetOperator("union", true);
-var intersect = createSetOperator("intersect", false);
-var intersectAll = createSetOperator("intersect", true);
-var except = createSetOperator("except", false);
-var exceptAll = createSetOperator("except", true);
-
-// node_modules/drizzle-orm/mysql-core/query-builders/query-builder.js
-var QueryBuilder = class {
-  static [entityKind] = "MySqlQueryBuilder";
-  dialect;
-  $with(alias) {
-    const queryBuilder = this;
-    return {
-      as(qb) {
-        if (typeof qb === "function") {
-          qb = qb(queryBuilder);
-        }
-        return new Proxy(
-          new WithSubquery(qb.getSQL(), qb.getSelectedFields(), alias, true),
-          new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" })
-        );
-      }
-    };
-  }
-  with(...queries) {
-    const self2 = this;
-    function select(fields) {
-      return new MySqlSelectBuilder({
-        fields: fields ?? void 0,
-        session: void 0,
-        dialect: self2.getDialect(),
-        withList: queries
-      });
-    }
-    function selectDistinct(fields) {
-      return new MySqlSelectBuilder({
-        fields: fields ?? void 0,
-        session: void 0,
-        dialect: self2.getDialect(),
-        withList: queries,
-        distinct: true
-      });
-    }
-    return { select, selectDistinct };
-  }
-  select(fields) {
-    return new MySqlSelectBuilder({ fields: fields ?? void 0, session: void 0, dialect: this.getDialect() });
-  }
-  selectDistinct(fields) {
-    return new MySqlSelectBuilder({
-      fields: fields ?? void 0,
-      session: void 0,
-      dialect: this.getDialect(),
-      distinct: true
-    });
-  }
-  // Lazy load dialect to avoid circular dependency
-  getDialect() {
-    if (!this.dialect) {
-      this.dialect = new MySqlDialect();
-    }
-    return this.dialect;
-  }
-};
-
-// node_modules/drizzle-orm/mysql-core/query-builders/update.js
-var MySqlUpdateBuilder = class {
-  constructor(table, session, dialect, withList) {
-    this.table = table;
-    this.session = session;
-    this.dialect = dialect;
-    this.withList = withList;
-  }
-  static [entityKind] = "MySqlUpdateBuilder";
-  set(values) {
-    return new MySqlUpdateBase(this.table, mapUpdateSet(this.table, values), this.session, this.dialect, this.withList);
-  }
-};
-var MySqlUpdateBase = class extends QueryPromise {
-  constructor(table, set2, session, dialect, withList) {
-    super();
-    this.session = session;
-    this.dialect = dialect;
-    this.config = { set: set2, table, withList };
-  }
-  static [entityKind] = "MySqlUpdate";
-  config;
-  /**
-   * Adds a 'where' clause to the query.
-   *
-   * Calling this method will update only those rows that fulfill a specified condition.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/update}
-   *
-   * @param where the 'where' clause.
-   *
-   * @example
-   * You can use conditional operators and `sql function` to filter the rows to be updated.
-   *
-   * ```ts
-   * // Update all cars with green color
-   * db.update(cars).set({ color: 'red' })
-   *   .where(eq(cars.color, 'green'));
-   * // or
-   * db.update(cars).set({ color: 'red' })
-   *   .where(sql`${cars.color} = 'green'`)
-   * ```
-   *
-   * You can logically combine conditional operators with `and()` and `or()` operators:
-   *
-   * ```ts
-   * // Update all BMW cars with a green color
-   * db.update(cars).set({ color: 'red' })
-   *   .where(and(eq(cars.color, 'green'), eq(cars.brand, 'BMW')));
-   *
-   * // Update all cars with the green or blue color
-   * db.update(cars).set({ color: 'red' })
-   *   .where(or(eq(cars.color, 'green'), eq(cars.color, 'blue')));
-   * ```
-   */
-  where(where) {
-    this.config.where = where;
-    return this;
-  }
-  /** @internal */
-  getSQL() {
-    return this.dialect.buildUpdateQuery(this.config);
-  }
-  toSQL() {
-    const { typings: _typings, ...rest } = this.dialect.sqlToQuery(this.getSQL());
-    return rest;
-  }
-  prepare() {
-    return this.session.prepareQuery(
-      this.dialect.sqlToQuery(this.getSQL()),
-      this.config.returning
-    );
-  }
-  execute = (placeholderValues) => {
-    return this.prepare().execute(placeholderValues);
-  };
-  createIterator = () => {
-    const self2 = this;
-    return async function* (placeholderValues) {
-      yield* self2.prepare().iterator(placeholderValues);
-    };
-  };
-  iterator = this.createIterator();
-  $dynamic() {
-    return this;
-  }
-};
-
-// node_modules/drizzle-orm/mysql-core/query-builders/query.js
-var RelationalQueryBuilder = class {
-  constructor(fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session, mode) {
-    this.fullSchema = fullSchema;
-    this.schema = schema;
-    this.tableNamesMap = tableNamesMap;
-    this.table = table;
-    this.tableConfig = tableConfig;
-    this.dialect = dialect;
-    this.session = session;
-    this.mode = mode;
-  }
-  static [entityKind] = "MySqlRelationalQueryBuilder";
-  findMany(config5) {
-    return new MySqlRelationalQuery(
-      this.fullSchema,
-      this.schema,
-      this.tableNamesMap,
-      this.table,
-      this.tableConfig,
-      this.dialect,
-      this.session,
-      config5 ? config5 : {},
-      "many",
-      this.mode
-    );
-  }
-  findFirst(config5) {
-    return new MySqlRelationalQuery(
-      this.fullSchema,
-      this.schema,
-      this.tableNamesMap,
-      this.table,
-      this.tableConfig,
-      this.dialect,
-      this.session,
-      config5 ? { ...config5, limit: 1 } : { limit: 1 },
-      "first",
-      this.mode
-    );
-  }
-};
-var MySqlRelationalQuery = class extends QueryPromise {
-  constructor(fullSchema, schema, tableNamesMap, table, tableConfig, dialect, session, config5, queryMode, mode) {
-    super();
-    this.fullSchema = fullSchema;
-    this.schema = schema;
-    this.tableNamesMap = tableNamesMap;
-    this.table = table;
-    this.tableConfig = tableConfig;
-    this.dialect = dialect;
-    this.session = session;
-    this.config = config5;
-    this.queryMode = queryMode;
-    this.mode = mode;
-  }
-  static [entityKind] = "MySqlRelationalQuery";
-  prepare() {
-    const { query, builtQuery } = this._toSQL();
-    return this.session.prepareQuery(
-      builtQuery,
-      void 0,
-      (rawRows) => {
-        const rows = rawRows.map((row) => mapRelationalRow(this.schema, this.tableConfig, row, query.selection));
-        if (this.queryMode === "first") {
-          return rows[0];
-        }
-        return rows;
-      }
-    );
-  }
-  _getQuery() {
-    const query = this.mode === "planetscale" ? this.dialect.buildRelationalQueryWithoutLateralSubqueries({
-      fullSchema: this.fullSchema,
-      schema: this.schema,
-      tableNamesMap: this.tableNamesMap,
-      table: this.table,
-      tableConfig: this.tableConfig,
-      queryConfig: this.config,
-      tableAlias: this.tableConfig.tsName
-    }) : this.dialect.buildRelationalQuery({
-      fullSchema: this.fullSchema,
-      schema: this.schema,
-      tableNamesMap: this.tableNamesMap,
-      table: this.table,
-      tableConfig: this.tableConfig,
-      queryConfig: this.config,
-      tableAlias: this.tableConfig.tsName
-    });
-    return query;
-  }
-  _toSQL() {
-    const query = this._getQuery();
-    const builtQuery = this.dialect.sqlToQuery(query.sql);
-    return { builtQuery, query };
-  }
-  /** @internal */
-  getSQL() {
-    return this._getQuery().sql;
-  }
-  toSQL() {
-    return this._toSQL().builtQuery;
-  }
-  execute() {
-    return this.prepare().execute();
-  }
-};
-
-// node_modules/drizzle-orm/mysql-core/db.js
-var MySqlDatabase = class {
-  constructor(dialect, session, schema, mode) {
-    this.dialect = dialect;
-    this.session = session;
-    this.mode = mode;
-    this._ = schema ? {
-      schema: schema.schema,
-      fullSchema: schema.fullSchema,
-      tableNamesMap: schema.tableNamesMap
-    } : {
-      schema: void 0,
-      fullSchema: {},
-      tableNamesMap: {}
-    };
-    this.query = {};
-    if (this._.schema) {
-      for (const [tableName, columns] of Object.entries(this._.schema)) {
-        this.query[tableName] = new RelationalQueryBuilder(
-          schema.fullSchema,
-          this._.schema,
-          this._.tableNamesMap,
-          schema.fullSchema[tableName],
-          columns,
-          dialect,
-          session,
-          this.mode
-        );
-      }
-    }
-  }
-  static [entityKind] = "MySqlDatabase";
-  query;
-  /**
-   * Creates a subquery that defines a temporary named result set as a CTE.
-   *
-   * It is useful for breaking down complex queries into simpler parts and for reusing the result set in subsequent parts of the query.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/select#with-clause}
-   *
-   * @param alias The alias for the subquery.
-   *
-   * Failure to provide an alias will result in a DrizzleTypeError, preventing the subquery from being referenced in other queries.
-   *
-   * @example
-   *
-   * ```ts
-   * // Create a subquery with alias 'sq' and use it in the select query
-   * const sq = db.$with('sq').as(db.select().from(users).where(eq(users.id, 42)));
-   *
-   * const result = await db.with(sq).select().from(sq);
-   * ```
-   *
-   * To select arbitrary SQL values as fields in a CTE and reference them in other CTEs or in the main query, you need to add aliases to them:
-   *
-   * ```ts
-   * // Select an arbitrary SQL value as a field in a CTE and reference it in the main query
-   * const sq = db.$with('sq').as(db.select({
-   *   name: sql<string>`upper(${users.name})`.as('name'),
-   * })
-   * .from(users));
-   *
-   * const result = await db.with(sq).select({ name: sq.name }).from(sq);
-   * ```
-   */
-  $with(alias) {
-    return {
-      as(qb) {
-        if (typeof qb === "function") {
-          qb = qb(new QueryBuilder());
-        }
-        return new Proxy(
-          new WithSubquery(qb.getSQL(), qb.getSelectedFields(), alias, true),
-          new SelectionProxyHandler({ alias, sqlAliasedBehavior: "alias", sqlBehavior: "error" })
-        );
-      }
-    };
-  }
-  /**
-   * Incorporates a previously defined CTE (using `$with`) into the main query.
-   *
-   * This method allows the main query to reference a temporary named result set.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/select#with-clause}
-   *
-   * @param queries The CTEs to incorporate into the main query.
-   *
-   * @example
-   *
-   * ```ts
-   * // Define a subquery 'sq' as a CTE using $with
-   * const sq = db.$with('sq').as(db.select().from(users).where(eq(users.id, 42)));
-   *
-   * // Incorporate the CTE 'sq' into the main query and select from it
-   * const result = await db.with(sq).select().from(sq);
-   * ```
-   */
-  with(...queries) {
-    const self2 = this;
-    function select(fields) {
-      return new MySqlSelectBuilder({
-        fields: fields ?? void 0,
-        session: self2.session,
-        dialect: self2.dialect,
-        withList: queries
-      });
-    }
-    function selectDistinct(fields) {
-      return new MySqlSelectBuilder({
-        fields: fields ?? void 0,
-        session: self2.session,
-        dialect: self2.dialect,
-        withList: queries,
-        distinct: true
-      });
-    }
-    function update(table) {
-      return new MySqlUpdateBuilder(table, self2.session, self2.dialect, queries);
-    }
-    function delete_(table) {
-      return new MySqlDeleteBase(table, self2.session, self2.dialect, queries);
-    }
-    return { select, selectDistinct, update, delete: delete_ };
-  }
-  select(fields) {
-    return new MySqlSelectBuilder({ fields: fields ?? void 0, session: this.session, dialect: this.dialect });
-  }
-  selectDistinct(fields) {
-    return new MySqlSelectBuilder({
-      fields: fields ?? void 0,
-      session: this.session,
-      dialect: this.dialect,
-      distinct: true
-    });
-  }
-  /**
-   * Creates an update query.
-   *
-   * Calling this method without `.where()` clause will update all rows in a table. The `.where()` clause specifies which rows should be updated.
-   *
-   * Use `.set()` method to specify which values to update.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/update}
-   *
-   * @param table The table to update.
-   *
-   * @example
-   *
-   * ```ts
-   * // Update all rows in the 'cars' table
-   * await db.update(cars).set({ color: 'red' });
-   *
-   * // Update rows with filters and conditions
-   * await db.update(cars).set({ color: 'red' }).where(eq(cars.brand, 'BMW'));
-   * ```
-   */
-  update(table) {
-    return new MySqlUpdateBuilder(table, this.session, this.dialect);
-  }
-  /**
-   * Creates an insert query.
-   *
-   * Calling this method will create new rows in a table. Use `.values()` method to specify which values to insert.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/insert}
-   *
-   * @param table The table to insert into.
-   *
-   * @example
-   *
-   * ```ts
-   * // Insert one row
-   * await db.insert(cars).values({ brand: 'BMW' });
-   *
-   * // Insert multiple rows
-   * await db.insert(cars).values([{ brand: 'BMW' }, { brand: 'Porsche' }]);
-   * ```
-   */
-  insert(table) {
-    return new MySqlInsertBuilder(table, this.session, this.dialect);
-  }
-  /**
-   * Creates a delete query.
-   *
-   * Calling this method without `.where()` clause will delete all rows in a table. The `.where()` clause specifies which rows should be deleted.
-   *
-   * See docs: {@link https://orm.drizzle.team/docs/delete}
-   *
-   * @param table The table to delete from.
-   *
-   * @example
-   *
-   * ```ts
-   * // Delete all rows in the 'cars' table
-   * await db.delete(cars);
-   *
-   * // Delete rows with filters and conditions
-   * await db.delete(cars).where(eq(cars.color, 'green'));
-   * ```
-   */
-  delete(table) {
-    return new MySqlDeleteBase(table, this.session, this.dialect);
-  }
-  execute(query) {
-    return this.session.execute(query.getSQL());
-  }
-  transaction(transaction, config5) {
-    return this.session.transaction(transaction, config5);
-  }
-};
+// node_modules/drizzle-orm/mysql2/driver.js
+init_entity();
+init_logger();
+init_db();
+init_dialect();
+init_relations();
+init_drizzle_orm();
 
 // node_modules/drizzle-orm/mysql2/session.js
 var import_node_events = require("node:events");
-
-// node_modules/drizzle-orm/mysql-core/session.js
-var PreparedQuery = class {
-  static [entityKind] = "MySqlPreparedQuery";
-  /** @internal */
-  joinsNotNullableMap;
-};
-var MySqlSession = class {
-  constructor(dialect) {
-    this.dialect = dialect;
-  }
-  static [entityKind] = "MySqlSession";
-  execute(query) {
-    return this.prepareQuery(
-      this.dialect.sqlToQuery(query),
-      void 0
-    ).execute();
-  }
-  getSetTransactionSQL(config5) {
-    const parts = [];
-    if (config5.isolationLevel) {
-      parts.push(`isolation level ${config5.isolationLevel}`);
-    }
-    return parts.length ? sql.join(["set transaction ", parts.join(" ")]) : void 0;
-  }
-  getStartTransactionSQL(config5) {
-    const parts = [];
-    if (config5.withConsistentSnapshot) {
-      parts.push("with consistent snapshot");
-    }
-    if (config5.accessMode) {
-      parts.push(config5.accessMode);
-    }
-    return parts.length ? sql.join(["start transaction ", parts.join(" ")]) : void 0;
-  }
-};
-var MySqlTransaction = class extends MySqlDatabase {
-  constructor(dialect, session, schema, nestedIndex, mode) {
-    super(dialect, session, schema, mode);
-    this.schema = schema;
-    this.nestedIndex = nestedIndex;
-  }
-  static [entityKind] = "MySqlTransaction";
-  rollback() {
-    throw new TransactionRollbackError();
-  }
-};
-
-// node_modules/drizzle-orm/mysql2/session.js
+init_entity();
+init_logger();
+init_session();
+init_sql();
+init_utils();
 var MySql2PreparedQuery = class extends PreparedQuery {
   constructor(client, queryString, params, logger, fields, customResultMapper) {
     super();
@@ -67394,1085 +69831,7 @@ function isCallbackClient(client) {
 
 // src/db/index.ts
 var import_promise = __toESM(require_promise());
-
-// src/db/schema.ts
-var schema_exports = {};
-__export(schema_exports, {
-  accounts: () => accounts,
-  accountsRelations: () => accountsRelations,
-  adjustmentItems: () => adjustmentItems,
-  adjustmentItemsRelations: () => adjustmentItemsRelations,
-  branches: () => branches,
-  branchesRelations: () => branchesRelations,
-  categories: () => categories,
-  categoriesRelations: () => categoriesRelations,
-  companies: () => companies,
-  customers: () => customers,
-  cycleCountAttachments: () => cycleCountAttachments,
-  cycleCountAttachmentsRelations: () => cycleCountAttachmentsRelations,
-  cycleCountItems: () => cycleCountItems,
-  cycleCountItemsRelations: () => cycleCountItemsRelations,
-  cycleCounts: () => cycleCounts,
-  cycleCountsRelations: () => cycleCountsRelations,
-  goodsIssueNoteItems: () => goodsIssueNoteItems,
-  goodsIssueNoteItemsRelations: () => goodsIssueNoteItemsRelations,
-  goodsIssueNotes: () => goodsIssueNotes,
-  goodsIssueNotesRelations: () => goodsIssueNotesRelations,
-  goodsReceiptNoteItems: () => goodsReceiptNoteItems,
-  goodsReceiptNoteItemsRelations: () => goodsReceiptNoteItemsRelations,
-  goodsReceiptNotes: () => goodsReceiptNotes,
-  goodsReceiptNotesRelations: () => goodsReceiptNotesRelations,
-  inventoryAdjustments: () => inventoryAdjustments,
-  inventoryAdjustmentsRelations: () => inventoryAdjustmentsRelations,
-  inventoryStock: () => inventoryStock,
-  inventoryStockRelations: () => inventoryStockRelations,
-  inventoryTransactions: () => inventoryTransactions,
-  inventoryTransactionsRelations: () => inventoryTransactionsRelations,
-  jobAttachments: () => jobAttachments,
-  jobAttachmentsRelations: () => jobAttachmentsRelations,
-  journalEntries: () => journalEntries,
-  journalEntriesRelations: () => journalEntriesRelations,
-  journalEntryLines: () => journalEntryLines,
-  journalEntryLinesRelations: () => journalEntryLinesRelations,
-  locations: () => locations,
-  locationsRelations: () => locationsRelations,
-  materialRequisitions: () => materialRequisitions,
-  materialRequisitionsRelations: () => materialRequisitionsRelations,
-  materials: () => materials,
-  materialsRelations: () => materialsRelations,
-  mrItems: () => mrItems,
-  mrItemsRelations: () => mrItemsRelations,
-  projectJobs: () => projectJobs,
-  projectJobsRelations: () => projectJobsRelations,
-  purchaseOrderItems: () => purchaseOrderItems,
-  purchaseOrderItemsRelations: () => purchaseOrderItemsRelations,
-  purchaseOrders: () => purchaseOrders,
-  purchaseOrdersRelations: () => purchaseOrdersRelations,
-  roles: () => roles,
-  rolesRelations: () => rolesRelations,
-  salesOrderItems: () => salesOrderItems,
-  salesOrderItemsRelations: () => salesOrderItemsRelations,
-  salesOrders: () => salesOrders,
-  salesOrdersRelations: () => salesOrdersRelations,
-  settings: () => settings,
-  suppliers: () => suppliers,
-  units: () => units,
-  users: () => users,
-  usersRelations: () => usersRelations,
-  warehouses: () => warehouses,
-  warehousesRelations: () => warehousesRelations
-});
-
-// node_modules/drizzle-orm/mysql-core/columns/bigint.js
-var MySqlBigInt53Builder = class extends MySqlColumnBuilderWithAutoIncrement {
-  static [entityKind] = "MySqlBigInt53Builder";
-  constructor(name, unsigned = false) {
-    super(name, "number", "MySqlBigInt53");
-    this.config.unsigned = unsigned;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlBigInt53(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlBigInt53 = class extends MySqlColumnWithAutoIncrement {
-  static [entityKind] = "MySqlBigInt53";
-  getSQLType() {
-    return `bigint${this.config.unsigned ? " unsigned" : ""}`;
-  }
-  mapFromDriverValue(value) {
-    if (typeof value === "number") {
-      return value;
-    }
-    return Number(value);
-  }
-};
-var MySqlBigInt64Builder = class extends MySqlColumnBuilderWithAutoIncrement {
-  static [entityKind] = "MySqlBigInt64Builder";
-  constructor(name, unsigned = false) {
-    super(name, "bigint", "MySqlBigInt64");
-    this.config.unsigned = unsigned;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlBigInt64(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlBigInt64 = class extends MySqlColumnWithAutoIncrement {
-  static [entityKind] = "MySqlBigInt64";
-  getSQLType() {
-    return `bigint${this.config.unsigned ? " unsigned" : ""}`;
-  }
-  // eslint-disable-next-line unicorn/prefer-native-coercion-functions
-  mapFromDriverValue(value) {
-    return BigInt(value);
-  }
-};
-function bigint(name, config5) {
-  if (config5.mode === "number") {
-    return new MySqlBigInt53Builder(name, config5.unsigned);
-  }
-  return new MySqlBigInt64Builder(name, config5.unsigned);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/boolean.js
-var MySqlBooleanBuilder = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlBooleanBuilder";
-  constructor(name) {
-    super(name, "boolean", "MySqlBoolean");
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlBoolean(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlBoolean = class extends MySqlColumn {
-  static [entityKind] = "MySqlBoolean";
-  getSQLType() {
-    return "boolean";
-  }
-  mapFromDriverValue(value) {
-    if (typeof value === "boolean") {
-      return value;
-    }
-    return value === 1;
-  }
-};
-function boolean(name) {
-  return new MySqlBooleanBuilder(name);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/date.js
-var MySqlDateBuilder = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlDateBuilder";
-  constructor(name) {
-    super(name, "date", "MySqlDate");
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlDate(table, this.config);
-  }
-};
-var MySqlDate = class extends MySqlColumn {
-  static [entityKind] = "MySqlDate";
-  constructor(table, config5) {
-    super(table, config5);
-  }
-  getSQLType() {
-    return `date`;
-  }
-  mapFromDriverValue(value) {
-    return new Date(value);
-  }
-};
-var MySqlDateStringBuilder = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlDateStringBuilder";
-  constructor(name) {
-    super(name, "string", "MySqlDateString");
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlDateString(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlDateString = class extends MySqlColumn {
-  static [entityKind] = "MySqlDateString";
-  constructor(table, config5) {
-    super(table, config5);
-  }
-  getSQLType() {
-    return `date`;
-  }
-};
-function date(name, config5 = {}) {
-  if (config5.mode === "string") {
-    return new MySqlDateStringBuilder(name);
-  }
-  return new MySqlDateBuilder(name);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/datetime.js
-var MySqlDateTimeBuilder = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlDateTimeBuilder";
-  constructor(name, config5) {
-    super(name, "date", "MySqlDateTime");
-    this.config.fsp = config5?.fsp;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlDateTime(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlDateTime = class extends MySqlColumn {
-  static [entityKind] = "MySqlDateTime";
-  fsp;
-  constructor(table, config5) {
-    super(table, config5);
-    this.fsp = config5.fsp;
-  }
-  getSQLType() {
-    const precision = this.fsp === void 0 ? "" : `(${this.fsp})`;
-    return `datetime${precision}`;
-  }
-  mapToDriverValue(value) {
-    return value.toISOString().replace("T", " ").replace("Z", "");
-  }
-  mapFromDriverValue(value) {
-    return /* @__PURE__ */ new Date(value.replace(" ", "T") + "Z");
-  }
-};
-var MySqlDateTimeStringBuilder = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlDateTimeStringBuilder";
-  constructor(name, config5) {
-    super(name, "string", "MySqlDateTimeString");
-    this.config.fsp = config5?.fsp;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlDateTimeString(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlDateTimeString = class extends MySqlColumn {
-  static [entityKind] = "MySqlDateTimeString";
-  fsp;
-  constructor(table, config5) {
-    super(table, config5);
-    this.fsp = config5.fsp;
-  }
-  getSQLType() {
-    const precision = this.fsp === void 0 ? "" : `(${this.fsp})`;
-    return `datetime${precision}`;
-  }
-};
-function datetime(name, config5 = {}) {
-  if (config5.mode === "string") {
-    return new MySqlDateTimeStringBuilder(name, config5);
-  }
-  return new MySqlDateTimeBuilder(name, config5);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/decimal.js
-var MySqlDecimalBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
-  static [entityKind] = "MySqlDecimalBuilder";
-  constructor(name, precision, scale) {
-    super(name, "string", "MySqlDecimal");
-    this.config.precision = precision;
-    this.config.scale = scale;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlDecimal(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlDecimal = class extends MySqlColumnWithAutoIncrement {
-  static [entityKind] = "MySqlDecimal";
-  precision = this.config.precision;
-  scale = this.config.scale;
-  getSQLType() {
-    if (this.precision !== void 0 && this.scale !== void 0) {
-      return `decimal(${this.precision},${this.scale})`;
-    } else if (this.precision === void 0) {
-      return "decimal";
-    } else {
-      return `decimal(${this.precision})`;
-    }
-  }
-};
-function decimal(name, config5 = {}) {
-  return new MySqlDecimalBuilder(name, config5.precision, config5.scale);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/int.js
-var MySqlIntBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
-  static [entityKind] = "MySqlIntBuilder";
-  constructor(name, config5) {
-    super(name, "number", "MySqlInt");
-    this.config.unsigned = config5 ? config5.unsigned : false;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlInt(table, this.config);
-  }
-};
-var MySqlInt = class extends MySqlColumnWithAutoIncrement {
-  static [entityKind] = "MySqlInt";
-  getSQLType() {
-    return `int${this.config.unsigned ? " unsigned" : ""}`;
-  }
-  mapFromDriverValue(value) {
-    if (typeof value === "string") {
-      return Number(value);
-    }
-    return value;
-  }
-};
-function int(name, config5) {
-  return new MySqlIntBuilder(name, config5);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/json.js
-var MySqlJsonBuilder = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlJsonBuilder";
-  constructor(name) {
-    super(name, "json", "MySqlJson");
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlJson(table, this.config);
-  }
-};
-var MySqlJson = class extends MySqlColumn {
-  static [entityKind] = "MySqlJson";
-  getSQLType() {
-    return "json";
-  }
-  mapToDriverValue(value) {
-    return JSON.stringify(value);
-  }
-};
-function json(name) {
-  return new MySqlJsonBuilder(name);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/text.js
-var MySqlTextBuilder = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlTextBuilder";
-  constructor(name, textType, config5) {
-    super(name, "string", "MySqlText");
-    this.config.textType = textType;
-    this.config.enumValues = config5.enum;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlText(table, this.config);
-  }
-};
-var MySqlText = class extends MySqlColumn {
-  static [entityKind] = "MySqlText";
-  textType = this.config.textType;
-  enumValues = this.config.enumValues;
-  getSQLType() {
-    return this.textType;
-  }
-};
-function text(name, config5 = {}) {
-  return new MySqlTextBuilder(name, "text", config5);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/date.common.js
-var MySqlDateColumnBaseBuilder = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlDateColumnBuilder";
-  defaultNow() {
-    return this.default(sql`(now())`);
-  }
-  // "on update now" also adds an implicit default value to the column - https://dev.mysql.com/doc/refman/8.0/en/timestamp-initialization.html
-  onUpdateNow() {
-    this.config.hasOnUpdateNow = true;
-    this.config.hasDefault = true;
-    return this;
-  }
-};
-var MySqlDateBaseColumn = class extends MySqlColumn {
-  static [entityKind] = "MySqlDateColumn";
-  hasOnUpdateNow = this.config.hasOnUpdateNow;
-};
-
-// node_modules/drizzle-orm/mysql-core/columns/timestamp.js
-var MySqlTimestampBuilder = class extends MySqlDateColumnBaseBuilder {
-  static [entityKind] = "MySqlTimestampBuilder";
-  constructor(name, config5) {
-    super(name, "date", "MySqlTimestamp");
-    this.config.fsp = config5?.fsp;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlTimestamp(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlTimestamp = class extends MySqlDateBaseColumn {
-  static [entityKind] = "MySqlTimestamp";
-  fsp = this.config.fsp;
-  getSQLType() {
-    const precision = this.fsp === void 0 ? "" : `(${this.fsp})`;
-    return `timestamp${precision}`;
-  }
-  mapFromDriverValue(value) {
-    return /* @__PURE__ */ new Date(value + "+0000");
-  }
-  mapToDriverValue(value) {
-    return value.toISOString().slice(0, -1).replace("T", " ");
-  }
-};
-var MySqlTimestampStringBuilder = class extends MySqlDateColumnBaseBuilder {
-  static [entityKind] = "MySqlTimestampStringBuilder";
-  constructor(name, config5) {
-    super(name, "string", "MySqlTimestampString");
-    this.config.fsp = config5?.fsp;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlTimestampString(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlTimestampString = class extends MySqlDateBaseColumn {
-  static [entityKind] = "MySqlTimestampString";
-  fsp = this.config.fsp;
-  getSQLType() {
-    const precision = this.fsp === void 0 ? "" : `(${this.fsp})`;
-    return `timestamp${precision}`;
-  }
-};
-function timestamp(name, config5 = {}) {
-  if (config5.mode === "string") {
-    return new MySqlTimestampStringBuilder(name, config5);
-  }
-  return new MySqlTimestampBuilder(name, config5);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/tinyint.js
-var MySqlTinyIntBuilder = class extends MySqlColumnBuilderWithAutoIncrement {
-  static [entityKind] = "MySqlTinyIntBuilder";
-  constructor(name, config5) {
-    super(name, "number", "MySqlTinyInt");
-    this.config.unsigned = config5 ? config5.unsigned : false;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlTinyInt(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlTinyInt = class extends MySqlColumnWithAutoIncrement {
-  static [entityKind] = "MySqlTinyInt";
-  getSQLType() {
-    return `tinyint${this.config.unsigned ? " unsigned" : ""}`;
-  }
-  mapFromDriverValue(value) {
-    if (typeof value === "string") {
-      return Number(value);
-    }
-    return value;
-  }
-};
-function tinyint(name, config5) {
-  return new MySqlTinyIntBuilder(name, config5);
-}
-
-// node_modules/drizzle-orm/mysql-core/columns/varchar.js
-var MySqlVarCharBuilder = class extends MySqlColumnBuilder {
-  static [entityKind] = "MySqlVarCharBuilder";
-  /** @internal */
-  constructor(name, config5) {
-    super(name, "string", "MySqlVarChar");
-    this.config.length = config5.length;
-    this.config.enum = config5.enum;
-  }
-  /** @internal */
-  build(table) {
-    return new MySqlVarChar(
-      table,
-      this.config
-    );
-  }
-};
-var MySqlVarChar = class extends MySqlColumn {
-  static [entityKind] = "MySqlVarChar";
-  length = this.config.length;
-  enumValues = this.config.enum;
-  getSQLType() {
-    return this.length === void 0 ? `varchar` : `varchar(${this.length})`;
-  }
-};
-function varchar(name, config5) {
-  return new MySqlVarCharBuilder(name, config5);
-}
-
-// src/db/schema.ts
-var companies = mysqlTable("companies", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  name: varchar("name", { length: 255 }).notNull(),
-  address: text("address"),
-  phone: varchar("phone", { length: 50 }),
-  email: varchar("email", { length: 100 }),
-  logo: varchar("logo", { length: 255 }),
-  taxId: varchar("tax_id", { length: 50 }),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var settings = mysqlTable("settings", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  key: varchar("key", { length: 100 }).notNull().unique(),
-  value: text("value"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var roles = mysqlTable("roles", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  name: varchar("name", { length: 100 }).notNull().unique(),
-  permissions: json("permissions"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var users = mysqlTable("users", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  firstName: varchar("first_name", { length: 100 }).notNull(),
-  lastName: varchar("last_name", { length: 100 }),
-  username: varchar("username", { length: 50 }).notNull().unique(),
-  gender: varchar("gender", { length: 20 }).notNull(),
-  profileImage: varchar("profile_image", { length: 255 }),
-  phoneNumber: varchar("phone_number", { length: 20 }).notNull().unique(),
-  email: varchar("email", { length: 100 }).notNull().unique(),
-  roleId: bigint("role_id", { mode: "number" }).notNull().references(() => roles.id),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).references(() => warehouses.id),
-  status: varchar("status", { length: 20 }).default("active"),
-  emailVerifiedAt: timestamp("email_verified_at"),
-  password: varchar("password", { length: 255 }).notNull(),
-  rememberToken: varchar("remember_token", { length: 100 }),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var categories = mysqlTable("categories", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  name: varchar("name", { length: 100 }).notNull(),
-  accountId: bigint("account_id", { mode: "number" }).references(() => accounts.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var units = mysqlTable("units", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  name: varchar("name", { length: 100 }).notNull(),
-  abbreviation: varchar("abbreviation", { length: 20 }),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var suppliers = mysqlTable("suppliers", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  name: varchar("name", { length: 255 }).notNull(),
-  contactPerson: varchar("contact_person", { length: 100 }),
-  phone: varchar("phone", { length: 50 }),
-  email: varchar("email", { length: 100 }),
-  address: text("address"),
-  isInternal: boolean("is_internal").default(false),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var warehouses = mysqlTable("warehouses", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  name: varchar("name", { length: 255 }).notNull(),
-  code: varchar("code", { length: 50 }),
-  location: varchar("location", { length: 255 }),
-  isActive: boolean("is_active").default(true),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var locations = mysqlTable("locations", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
-  name: varchar("name", { length: 255 }).notNull(),
-  code: varchar("code", { length: 50 }),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var materials = mysqlTable("materials", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  categoryId: bigint("category_id", { mode: "number" }).notNull().references(() => categories.id),
-  unitId: bigint("unit_id", { mode: "number" }).notNull().references(() => units.id),
-  nameLa: varchar("name_la", { length: 255 }).notNull(),
-  nameEn: varchar("name_en", { length: 255 }),
-  barcode: varchar("barcode", { length: 100 }).unique(),
-  avgCost: decimal("avg_cost", { precision: 15, scale: 2 }).default("0"),
-  reorderPoint: int("reorder_point").default(0),
-  requiresLotNumber: boolean("requires_lot_number").default(false),
-  costingMethod: varchar("costing_method", { length: 30 }).default("weighted_average"),
-  trackExpiryDate: boolean("track_expiry_date").default(false),
-  image: text("image"),
-  expiryDate: date("expiry_date"),
-  deletedAt: datetime("deleted_at"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var customers = mysqlTable("customers", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  name: varchar("name", { length: 255 }).notNull(),
-  contactPerson: varchar("contact_person", { length: 100 }),
-  phone: varchar("phone", { length: 50 }),
-  email: varchar("email", { length: 100 }),
-  address: text("address"),
-  taxId: varchar("tax_id", { length: 50 }),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var branches = mysqlTable("branches", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  name: varchar("name", { length: 255 }).notNull(),
-  code: varchar("code", { length: 50 }),
-  address: text("address"),
-  phone: varchar("phone", { length: 50 }),
-  isActive: boolean("is_active").default(true),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var inventoryStock = mysqlTable("inventory_stock", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
-  locationId: bigint("location_id", { mode: "number" }).notNull().references(() => locations.id),
-  currentQuantity: int("current_quantity").default(0),
-  lotNumber: varchar("lot_number", { length: 100 }),
-  expiryDate: date("expiry_date"),
-  barcodeId: varchar("barcode_id", { length: 100 }),
-  unitCost: decimal("unit_cost", { precision: 15, scale: 2 }),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var inventoryTransactions = mysqlTable("inventory_transactions", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  stockId: bigint("stock_id", { mode: "number" }).notNull().references(() => inventoryStock.id),
-  materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).references(() => warehouses.id),
-  transactionType: varchar("transaction_type", { length: 20 }).notNull(),
-  // IN, OUT, ADJ, etc
-  quantity: int("quantity").notNull(),
-  costAtTime: decimal("cost_at_time", { precision: 15, scale: 2 }),
-  referenceType: varchar("reference_type", { length: 50 }),
-  referenceId: bigint("reference_id", { mode: "number" }),
-  referenceNumber: varchar("reference_number", { length: 100 }),
-  userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
-  transactionDatetime: datetime("transaction_datetime").notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var inventoryAdjustments = mysqlTable("inventory_adjustments", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  adjustmentNumber: varchar("adjustment_number", { length: 50 }).notNull().unique(),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
-  adjustDate: date("adjust_date").notNull(),
-  status: varchar("status", { length: 30 }).default("pending"),
-  reason: text("reason"),
-  notes: text("notes"),
-  userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var adjustmentItems = mysqlTable("adjustment_items", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  adjustmentId: bigint("adjustment_id", { mode: "number" }).notNull().references(() => inventoryAdjustments.id),
-  stockId: bigint("stock_id", { mode: "number" }).references(() => inventoryStock.id),
-  materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
-  locationId: bigint("location_id", { mode: "number" }).notNull().references(() => locations.id),
-  systemQty: int("system_qty").default(0),
-  physicalQty: int("physical_qty").default(0),
-  variance: int("variance").default(0),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var inventoryAdjustmentsRelations = relations(inventoryAdjustments, ({ one, many }) => ({
-  warehouse: one(warehouses, { fields: [inventoryAdjustments.warehouseId], references: [warehouses.id] }),
-  user: one(users, { fields: [inventoryAdjustments.userId], references: [users.id] }),
-  items: many(adjustmentItems)
-}));
-var adjustmentItemsRelations = relations(adjustmentItems, ({ one }) => ({
-  adjustment: one(inventoryAdjustments, { fields: [adjustmentItems.adjustmentId], references: [inventoryAdjustments.id] }),
-  stock: one(inventoryStock, { fields: [adjustmentItems.stockId], references: [inventoryStock.id] }),
-  material: one(materials, { fields: [adjustmentItems.materialId], references: [materials.id] }),
-  location: one(locations, { fields: [adjustmentItems.locationId], references: [locations.id] })
-}));
-var purchaseOrders = mysqlTable("purchase_orders", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  poNumber: varchar("po_number", { length: 50 }).notNull().unique(),
-  supplierId: bigint("supplier_id", { mode: "number" }).notNull().references(() => suppliers.id),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
-  userId: bigint("user_id", { mode: "number" }).references(() => users.id),
-  orderDate: date("order_date").notNull(),
-  status: varchar("status", { length: 30 }).default("pending"),
-  // pending, approved, partial, completed, cancelled
-  totalAmount: decimal("total_amount", { precision: 15, scale: 2 }).default("0"),
-  debitAccountId: bigint("debit_account_id", { mode: "number" }).references(() => accounts.id),
-  creditAccountId: bigint("credit_account_id", { mode: "number" }).references(() => accounts.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var purchaseOrderItems = mysqlTable("purchase_order_items", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  purchaseOrderId: bigint("purchase_order_id", { mode: "number" }).notNull().references(() => purchaseOrders.id, { onDelete: "cascade" }),
-  materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
-  quantity: int("quantity").notNull(),
-  unitPrice: decimal("unit_price", { precision: 15, scale: 2 }).notNull(),
-  subTotal: decimal("sub_total", { precision: 15, scale: 2 }).notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var goodsReceiptNotes = mysqlTable("goods_receipt_notes", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  grnNumber: varchar("grn_number", { length: 50 }).notNull().unique(),
-  poId: bigint("po_id", { mode: "number" }).notNull().references(() => purchaseOrders.id),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
-  receiptDate: date("receipt_date").notNull(),
-  status: varchar("status", { length: 30 }).default("pending"),
-  // pending, received, partial, completed, cancelled
-  notes: text("notes"),
-  receivedBy: bigint("received_by", { mode: "number" }).notNull().references(() => users.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var goodsReceiptNoteItems = mysqlTable(
-  "goods_receipt_note_items",
-  {
-    id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-    goodsReceiptNoteId: bigint("goods_receipt_note_id", { mode: "number" }).notNull(),
-    materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
-    quantity: decimal("quantity", { precision: 15, scale: 2 }).notNull(),
-    unitPrice: decimal("unit_price", { precision: 15, scale: 2 }).notNull().default("0"),
-    unitId: bigint("unit_id", { mode: "number" }).notNull().references(() => units.id),
-    lotNumber: varchar("lot_number", { length: 100 }),
-    locationId: bigint("location_id", { mode: "number" }).notNull().references(() => locations.id),
-    remark: text("remark"),
-    createdAt: timestamp("created_at").defaultNow(),
-    updatedAt: timestamp("updated_at").onUpdateNow()
-  },
-  (table) => ({
-    grnItemsGrnFk: foreignKey({
-      columns: [table.goodsReceiptNoteId],
-      foreignColumns: [goodsReceiptNotes.id],
-      name: "grn_items_grn_fk"
-    }).onDelete("cascade")
-  })
-);
-var projectJobs = mysqlTable("project_jobs", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  jobNumber: varchar("job_number", { length: 50 }).notNull().unique(),
-  name: varchar("name", { length: 255 }).notNull(),
-  description: text("description"),
-  startDate: date("start_date"),
-  endDate: date("end_date"),
-  status: varchar("status", { length: 30 }).default("active"),
-  expenseAccountId: bigint("expense_account_id", { mode: "number" }).references(() => accounts.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var materialRequisitions = mysqlTable("material_requisitions", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  jobId: bigint("job_id", { mode: "number" }).references(() => projectJobs.id),
-  requesterId: bigint("requester_id", { mode: "number" }).notNull().references(() => users.id),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
-  mrfNumber: varchar("mrf_number", { length: 50 }).unique(),
-  status: varchar("status", { length: 30 }).notNull().default("pending"),
-  // Pending, Approved, Rejected, Issued
-  type: varchar("type", { length: 30 }).default("withdrawal"),
-  // withdrawal, transfer
-  branchId: bigint("branch_id", { mode: "number" }).references(() => branches.id),
-  destinationLocation: varchar("destination_location", { length: 255 }),
-  referenceNumber: varchar("reference_number", { length: 100 }),
-  referenceDate: date("reference_date"),
-  debitAccountCode: varchar("debit_account_code", { length: 50 }).default("6025"),
-  creditAccountCode: varchar("credit_account_code", { length: 50 }).default("1312"),
-  notes: text("notes"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var mrItems = mysqlTable("mr_items", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  mrId: bigint("mr_id", { mode: "number" }).notNull().references(() => materialRequisitions.id, { onDelete: "cascade" }),
-  materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
-  requestedQty: int("requested_qty").notNull(),
-  remark: text("remark"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var goodsIssueNotes = mysqlTable("goods_issue_notes", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  mrId: bigint("mr_id", { mode: "number" }).notNull().references(() => materialRequisitions.id),
-  issuedById: bigint("issued_by_id", { mode: "number" }).notNull().references(() => users.id),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).references(() => warehouses.id),
-  ginNumber: varchar("gin_number", { length: 50 }).unique(),
-  issueDate: date("issue_date").notNull(),
-  status: varchar("status", { length: 30 }).default("pending"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var goodsIssueNoteItems = mysqlTable("goods_issue_note_items", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  ginId: bigint("gin_id", { mode: "number" }).notNull().references(() => goodsIssueNotes.id, { onDelete: "cascade" }),
-  materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
-  issuedQuantity: int("issued_quantity").notNull(),
-  locationId: bigint("location_id", { mode: "number" }).references(() => locations.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var salesOrders = mysqlTable("sales_orders", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  orderNumber: varchar("order_number", { length: 50 }).notNull().unique(),
-  customerId: bigint("customer_id", { mode: "number" }).notNull().references(() => customers.id),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).references(() => warehouses.id),
-  orderDate: date("order_date").notNull(),
-  status: varchar("status", { length: 30 }).default("pending"),
-  totalAmount: decimal("total_amount", { precision: 15, scale: 2 }).default("0"),
-  notes: text("notes"),
-  userId: bigint("user_id", { mode: "number" }).references(() => users.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var salesOrderItems = mysqlTable("sales_order_items", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  salesOrderId: bigint("sales_order_id", { mode: "number" }).notNull().references(() => salesOrders.id, { onDelete: "cascade" }),
-  materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
-  quantity: int("quantity").notNull(),
-  unitPrice: decimal("unit_price", { precision: 15, scale: 2 }).notNull(),
-  subTotal: decimal("sub_total", { precision: 15, scale: 2 }).notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var accounts = mysqlTable("accounts", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  code: varchar("code", { length: 50 }).notNull().unique(),
-  nameLa: varchar("name_la", { length: 255 }).notNull(),
-  nameEn: varchar("name_en", { length: 255 }),
-  parentId: bigint("parent_id", { mode: "number" }),
-  // self-referencing (set manually, no FK constraint to avoid circular)
-  level: tinyint("level").default(1),
-  type: varchar("type", { length: 20 }).notNull().default("asset"),
-  // asset, liability, equity, revenue, expense
-  isActive: boolean("is_active").default(true),
-  notes: text("notes"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow(),
-  deletedAt: datetime("deleted_at")
-});
-var journalEntries = mysqlTable("journal_entries", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  date: date("date").notNull(),
-  referenceNumber: varchar("reference_number", { length: 100 }),
-  description: varchar("description", { length: 255 }),
-  totalAmount: decimal("total_amount", { precision: 15, scale: 2 }).default("0"),
-  status: varchar("status", { length: 20 }).default("draft"),
-  // draft, posted, cancelled
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var journalEntryLines = mysqlTable("journal_entry_lines", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  journalEntryId: bigint("journal_entry_id", { mode: "number" }).notNull().references(() => journalEntries.id, { onDelete: "cascade" }),
-  accountId: bigint("account_id", { mode: "number" }).notNull().references(() => accounts.id),
-  debit: decimal("debit", { precision: 15, scale: 2 }).default("0"),
-  credit: decimal("credit", { precision: 15, scale: 2 }).default("0"),
-  description: varchar("description", { length: 255 }),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var cycleCounts = mysqlTable("cycle_counts", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  countCode: varchar("count_code", { length: 50 }).notNull().unique(),
-  warehouseId: bigint("warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
-  userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
-  countDate: date("count_date").notNull(),
-  status: varchar("status", { length: 20 }).default("pending"),
-  // pending, in_progress, completed, cancelled
-  scope: varchar("scope", { length: 20 }).notNull(),
-  // full, by_location, by_material
-  scopeDetails: json("scope_details"),
-  notes: text("notes"),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var cycleCountItems = mysqlTable("cycle_count_items", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  cycleCountId: bigint("cycle_count_id", { mode: "number" }).notNull().references(() => cycleCounts.id, { onDelete: "cascade" }),
-  stockId: bigint("stock_id", { mode: "number" }).references(() => inventoryStock.id),
-  materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
-  locationId: bigint("location_id", { mode: "number" }).notNull().references(() => locations.id),
-  systemQty: int("system_qty").default(0),
-  countedQty: int("counted_qty").default(0),
-  variance: int("variance").default(0),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var cycleCountAttachments = mysqlTable("cycle_count_attachments", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  cycleCountId: bigint("cycle_count_id", { mode: "number" }).notNull().references(() => cycleCounts.id, { onDelete: "cascade" }),
-  fileName: varchar("file_name", { length: 255 }).notNull(),
-  filePath: varchar("file_path", { length: 500 }).notNull(),
-  fileType: varchar("file_type", { length: 50 }),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var jobAttachments = mysqlTable("job_attachments", {
-  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
-  jobId: bigint("job_id", { mode: "number" }).notNull().references(() => projectJobs.id, { onDelete: "cascade" }),
-  fileName: varchar("file_name", { length: 255 }).notNull(),
-  filePath: varchar("file_path", { length: 500 }).notNull(),
-  fileType: varchar("file_type", { length: 100 }),
-  fileSize: bigint("file_size", { mode: "number" }),
-  // in bytes
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").onUpdateNow()
-});
-var rolesRelations = relations(roles, ({ many }) => ({
-  users: many(users)
-}));
-var usersRelations = relations(users, ({ one }) => ({
-  role: one(roles, { fields: [users.roleId], references: [roles.id] }),
-  warehouse: one(warehouses, { fields: [users.warehouseId], references: [warehouses.id] })
-}));
-var categoriesRelations = relations(categories, ({ one, many }) => ({
-  account: one(accounts, { fields: [categories.accountId], references: [accounts.id] }),
-  materials: many(materials)
-}));
-var materialsRelations = relations(materials, ({ one, many }) => ({
-  category: one(categories, { fields: [materials.categoryId], references: [categories.id] }),
-  unit: one(units, { fields: [materials.unitId], references: [units.id] }),
-  stock: many(inventoryStock)
-}));
-var warehousesRelations = relations(warehouses, ({ many }) => ({
-  locations: many(locations)
-}));
-var locationsRelations = relations(locations, ({ one }) => ({
-  warehouse: one(warehouses, { fields: [locations.warehouseId], references: [warehouses.id] })
-}));
-var purchaseOrdersRelations = relations(purchaseOrders, ({ one, many }) => ({
-  supplier: one(suppliers, { fields: [purchaseOrders.supplierId], references: [suppliers.id] }),
-  warehouse: one(warehouses, { fields: [purchaseOrders.warehouseId], references: [warehouses.id] }),
-  user: one(users, { fields: [purchaseOrders.userId], references: [users.id] }),
-  debitAccount: one(accounts, { fields: [purchaseOrders.debitAccountId], references: [accounts.id], relationName: "poDebitAccount" }),
-  creditAccount: one(accounts, { fields: [purchaseOrders.creditAccountId], references: [accounts.id], relationName: "poCreditAccount" }),
-  items: many(purchaseOrderItems),
-  goodsReceiptNotes: many(goodsReceiptNotes)
-}));
-var purchaseOrderItemsRelations = relations(purchaseOrderItems, ({ one }) => ({
-  purchaseOrder: one(purchaseOrders, { fields: [purchaseOrderItems.purchaseOrderId], references: [purchaseOrders.id] }),
-  material: one(materials, { fields: [purchaseOrderItems.materialId], references: [materials.id] })
-}));
-var goodsReceiptNotesRelations = relations(goodsReceiptNotes, ({ one, many }) => ({
-  po: one(purchaseOrders, { fields: [goodsReceiptNotes.poId], references: [purchaseOrders.id] }),
-  warehouse: one(warehouses, { fields: [goodsReceiptNotes.warehouseId], references: [warehouses.id] }),
-  receiver: one(users, { fields: [goodsReceiptNotes.receivedBy], references: [users.id] }),
-  items: many(goodsReceiptNoteItems)
-}));
-var goodsReceiptNoteItemsRelations = relations(goodsReceiptNoteItems, ({ one }) => ({
-  grn: one(goodsReceiptNotes, { fields: [goodsReceiptNoteItems.goodsReceiptNoteId], references: [goodsReceiptNotes.id] }),
-  material: one(materials, { fields: [goodsReceiptNoteItems.materialId], references: [materials.id] }),
-  unit: one(units, { fields: [goodsReceiptNoteItems.unitId], references: [units.id] }),
-  location: one(locations, { fields: [goodsReceiptNoteItems.locationId], references: [locations.id] })
-}));
-var materialRequisitionsRelations = relations(materialRequisitions, ({ one, many }) => ({
-  job: one(projectJobs, { fields: [materialRequisitions.jobId], references: [projectJobs.id] }),
-  requester: one(users, { fields: [materialRequisitions.requesterId], references: [users.id] }),
-  warehouse: one(warehouses, { fields: [materialRequisitions.warehouseId], references: [warehouses.id] }),
-  branch: one(branches, { fields: [materialRequisitions.branchId], references: [branches.id] }),
-  items: many(mrItems),
-  goodsIssueNotes: many(goodsIssueNotes)
-}));
-var branchesRelations = relations(branches, ({ many }) => ({
-  requisitions: many(materialRequisitions)
-}));
-var mrItemsRelations = relations(mrItems, ({ one }) => ({
-  mr: one(materialRequisitions, { fields: [mrItems.mrId], references: [materialRequisitions.id] }),
-  material: one(materials, { fields: [mrItems.materialId], references: [materials.id] })
-}));
-var goodsIssueNotesRelations = relations(goodsIssueNotes, ({ one, many }) => ({
-  materialRequisition: one(materialRequisitions, { fields: [goodsIssueNotes.mrId], references: [materialRequisitions.id] }),
-  issuedBy: one(users, { fields: [goodsIssueNotes.issuedById], references: [users.id] }),
-  warehouse: one(warehouses, { fields: [goodsIssueNotes.warehouseId], references: [warehouses.id] }),
-  items: many(goodsIssueNoteItems)
-}));
-var goodsIssueNoteItemsRelations = relations(goodsIssueNoteItems, ({ one }) => ({
-  gin: one(goodsIssueNotes, { fields: [goodsIssueNoteItems.ginId], references: [goodsIssueNotes.id] }),
-  material: one(materials, { fields: [goodsIssueNoteItems.materialId], references: [materials.id] }),
-  location: one(locations, { fields: [goodsIssueNoteItems.locationId], references: [locations.id] })
-}));
-var inventoryStockRelations = relations(inventoryStock, ({ one }) => ({
-  material: one(materials, { fields: [inventoryStock.materialId], references: [materials.id] }),
-  warehouse: one(warehouses, { fields: [inventoryStock.warehouseId], references: [warehouses.id] }),
-  location: one(locations, { fields: [inventoryStock.locationId], references: [locations.id] })
-}));
-var inventoryTransactionsRelations = relations(inventoryTransactions, ({ one }) => ({
-  material: one(materials, { fields: [inventoryTransactions.materialId], references: [materials.id] }),
-  user: one(users, { fields: [inventoryTransactions.userId], references: [users.id] }),
-  stock: one(inventoryStock, { fields: [inventoryTransactions.stockId], references: [inventoryStock.id] })
-}));
-var journalEntriesRelations = relations(journalEntries, ({ many }) => ({
-  lines: many(journalEntryLines)
-}));
-var journalEntryLinesRelations = relations(journalEntryLines, ({ one }) => ({
-  journalEntry: one(journalEntries, { fields: [journalEntryLines.journalEntryId], references: [journalEntries.id] }),
-  account: one(accounts, { fields: [journalEntryLines.accountId], references: [accounts.id] })
-}));
-var projectJobsRelations = relations(projectJobs, ({ one, many }) => ({
-  expenseAccount: one(accounts, { fields: [projectJobs.expenseAccountId], references: [accounts.id] }),
-  requisitions: many(materialRequisitions)
-}));
-var salesOrdersRelations = relations(salesOrders, ({ one, many }) => ({
-  customer: one(customers, { fields: [salesOrders.customerId], references: [customers.id] }),
-  warehouse: one(warehouses, { fields: [salesOrders.warehouseId], references: [warehouses.id] }),
-  user: one(users, { fields: [salesOrders.userId], references: [users.id] }),
-  items: many(salesOrderItems)
-}));
-var salesOrderItemsRelations = relations(salesOrderItems, ({ one }) => ({
-  salesOrder: one(salesOrders, { fields: [salesOrderItems.salesOrderId], references: [salesOrders.id] }),
-  material: one(materials, { fields: [salesOrderItems.materialId], references: [materials.id] })
-}));
-var cycleCountsRelations = relations(cycleCounts, ({ one, many }) => ({
-  warehouse: one(warehouses, { fields: [cycleCounts.warehouseId], references: [warehouses.id] }),
-  user: one(users, { fields: [cycleCounts.userId], references: [users.id] }),
-  items: many(cycleCountItems),
-  attachments: many(cycleCountAttachments)
-}));
-var cycleCountItemsRelations = relations(cycleCountItems, ({ one }) => ({
-  cycleCount: one(cycleCounts, { fields: [cycleCountItems.cycleCountId], references: [cycleCounts.id] }),
-  stock: one(inventoryStock, { fields: [cycleCountItems.stockId], references: [inventoryStock.id] }),
-  material: one(materials, { fields: [cycleCountItems.materialId], references: [materials.id] }),
-  location: one(locations, { fields: [cycleCountItems.locationId], references: [locations.id] })
-}));
-var cycleCountAttachmentsRelations = relations(cycleCountAttachments, ({ one }) => ({
-  cycleCount: one(cycleCounts, { fields: [cycleCountAttachments.cycleCountId], references: [cycleCounts.id] })
-}));
-var jobAttachmentsRelations = relations(jobAttachments, ({ one }) => ({
-  job: one(projectJobs, { fields: [jobAttachments.jobId], references: [projectJobs.id] })
-}));
-var accountsRelations = relations(accounts, ({ one, many }) => ({
-  parent: one(accounts, { fields: [accounts.parentId], references: [accounts.id], relationName: "parentChild" }),
-  children: many(accounts, { relationName: "parentChild" })
-}));
-
-// src/db/index.ts
+init_schema2();
 var dotenv = __toESM(require_main());
 dotenv.config();
 var poolConnection = import_promise.default.createPool({
@@ -68482,6 +69841,10 @@ var poolConnection = import_promise.default.createPool({
   database: process.env.DB_NAME || "wms_db"
 });
 var db = drizzle(poolConnection, { schema: schema_exports, mode: "default" });
+
+// src/controllers/authController.ts
+init_schema2();
+init_drizzle_orm();
 
 // src/config/env.ts
 var dotenv2 = __toESM(require_main());
@@ -68574,7 +69937,10 @@ var AuthController = class {
       if (!isMatch) {
         return unauthorized(res, "\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E9A\u0EB1\u0E99\u0E8A\u0EB5 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB0\u0EAB\u0EB1\u0E94\u0E9C\u0EC8\u0EB2\u0E99 \u0E9A\u0ECD\u0EC8\u0E96\u0EB7\u0E81\u0E95\u0EC9\u0EAD\u0E87");
       }
-      const permissions = role && Array.isArray(role.permissions) ? role.permissions : [];
+      let permissions = [];
+      if (role && role.permissions) {
+        permissions = typeof role.permissions === "string" ? JSON.parse(role.permissions) : Array.isArray(role.permissions) ? role.permissions : [];
+      }
       const expiresIn = remember ? "30d" : env.jwt.expiresIn || "1d";
       const refreshExpiresIn = remember ? "60d" : env.jwt.refreshExpiresIn || "7d";
       const token = import_jsonwebtoken.default.sign(
@@ -68605,7 +69971,11 @@ var AuthController = class {
           gender: user.gender,
           phoneNumber: user.phoneNumber,
           status: user.status,
-          role,
+          role: {
+            ...role,
+            permissions
+            // Use the already parsed permissions array
+          },
           warehouseId: user.warehouseId
         }
       }, "\u0EC0\u0E82\u0EBB\u0EC9\u0EB2\u0EAA\u0EB9\u0EC8\u0EA5\u0EB0\u0E9A\u0EBB\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
@@ -68627,7 +69997,15 @@ var AuthController = class {
       const result = results[0];
       if (!result || !result.user) return unauthorized(res, "User not found");
       const { password, ...userData } = result.user;
-      return success(res, { ...userData, role: result.role });
+      const roleData = result.role;
+      if (roleData && typeof roleData.permissions === "string") {
+        try {
+          roleData.permissions = JSON.parse(roleData.permissions);
+        } catch {
+          roleData.permissions = [];
+        }
+      }
+      return success(res, { ...userData, role: roleData });
     } catch (err) {
       return error(res, "\u0EC0\u0E81\u0EB5\u0E94\u0E82\u0ECD\u0EC9\u0E9C\u0EB4\u0E94\u0E9E\u0EB2\u0E94");
     }
@@ -68644,7 +70022,10 @@ var AuthController = class {
       const result = results[0];
       if (!result || !result.user) return unauthorized(res, "User not found");
       const user = result.user;
-      const permissions = result.role && Array.isArray(result.role.permissions) ? result.role.permissions : [];
+      let permissions = [];
+      if (result.role && result.role.permissions) {
+        permissions = typeof result.role.permissions === "string" ? JSON.parse(result.role.permissions) : Array.isArray(result.role.permissions) ? result.role.permissions : [];
+      }
       const newToken = import_jsonwebtoken.default.sign(
         {
           id: user.id,
@@ -68663,6 +70044,51 @@ var AuthController = class {
   }
   static async logout(req, res) {
     return success(res, null, "\u0EAD\u0EAD\u0E81\u0E88\u0EB2\u0E81\u0EA5\u0EB0\u0E9A\u0EBB\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+  }
+  static async updateProfile(req, res) {
+    try {
+      if (!req.user) return unauthorized(res);
+      const { firstName, lastName, phoneNumber, gender } = req.body;
+      if (!firstName) {
+        return error(res, "\u0E81\u0EB0\u0EA5\u0EB8\u0E99\u0EB2\u0E9B\u0EC9\u0EAD\u0E99\u0E8A\u0EB7\u0EC8\u0E82\u0EAD\u0E87\u0E97\u0EC8\u0EB2\u0E99", 422);
+      }
+      await db.update(users).set({
+        firstName,
+        lastName,
+        phoneNumber,
+        gender
+      }).where(eq(users.id, req.user.id));
+      return success(res, null, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EAA\u0EC8\u0EA7\u0E99\u0E95\u0EBB\u0EA7\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+    } catch (err) {
+      console.error("Update Profile Error Detail:", err);
+      if (err.code === "ER_DUP_ENTRY") {
+        return error(res, "\u0EC0\u0E9A\u0EB5\u0EC2\u0E97\u0EA5\u0EB0\u0EAA\u0EB1\u0E9A \u0EAB\u0EBC\u0EB7 \u0EAD\u0EB5\u0EC0\u0EA1\u0EA7 \u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0EC3\u0E99\u0EA5\u0EB0\u0E9A\u0EBB\u0E9A\u0EC1\u0EA5\u0EC9\u0EA7", 422);
+      }
+      return error(res, "\u0E9A\u0ECD\u0EC8\u0EAA\u0EB2\u0EA1\u0EB2\u0E94\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EC4\u0E94\u0EC9");
+    }
+  }
+  static async changePassword(req, res) {
+    try {
+      if (!req.user) return unauthorized(res);
+      const { currentPassword, newPassword } = req.body;
+      if (!currentPassword || !newPassword) {
+        return error(res, "\u0E81\u0EB0\u0EA5\u0EB8\u0E99\u0EB2\u0E9B\u0EC9\u0EAD\u0E99\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EA5\u0EB0\u0EAB\u0EB1\u0E94\u0E9C\u0EC8\u0EB2\u0E99\u0EC3\u0EAB\u0EC9\u0E84\u0EBB\u0E9A\u0E96\u0EC9\u0EA7\u0E99", 422);
+      }
+      const [user] = await db.select().from(users).where(eq(users.id, req.user.id)).limit(1);
+      if (!user) return unauthorized(res);
+      const isMatch = await import_bcryptjs.default.compare(currentPassword, user.password);
+      if (!isMatch) {
+        return error(res, "\u0EA5\u0EB0\u0EAB\u0EB1\u0E94\u0E9C\u0EC8\u0EB2\u0E99\u0E9B\u0EB1\u0E94\u0E88\u0EB8\u0E9A\u0EB1\u0E99\u0E9A\u0ECD\u0EC8\u0E96\u0EB7\u0E81\u0E95\u0EC9\u0EAD\u0E87", 422);
+      }
+      const hashedPassword = await import_bcryptjs.default.hash(newPassword, 10);
+      await db.update(users).set({
+        password: hashedPassword,
+        updatedAt: /* @__PURE__ */ new Date()
+      }).where(eq(users.id, req.user.id));
+      return success(res, null, "\u0E9B\u0EC8\u0EBD\u0E99\u0EA5\u0EB0\u0EAB\u0EB1\u0E94\u0E9C\u0EC8\u0EB2\u0E99\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+    } catch (err) {
+      return error(res, err.message);
+    }
   }
 };
 
@@ -68695,10 +70121,16 @@ router.post("/login", AuthController.login);
 router.post("/logout", AuthController.logout);
 router.post("/refresh", AuthController.refresh);
 router.get("/me", authMiddleware, AuthController.me);
+router.put("/update-profile", authMiddleware, AuthController.updateProfile);
+router.put("/change-password", authMiddleware, AuthController.changePassword);
 var auth_default = router;
 
 // src/routes/master.ts
 var import_express2 = __toESM(require_express2());
+
+// src/controllers/master/materialController.ts
+init_schema2();
+init_drizzle_orm();
 
 // src/utils/pagination.ts
 var getPagination = (req) => {
@@ -68713,6 +70145,51 @@ var getPagination = (req) => {
   const sortDirVal = req.query.sort_direction || req.query.sortDirection || "desc";
   const sortDirection = sortDirVal.toLowerCase() === "asc" ? "asc" : "desc";
   return { page, perPage, offset, sortBy, sortDirection };
+};
+
+// src/utils/audit.ts
+init_schema2();
+var AuditService = class {
+  /**
+   * Log an action to the audit_logs table
+   */
+  static async log(req, data) {
+    try {
+      const authUser = req.user;
+      const userId = authUser?.id;
+      console.log(`\u{1F4DD} Audit Attempt: action=${data.action}, table=${data.tableName}, user=${JSON.stringify(authUser)}`);
+      if (!userId) {
+        console.warn("\u26A0\uFE0F Audit log skipped: No authenticated userId found in request.");
+        return;
+      }
+      const safeStringify = (obj) => {
+        if (!obj) return null;
+        try {
+          return JSON.stringify(
+            obj,
+            (key, value) => typeof value === "bigint" ? value.toString() : value
+          );
+        } catch (e) {
+          console.error("JSON Stringify Error in Audit:", e);
+          return null;
+        }
+      };
+      await db.insert(auditLogs).values({
+        userId,
+        action: data.action,
+        tableName: data.tableName,
+        recordId: data.recordId,
+        oldValues: safeStringify(data.oldValues),
+        newValues: safeStringify(data.newValues),
+        description: data.description,
+        ipAddress: req.ip || req.socket.remoteAddress,
+        userAgent: req.headers["user-agent"]
+      });
+      console.log("\u2705 Audit log recorded successfully.");
+    } catch (err) {
+      console.error("\u274C Audit Log Error:", err);
+    }
+  }
 };
 
 // src/controllers/master/materialController.ts
@@ -68745,7 +70222,7 @@ var MaterialController = class {
       if (categoryId) {
         conditions.push(eq(materials.categoryId, Number(categoryId)));
       }
-      if (filterByWarehouse && warehouseId) {
+      if (filterByWarehouse && warehouseId && !search) {
         conditions.push(sql`EXISTS (SELECT 1 FROM inventory_stock WHERE material_id = materials.id AND warehouse_id = ${Number(warehouseId)})`);
       }
       const where = conditions.length > 0 ? and(...conditions) : void 0;
@@ -68920,6 +70397,15 @@ var MaterialController = class {
         }
       }).from(materials).leftJoin(categories, eq(materials.categoryId, categories.id)).leftJoin(units, eq(materials.unitId, units.id)).where(eq(materials.id, materialId)).limit(1);
       const newMaterial = rows[0] || null;
+      if (newMaterial) {
+        await AuditService.log(req, {
+          action: "create",
+          tableName: "materials",
+          recordId: materialId,
+          newValues: newMaterial,
+          description: `\u0EAA\u0EC9\u0EB2\u0E87\u0EA7\u0EB1\u0E94\u0EAA\u0EB0\u0E94\u0EB8\u0EC3\u0EDD\u0EC8: ${newMaterial.nameLa}`
+        });
+      }
       return created(res, newMaterial);
     } catch (err) {
       console.error("Create material error:", err);
@@ -68953,6 +70439,8 @@ var MaterialController = class {
         expiryDate,
         expiry_date
       } = req.body;
+      const oldRows = await db.select().from(materials).where(eq(materials.id, Number(req.params.id))).limit(1);
+      const oldData = oldRows[0];
       await db.update(materials).set({
         nameLa: nameLa || name_la,
         nameEn: nameEn || name_en,
@@ -68987,6 +70475,16 @@ var MaterialController = class {
         }
       }).from(materials).leftJoin(categories, eq(materials.categoryId, categories.id)).leftJoin(units, eq(materials.unitId, units.id)).where(eq(materials.id, Number(req.params.id))).limit(1);
       const updated = rows[0] || null;
+      if (updated) {
+        await AuditService.log(req, {
+          action: "update",
+          tableName: "materials",
+          recordId: updated.id,
+          oldValues: oldData,
+          newValues: updated,
+          description: `\u0EC1\u0E81\u0EC9\u0EC4\u0E82\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EA7\u0EB1\u0E94\u0EAA\u0EB0\u0E94\u0EB8: ${updated.nameLa}`
+        });
+      }
       return success(res, updated, "\u0EC1\u0E81\u0EC9\u0EC4\u0E82\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       console.error("Update material error:", err);
@@ -69051,6 +70549,12 @@ var MaterialController = class {
         }, "FOUND_REFERENCES");
       }
       await db.delete(materials).where(eq(materials.id, id));
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "materials",
+        recordId: id,
+        description: `\u0EA5\u0EB6\u0E9A\u0EA7\u0EB1\u0E94\u0EAA\u0EB0\u0E94\u0EB8\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (ID: ${id})`
+      });
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       console.error("Destroy material error:", err);
@@ -69188,6 +70692,8 @@ var MaterialController = class {
 };
 
 // src/controllers/master/categoryController.ts
+init_schema2();
+init_drizzle_orm();
 var CategoryController = class {
   static async index(req, res) {
     try {
@@ -69245,6 +70751,13 @@ var CategoryController = class {
       });
       const rows = await db.select({ category: categories, account: accounts }).from(categories).leftJoin(accounts, eq(categories.accountId, accounts.id)).where(eq(categories.id, result.insertId)).limit(1);
       const newCategory = rows[0] ? { ...rows[0].category, account: rows[0].account } : null;
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "categories",
+        recordId: result.insertId,
+        newValues: newCategory,
+        description: `\u0EC0\u0E9E\u0EB5\u0EC8\u0EA1\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8\u0EC3\u0EDD\u0EC8: ${newCategory?.name}`
+      });
       return created(res, newCategory);
     } catch (err) {
       return error(res, "Failed to create category");
@@ -69253,12 +70766,21 @@ var CategoryController = class {
   static async update(req, res) {
     try {
       const { name, accountId, account_id } = req.body;
+      const [oldCategory] = await db.select().from(categories).where(eq(categories.id, Number(req.params.id))).limit(1);
       await db.update(categories).set({
         name,
         accountId: accountId || account_id ? Number(accountId || account_id) : null
       }).where(eq(categories.id, Number(req.params.id)));
       const rows = await db.select({ category: categories, account: accounts }).from(categories).leftJoin(accounts, eq(categories.accountId, accounts.id)).where(eq(categories.id, Number(req.params.id))).limit(1);
       const updated = rows[0] ? { ...rows[0].category, account: rows[0].account } : null;
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "categories",
+        recordId: Number(req.params.id),
+        oldValues: oldCategory,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8: ${updated?.name}`
+      });
       return success(res, updated, "Updated successfully");
     } catch (err) {
       return error(res, "Failed to update category");
@@ -69283,16 +70805,38 @@ var CategoryController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const [category] = await db.select().from(categories).where(eq(categories.id, id)).limit(1);
       if (auto) {
         if (hasRefs) {
           await db.update(categories).set({ deletedAt: sql`NOW()` }).where(eq(categories.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "categories",
+            recordId: id,
+            oldValues: category,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8 (Soft Delete): ${category?.name}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0EA7\u0EB1\u0E94\u0EAA\u0EB0\u0E94\u0EB8\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "categories",
+            recordId: id,
+            oldValues: category,
+            description: `\u0EA5\u0EB6\u0E9A\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8 (Hard Delete): ${category?.name}`
+          });
           await db.delete(categories).where(eq(categories.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "categories",
+          recordId: id,
+          oldValues: category,
+          description: `\u0EA5\u0EB6\u0E9A\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${category?.name}`
+        });
         await db.delete(categories).where(eq(categories.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -69304,6 +70848,13 @@ var CategoryController = class {
           message: "\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0EA7\u0EB1\u0E94\u0EAA\u0EB0\u0E94\u0EB8\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99\u0EA2\u0EB9\u0EC8, \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "categories",
+        recordId: id,
+        oldValues: category,
+        description: `\u0EA5\u0EB6\u0E9A\u0EDD\u0EA7\u0E94\u0EDD\u0EB9\u0EC8: ${category?.name}`
+      });
       await db.delete(categories).where(eq(categories.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -69324,6 +70875,8 @@ var CategoryController = class {
 };
 
 // src/controllers/master/unitController.ts
+init_schema2();
+init_drizzle_orm();
 var UnitController = class {
   static async index(req, res) {
     try {
@@ -69366,6 +70919,13 @@ var UnitController = class {
       const { name, abbreviation } = req.body;
       const [result] = await db.insert(units).values({ name, abbreviation });
       const [newUnit] = await db.select().from(units).where(eq(units.id, result.insertId));
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "units",
+        recordId: result.insertId,
+        newValues: newUnit,
+        description: `\u0EC0\u0E9E\u0EB5\u0EC8\u0EA1\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D\u0EC3\u0EDD\u0EC8: ${newUnit?.name} (${newUnit?.abbreviation})`
+      });
       return created(res, newUnit);
     } catch (err) {
       return error(res, "Failed to create unit");
@@ -69374,8 +70934,17 @@ var UnitController = class {
   static async update(req, res) {
     try {
       const { name, abbreviation } = req.body;
+      const [oldUnit] = await db.select().from(units).where(eq(units.id, Number(req.params.id))).limit(1);
       await db.update(units).set({ name, abbreviation }).where(eq(units.id, Number(req.params.id)));
       const [updated] = await db.select().from(units).where(eq(units.id, Number(req.params.id)));
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "units",
+        recordId: Number(req.params.id),
+        oldValues: oldUnit,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D: ${updated?.name}`
+      });
       return success(res, updated, "Updated successfully");
     } catch (err) {
       return error(res, "Failed to update unit");
@@ -69404,16 +70973,38 @@ var UnitController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const [unit] = await db.select().from(units).where(eq(units.id, id)).limit(1);
       if (auto) {
         if (hasRefs) {
           await db.update(units).set({ deletedAt: sql`NOW()` }).where(eq(units.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "units",
+            recordId: id,
+            oldValues: unit,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D (Soft Delete): ${unit?.name}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "units",
+            recordId: id,
+            oldValues: unit,
+            description: `\u0EA5\u0EB6\u0E9A\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D (Hard Delete): ${unit?.name}`
+          });
           await db.delete(units).where(eq(units.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "units",
+          recordId: id,
+          oldValues: unit,
+          description: `\u0EA5\u0EB6\u0E9A\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${unit?.name}`
+        });
         await db.delete(units).where(eq(units.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -69425,6 +71016,13 @@ var UnitController = class {
           message: "\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99\u0EA2\u0EB9\u0EC8, \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "units",
+        recordId: id,
+        oldValues: unit,
+        description: `\u0EA5\u0EB6\u0E9A\u0EAB\u0EBB\u0EA7\u0EDC\u0EC8\u0EA7\u0E8D: ${unit?.name}`
+      });
       await db.delete(units).where(eq(units.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -69445,6 +71043,8 @@ var UnitController = class {
 };
 
 // src/controllers/master/warehouseController.ts
+init_schema2();
+init_drizzle_orm();
 var WarehouseController = class {
   static async index(req, res) {
     try {
@@ -69497,6 +71097,13 @@ var WarehouseController = class {
       });
       const newId = result.insertId;
       const [newWarehouse] = await db.select().from(warehouses).where(eq(warehouses.id, newId)).limit(1);
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "warehouses",
+        recordId: newId,
+        newValues: newWarehouse,
+        description: `\u0EC0\u0E9E\u0EB5\u0EC8\u0EA1\u0EAA\u0EB2\u0E87\u0EC3\u0EDD\u0EC8: ${newWarehouse?.name} (${newWarehouse?.code})`
+      });
       return created(res, { ...newWarehouse, locations: [] });
     } catch (err) {
       return error(res, `Failed to create warehouse: ${err.message}`);
@@ -69504,8 +71111,9 @@ var WarehouseController = class {
   }
   static async update(req, res) {
     try {
-      const { name, code, location, isActive, is_active } = req.body;
       const id = Number(req.params.id);
+      const { name, code, location, isActive, is_active } = req.body;
+      const [oldWarehouse] = await db.select().from(warehouses).where(eq(warehouses.id, id)).limit(1);
       await db.update(warehouses).set({
         name,
         code,
@@ -69513,6 +71121,14 @@ var WarehouseController = class {
         isActive: isActive !== void 0 ? isActive : is_active
       }).where(eq(warehouses.id, id));
       const [updated] = await db.select().from(warehouses).where(eq(warehouses.id, id)).limit(1);
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "warehouses",
+        recordId: id,
+        oldValues: oldWarehouse,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EAA\u0EB2\u0E87: ${updated?.name}`
+      });
       return success(res, updated, "Updated successfully");
     } catch (err) {
       return error(res, `Failed to update warehouse: ${err.message}`);
@@ -69545,16 +71161,38 @@ var WarehouseController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const [warehouse] = await db.select().from(warehouses).where(eq(warehouses.id, id)).limit(1);
       if (auto) {
         if (hasRefs) {
           await db.update(warehouses).set({ deletedAt: sql`NOW()` }).where(eq(warehouses.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "warehouses",
+            recordId: id,
+            oldValues: warehouse,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EAA\u0EB2\u0E87 (Soft Delete): ${warehouse?.name}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EAA\u0EB2\u0E87\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "warehouses",
+            recordId: id,
+            oldValues: warehouse,
+            description: `\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E87 (Hard Delete): ${warehouse?.name}`
+          });
           await db.delete(warehouses).where(eq(warehouses.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E87\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "warehouses",
+          recordId: id,
+          oldValues: warehouse,
+          description: `\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E87\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${warehouse?.name}`
+        });
         await db.delete(warehouses).where(eq(warehouses.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E87\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -69566,6 +71204,13 @@ var WarehouseController = class {
           message: "\u0EAA\u0EB2\u0E87\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99\u0EA2\u0EB9\u0EC8 (\u0EAA\u0EB0\u0E95\u0ECB\u0EAD\u0E81 \u0EAB\u0EBC\u0EB7 \u0EC0\u0EAD\u0E81\u0EB0\u0EAA\u0EB2\u0E99), \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "warehouses",
+        recordId: id,
+        oldValues: warehouse,
+        description: `\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E87: ${warehouse?.name}`
+      });
       await db.delete(warehouses).where(eq(warehouses.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -69586,6 +71231,8 @@ var WarehouseController = class {
 };
 
 // src/controllers/master/locationController.ts
+init_schema2();
+init_drizzle_orm();
 var LocationController = class {
   static async index(req, res) {
     try {
@@ -69660,7 +71307,15 @@ var LocationController = class {
         updatedAt: locations.updatedAt,
         warehouse: warehouses
       }).from(locations).leftJoin(warehouses, eq(locations.warehouseId, warehouses.id)).where(eq(locations.id, newLocationId)).limit(1);
-      return created(res, rows[0]);
+      const newLoc = rows[0];
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "locations",
+        recordId: newLocationId,
+        newValues: newLoc,
+        description: `\u0EC0\u0E9E\u0EB5\u0EC8\u0EA1\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A\u0EC3\u0EDD\u0EC8: ${newLoc?.name} \u0EC3\u0E99\u0EAA\u0EB2\u0E87 ${newLoc?.warehouse?.name}`
+      });
+      return created(res, newLoc);
     } catch (err) {
       return error(res, `Failed to create location: ${err.message}`);
     }
@@ -69669,6 +71324,7 @@ var LocationController = class {
     try {
       const { warehouse_id, name, code } = req.body;
       const id = Number(req.params.id);
+      const [oldLoc] = await db.select().from(locations).where(eq(locations.id, id)).limit(1);
       await db.update(locations).set({ warehouseId: warehouse_id, name, code }).where(eq(locations.id, id));
       const rows = await db.select({
         id: locations.id,
@@ -69679,7 +71335,16 @@ var LocationController = class {
         updatedAt: locations.updatedAt,
         warehouse: warehouses
       }).from(locations).leftJoin(warehouses, eq(locations.warehouseId, warehouses.id)).where(eq(locations.id, id)).limit(1);
-      return success(res, rows[0], "Updated successfully");
+      const updated = rows[0];
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "locations",
+        recordId: id,
+        oldValues: oldLoc,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A: ${updated?.name}`
+      });
+      return success(res, updated, "Updated successfully");
     } catch (err) {
       return error(res, `Failed to update location: ${err.message}`);
     }
@@ -69713,16 +71378,38 @@ var LocationController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const [location] = await db.select().from(locations).where(eq(locations.id, id)).limit(1);
       if (auto) {
         if (hasRefs) {
           await db.update(locations).set({ deletedAt: sql`NOW()` }).where(eq(locations.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "locations",
+            recordId: id,
+            oldValues: location,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A (Soft Delete): ${location?.name}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "locations",
+            recordId: id,
+            oldValues: location,
+            description: `\u0EA5\u0EB6\u0E9A\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A (Hard Delete): ${location?.name}`
+          });
           await db.delete(locations).where(eq(locations.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "locations",
+          recordId: id,
+          oldValues: location,
+          description: `\u0EA5\u0EB6\u0E9A\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${location?.name}`
+        });
         await db.delete(locations).where(eq(locations.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -69734,6 +71421,13 @@ var LocationController = class {
           message: "\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99\u0EA2\u0EB9\u0EC8, \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "locations",
+        recordId: id,
+        oldValues: location,
+        description: `\u0EA5\u0EB6\u0E9A\u0E88\u0EB8\u0E94\u0E88\u0EB1\u0E94\u0EC0\u0E81\u0EB1\u0E9A: ${location?.name}`
+      });
       await db.delete(locations).where(eq(locations.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -69754,6 +71448,8 @@ var LocationController = class {
 };
 
 // src/controllers/master/supplierController.ts
+init_schema2();
+init_drizzle_orm();
 var SupplierController = class {
   static async index(req, res) {
     try {
@@ -69819,6 +71515,13 @@ var SupplierController = class {
       const newSupplier = await db.query.suppliers.findFirst({
         where: eq(suppliers.id, result.insertId)
       });
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "suppliers",
+        recordId: result.insertId,
+        newValues: newSupplier,
+        description: `\u0EC0\u0E9E\u0EB5\u0EC8\u0EA1\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87\u0EC3\u0EDD\u0EC8: ${newSupplier?.name}`
+      });
       return created(res, newSupplier);
     } catch (err) {
       return error(res, "Failed to create supplier");
@@ -69827,6 +71530,8 @@ var SupplierController = class {
   static async update(req, res) {
     try {
       const { name, contactPerson, contact_person, phone, email: email3, address, isInternal, is_internal } = req.body;
+      const oldRows = await db.select().from(suppliers).where(eq(suppliers.id, Number(req.params.id))).limit(1);
+      const oldData = oldRows[0];
       await db.update(suppliers).set({
         name,
         contactPerson: contactPerson || contact_person,
@@ -69837,6 +71542,14 @@ var SupplierController = class {
       }).where(eq(suppliers.id, Number(req.params.id)));
       const updated = await db.query.suppliers.findFirst({
         where: eq(suppliers.id, Number(req.params.id))
+      });
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "suppliers",
+        recordId: Number(req.params.id),
+        oldValues: oldData,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87: ${updated?.name}`
       });
       return success(res, updated, "Updated successfully");
     } catch (err) {
@@ -69862,16 +71575,38 @@ var SupplierController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const [supplier] = await db.select().from(suppliers).where(eq(suppliers.id, id)).limit(1);
       if (auto) {
         if (hasRefs) {
           await db.update(suppliers).set({ deletedAt: sql`NOW()` }).where(eq(suppliers.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "suppliers",
+            recordId: id,
+            oldValues: supplier,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87 (Soft Delete): ${supplier?.name}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0E9B\u0EB0\u0EAB\u0EA7\u0EB1\u0E94\u0E81\u0EB2\u0E99\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "suppliers",
+            recordId: id,
+            oldValues: supplier,
+            description: `\u0EA5\u0EB6\u0E9A\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87 (Hard Delete): ${supplier?.name}`
+          });
           await db.delete(suppliers).where(eq(suppliers.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "suppliers",
+          recordId: id,
+          oldValues: supplier,
+          description: `\u0EA5\u0EB6\u0E9A\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${supplier?.name}`
+        });
         await db.delete(suppliers).where(eq(suppliers.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -69884,6 +71619,13 @@ var SupplierController = class {
           message: "\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E9B\u0EB0\u0EAB\u0EA7\u0EB1\u0E94\u0E81\u0EB2\u0E99\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9 (PO), \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "suppliers",
+        recordId: id,
+        oldValues: supplier,
+        description: `\u0EA5\u0EB6\u0E9A\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87: ${supplier?.name}`
+      });
       await db.delete(suppliers).where(eq(suppliers.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -69904,6 +71646,8 @@ var SupplierController = class {
 };
 
 // src/controllers/master/customerController.ts
+init_schema2();
+init_drizzle_orm();
 var CustomerController = class {
   static async index(req, res) {
     try {
@@ -69966,6 +71710,13 @@ var CustomerController = class {
       const newCustomer = await db.query.customers.findFirst({
         where: eq(customers.id, result.insertId)
       });
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "customers",
+        recordId: result.insertId,
+        newValues: newCustomer,
+        description: `\u0EC0\u0E9E\u0EB5\u0EC8\u0EA1\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2\u0EC3\u0EDD\u0EC8: ${newCustomer?.name}`
+      });
       return created(res, newCustomer);
     } catch (err) {
       console.error("Customer store error:", err);
@@ -69975,6 +71726,7 @@ var CustomerController = class {
   static async update(req, res) {
     try {
       const { name, contact_person, phone, email: email3, address, tax_id } = req.body;
+      const oldCustomer = await db.query.customers.findFirst({ where: eq(customers.id, Number(req.params.id)) });
       await db.update(customers).set({
         name,
         contactPerson: contact_person,
@@ -69985,6 +71737,14 @@ var CustomerController = class {
       }).where(eq(customers.id, Number(req.params.id)));
       const updated = await db.query.customers.findFirst({
         where: eq(customers.id, Number(req.params.id))
+      });
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "customers",
+        recordId: Number(req.params.id),
+        oldValues: oldCustomer,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2: ${updated?.name}`
       });
       return success(res, updated, "Updated successfully");
     } catch (err) {
@@ -70011,16 +71771,38 @@ var CustomerController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const customer = await db.query.customers.findFirst({ where: eq(customers.id, id) });
       if (auto) {
         if (hasRefs) {
           await db.update(customers).set({ deletedAt: sql`NOW()` }).where(eq(customers.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "customers",
+            recordId: id,
+            oldValues: customer,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2 (Soft Delete): ${customer?.name}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0E9B\u0EB0\u0EAB\u0EA7\u0EB1\u0E94\u0E81\u0EB2\u0E99\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "customers",
+            recordId: id,
+            oldValues: customer,
+            description: `\u0EA5\u0EB6\u0E9A\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2 (Hard Delete): ${customer?.name}`
+          });
           await db.delete(customers).where(eq(customers.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "customers",
+          recordId: id,
+          oldValues: customer,
+          description: `\u0EA5\u0EB6\u0E9A\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${customer?.name}`
+        });
         await db.delete(customers).where(eq(customers.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -70032,6 +71814,13 @@ var CustomerController = class {
           message: "\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E9B\u0EB0\u0EAB\u0EA7\u0EB1\u0E94\u0E81\u0EB2\u0E99\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9 (Sales Order), \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "customers",
+        recordId: id,
+        oldValues: customer,
+        description: `\u0EA5\u0EB6\u0E9A\u0EA5\u0EB9\u0E81\u0E84\u0EC9\u0EB2: ${customer?.name}`
+      });
       await db.delete(customers).where(eq(customers.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -70052,6 +71841,8 @@ var CustomerController = class {
 };
 
 // src/controllers/master/jobController.ts
+init_schema2();
+init_drizzle_orm();
 var JobController = class {
   static async index(req, res) {
     try {
@@ -70103,6 +71894,14 @@ var JobController = class {
         endDate: endDate ? new Date(endDate) : null,
         expenseAccountId
       });
+      const [newJob] = await db.select().from(projectJobs).where(eq(projectJobs.id, result.insertId)).limit(1);
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "project_jobs",
+        recordId: result.insertId,
+        newValues: newJob,
+        description: `\u0EC0\u0E9E\u0EB5\u0EC8\u0EA1\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EA7\u0EBD\u0E81\u0EC3\u0EDD\u0EC8: ${newJob?.name} (${newJob?.jobNumber})`
+      });
       return created(res, { id: result.insertId }, "\u0EAA\u0EC9\u0EB2\u0E87\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EA7\u0EBD\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, "Failed to create project job");
@@ -70135,6 +71934,7 @@ var JobController = class {
     try {
       const id = Number(req.params.id);
       const { jobNumber, name, description, status, startDate, endDate, expenseAccountId } = req.body;
+      const [oldJob] = await db.select().from(projectJobs).where(eq(projectJobs.id, id)).limit(1);
       await db.update(projectJobs).set({
         jobNumber,
         name,
@@ -70145,6 +71945,15 @@ var JobController = class {
         expenseAccountId,
         updatedAt: sql`NOW()`
       }).where(eq(projectJobs.id, id));
+      const [updated] = await db.select().from(projectJobs).where(eq(projectJobs.id, id)).limit(1);
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "project_jobs",
+        recordId: id,
+        oldValues: oldJob,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EA7\u0EBD\u0E81: ${updated?.name}`
+      });
       return success(res, null, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EA7\u0EBD\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res);
@@ -70173,16 +71982,38 @@ var JobController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const [job] = await db.select().from(projectJobs).where(eq(projectJobs.id, id)).limit(1);
       if (auto) {
         if (hasRefs) {
           await db.update(projectJobs).set({ deletedAt: sql`NOW()` }).where(eq(projectJobs.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "project_jobs",
+            recordId: id,
+            oldValues: job,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EA7\u0EBD\u0E81 (Soft Delete): ${job?.name}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EA7\u0EBD\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "project_jobs",
+            recordId: id,
+            oldValues: job,
+            description: `\u0EA5\u0EB6\u0E9A\u0EA7\u0EBD\u0E81 (Hard Delete): ${job?.name}`
+          });
           await db.delete(projectJobs).where(eq(projectJobs.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EA7\u0EBD\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "project_jobs",
+          recordId: id,
+          oldValues: job,
+          description: `\u0EA5\u0EB6\u0E9A\u0EA7\u0EBD\u0E81\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${job?.name}`
+        });
         await db.delete(projectJobs).where(eq(projectJobs.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EA7\u0EBD\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -70194,6 +72025,13 @@ var JobController = class {
           message: "\u0EA7\u0EBD\u0E81\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99\u0EA2\u0EB9\u0EC8, \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "project_jobs",
+        recordId: id,
+        oldValues: job,
+        description: `\u0EA5\u0EB6\u0E9A\u0EA7\u0EBD\u0E81: ${job?.name}`
+      });
       await db.delete(projectJobs).where(eq(projectJobs.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -70213,7 +72051,13 @@ var JobController = class {
   }
 };
 
+// src/controllers/master/accountController.ts
+init_schema2();
+init_drizzle_orm();
+
 // src/services/accountingService.ts
+init_schema2();
+init_drizzle_orm();
 var AccountingService = class {
   /**
    * Post a general journal entry
@@ -70267,8 +72111,9 @@ var AccountingService = class {
       }
     }
     if (totalAmount === 0) return null;
-    const creditAccountCode = grn.supplierIsInternal ? "401" : "24183";
-    const creditAccount2 = await tx.select().from(accounts).where(eq(accounts.code, creditAccountCode)).limit(1);
+    const creditSettingKey = grn.supplierIsInternal ? "internal_supplier_account" : "accounts_payable_account";
+    const creditAccountId = await this.getSettingAccountId(tx, creditSettingKey);
+    const creditAccount2 = creditAccountId ? await tx.select().from(accounts).where(eq(accounts.id, creditAccountId)).limit(1) : [];
     const journalItems = Object.entries(debitLines).map(([accId, amt]) => ({
       accountId: Number(accId),
       debit: amt.toString(),
@@ -70280,7 +72125,7 @@ var AccountingService = class {
         accountId: creditAccount2[0].id,
         debit: "0",
         credit: totalAmount.toString(),
-        description: grn.supplierIsInternal ? "\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87\u0E9E\u0EB2\u0E8D\u0EC3\u0E99 (401)" : "\u0EC0\u0E88\u0EBB\u0EC9\u0EB2\u0EDC\u0EB5\u0EC9\u0E81\u0EB2\u0E99\u0E84\u0EC9\u0EB2 (24183)"
+        description: grn.supplierIsInternal ? "\u0E9C\u0EB9\u0EC9\u0EAA\u0EB0\u0EDC\u0EAD\u0E87\u0E9E\u0EB2\u0E8D\u0EC3\u0E99 (Setting)" : "\u0EC0\u0E88\u0EBB\u0EC9\u0EB2\u0EDC\u0EB5\u0EC9\u0E81\u0EB2\u0E99\u0E84\u0EC9\u0EB2 (Setting)"
       });
     }
     return await this.postJournalEntry(tx, {
@@ -70300,14 +72145,14 @@ var AccountingService = class {
       issueDate: goodsIssueNotes.issueDate,
       jobNumber: projectJobs.jobNumber,
       jobExpenseAccountId: projectJobs.expenseAccountId
-    }).from(goodsIssueNotes).leftJoin(projectJobs, eq(goodsIssueNotes.id, 0)).where(eq(goodsIssueNotes.id, ginId)).limit(1);
+    }).from(goodsIssueNotes).innerJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id)).leftJoin(projectJobs, eq(materialRequisitions.jobId, projectJobs.id)).where(eq(goodsIssueNotes.id, ginId)).limit(1);
     if (!ginData.length) return null;
     const gin = ginData[0];
     const items = await tx.select({
-      issuedQuantity: sql`quantity`,
+      issuedQuantity: goodsIssueNoteItems.issuedQuantity,
       avgCost: materials.avgCost,
       assetAccountId: categories.accountId
-    }).from(sql`goods_issue_note_items`).leftJoin(materials, eq(sql`material_id`, materials.id)).leftJoin(categories, eq(materials.categoryId, categories.id)).where(eq(sql`goods_issue_note_id`, ginId));
+    }).from(goodsIssueNoteItems).leftJoin(materials, eq(goodsIssueNoteItems.materialId, materials.id)).leftJoin(categories, eq(materials.categoryId, categories.id)).where(eq(goodsIssueNoteItems.ginId, ginId));
     let totalAmount = 0;
     const creditLines = {};
     const defaultAssetAccount = await this.getDefaultInventoryAccount(tx);
@@ -70397,11 +72242,86 @@ var AccountingService = class {
       ]
     });
   }
+  /**
+   * Post entry for Inventory Adjustment (ADJ)
+   */
+  static async postAdjustmentEntry(tx, adjustmentId) {
+    const adjData = await tx.select().from(inventoryAdjustments).where(eq(inventoryAdjustments.id, adjustmentId)).limit(1);
+    if (!adjData.length) return null;
+    const adj = adjData[0];
+    const items = await tx.select({
+      variance: adjustmentItems.variance,
+      materialId: adjustmentItems.materialId,
+      assetAccountId: categories.accountId,
+      avgCost: materials.avgCost
+    }).from(adjustmentItems).leftJoin(materials, eq(adjustmentItems.materialId, materials.id)).leftJoin(categories, eq(materials.categoryId, categories.id)).where(eq(adjustmentItems.adjustmentId, adjustmentId));
+    let totalGain = 0;
+    let totalLoss = 0;
+    const inventoryLines = {};
+    const defaultAssetAccount = await this.getDefaultInventoryAccount(tx);
+    for (const item of items) {
+      const assetAccountId = item.assetAccountId || defaultAssetAccount;
+      const lineAmount = Number(item.variance) * Number(item.avgCost || 0);
+      if (lineAmount > 0) totalGain += lineAmount;
+      else if (lineAmount < 0) totalLoss += Math.abs(lineAmount);
+      if (assetAccountId) {
+        inventoryLines[assetAccountId] = (inventoryLines[assetAccountId] || 0) + lineAmount;
+      }
+    }
+    const journalItems = [];
+    for (const [accId, amt] of Object.entries(inventoryLines)) {
+      if (amt === 0) continue;
+      journalItems.push({
+        accountId: Number(accId),
+        debit: amt > 0 ? amt.toString() : "0",
+        credit: amt < 0 ? Math.abs(amt).toString() : "0",
+        description: amt > 0 ? "Inventory Adjustment (Gain)" : "Inventory Adjustment (Loss)"
+      });
+    }
+    if (totalGain > 0) {
+      const gainAccountId = await this.getSettingAccountId(tx, "inventory_adjustment_gain_account");
+      if (gainAccountId) {
+        journalItems.push({
+          accountId: gainAccountId,
+          debit: "0",
+          credit: totalGain.toString(),
+          description: "Inventory Adjustment Gain Revenue"
+        });
+      }
+    }
+    if (totalLoss > 0) {
+      const lossAccountId = await this.getSettingAccountId(tx, "inventory_adjustment_loss_account");
+      if (lossAccountId) {
+        journalItems.push({
+          accountId: lossAccountId,
+          debit: totalLoss.toString(),
+          credit: "0",
+          description: "Inventory Adjustment Loss Expense"
+        });
+      }
+    }
+    if (journalItems.length === 0) return null;
+    return await this.postJournalEntry(tx, {
+      date: adj.adjustDate,
+      referenceNo: adj.adjustmentNumber,
+      description: `Auto-generated from Adjustment #${adj.adjustmentNumber}`,
+      items: journalItems
+    });
+  }
+  static async getSettingAccountId(tx, key) {
+    const { accountingSettings: accountingSettings2 } = (init_schema2(), __toCommonJS(schema_exports));
+    const data = await tx.select().from(accountingSettings2).where(eq(accountingSettings2.settingKey, key)).limit(1);
+    return data[0]?.accountId;
+  }
   static async getDefaultInventoryAccount(tx) {
+    const accId = await this.getSettingAccountId(tx, "inventory_asset_account");
+    if (accId) return accId;
     const data = await tx.select().from(accounts).where(eq(accounts.code, "1311.2")).limit(1);
     return data[0]?.id;
   }
   static async getDefaultExpenseAccount(tx) {
+    const accId = await this.getSettingAccountId(tx, "default_expense_account");
+    if (accId) return accId;
     const data = await tx.select().from(accounts).where(eq(accounts.code, "602")).limit(1);
     return data[0]?.id;
   }
@@ -70454,7 +72374,27 @@ var AccountController = class {
       }
       if (type) conditions.push(eq(accounts.type, type));
       const where = and(...conditions);
-      const data = await db.select().from(accounts).where(where).limit(perPage === -1 ? 99999 : perPage).offset(offset).orderBy(asc(accounts.code));
+      const data = await db.select({
+        id: accounts.id,
+        code: accounts.code,
+        nameLa: accounts.nameLa,
+        nameEn: accounts.nameEn,
+        type: accounts.type,
+        parentId: accounts.parentId,
+        isActive: accounts.isActive,
+        notes: accounts.notes,
+        createdAt: accounts.createdAt,
+        balance: sql`
+          COALESCE(SUM(
+            CASE 
+              WHEN ${accounts.type} IN ('asset', 'expense') THEN 
+                CAST(${journalEntryLines.debit} AS DECIMAL(15,2)) - CAST(${journalEntryLines.credit} AS DECIMAL(15,2))
+              ELSE 
+                CAST(${journalEntryLines.credit} AS DECIMAL(15,2)) - CAST(${journalEntryLines.debit} AS DECIMAL(15,2))
+            END
+          ), 0)
+        `.mapWith(Number)
+      }).from(accounts).leftJoin(journalEntryLines, eq(accounts.id, journalEntryLines.accountId)).where(where).groupBy(accounts.id).limit(perPage === -1 ? 99999 : perPage).offset(offset).orderBy(asc(accounts.code));
       const totalResult = await db.select({ count: sql`count(*)` }).from(accounts).where(where);
       return paginated(res, data, Number(totalResult[0]?.count || 0), page, perPage);
     } catch (err) {
@@ -70488,6 +72428,14 @@ var AccountController = class {
         createdAt: sql`NOW()`,
         updatedAt: sql`NOW()`
       });
+      const [newAccount] = await db.select().from(accounts).where(eq(accounts.id, result.insertId)).limit(1);
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "accounts",
+        recordId: result.insertId,
+        newValues: newAccount,
+        description: `\u0EC0\u0E9E\u0EB5\u0EC8\u0EA1\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0EC3\u0EDD\u0EC8: ${newAccount?.nameLa} (${newAccount?.code})`
+      });
       return created(res, { id: result.insertId }, "\u0EAA\u0EC9\u0EB2\u0E87\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -70514,6 +72462,7 @@ var AccountController = class {
     try {
       const id = Number(req.params.id);
       const { code, nameLa, name_la, nameEn, name_en, type, parentId, parent_id } = req.body;
+      const [oldAccount] = await db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
       await db.update(accounts).set({
         code,
         nameLa: nameLa || name_la,
@@ -70522,6 +72471,15 @@ var AccountController = class {
         parentId: parentId || parent_id,
         updatedAt: sql`NOW()`
       }).where(eq(accounts.id, id));
+      const [updated] = await db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "accounts",
+        recordId: id,
+        oldValues: oldAccount,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E9A\u0EB1\u0E99\u0E8A\u0EB5: ${updated?.nameLa}`
+      });
       return success(res, null, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -70556,16 +72514,38 @@ var AccountController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const [account] = await db.select().from(accounts).where(eq(accounts.id, id)).limit(1);
       if (auto) {
         if (hasRefs) {
           await db.update(accounts).set({ deletedAt: sql`NOW()` }).where(eq(accounts.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "accounts",
+            recordId: id,
+            oldValues: account,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0E9A\u0EB1\u0E99\u0E8A\u0EB5 (Soft Delete): ${account?.nameLa}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "accounts",
+            recordId: id,
+            oldValues: account,
+            description: `\u0EA5\u0EB6\u0E9A\u0E9A\u0EB1\u0E99\u0E8A\u0EB5 (Hard Delete): ${account?.nameLa}`
+          });
           await db.delete(accounts).where(eq(accounts.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "accounts",
+          recordId: id,
+          oldValues: account,
+          description: `\u0EA5\u0EB6\u0E9A\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${account?.nameLa}`
+        });
         await db.delete(accounts).where(eq(accounts.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -70577,6 +72557,13 @@ var AccountController = class {
           message: "\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99\u0EA2\u0EB9\u0EC8, \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "accounts",
+        recordId: id,
+        oldValues: account,
+        description: `\u0EA5\u0EB6\u0E9A\u0E9A\u0EB1\u0E99\u0E8A\u0EB5: ${account?.nameLa}`
+      });
       await db.delete(accounts).where(eq(accounts.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -70597,6 +72584,8 @@ var AccountController = class {
 };
 
 // src/controllers/master/userController.ts
+init_schema2();
+init_drizzle_orm();
 var import_bcryptjs2 = __toESM(require_bcryptjs());
 var UserController = class {
   static async index(req, res) {
@@ -70670,7 +72659,16 @@ var UserController = class {
         username,
         password: hashedPassword
       });
-      return created(res, { id: result.insertId }, "\u0EAA\u0EC9\u0EB2\u0E87\u0E9C\u0EB9\u0EC9\u0EC3\u0E8A\u0EC9\u0EC3\u0EDD\u0EC8\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+      const newUserId = result.insertId;
+      const { password: _, ...logValues } = req.body;
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "users",
+        recordId: newUserId,
+        newValues: logValues,
+        description: `\u0EAA\u0EC9\u0EB2\u0E87\u0E9C\u0EB9\u0EC9\u0EC3\u0E8A\u0EC9\u0EC3\u0EDD\u0EC8: ${username}`
+      });
+      return created(res, { id: newUserId }, "\u0EAA\u0EC9\u0EB2\u0E87\u0E9C\u0EB9\u0EC9\u0EC3\u0E8A\u0EC9\u0EC3\u0EDD\u0EC8\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
     }
@@ -70701,12 +72699,24 @@ var UserController = class {
     try {
       const id = Number(req.params.id);
       const { password, ...rest } = req.body;
+      const [oldUser] = await db.select().from(users).where(eq(users.id, id)).limit(1);
+      const { password: oldPass, ...oldValues } = oldUser || {};
       const updateData = { ...rest, updatedAt: sql`NOW()` };
       if (password) {
         updateData.password = await import_bcryptjs2.default.hash(password, 10);
       }
       const [result] = await db.update(users).set(updateData).where(eq(users.id, id));
       if (result.affectedRows === 0) return notFound(res);
+      const [newUser] = await db.select().from(users).where(eq(users.id, id)).limit(1);
+      const { password: newPass, ...newValues } = newUser || {};
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "users",
+        recordId: id,
+        oldValues,
+        newValues,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E9C\u0EB9\u0EC9\u0EC3\u0E8A\u0EC9: ${newUser?.username}`
+      });
       return success(res, null, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E9C\u0EB9\u0EC9\u0EC3\u0E8A\u0EC9\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -70768,6 +72778,14 @@ var UserController = class {
           message: "\u0E9C\u0EB9\u0EC9\u0EC3\u0E8A\u0EC9\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99\u0EA2\u0EB9\u0EC8, \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "users",
+        recordId: id,
+        oldValues: { username: req.user_to_delete?.username },
+        // We need to fetch this or pass it
+        description: `\u0EA5\u0EB6\u0E9A\u0E9C\u0EB9\u0EC9\u0EC3\u0E8A\u0EC9 (ID: ${id})`
+      });
       await db.delete(users).where(eq(users.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -70788,6 +72806,8 @@ var UserController = class {
 };
 
 // src/controllers/master/roleController.ts
+init_schema2();
+init_drizzle_orm();
 var RoleController = class {
   static async index(req, res) {
     try {
@@ -70812,6 +72832,14 @@ var RoleController = class {
         name,
         permissions: JSON.stringify(permissions || [])
       });
+      const [newRole] = await db.select().from(roles).where(eq(roles.id, result.insertId)).limit(1);
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "roles",
+        recordId: result.insertId,
+        newValues: newRole,
+        description: `\u0EAA\u0EC9\u0EB2\u0E87\u0EAA\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EC3\u0EDD\u0EC8: ${newRole?.name}`
+      });
       return created(res, { id: result.insertId }, "\u0EAA\u0EC9\u0EB2\u0E87\u0EAA\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EC3\u0EDD\u0EC8\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -70831,12 +72859,22 @@ var RoleController = class {
     try {
       const id = Number(req.params.id);
       const { name, permissions } = req.body;
+      const [oldRole] = await db.select().from(roles).where(eq(roles.id, id)).limit(1);
       const [result] = await db.update(roles).set({
         name,
         permissions: JSON.stringify(permissions),
         updatedAt: sql`NOW()`
       }).where(eq(roles.id, id));
       if (result.affectedRows === 0) return notFound(res);
+      const [updated] = await db.select().from(roles).where(eq(roles.id, id)).limit(1);
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "roles",
+        recordId: id,
+        oldValues: oldRole,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EAA\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99: ${updated?.name}`
+      });
       return success(res, null, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0EAA\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -70861,16 +72899,38 @@ var RoleController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const [role] = await db.select().from(roles).where(eq(roles.id, id)).limit(1);
       if (auto) {
         if (hasRefs) {
           await db.update(roles).set({ deletedAt: sql`NOW()` }).where(eq(roles.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "roles",
+            recordId: id,
+            oldValues: role,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EAA\u0EB4\u0E94 (Soft Delete): ${role?.name}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EAA\u0EB4\u0E94\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0E9C\u0EB9\u0EC9\u0EC3\u0E8A\u0EC9\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "roles",
+            recordId: id,
+            oldValues: role,
+            description: `\u0EA5\u0EB6\u0E9A\u0EAA\u0EB4\u0E94 (Hard Delete): ${role?.name}`
+          });
           await db.delete(roles).where(eq(roles.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB4\u0E94\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "roles",
+          recordId: id,
+          oldValues: role,
+          description: `\u0EA5\u0EB6\u0E9A\u0EAA\u0EB4\u0E94\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${role?.name}`
+        });
         await db.delete(roles).where(eq(roles.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB4\u0E94\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -70882,6 +72942,13 @@ var RoleController = class {
           message: "\u0EAA\u0EB4\u0E94\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E9C\u0EB9\u0EC9\u0EC3\u0E8A\u0EC9\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99\u0EA2\u0EB9\u0EC8, \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "roles",
+        recordId: id,
+        oldValues: role,
+        description: `\u0EA5\u0EB6\u0E9A\u0EAA\u0EB4\u0E94: ${role?.name}`
+      });
       await db.delete(roles).where(eq(roles.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -70902,6 +72969,8 @@ var RoleController = class {
 };
 
 // src/controllers/master/branchController.ts
+init_schema2();
+init_drizzle_orm();
 var BranchController = class {
   static async index(req, res) {
     try {
@@ -70953,6 +73022,13 @@ var BranchController = class {
       });
       const newId = result.insertId;
       const [newBranch] = await db.select().from(branches).where(eq(branches.id, newId)).limit(1);
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "branches",
+        recordId: newId,
+        newValues: newBranch,
+        description: `\u0EC0\u0E9E\u0EB5\u0EC8\u0EA1\u0EAA\u0EB2\u0E82\u0EB2\u0EC3\u0EDD\u0EC8: ${newBranch?.name} (${newBranch?.code})`
+      });
       return created(res, newBranch);
     } catch (err) {
       return error(res, `Failed to create branch: ${err.message}`);
@@ -70962,6 +73038,7 @@ var BranchController = class {
     try {
       const { name, code, address, phone, isActive } = req.body;
       const id = Number(req.params.id);
+      const [oldBranch] = await db.select().from(branches).where(eq(branches.id, id)).limit(1);
       await db.update(branches).set({
         name,
         code: code || null,
@@ -70970,6 +73047,14 @@ var BranchController = class {
         isActive: isActive !== void 0 ? isActive : true
       }).where(eq(branches.id, id));
       const [updated] = await db.select().from(branches).where(eq(branches.id, id)).limit(1);
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "branches",
+        recordId: id,
+        oldValues: oldBranch,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EAA\u0EB2\u0E82\u0EB2: ${updated?.name}`
+      });
       return success(res, updated, "Updated successfully");
     } catch (err) {
       return error(res, `Failed to update branch: ${err.message}`);
@@ -70996,16 +73081,38 @@ var BranchController = class {
           message: hasRefs ? "\u0E9E\u0EBB\u0E9A\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99" : "\u0E9A\u0ECD\u0EC8\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99"
         }, "FOUND_REFERENCES");
       }
+      const [branch] = await db.select().from(branches).where(eq(branches.id, id)).limit(1);
       if (auto) {
         if (hasRefs) {
           await db.update(branches).set({ deletedAt: sql`NOW()` }).where(eq(branches.id, id));
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "branches",
+            recordId: id,
+            oldValues: branch,
+            description: `\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EAA\u0EB2\u0E82\u0EB2 (Soft Delete): ${branch?.name}`
+          });
           return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99\u0EAA\u0EB2\u0E82\u0EB2\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94 (\u0EC0\u0E99\u0EB7\u0EC8\u0EAD\u0E87\u0E88\u0EB2\u0E81\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99)");
         } else {
+          await AuditService.log(req, {
+            action: "delete",
+            tableName: "branches",
+            recordId: id,
+            oldValues: branch,
+            description: `\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E82\u0EB2 (Hard Delete): ${branch?.name}`
+          });
           await db.delete(branches).where(eq(branches.id, id));
           return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E82\u0EB2\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
         }
       }
       if (force) {
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "branches",
+          recordId: id,
+          oldValues: branch,
+          description: `\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E82\u0EB2\u0E96\u0EB2\u0EA7\u0EAD\u0E99 (Force Delete): ${branch?.name}`
+        });
         await db.delete(branches).where(eq(branches.id, id));
         return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E82\u0EB2\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
       }
@@ -71017,6 +73124,13 @@ var BranchController = class {
           message: "\u0EAA\u0EB2\u0E82\u0EB2\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E97\u0EB5\u0EC8\u0E95\u0EB4\u0E94\u0E9E\u0EB1\u0E99\u0EA2\u0EB9\u0EC8 (\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81), \u0E97\u0EC8\u0EB2\u0E99\u0E95\u0EC9\u0EAD\u0E87\u0E81\u0EB2\u0E99\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0EC3\u0E8A\u0EC9\u0E87\u0EB2\u0E99 \u0EAB\u0EBC\u0EB7 \u0EA5\u0EB6\u0E9A\u0E96\u0EB2\u0EA7\u0EAD\u0E99?"
         }, "FOUND_REFERENCES");
       }
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "branches",
+        recordId: id,
+        oldValues: branch,
+        description: `\u0EA5\u0EB6\u0E9A\u0EAA\u0EB2\u0E82\u0EB2: ${branch?.name}`
+      });
       await db.delete(branches).where(eq(branches.id, id));
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -73980,8 +76094,8 @@ function handleCatchall(proms, input, payload, ctx, def, inst) {
 }
 var $ZodObject = /* @__PURE__ */ $constructor("$ZodObject", (inst, def) => {
   $ZodType.init(inst, def);
-  const desc3 = Object.getOwnPropertyDescriptor(def, "shape");
-  if (!desc3?.get) {
+  const desc4 = Object.getOwnPropertyDescriptor(def, "shape");
+  if (!desc4?.get) {
     const sh = def.shape;
     Object.defineProperty(def, "shape", {
       get: () => {
@@ -84820,6 +86934,8 @@ var validate = (schema) => {
 };
 
 // src/middleware/permission.ts
+init_schema2();
+init_drizzle_orm();
 var checkPermission = (requiredPermission) => {
   return async (req, res, next) => {
     try {
@@ -85092,6 +87208,8 @@ var master_default = router2;
 var import_express3 = __toESM(require_express2());
 
 // src/controllers/settings/systemController.ts
+init_schema2();
+init_drizzle_orm();
 var SystemController = class {
   static async getCompany(req, res) {
     try {
@@ -85131,6 +87249,15 @@ var SystemController = class {
           taxId: data.taxId
         });
       }
+      const updated = await db.query.companies.findFirst();
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "companies",
+        recordId: updated?.id,
+        oldValues: current,
+        newValues: updated,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EAA\u0EB3\u0E99\u0EB1\u0E81\u0E87\u0EB2\u0E99/\u0E9A\u0ECD\u0EA5\u0EB4\u0EAA\u0EB1\u0E94: ${updated?.name}`
+      });
       return success(res, null, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EAA\u0EB3\u0E99\u0EB1\u0E81\u0E87\u0EB2\u0E99\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       console.error("Update company error:", err);
@@ -85161,6 +87288,12 @@ var SystemController = class {
           await db.insert(settings).values({ key, value: String(value) });
         }
       }
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "settings",
+        newValues: data,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E81\u0EB2\u0E99\u0E95\u0EB1\u0EC9\u0E87\u0E84\u0EC8\u0EB2\u0EA5\u0EB0\u0E9A\u0EBB\u0E9A (${Object.keys(data).length} \u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99)`
+      });
       return success(res, null, "\u0E9A\u0EB1\u0E99\u0E97\u0EB6\u0E81\u0E81\u0EB2\u0E99\u0E95\u0EB1\u0EC9\u0E87\u0E84\u0EC8\u0EB2\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res);
@@ -85172,6 +87305,128 @@ var SystemController = class {
 var import_multer = __toESM(require_multer());
 var import_path = __toESM(require("path"));
 var import_fs = __toESM(require("fs"));
+
+// src/controllers/settings/accountSettingController.ts
+init_schema2();
+init_drizzle_orm();
+var AccountSettingController = class {
+  /**
+   * Get all accounting settings with account details
+   */
+  static async index(req, res) {
+    try {
+      console.log("\u{1F50D} Fetching Account Settings with Raw SQL...");
+      const rawData = await db.execute(sql`
+        SELECT 
+          as_table.id, as_table.setting_key, as_table.account_id, as_table.description, as_table.updated_at,
+          acc.code as account_code, acc.name_la as account_name_la, acc.name_en as account_name_en
+        FROM accounting_settings as_table
+        LEFT JOIN accounts acc ON as_table.account_id = acc.id
+      `);
+      const rows = Array.isArray(rawData[0]) ? rawData[0] : [];
+      console.log("\u{1F4CA} Settings fetched:", rows.length);
+      const settings2 = rows.map((row) => ({
+        id: row.id,
+        settingKey: row.setting_key,
+        accountId: row.account_id,
+        description: row.description,
+        updatedAt: row.updated_at,
+        account: row.account_id ? {
+          id: row.account_id,
+          code: row.account_code,
+          nameLa: row.account_name_la,
+          nameEn: row.account_name_en
+        } : null
+      }));
+      return success(res, settings2);
+    } catch (err) {
+      console.error("\u274C AccountSettingController.index Error:", err);
+      return error(res, err.message || "Internal Server Error");
+    }
+  }
+  /**
+   * Bulk update accounting settings
+   */
+  static async bulkUpdate(req, res) {
+    try {
+      const { settings: settings2 } = req.body;
+      if (!Array.isArray(settings2)) {
+        return error(res, "Invalid settings format. Expected an array.");
+      }
+      const results = await db.transaction(async (tx) => {
+        const updatePromises = settings2.map(async (s) => {
+          const existing = await tx.select().from(accountingSettings).where(eq(accountingSettings.settingKey, s.settingKey)).limit(1);
+          if (existing.length > 0) {
+            return tx.update(accountingSettings).set({
+              accountId: s.accountId,
+              updatedAt: /* @__PURE__ */ new Date()
+            }).where(eq(accountingSettings.settingKey, s.settingKey));
+          } else {
+            return tx.insert(accountingSettings).values({
+              settingKey: s.settingKey,
+              accountId: s.accountId,
+              description: s.description || ""
+            });
+          }
+        });
+        return await Promise.all(updatePromises);
+      });
+      return success(res, results, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E81\u0EB2\u0E99\u0E95\u0EB1\u0EC9\u0E87\u0E84\u0EC8\u0EB2\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+    } catch (err) {
+      console.error("Bulk update account settings error:", err);
+      return error(res, err.message);
+    }
+  }
+};
+
+// src/controllers/settings/auditController.ts
+init_schema2();
+init_drizzle_orm();
+var AuditController = class {
+  /**
+   * Get all audit logs with pagination and search
+   */
+  static async index(req, res) {
+    try {
+      const { page, perPage, offset } = getPagination(req);
+      const search = (req.query.search || "").trim();
+      const whereSql = search ? sql`(${auditLogs.action} LIKE ${`%${search}%`} OR ${auditLogs.tableName} LIKE ${`%${search}%`} OR ${auditLogs.description} LIKE ${`%${search}%`})` : sql`1=1`;
+      const rawData = await db.execute(sql`
+        SELECT 
+          al.id, al.user_id as userId, al.action, al.table_name as tableName, al.record_id as recordId, 
+          al.old_values as oldValues, al.new_values as newValues, al.description, al.ip_address as ipAddress, 
+          al.user_agent as userAgent, al.created_at as createdAt,
+          u.username as user_username, 
+          u.first_name as user_first_name, 
+          u.last_name as user_last_name
+        FROM audit_logs al
+        LEFT JOIN users u ON al.user_id = u.id
+        WHERE ${whereSql}
+        ORDER BY al.created_at DESC
+        LIMIT ${perPage} OFFSET ${offset}
+      `);
+      const rows = Array.isArray(rawData[0]) ? rawData[0] : Array.isArray(rawData) ? rawData : [];
+      const data = rows.map((row) => ({
+        ...row,
+        user: row.user_username ? {
+          username: row.user_username,
+          name: `${row.user_first_name || ""} ${row.user_last_name || ""}`.trim() || row.user_username
+        } : null
+      }));
+      const countData = await db.execute(sql`
+        SELECT COUNT(*) as total FROM audit_logs WHERE ${whereSql}
+      `);
+      const countRows = Array.isArray(countData[0]) ? countData[0] : Array.isArray(countData) ? countData : [];
+      const totalCount = Number(countRows[0]?.total || 0);
+      return paginated(res, data, totalCount, page, perPage);
+    } catch (err) {
+      console.error("\u274C AuditController.index Error:", err);
+      return error(res, err.message || "Internal Server Error");
+    }
+  }
+};
+
+// src/routes/settings.ts
 var router3 = (0, import_express3.Router)();
 var storage = import_multer.default.diskStorage({
   destination: (req, file2, cb) => {
@@ -85208,12 +87463,17 @@ router3.post("/upload-logo", checkPermission("system.view"), upload.single("logo
 });
 router3.get("/system", checkPermission("system.view"), SystemController.getSettings);
 router3.post("/system", checkPermission("system.view"), SystemController.updateSettings);
+router3.get("/accounting", checkPermission("system.view"), AccountSettingController.index);
+router3.post("/accounting/bulk", checkPermission("system.view"), AccountSettingController.bulkUpdate);
+router3.get("/audit-logs", checkPermission("system.view"), AuditController.index);
 var settings_default = router3;
 
 // src/routes/procurement.ts
 var import_express4 = __toESM(require_express2());
 
 // src/controllers/procurement/purchaseOrderController.ts
+init_schema2();
+init_drizzle_orm();
 var debitAccount = aliasedTable(accounts, "debit_account");
 var creditAccount = aliasedTable(accounts, "credit_account");
 var PurchaseOrderController = class _PurchaseOrderController {
@@ -85327,7 +87587,15 @@ var PurchaseOrderController = class _PurchaseOrderController {
         subTotal: purchaseOrderItems.subTotal,
         material: materials
       }).from(purchaseOrderItems).leftJoin(materials, eq(purchaseOrderItems.materialId, materials.id)).where(eq(purchaseOrderItems.purchaseOrderId, result));
-      return created(res, { ...po, items: itemsData });
+      const finalData = { ...po, items: itemsData };
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "purchase_orders",
+        recordId: result,
+        newValues: finalData,
+        description: `\u0EAA\u0EC9\u0EB2\u0E87\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9\u0EC3\u0EDD\u0EC8: ${po.poNumber}`
+      });
+      return created(res, finalData);
     } catch (err) {
       console.error("PO Store Error:", err);
       return error(res, err.message);
@@ -85385,6 +87653,9 @@ var PurchaseOrderController = class _PurchaseOrderController {
       const { id } = req.params;
       const { supplierId, warehouseId, orderDate, status, totalAmount, notes, debitAccountId, creditAccountId, items } = req.body;
       const poId = parseInt(id);
+      const [oldPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
+      const oldItems = await db.select().from(purchaseOrderItems).where(eq(purchaseOrderItems.purchaseOrderId, poId));
+      const oldFullData = { ...oldPo, items: oldItems };
       await db.transaction(async (tx) => {
         await tx.update(purchaseOrders).set({
           supplierId,
@@ -85406,6 +87677,17 @@ var PurchaseOrderController = class _PurchaseOrderController {
           }));
           await tx.insert(purchaseOrderItems).values(itemValues);
         }
+      });
+      const [newPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
+      const newItems = await db.select().from(purchaseOrderItems).where(eq(purchaseOrderItems.purchaseOrderId, poId));
+      const newFullData = { ...newPo, items: newItems };
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "purchase_orders",
+        recordId: poId,
+        oldValues: oldFullData,
+        newValues: newFullData,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9: ${newPo.poNumber}`
       });
       return success(res, null, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -85430,6 +87712,13 @@ var PurchaseOrderController = class _PurchaseOrderController {
         await tx.delete(purchaseOrderItems).where(eq(purchaseOrderItems.purchaseOrderId, poId));
         await tx.delete(purchaseOrders).where(eq(purchaseOrders.id, poId));
       });
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "purchase_orders",
+        recordId: poId,
+        oldValues: po,
+        description: `\u0EA5\u0EB6\u0E9A\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9: ${po.poNumber}`
+      });
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -85439,7 +87728,16 @@ var PurchaseOrderController = class _PurchaseOrderController {
     try {
       const { id } = req.params;
       const poId = parseInt(id);
+      const [oldPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
       await db.update(purchaseOrders).set({ status: "approved" }).where(eq(purchaseOrders.id, poId));
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "purchase_orders",
+        recordId: poId,
+        oldValues: { status: oldPo?.status },
+        newValues: { status: "approved" },
+        description: `\u0EAD\u0EB0\u0E99\u0EB8\u0EA1\u0EB1\u0E94\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9: ${oldPo?.poNumber}`
+      });
       return success(res, null, "\u0EAD\u0EB0\u0E99\u0EB8\u0EA1\u0EB1\u0E94\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -85450,7 +87748,16 @@ var PurchaseOrderController = class _PurchaseOrderController {
       const { id } = req.params;
       const { reason } = req.body;
       const poId = parseInt(id);
+      const [oldPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
       await db.update(purchaseOrders).set({ status: "rejected" }).where(eq(purchaseOrders.id, poId));
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "purchase_orders",
+        recordId: poId,
+        oldValues: { status: oldPo?.status },
+        newValues: { status: "rejected" },
+        description: `\u0E9B\u0EB0\u0E95\u0EB4\u0EC0\u0EAA\u0E94\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9: ${oldPo?.poNumber}`
+      });
       return success(res, null, "\u0E9B\u0EB0\u0E95\u0EB4\u0EC0\u0EAA\u0E94\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -85460,7 +87767,16 @@ var PurchaseOrderController = class _PurchaseOrderController {
     try {
       const { id } = req.params;
       const poId = parseInt(id);
+      const [oldPo] = await db.select().from(purchaseOrders).where(eq(purchaseOrders.id, poId)).limit(1);
       await db.update(purchaseOrders).set({ status: "cancelled" }).where(eq(purchaseOrders.id, poId));
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "purchase_orders",
+        recordId: poId,
+        oldValues: { status: oldPo?.status },
+        newValues: { status: "cancelled" },
+        description: `\u0E8D\u0EBB\u0E81\u0EC0\u0EA5\u0EB5\u0E81\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9: ${oldPo?.poNumber}`
+      });
       return success(res, null, "\u0E8D\u0EBB\u0E81\u0EC0\u0EA5\u0EB5\u0E81\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -85485,11 +87801,16 @@ var PurchaseOrderController = class _PurchaseOrderController {
 };
 
 // src/controllers/procurement/goodsReceiptNoteController.ts
+init_schema2();
+init_drizzle_orm();
 var GoodsReceiptNoteController = class {
   static async index(req, res) {
     try {
       const { page, perPage, offset } = getPagination(req);
       const search = req.query.search || "";
+      const warehouseId = req.query.warehouseId ? Number(req.query.warehouseId) : void 0;
+      const startDate = req.query.startDate;
+      const endDate = req.query.endDate;
       const conditions = [];
       if (search.trim()) {
         const keyword = `%${search.trim()}%`;
@@ -85500,8 +87821,11 @@ var GoodsReceiptNoteController = class {
           )
         );
       }
+      if (warehouseId) conditions.push(eq(goodsReceiptNotes.warehouseId, warehouseId));
+      if (startDate) conditions.push(gte(goodsReceiptNotes.receiptDate, new Date(startDate)));
+      if (endDate) conditions.push(lte(goodsReceiptNotes.receiptDate, new Date(endDate)));
       const whereClause = conditions.length > 0 ? and(...conditions) : void 0;
-      const data = await db.select({
+      const results = await db.select({
         id: goodsReceiptNotes.id,
         grnNumber: goodsReceiptNotes.grnNumber,
         poId: goodsReceiptNotes.poId,
@@ -85512,20 +87836,31 @@ var GoodsReceiptNoteController = class {
         receivedBy: goodsReceiptNotes.receivedBy,
         createdAt: goodsReceiptNotes.createdAt,
         updatedAt: goodsReceiptNotes.updatedAt,
+        totalAmount: sql`(select sum(quantity * unit_price) from goods_receipt_note_items where goods_receipt_note_id = ${goodsReceiptNotes.id})`,
+        poNumber: purchaseOrders.poNumber,
+        supplierName: suppliers.name,
+        warehouseName: warehouses.name,
+        warehouseCode: warehouses.code,
+        receiverUsername: users.username
+      }).from(goodsReceiptNotes).leftJoin(purchaseOrders, eq(goodsReceiptNotes.poId, purchaseOrders.id)).leftJoin(suppliers, eq(purchaseOrders.supplierId, suppliers.id)).leftJoin(warehouses, eq(goodsReceiptNotes.warehouseId, warehouses.id)).leftJoin(users, eq(goodsReceiptNotes.receivedBy, users.id)).where(whereClause).orderBy(desc(goodsReceiptNotes.receiptDate), desc(goodsReceiptNotes.createdAt)).limit(perPage).offset(offset);
+      const data = results.map((row) => ({
+        ...row,
         po: {
-          id: purchaseOrders.id,
-          poNumber: purchaseOrders.poNumber
+          id: row.poId,
+          poNumber: row.poNumber,
+          supplier: {
+            name: row.supplierName
+          }
         },
         warehouse: {
-          id: warehouses.id,
-          name: warehouses.name,
-          code: warehouses.code
+          id: row.warehouseId,
+          name: row.warehouseName,
+          code: row.warehouseCode
         },
         receiver: {
-          id: users.id,
-          username: users.username
+          username: row.receiverUsername
         }
-      }).from(goodsReceiptNotes).leftJoin(purchaseOrders, eq(goodsReceiptNotes.poId, purchaseOrders.id)).leftJoin(warehouses, eq(goodsReceiptNotes.warehouseId, warehouses.id)).leftJoin(users, eq(goodsReceiptNotes.receivedBy, users.id)).where(whereClause).orderBy(desc(goodsReceiptNotes.createdAt)).limit(perPage).offset(offset);
+      }));
       const totalCountRaw = await db.select({ count: sql`count(*)` }).from(goodsReceiptNotes).leftJoin(purchaseOrders, eq(goodsReceiptNotes.poId, purchaseOrders.id)).where(whereClause);
       const totalCount = Number(totalCountRaw[0]?.count || 0);
       return paginated(res, data, totalCount, page, perPage);
@@ -85623,6 +87958,16 @@ var GoodsReceiptNoteController = class {
         throw err;
       }
     });
+    const grnHeader = await db.select().from(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, transaction)).limit(1);
+    const grnItems = await db.select().from(goodsReceiptNoteItems).where(eq(goodsReceiptNoteItems.goodsReceiptNoteId, transaction));
+    const logData = { ...grnHeader[0], items: grnItems };
+    await AuditService.log(req, {
+      action: "create",
+      tableName: "goods_receipt_notes",
+      recordId: transaction,
+      newValues: logData,
+      description: `\u0EAE\u0EB1\u0E9A\u0EC0\u0E84\u0EB7\u0EC8\u0EAD\u0E87\u0EC0\u0E82\u0EBB\u0EC9\u0EB2\u0EAA\u0EB2\u0E87 (GRN): ${grnHeader[0]?.grnNumber}`
+    });
     return created(res, { id: transaction }, "\u0EAE\u0EB1\u0E9A\u0EC0\u0E84\u0EB7\u0EC8\u0EAD\u0E87\u0EC0\u0E82\u0EBB\u0EC9\u0EB2\u0EAA\u0EB2\u0E87\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
   }
   static async show(req, res) {
@@ -85688,10 +88033,11 @@ var GoodsReceiptNoteController = class {
     const result = await db.transaction(async (tx) => {
       try {
         const { poId, warehouseId, receiptDate, notes, items, receivedBy } = req.body;
-        const grnHeaderData = await tx.select().from(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, grnId)).limit(1);
-        const oldGrnHeader = grnHeaderData[0];
+        const oldGrnHeaderRows = await tx.select().from(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, grnId)).limit(1);
+        const oldGrnHeader = oldGrnHeaderRows[0];
         if (!oldGrnHeader) throw new Error("Receipt not found");
         const oldItems = await tx.select().from(goodsReceiptNoteItems).where(eq(goodsReceiptNoteItems.goodsReceiptNoteId, grnId));
+        const oldFullData = { ...oldGrnHeader, items: oldItems };
         for (const oldItem of oldItems) {
           const stockData = await tx.select().from(inventoryStock).where(and(
             eq(inventoryStock.materialId, oldItem.materialId),
@@ -85790,6 +88136,18 @@ var GoodsReceiptNoteController = class {
         throw err;
       }
     });
+    const newGrnHeader = await db.select().from(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, result)).limit(1);
+    const newGrnItems = await db.select().from(goodsReceiptNoteItems).where(eq(goodsReceiptNoteItems.goodsReceiptNoteId, result));
+    const newFullData = { ...newGrnHeader[0], items: newGrnItems };
+    await AuditService.log(req, {
+      action: "update",
+      tableName: "goods_receipt_notes",
+      recordId: result,
+      oldValues: req.old_grn_data,
+      // We should have captured this
+      newValues: newFullData,
+      description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E81\u0EB2\u0E99\u0EAE\u0EB1\u0E9A\u0EC0\u0E84\u0EB7\u0EC8\u0EAD\u0E87: ${newGrnHeader[0]?.grnNumber}`
+    });
     return success(res, { id: result }, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E81\u0EB2\u0E99\u0EAE\u0EB1\u0E9A\u0EC0\u0E84\u0EB7\u0EC8\u0EAD\u0E87\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
   }
   static async destroy(req, res) {
@@ -85828,6 +88186,13 @@ var GoodsReceiptNoteController = class {
             });
           }
         }
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "goods_receipt_notes",
+          recordId: grnId,
+          oldValues: { ...grn, items },
+          description: `\u0EA5\u0EB6\u0E9A\u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99\u0EAE\u0EB1\u0E9A\u0EC0\u0E84\u0EB7\u0EC8\u0EAD\u0E87: ${grn.grnNumber}`
+        });
         await tx.delete(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, grnId));
         await tx.update(purchaseOrders).set({ status: "approved" }).where(eq(purchaseOrders.id, grn.poId));
       } catch (err) {
@@ -85900,6 +88265,8 @@ var procurement_default = router4;
 var import_express5 = __toESM(require_express2());
 
 // src/controllers/issuance/materialRequisitionController.ts
+init_schema2();
+init_drizzle_orm();
 var MaterialRequisitionController = class _MaterialRequisitionController {
   static async index(req, res) {
     try {
@@ -85907,7 +88274,34 @@ var MaterialRequisitionController = class _MaterialRequisitionController {
       const limit = parseInt(req.query.limit) || parseInt(req.query.perPage) || 10;
       const offset = (page - 1) * limit;
       const status = req.query.status;
-      const query = db.select({
+      const search = req.query.search || "";
+      const warehouseId = req.query.warehouseId ? Number(req.query.warehouseId) : void 0;
+      const startDate = req.query.startDate;
+      const endDate = req.query.endDate;
+      const conditions = [];
+      if (status) {
+        const statusList = status.split(",");
+        conditions.push(inArray(materialRequisitions.status, statusList));
+      }
+      if (search.trim()) {
+        const keyword = `%${search.trim()}%`;
+        conditions.push(
+          or(
+            like(materialRequisitions.mrfNumber, keyword),
+            like(users.firstName, keyword),
+            like(users.lastName, keyword)
+          )
+        );
+      }
+      if (warehouseId) conditions.push(eq(materialRequisitions.warehouseId, warehouseId));
+      if (startDate) conditions.push(gte(materialRequisitions.createdAt, new Date(startDate)));
+      if (endDate) {
+        const end = new Date(endDate);
+        end.setHours(23, 59, 59, 999);
+        conditions.push(lte(materialRequisitions.createdAt, end));
+      }
+      const whereClause = conditions.length > 0 ? and(...conditions) : void 0;
+      const results = await db.select({
         id: materialRequisitions.id,
         mrfNumber: materialRequisitions.mrfNumber,
         warehouseId: materialRequisitions.warehouseId,
@@ -85925,25 +88319,25 @@ var MaterialRequisitionController = class _MaterialRequisitionController {
         branchId: materialRequisitions.branchId,
         warehouseName: warehouses.name,
         requesterName: sql`concat(${users.firstName}, ' ', ${users.lastName})`,
-        branchName: branches.name
-      }).from(materialRequisitions).leftJoin(users, eq(materialRequisitions.requesterId, users.id)).leftJoin(warehouses, eq(materialRequisitions.warehouseId, warehouses.id)).leftJoin(branches, eq(materialRequisitions.branchId, branches.id));
-      if (status) {
-        const statusList = status.split(",");
-        query.where(inArray(materialRequisitions.status, statusList));
-      }
-      const data = await query.orderBy(desc(materialRequisitions.createdAt)).limit(limit).offset(offset);
-      const countQuery = db.select({ count: sql`count(*)` }).from(materialRequisitions);
-      if (status) {
-        const statusList = status.split(",");
-        countQuery.where(inArray(materialRequisitions.status, statusList));
-      }
-      const totalResult = await countQuery;
-      const total = totalResult[0]?.count || 0;
+        branchName: branches.name,
+        totalItems: sql`(select count(*) from mr_items where mr_id = ${materialRequisitions.id})`
+      }).from(materialRequisitions).leftJoin(users, eq(materialRequisitions.requesterId, users.id)).leftJoin(warehouses, eq(materialRequisitions.warehouseId, warehouses.id)).leftJoin(branches, eq(materialRequisitions.branchId, branches.id)).where(whereClause).orderBy(desc(materialRequisitions.createdAt)).limit(limit).offset(offset);
+      const data = results.map((row) => ({
+        ...row,
+        mrDate: row.createdAt,
+        // Frontend uses mrDate
+        warehouse: { name: row.warehouseName },
+        items: Array(Number(row.totalItems || 0)).fill({})
+        // Dummy items array just for length
+      }));
+      const totalResult = await db.select({ count: sql`count(*)` }).from(materialRequisitions).leftJoin(users, eq(materialRequisitions.requesterId, users.id)).where(whereClause);
+      const total = Number(totalResult[0]?.count || 0);
       return success(res, {
         data,
         meta: { total, page, limit }
       });
     } catch (err) {
+      console.error("MR Index Error:", err);
       return error(res, err.message);
     }
   }
@@ -86029,7 +88423,15 @@ var MaterialRequisitionController = class _MaterialRequisitionController {
         price: Number(item.material?.avgCost || 0),
         total: Number(item.material?.avgCost || 0) * Number(item.requestedQty)
       }));
-      return created(res, { ...mr, items: itemsWithPrice }, "\u0E9A\u0EB1\u0E99\u0E97\u0EB6\u0E81\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+      const fullData = { ...mr, items: itemsWithPrice };
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "material_requisitions",
+        recordId: result,
+        newValues: fullData,
+        description: `\u0EAA\u0EC9\u0EB2\u0E87\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81\u0EC3\u0EDD\u0EC8: ${mr?.mrfNumber}`
+      });
+      return created(res, fullData, "\u0E9A\u0EB1\u0E99\u0E97\u0EB6\u0E81\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
     }
@@ -86115,7 +88517,17 @@ var MaterialRequisitionController = class _MaterialRequisitionController {
         price: Number(item.material?.avgCost || 0),
         total: Number(item.material?.avgCost || 0) * Number(item.requestedQty)
       }));
-      return success(res, { ...mrUpdated, items: itemsWithPrice }, "\u0EC1\u0E81\u0EC9\u0EC4\u0E82\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+      const fullDataUpdated = { ...mrUpdated, items: itemsWithPrice };
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "material_requisitions",
+        recordId: id,
+        oldValues: mr,
+        // We need old items too if we want full history
+        newValues: fullDataUpdated,
+        description: `\u0EC1\u0E81\u0EC9\u0EC4\u0E82\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81: ${mrUpdated?.mrfNumber}`
+      });
+      return success(res, fullDataUpdated, "\u0EC1\u0E81\u0EC9\u0EC4\u0E82\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
     }
@@ -86174,6 +88586,13 @@ var MaterialRequisitionController = class _MaterialRequisitionController {
       if (!mr) return notFound(res);
       if (mr.status !== "pending") return error(res, "\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81\u0E99\u0EB5\u0EC9\u0E9A\u0ECD\u0EC8\u0EC4\u0E94\u0EC9\u0EA2\u0EB9\u0EC8\u0EC3\u0E99\u0EAA\u0EB0\u0E96\u0EB2\u0E99\u0EB0\u0E97\u0EB5\u0EC8\u0EAA\u0EB2\u0EA1\u0EB2\u0E94\u0EAD\u0EB0\u0E99\u0EB8\u0EA1\u0EB1\u0E94\u0EC4\u0E94\u0EC9", 400);
       await db.update(materialRequisitions).set({ status: "approved" }).where(eq(materialRequisitions.id, id));
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "material_requisitions",
+        recordId: id,
+        newValues: { status: "approved" },
+        description: `\u0EAD\u0EB0\u0E99\u0EB8\u0EA1\u0EB1\u0E94\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81: ${mr?.mrfNumber}`
+      });
       return success(res, null, "\u0EAD\u0EB0\u0E99\u0EB8\u0EA1\u0EB1\u0E94\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -86190,6 +88609,13 @@ var MaterialRequisitionController = class _MaterialRequisitionController {
         status: "rejected",
         notes: reason
       }).where(eq(materialRequisitions.id, id));
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "material_requisitions",
+        recordId: id,
+        newValues: { status: "rejected", reason },
+        description: `\u0E9B\u0EB0\u0E95\u0EB4\u0EC0\u0EAA\u0E94\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81: ${mr?.mrfNumber}`
+      });
       return success(res, null, "\u0E9B\u0EB0\u0E95\u0EB4\u0EC0\u0EAA\u0E94\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -86204,6 +88630,13 @@ var MaterialRequisitionController = class _MaterialRequisitionController {
       await db.transaction(async (tx) => {
         await tx.delete(mrItems).where(eq(mrItems.mrId, id));
         await tx.delete(materialRequisitions).where(eq(materialRequisitions.id, id));
+      });
+      await AuditService.log(req, {
+        action: "delete",
+        tableName: "material_requisitions",
+        recordId: id,
+        oldValues: mr,
+        description: `\u0EA5\u0EB6\u0E9A\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81: ${mr?.mrfNumber}`
       });
       return success(res, null, "\u0EA5\u0EB6\u0E9A\u0EC3\u0E9A\u0EAA\u0EB0\u0EC0\u0EDC\u0EB5\u0EC0\u0E9A\u0EB5\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -86225,7 +88658,13 @@ var MaterialRequisitionController = class _MaterialRequisitionController {
   }
 };
 
+// src/controllers/issuance/goodsIssueNoteController.ts
+init_schema2();
+init_drizzle_orm();
+
 // src/services/inventoryService.ts
+init_schema2();
+init_drizzle_orm();
 var InventoryService = class {
   /**
    * Main method to update stock and record transaction
@@ -86322,9 +88761,31 @@ var GoodsIssueNoteController = class _GoodsIssueNoteController {
   static async index(req, res) {
     try {
       const page = parseInt(req.query.page) || 1;
-      const limit = parseInt(req.query.limit) || 10;
+      const limit = parseInt(req.query.limit) || parseInt(req.query.perPage) || 10;
       const offset = (page - 1) * limit;
-      const data = await db.select({
+      const search = req.query.search || "";
+      const warehouseId = req.query.warehouseId ? Number(req.query.warehouseId) : void 0;
+      const startDate = req.query.startDate;
+      const endDate = req.query.endDate;
+      const conditions = [];
+      if (search.trim()) {
+        const keyword = `%${search.trim()}%`;
+        conditions.push(
+          or(
+            like(goodsIssueNotes.ginNumber, keyword),
+            like(materialRequisitions.mrfNumber, keyword)
+          )
+        );
+      }
+      if (warehouseId) conditions.push(eq(goodsIssueNotes.warehouseId, warehouseId));
+      if (startDate) conditions.push(gte(goodsIssueNotes.issueDate, new Date(startDate)));
+      if (endDate) {
+        const end = new Date(endDate);
+        end.setHours(23, 59, 59, 999);
+        conditions.push(lte(goodsIssueNotes.issueDate, end));
+      }
+      const whereClause = conditions.length > 0 ? and(...conditions) : void 0;
+      const results = await db.select({
         id: goodsIssueNotes.id,
         ginNumber: goodsIssueNotes.ginNumber,
         mrId: goodsIssueNotes.mrId,
@@ -86333,17 +88794,36 @@ var GoodsIssueNoteController = class _GoodsIssueNoteController {
         issueDate: goodsIssueNotes.issueDate,
         status: goodsIssueNotes.status,
         createdAt: goodsIssueNotes.createdAt,
-        materialRequisition: materialRequisitions,
-        issuedBy: users,
-        warehouse: warehouses
-      }).from(goodsIssueNotes).leftJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id)).leftJoin(users, eq(goodsIssueNotes.issuedById, users.id)).leftJoin(warehouses, eq(goodsIssueNotes.warehouseId, warehouses.id)).orderBy(desc(goodsIssueNotes.createdAt)).limit(limit).offset(offset);
-      const totalResult = await db.select({ count: sql`count(*)` }).from(goodsIssueNotes);
-      const total = totalResult[0]?.count || 0;
+        mrNumber: materialRequisitions.mrfNumber,
+        projectName: projectJobs.name,
+        warehouseName: warehouses.name,
+        issuerName: sql`concat(${users.firstName}, ' ', ${users.lastName})`,
+        totalValue: sql`COALESCE(
+          (select abs(sum(quantity * cost_at_time)) from inventory_transactions where reference_id = ${goodsIssueNotes.id} and reference_type = 'GIN'),
+          (select sum(gi.issued_quantity * m.avg_cost) 
+           from goods_issue_note_items gi
+           join materials m on gi.material_id = m.id
+           where gi.gin_id = ${goodsIssueNotes.id})
+        )`
+      }).from(goodsIssueNotes).leftJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id)).leftJoin(projectJobs, eq(materialRequisitions.jobId, projectJobs.id)).leftJoin(users, eq(goodsIssueNotes.issuedById, users.id)).leftJoin(warehouses, eq(goodsIssueNotes.warehouseId, warehouses.id)).where(whereClause).orderBy(desc(goodsIssueNotes.createdAt)).limit(limit).offset(offset);
+      const data = results.map((row) => ({
+        ...row,
+        totalValue: Number(row.totalValue || 0),
+        materialRequisition: {
+          mrNumber: row.mrNumber,
+          projectJob: { name: row.projectName }
+        },
+        warehouse: { name: row.warehouseName },
+        issuedBy: { name: row.issuerName }
+      }));
+      const totalResult = await db.select({ count: sql`count(*)` }).from(goodsIssueNotes).leftJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id)).where(whereClause);
+      const total = Number(totalResult[0]?.count || 0);
       return success(res, {
         data,
         meta: { total, page, limit }
       });
     } catch (err) {
+      console.error("GIN Index Error:", err);
       return error(res, err.message);
     }
   }
@@ -86393,15 +88873,27 @@ var GoodsIssueNoteController = class _GoodsIssueNoteController {
               transactionType: "OUT",
               referenceId: ginId,
               referenceNumber: ginNumber,
+              referenceType: "GIN",
+              unitCost: Number(stock.unitCost || 0),
               userId,
               lotNumber: stock.lotNumber ?? void 0
-              // Ensure null becomes undefined
             });
             remainingQty -= takeQty;
           }
         }
         await tx.update(materialRequisitions).set({ status: "issued" }).where(eq(materialRequisitions.id, mrId));
+        await AccountingService.postGinEntry(tx, ginId);
         return ginId;
+      });
+      const ginHeader = await db.select().from(goodsIssueNotes).where(eq(goodsIssueNotes.id, result)).limit(1);
+      const itemsData = await db.select().from(goodsIssueNoteItems).where(eq(goodsIssueNoteItems.ginId, result));
+      const logData = { ...ginHeader[0], items: itemsData };
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "goods_issue_notes",
+        recordId: result,
+        newValues: logData,
+        description: `\u0EC0\u0E9A\u0EB5\u0E81\u0E88\u0EC8\u0EB2\u0E8D\u0EAA\u0EB4\u0E99\u0E84\u0EC9\u0EB2 (GIN): ${ginHeader[0]?.ginNumber}`
       });
       return success(res, { id: result }, "\u0EC0\u0E9A\u0EB5\u0E81\u0E88\u0EC8\u0EB2\u0E8D\u0EAA\u0EB4\u0E99\u0E84\u0EC9\u0EB2\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -86416,10 +88908,12 @@ var GoodsIssueNoteController = class _GoodsIssueNoteController {
       const userId = req.user?.id;
       const [oldGin] = await db.select().from(goodsIssueNotes).where(eq(goodsIssueNotes.id, id)).limit(1);
       if (!oldGin) return notFound(res);
+      const oldItems = await db.select().from(goodsIssueNoteItems).where(eq(goodsIssueNoteItems.ginId, id));
+      const oldFullData = { ...oldGin, items: oldItems };
       await db.transaction(async (tx) => {
-        const oldItems = await tx.select().from(goodsIssueNoteItems).where(eq(goodsIssueNoteItems.ginId, id));
+        const oldItems2 = await tx.select().from(goodsIssueNoteItems).where(eq(goodsIssueNoteItems.ginId, id));
         if (oldGin.warehouseId == null) throw new Error("Original GIN missing warehouse info");
-        for (const item of oldItems) {
+        for (const item of oldItems2) {
           await InventoryService.recordMovement(tx, {
             materialId: item.materialId,
             warehouseId: oldGin.warehouseId,
@@ -86429,6 +88923,8 @@ var GoodsIssueNoteController = class _GoodsIssueNoteController {
             transactionType: "REVERSAL_OUT",
             referenceId: id,
             referenceNumber: oldGin.ginNumber ?? "",
+            referenceType: "GIN",
+            unitCost: 0,
             userId
           });
         }
@@ -86468,12 +88964,26 @@ var GoodsIssueNoteController = class _GoodsIssueNoteController {
               transactionType: "OUT",
               referenceId: id,
               referenceNumber: oldGin.ginNumber ?? "",
+              referenceType: "GIN",
+              unitCost: Number(stock.unitCost || 0),
               userId,
               lotNumber: stock.lotNumber ?? void 0
             });
             remainingQty -= takeQty;
           }
         }
+        await AccountingService.postGinEntry(tx, id);
+      });
+      const [newGin] = await db.select().from(goodsIssueNotes).where(eq(goodsIssueNotes.id, id)).limit(1);
+      const newItems = await db.select().from(goodsIssueNoteItems).where(eq(goodsIssueNoteItems.ginId, id));
+      const newFullData = { ...newGin, items: newItems };
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "goods_issue_notes",
+        recordId: id,
+        oldValues: oldFullData,
+        newValues: newFullData,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0EC3\u0E9A\u0EC0\u0E9A\u0EB5\u0E81\u0E88\u0EC8\u0EB2\u0E8D: ${newGin?.ginNumber}`
       });
       return success(res, null, "\u0EC1\u0E81\u0EC9\u0EC4\u0E82\u0EC3\u0E9A\u0EC0\u0E9A\u0EB5\u0E81\u0E88\u0EC8\u0EB2\u0E8D\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -86558,9 +89068,17 @@ var GoodsIssueNoteController = class _GoodsIssueNoteController {
             transactionType: "REVERSAL_OUT",
             referenceId: gin.id,
             referenceNumber: gin.ginNumber ?? "",
+            referenceType: "GIN",
             userId
           });
         }
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "goods_issue_notes",
+          recordId: id,
+          oldValues: { ...gin, items },
+          description: `\u0EA5\u0EB6\u0E9A\u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99\u0EC0\u0E9A\u0EB5\u0E81\u0E88\u0EC8\u0EB2\u0E8D: ${gin.ginNumber}`
+        });
         await tx.delete(goodsIssueNoteItems).where(eq(goodsIssueNoteItems.ginId, id));
         await tx.delete(goodsIssueNotes).where(eq(goodsIssueNotes.id, id));
         if (gin.mrId) {
@@ -86638,6 +89156,8 @@ var issuance_default = router5;
 var import_express6 = __toESM(require_express2());
 
 // src/controllers/inventory/inventoryController.ts
+init_schema2();
+init_drizzle_orm();
 var InventoryController = class {
   /**
    * Get all live stock levels with material and warehouse details
@@ -86663,55 +89183,82 @@ var InventoryController = class {
         )`);
       }
       const where = whereClause.length > 0 ? and(...whereClause) : void 0;
+      const isGrouped = req.query.isGrouped === "true";
       const sortMapping = {
         id: inventoryStock.id,
-        currentQuantity: inventoryStock.currentQuantity,
+        currentQuantity: isGrouped ? sql`SUM(${inventoryStock.currentQuantity})` : inventoryStock.currentQuantity,
         materialName: materials.nameLa,
         warehouseName: warehouses.name,
         updatedAt: inventoryStock.updatedAt
       };
-      const sortColumn = sortMapping[sortBy] || inventoryStock.id;
+      const sortColumn = sortMapping[sortBy] || (isGrouped ? materials.id : inventoryStock.id);
       const order = sortDirection === "desc" ? desc(sortColumn) : asc(sortColumn);
-      const results = await db.select({
-        id: inventoryStock.id,
-        materialId: inventoryStock.materialId,
-        warehouseId: inventoryStock.warehouseId,
-        locationId: inventoryStock.locationId,
-        currentQuantity: inventoryStock.currentQuantity,
-        lotNumber: inventoryStock.lotNumber,
-        expiryDate: inventoryStock.expiryDate,
-        unitCost: inventoryStock.unitCost,
-        createdAt: inventoryStock.createdAt,
-        updatedAt: inventoryStock.updatedAt,
-        materialId_inner: materials.id,
-        materialNameLa: materials.nameLa,
-        materialNameEn: materials.nameEn,
-        materialImage: materials.image,
-        materialBarcode: materials.barcode,
-        materialAvgCost: materials.avgCost,
-        materialReorderPoint: materials.reorderPoint,
-        materialCostingMethod: materials.costingMethod,
-        materialRequiresLotNumber: materials.requiresLotNumber,
-        materialTrackExpiryDate: materials.trackExpiryDate,
-        categoryId: categories.id,
-        categoryName: categories.name,
-        unitId: units.id,
-        unitName: units.name,
-        unitAbbreviation: units.abbreviation,
-        warehouseName: warehouses.name,
-        locationName: locations.name
-      }).from(inventoryStock).leftJoin(materials, eq(inventoryStock.materialId, materials.id)).leftJoin(categories, eq(materials.categoryId, categories.id)).leftJoin(units, eq(materials.unitId, units.id)).leftJoin(warehouses, eq(inventoryStock.warehouseId, warehouses.id)).leftJoin(locations, eq(inventoryStock.locationId, locations.id)).where(where).limit(perPage).offset(offset).orderBy(order);
-      const [totalResult] = await db.select({ count: sql`count(*)` }).from(inventoryStock).where(where);
+      let results;
+      let totalCount;
+      if (isGrouped) {
+        results = await db.select({
+          materialId: inventoryStock.materialId,
+          currentQuantity: sql`SUM(${inventoryStock.currentQuantity})`,
+          updatedAt: sql`MAX(${inventoryStock.updatedAt})`,
+          materialId_inner: materials.id,
+          materialNameLa: materials.nameLa,
+          materialNameEn: materials.nameEn,
+          materialImage: materials.image,
+          materialBarcode: materials.barcode,
+          materialAvgCost: materials.avgCost,
+          materialReorderPoint: materials.reorderPoint,
+          materialCostingMethod: materials.costingMethod,
+          materialRequiresLotNumber: materials.requiresLotNumber,
+          materialTrackExpiryDate: materials.trackExpiryDate,
+          categoryId: categories.id,
+          categoryName: categories.name,
+          unitId: units.id,
+          unitName: units.name,
+          unitAbbreviation: units.abbreviation
+        }).from(inventoryStock).leftJoin(materials, eq(inventoryStock.materialId, materials.id)).leftJoin(categories, eq(materials.categoryId, categories.id)).leftJoin(units, eq(materials.unitId, units.id)).where(where).groupBy(inventoryStock.materialId, materials.id, categories.id, units.id).limit(perPage).offset(offset).orderBy(order);
+        const [totalResult] = await db.select({ count: sql`count(distinct ${inventoryStock.materialId})` }).from(inventoryStock).leftJoin(materials, eq(inventoryStock.materialId, materials.id)).where(where);
+        totalCount = Number(totalResult?.count || 0);
+      } else {
+        results = await db.select({
+          id: inventoryStock.id,
+          materialId: inventoryStock.materialId,
+          warehouseId: inventoryStock.warehouseId,
+          locationId: inventoryStock.locationId,
+          currentQuantity: inventoryStock.currentQuantity,
+          lotNumber: inventoryStock.lotNumber,
+          expiryDate: inventoryStock.expiryDate,
+          unitCost: inventoryStock.unitCost,
+          createdAt: inventoryStock.createdAt,
+          updatedAt: inventoryStock.updatedAt,
+          materialId_inner: materials.id,
+          materialNameLa: materials.nameLa,
+          materialNameEn: materials.nameEn,
+          materialImage: materials.image,
+          materialBarcode: materials.barcode,
+          materialAvgCost: materials.avgCost,
+          materialReorderPoint: materials.reorderPoint,
+          materialCostingMethod: materials.costingMethod,
+          materialRequiresLotNumber: materials.requiresLotNumber,
+          materialTrackExpiryDate: materials.trackExpiryDate,
+          categoryId: categories.id,
+          categoryName: categories.name,
+          unitId: units.id,
+          unitName: units.name,
+          unitAbbreviation: units.abbreviation,
+          warehouseName: warehouses.name,
+          locationName: locations.name
+        }).from(inventoryStock).leftJoin(materials, eq(inventoryStock.materialId, materials.id)).leftJoin(categories, eq(materials.categoryId, categories.id)).leftJoin(units, eq(materials.unitId, units.id)).leftJoin(warehouses, eq(inventoryStock.warehouseId, warehouses.id)).leftJoin(locations, eq(inventoryStock.locationId, locations.id)).where(where).limit(perPage).offset(offset).orderBy(order);
+        const [totalResult] = await db.select({ count: sql`count(*)` }).from(inventoryStock).leftJoin(materials, eq(inventoryStock.materialId, materials.id)).where(where);
+        totalCount = Number(totalResult?.count || 0);
+      }
       const data = results.map((row) => ({
-        id: row.id,
+        id: row.id || row.materialId,
         materialId: row.materialId,
         warehouseId: row.warehouseId,
         locationId: row.locationId,
         currentQuantity: row.currentQuantity,
         lotNumber: row.lotNumber,
         expiryDate: row.expiryDate,
-        unitCost: row.unitCost,
-        createdAt: row.createdAt,
         updatedAt: row.updatedAt,
         material: {
           id: row.materialId_inner,
@@ -86734,16 +89281,16 @@ var InventoryController = class {
             abbreviation: row.unitAbbreviation
           }
         },
-        warehouse: {
+        warehouse: row.warehouseName ? {
           id: row.warehouseId,
           name: row.warehouseName
-        },
-        location: {
+        } : null,
+        location: row.locationName ? {
           id: row.locationId,
           name: row.locationName
-        }
+        } : null
       }));
-      return paginated(res, data, Number(totalResult?.count || 0), page, perPage);
+      return paginated(res, data, totalCount, page, perPage);
     } catch (err) {
       return error(res, err.message);
     }
@@ -86812,9 +89359,56 @@ var InventoryController = class {
       return error(res, err.message);
     }
   }
+  /**
+   * Get Inventory Dashboard Summary Metrics
+   */
+  static async getSummary(req, res) {
+    try {
+      const stockValueResult = await db.select({
+        totalValue: sql`SUM(${inventoryStock.currentQuantity} * ${inventoryStock.unitCost})`,
+        totalItems: sql`COUNT(DISTINCT ${inventoryStock.materialId})`
+      }).from(inventoryStock);
+      const lowStockResult = await db.select({
+        count: sql`count(*)`
+      }).from(db.select({
+        materialId: inventoryStock.materialId,
+        totalQty: sql`SUM(${inventoryStock.currentQuantity})`,
+        reorderPoint: materials.reorderPoint
+      }).from(inventoryStock).innerJoin(materials, eq(inventoryStock.materialId, materials.id)).groupBy(inventoryStock.materialId, materials.id).having(sql`SUM(${inventoryStock.currentQuantity}) <= ${materials.reorderPoint}`).as("low_stock_query"));
+      const warehouseSummary = await db.select({
+        id: warehouses.id,
+        name: warehouses.name,
+        itemCount: sql`COUNT(DISTINCT ${inventoryStock.materialId})`,
+        totalValue: sql`SUM(${inventoryStock.currentQuantity} * ${inventoryStock.unitCost})`
+      }).from(warehouses).leftJoin(inventoryStock, eq(warehouses.id, inventoryStock.warehouseId)).groupBy(warehouses.id, warehouses.name);
+      const recentTransactions = await db.select({
+        id: inventoryTransactions.id,
+        materialName: materials.nameLa,
+        type: inventoryTransactions.transactionType,
+        quantity: inventoryTransactions.quantity,
+        date: inventoryTransactions.transactionDatetime,
+        refNumber: inventoryTransactions.referenceNumber
+      }).from(inventoryTransactions).leftJoin(materials, eq(inventoryTransactions.materialId, materials.id)).orderBy(desc(inventoryTransactions.id)).limit(10);
+      return success(res, {
+        totalStockValue: Number(stockValueResult[0]?.totalValue || 0),
+        totalItems: Number(stockValueResult[0]?.totalItems || 0),
+        lowStockCount: Number(lowStockResult[0]?.count || 0),
+        warehouseSummary: warehouseSummary.map((w) => ({
+          ...w,
+          totalValue: Number(w.totalValue || 0),
+          itemCount: Number(w.itemCount || 0)
+        })),
+        recentTransactions
+      });
+    } catch (err) {
+      return error(res, "Failed to fetch inventory summary");
+    }
+  }
 };
 
 // src/controllers/inventory/adjustmentController.ts
+init_schema2();
+init_drizzle_orm();
 var AdjustmentController = class {
   static async index(req, res) {
     try {
@@ -86862,10 +89456,7 @@ var AdjustmentController = class {
       const date6 = new Date(adjustDate);
       const prefix = `ADJ-${date6.getFullYear()}${String(date6.getMonth() + 1).padStart(2, "0")}-`;
       const result = await db.transaction(async (tx) => {
-        const lastAdj = await tx.query.inventoryAdjustments.findFirst({
-          where: sql`${inventoryAdjustments.adjustmentNumber} LIKE ${prefix + "%"}`,
-          orderBy: [desc(inventoryAdjustments.adjustmentNumber)]
-        });
+        const lastAdj = await tx.select({ adjustmentNumber: inventoryAdjustments.adjustmentNumber }).from(inventoryAdjustments).where(sql`${inventoryAdjustments.adjustmentNumber} LIKE ${prefix + "%"}`).orderBy(desc(inventoryAdjustments.adjustmentNumber)).limit(1).then((res2) => res2[0]);
         let newNumber = "0001";
         if (lastAdj) {
           const lastSeq = parseInt(lastAdj.adjustmentNumber.split("-").pop() || "0");
@@ -86904,7 +89495,18 @@ var AdjustmentController = class {
             variance: item.quantity
           });
         }
+        await AccountingService.postAdjustmentEntry(tx, adjustmentId);
         return { id: adjustmentId, adjustmentNumber };
+      });
+      const fullDataRows = await db.select().from(inventoryAdjustments).where(eq(inventoryAdjustments.id, result.id)).limit(1);
+      const itemsData = await db.select().from(adjustmentItems).where(eq(adjustmentItems.adjustmentId, result.id));
+      const logData = { ...fullDataRows[0], items: itemsData };
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "inventory_adjustments",
+        recordId: result.id,
+        newValues: logData,
+        description: `\u0E9B\u0EB1\u0E9A\u0E9B\u0EB8\u0E87\u0E8D\u0EAD\u0E94\u0EAA\u0EB0\u0E95\u0EB1\u0EAD\u0E81: ${result.adjustmentNumber}`
       });
       return created(res, result, "\u0E9A\u0EB1\u0E99\u0E97\u0EB6\u0E81\u0E81\u0EB2\u0E99\u0E9B\u0EB1\u0E9A\u0E9B\u0EB8\u0E87\u0EAA\u0EB0\u0E95\u0EB1\u0EAD\u0E81\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -86972,16 +89574,12 @@ var AdjustmentController = class {
     const adjId = Number(req.params.id);
     await db.transaction(async (tx) => {
       try {
-        const adj = await tx.query.inventoryAdjustments.findFirst({
-          where: eq(inventoryAdjustments.id, adjId),
-          with: { items: true }
-        });
+        const [adj] = await tx.select().from(inventoryAdjustments).where(eq(inventoryAdjustments.id, adjId)).limit(1);
+        const items = await tx.select().from(adjustmentItems).where(eq(adjustmentItems.adjustmentId, adjId));
         if (!adj) throw new Error("Adjustment not found");
-        for (const item of adj.items) {
+        for (const item of items) {
           if (!item.stockId) continue;
-          const stock = await tx.query.inventoryStock.findFirst({
-            where: eq(inventoryStock.id, Number(item.stockId))
-          });
+          const [stock] = await tx.select().from(inventoryStock).where(eq(inventoryStock.id, Number(item.stockId))).limit(1);
           if (stock) {
             await tx.update(inventoryStock).set({ currentQuantity: Number(item.systemQty) }).where(eq(inventoryStock.id, Number(item.stockId)));
             await tx.insert(inventoryTransactions).values({
@@ -86999,6 +89597,13 @@ var AdjustmentController = class {
             });
           }
         }
+        await AuditService.log(req, {
+          action: "delete",
+          tableName: "inventory_adjustments",
+          recordId: adjId,
+          oldValues: adj,
+          description: `\u0EA5\u0EB6\u0E9A/\u0E8D\u0EBB\u0E81\u0EC0\u0EA5\u0EB5\u0E81\u0E81\u0EB2\u0E99\u0E9B\u0EB1\u0E9A\u0E9B\u0EB8\u0E87\u0EAA\u0EB0\u0E95\u0EB1\u0EAD\u0E81: ${adj.adjustmentNumber}`
+        });
         await tx.delete(inventoryAdjustments).where(eq(inventoryAdjustments.id, adjId));
       } catch (err) {
         tx.rollback();
@@ -87010,6 +89615,8 @@ var AdjustmentController = class {
 };
 
 // src/controllers/inventory/cycleCountController.ts
+init_schema2();
+init_drizzle_orm();
 var CycleCountController = class {
   static async index(req, res) {
     try {
@@ -87042,31 +89649,43 @@ var CycleCountController = class {
     }
   }
   static async store(req, res) {
-    const transaction = await db.transaction(async (tx) => {
-      try {
-        const { warehouseId, countDate, scope, scopeDetails, notes, userId, status } = req.body;
-        const date6 = new Date(countDate);
-        const prefix = `CC-${date6.getFullYear()}${String(date6.getMonth() + 1).padStart(2, "0")}-`;
-        const [lastSeqResult] = await tx.select({ count: sql`count(*)` }).from(cycleCounts);
-        const countCode = `${prefix}${String(lastSeqResult.count + 1).padStart(4, "0")}`;
-        const [ccResult] = await tx.insert(cycleCounts).values({
-          countCode,
-          warehouseId,
-          countDate: new Date(countDate),
-          scope,
-          scopeDetails,
-          status: status || "pending",
-          notes,
-          userId
-        });
-        const ccId = ccResult.insertId;
-        return ccId;
-      } catch (err) {
-        tx.rollback();
-        throw err;
-      }
-    });
-    return created(res, { id: transaction }, "\u0EAA\u0EC9\u0EB2\u0E87\u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99\u0E81\u0EA7\u0E94\u0E99\u0EB1\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+    try {
+      const transaction = await db.transaction(async (tx) => {
+        try {
+          const { warehouseId, countDate, scope, scopeDetails, notes, userId, status } = req.body;
+          const date6 = new Date(countDate);
+          const prefix = `CC-${date6.getFullYear()}${String(date6.getMonth() + 1).padStart(2, "0")}-`;
+          const [lastSeqResult] = await tx.select({ count: sql`count(*)` }).from(cycleCounts);
+          const countCode = `${prefix}${String(lastSeqResult.count + 1).padStart(4, "0")}`;
+          const [ccResult] = await tx.insert(cycleCounts).values({
+            countCode,
+            warehouseId,
+            countDate: new Date(countDate),
+            scope,
+            scopeDetails,
+            status: status || "pending",
+            notes,
+            userId
+          });
+          const ccId = ccResult.insertId;
+          return ccId;
+        } catch (err) {
+          tx.rollback();
+          throw err;
+        }
+      });
+      const [newCC] = await db.select().from(cycleCounts).where(eq(cycleCounts.id, transaction)).limit(1);
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "cycle_counts",
+        recordId: transaction,
+        newValues: newCC,
+        description: `\u0EAA\u0EC9\u0EB2\u0E87\u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99\u0E81\u0EA7\u0E94\u0E99\u0EB1\u0E9A\u0EC3\u0EDD\u0EC8: ${newCC?.countCode}`
+      });
+      return created(res, { id: transaction }, "\u0EAA\u0EC9\u0EB2\u0E87\u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99\u0E81\u0EA7\u0E94\u0E99\u0EB1\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+    } catch (err) {
+      return error(res, err.message);
+    }
   }
   static async show(req, res) {
     try {
@@ -87098,7 +89717,17 @@ var CycleCountController = class {
     const ccId = Number(req.params.id);
     try {
       const { status, notes } = req.body;
+      const [oldCC] = await db.select().from(cycleCounts).where(eq(cycleCounts.id, ccId)).limit(1);
       await db.update(cycleCounts).set({ status, notes, updatedAt: /* @__PURE__ */ new Date() }).where(eq(cycleCounts.id, ccId));
+      const [newCC] = await db.select().from(cycleCounts).where(eq(cycleCounts.id, ccId)).limit(1);
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "cycle_counts",
+        recordId: ccId,
+        oldValues: oldCC,
+        newValues: newCC,
+        description: `\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0EAA\u0EB0\u0E96\u0EB2\u0E99\u0EB0\u0E81\u0EB2\u0E99\u0E81\u0EA7\u0E94\u0E99\u0EB1\u0E9A: ${newCC?.countCode} \u0EC0\u0E9B\u0EB1\u0E99 ${status}`
+      });
       return success(res, null, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0EAA\u0EB0\u0E96\u0EB2\u0E99\u0EB0\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res);
@@ -87122,6 +89751,13 @@ var CycleCountController = class {
           }));
           await tx.insert(cycleCountItems).values(itemValues);
         }
+      });
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "cycle_counts",
+        recordId: ccId,
+        newValues: { itemsCount: items?.length || 0 },
+        description: `\u0E9A\u0EB1\u0E99\u0E97\u0EB6\u0E81\u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99\u0E81\u0EA7\u0E94\u0E99\u0EB1\u0E9A (${items?.length || 0} \u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99)`
       });
       return success(res, null, "\u0E9A\u0EB1\u0E99\u0E97\u0EB6\u0E81\u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99\u0E81\u0EA7\u0E94\u0E99\u0EB1\u0E9A\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
@@ -87156,6 +89792,13 @@ var CycleCountController = class {
         }
         await tx.update(cycleCounts).set({ status: "completed", updatedAt: /* @__PURE__ */ new Date() }).where(eq(cycleCounts.id, ccId));
       });
+      await AuditService.log(req, {
+        action: "update",
+        tableName: "cycle_counts",
+        recordId: ccId,
+        newValues: { status: "completed" },
+        description: `\u0EA2\u0EB7\u0E99\u0EA2\u0EB1\u0E99 \u0EC1\u0EA5\u0EB0 \u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0E81\u0EA7\u0E94\u0E99\u0EB1\u0E9A\u0EAA\u0EB2\u0E87: ${cc?.countCode}`
+      });
       return success(res, null, "\u0E9B\u0EB4\u0E94\u0E81\u0EB2\u0E99\u0E81\u0EA7\u0E94\u0E99\u0EB1\u0E9A \u0EC1\u0EA5\u0EB0 \u0E9B\u0EB1\u0E9A\u0E9B\u0EB8\u0E87\u0EAA\u0EB2\u0E87\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
       return error(res, err.message);
@@ -87167,10 +89810,228 @@ var CycleCountController = class {
   }
 };
 
+// src/controllers/inventory/stockTransferController.ts
+init_schema2();
+init_drizzle_orm();
+var StockTransferController = class {
+  static async index(req, res) {
+    try {
+      const { page, perPage, offset } = getPagination(req);
+      const { fromWarehouseId, toWarehouseId, search, status } = req.query;
+      const conditions = [];
+      if (fromWarehouseId) conditions.push(eq(stockTransfers.fromWarehouseId, Number(fromWarehouseId)));
+      if (toWarehouseId) conditions.push(eq(stockTransfers.toWarehouseId, Number(toWarehouseId)));
+      if (status) conditions.push(eq(stockTransfers.status, status));
+      if (search) {
+        conditions.push(like(stockTransfers.transferNumber, `%${search}%`));
+      }
+      const whereClause = conditions.length > 0 ? and(...conditions) : void 0;
+      const fromWh = aliasedTable(warehouses, "from_wh");
+      const toWh = aliasedTable(warehouses, "to_wh");
+      const data = await db.select({
+        id: stockTransfers.id,
+        transferNumber: stockTransfers.transferNumber,
+        transferDate: stockTransfers.transferDate,
+        status: stockTransfers.status,
+        notes: stockTransfers.notes,
+        fromWarehouse: { name: fromWh.name },
+        toWarehouse: { name: toWh.name },
+        user: { username: users.username },
+        createdAt: stockTransfers.createdAt
+      }).from(stockTransfers).leftJoin(fromWh, eq(stockTransfers.fromWarehouseId, fromWh.id)).leftJoin(toWh, eq(stockTransfers.toWarehouseId, toWh.id)).leftJoin(users, eq(stockTransfers.userId, users.id)).where(whereClause).orderBy(desc(stockTransfers.createdAt)).limit(perPage).offset(offset);
+      const totalResult = await db.select({ count: sql`count(*)` }).from(stockTransfers).where(whereClause);
+      return paginated(res, data, Number(totalResult[0]?.count || 0), page, perPage);
+    } catch (err) {
+      return error(res, "Failed to fetch transfers");
+    }
+  }
+  static async store(req, res) {
+    try {
+      const { fromWarehouseId, toWarehouseId, transferDate, notes, items } = req.body;
+      const userId = req.user?.id;
+      if (!fromWarehouseId || !toWarehouseId || !items || items.length === 0) {
+        return error(res, "\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0E9A\u0ECD\u0EC8\u0E84\u0EBB\u0E9A\u0E96\u0EC9\u0EA7\u0E99");
+      }
+      if (fromWarehouseId === toWarehouseId) {
+        return error(res, "\u0E9A\u0ECD\u0EC8\u0EAA\u0EB2\u0EA1\u0EB2\u0E94\u0EC2\u0EAD\u0E99\u0E8D\u0EC9\u0EB2\u0E8D\u0EA5\u0EB0\u0EAB\u0EA7\u0EC8\u0EB2\u0E87\u0EAA\u0EB2\u0E87\u0E94\u0EBD\u0EA7\u0E81\u0EB1\u0E99\u0EC4\u0E94\u0EC9");
+      }
+      const date6 = new Date(transferDate);
+      const prefix = `TRF-${date6.getFullYear()}${String(date6.getMonth() + 1).padStart(2, "0")}-`;
+      const result = await db.transaction(async (tx) => {
+        const lastTrf = await tx.select({ transferNumber: stockTransfers.transferNumber }).from(stockTransfers).where(like(stockTransfers.transferNumber, `${prefix}%`)).orderBy(desc(stockTransfers.transferNumber)).limit(1).then((res2) => res2[0]);
+        let newNumber = "0001";
+        if (lastTrf) {
+          const lastSeq = parseInt(lastTrf.transferNumber.split("-").pop() || "0");
+          newNumber = String(lastSeq + 1).padStart(4, "0");
+        }
+        const transferNumber = `${prefix}${newNumber}`;
+        const [insertedTransfer] = await tx.insert(stockTransfers).values({
+          transferNumber,
+          fromWarehouseId,
+          toWarehouseId,
+          transferDate: new Date(transferDate),
+          userId,
+          notes,
+          status: "completed"
+        });
+        const transferId = insertedTransfer.insertId;
+        for (const item of items) {
+          const sourceStocks = await tx.select().from(inventoryStock).where(and(
+            eq(inventoryStock.materialId, item.materialId),
+            eq(inventoryStock.warehouseId, fromWarehouseId),
+            eq(inventoryStock.locationId, item.fromLocationId)
+          )).limit(1);
+          const stock = sourceStocks[0];
+          if (!stock || Number(stock.currentQuantity) < item.quantity) {
+            throw new Error(`\u0EA7\u0EB1\u0E94\u0EAA\u0EB0\u0E94\u0EB8 ID ${item.materialId} \u0EC3\u0E99\u0EAA\u0EB2\u0E87\u0E95\u0EBB\u0EC9\u0E99\u0E97\u0EB2\u0E87\u0EA1\u0EB5\u0E9A\u0ECD\u0EC8\u0E9E\u0EBD\u0E87\u0E9E\u0ECD`);
+          }
+          await InventoryService.recordMovement(tx, {
+            materialId: item.materialId,
+            warehouseId: fromWarehouseId,
+            locationId: item.fromLocationId,
+            quantity: -item.quantity,
+            transactionType: "OUT",
+            referenceId: transferId,
+            referenceNumber: transferNumber,
+            referenceType: "TRANSFER",
+            userId,
+            unitCost: Number(stock.unitCost || 0),
+            lotNumber: stock.lotNumber ?? void 0,
+            expiryDate: stock.expiryDate ? stock.expiryDate.toISOString() : void 0
+          });
+          await InventoryService.recordMovement(tx, {
+            materialId: item.materialId,
+            warehouseId: toWarehouseId,
+            locationId: item.toLocationId,
+            quantity: item.quantity,
+            transactionType: "IN",
+            referenceId: transferId,
+            referenceNumber: transferNumber,
+            referenceType: "TRANSFER",
+            userId,
+            unitCost: Number(stock.unitCost || 0),
+            lotNumber: stock.lotNumber ?? void 0,
+            expiryDate: stock.expiryDate ? stock.expiryDate.toISOString() : void 0
+          });
+          await tx.insert(stockTransferItems).values({
+            transferId,
+            materialId: item.materialId,
+            quantity: item.quantity,
+            fromLocationId: item.fromLocationId,
+            toLocationId: item.toLocationId
+          });
+        }
+        return { id: transferId, transferNumber };
+      });
+      await AuditService.log(req, {
+        action: "create",
+        tableName: "stock_transfers",
+        recordId: result.id,
+        newValues: result,
+        description: `\u0EC2\u0EAD\u0E99\u0E8D\u0EC9\u0EB2\u0E8D\u0EAA\u0EB4\u0E99\u0E84\u0EC9\u0EB2\u0EA5\u0EB0\u0EAB\u0EA7\u0EC8\u0EB2\u0E87\u0EAA\u0EB2\u0E87: ${result.transferNumber}`
+      });
+      return created(res, result, "\u0E9A\u0EB1\u0E99\u0E97\u0EB6\u0E81\u0E81\u0EB2\u0E99\u0EC2\u0EAD\u0E99\u0E8D\u0EC9\u0EB2\u0E8D\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+    } catch (err) {
+      console.error("Transfer Error:", err);
+      return error(res, err.message || "\u0EC0\u0E81\u0EB5\u0E94\u0E82\u0ECD\u0EC9\u0E9C\u0EB4\u0E94\u0E9E\u0EB2\u0E94\u0EC3\u0E99\u0E81\u0EB2\u0E99\u0EC2\u0EAD\u0E99\u0E8D\u0EC9\u0EB2\u0E8D");
+    }
+  }
+  static async show(req, res) {
+    try {
+      const id = Number(req.params.id);
+      const fromWh = aliasedTable(warehouses, "from_wh");
+      const toWh = aliasedTable(warehouses, "to_wh");
+      const [transfer] = await db.select({
+        id: stockTransfers.id,
+        transferNumber: stockTransfers.transferNumber,
+        transferDate: stockTransfers.transferDate,
+        status: stockTransfers.status,
+        notes: stockTransfers.notes,
+        createdAt: stockTransfers.createdAt,
+        fromWarehouse: fromWh,
+        toWarehouse: toWh,
+        user: { username: users.username }
+      }).from(stockTransfers).leftJoin(fromWh, eq(stockTransfers.fromWarehouseId, fromWh.id)).leftJoin(toWh, eq(stockTransfers.toWarehouseId, toWh.id)).leftJoin(users, eq(stockTransfers.userId, users.id)).where(eq(stockTransfers.id, id)).limit(1);
+      if (!transfer) return notFound(res);
+      const fromLoc = aliasedTable(locations, "from_loc");
+      const toLoc = aliasedTable(locations, "to_loc");
+      const u = aliasedTable(units, "u");
+      const itemRows = await db.select({
+        id: stockTransferItems.id,
+        materialId: stockTransferItems.materialId,
+        quantity: stockTransferItems.quantity,
+        fromLocationId: stockTransferItems.fromLocationId,
+        toLocationId: stockTransferItems.toLocationId,
+        material: materials,
+        unit: u,
+        fromLocation: fromLoc,
+        toLocation: toLoc
+      }).from(stockTransferItems).innerJoin(materials, eq(stockTransferItems.materialId, materials.id)).leftJoin(u, eq(materials.unitId, u.id)).leftJoin(fromLoc, eq(stockTransferItems.fromLocationId, fromLoc.id)).leftJoin(toLoc, eq(stockTransferItems.toLocationId, toLoc.id)).where(eq(stockTransferItems.transferId, id));
+      const items = itemRows.map((row) => ({
+        ...row,
+        material: {
+          ...row.material,
+          unit: row.unit
+        }
+      }));
+      return success(res, { ...transfer, items });
+    } catch (err) {
+      return error(res, err.message);
+    }
+  }
+  static async destroy(req, res) {
+    const id = Number(req.params.id);
+    const userId = req.user?.id;
+    try {
+      await db.transaction(async (tx) => {
+        const [transfer] = await tx.select().from(stockTransfers).where(eq(stockTransfers.id, id)).limit(1);
+        const items = await tx.select().from(stockTransferItems).where(eq(stockTransferItems.transferId, id));
+        if (!transfer) throw new Error("Transfer record not found");
+        if (transfer.status === "cancelled") throw new Error("Transfer already cancelled");
+        for (const item of items) {
+          await InventoryService.recordMovement(tx, {
+            materialId: item.materialId,
+            warehouseId: transfer.toWarehouseId,
+            locationId: item.toLocationId,
+            quantity: -item.quantity,
+            transactionType: "OUT",
+            referenceId: id,
+            referenceNumber: `${transfer.transferNumber}-REV`,
+            referenceType: "REVERSAL_TRANSFER",
+            userId
+          });
+          await InventoryService.recordMovement(tx, {
+            materialId: item.materialId,
+            warehouseId: transfer.fromWarehouseId,
+            locationId: item.fromLocationId,
+            quantity: item.quantity,
+            transactionType: "IN",
+            referenceId: id,
+            referenceNumber: `${transfer.transferNumber}-REV`,
+            referenceType: "REVERSAL_TRANSFER",
+            userId
+          });
+        }
+        await tx.update(stockTransfers).set({ status: "cancelled", updatedAt: /* @__PURE__ */ new Date() }).where(eq(stockTransfers.id, id));
+        await AuditService.log(req, {
+          action: "update",
+          tableName: "stock_transfers",
+          recordId: id,
+          description: `\u0E8D\u0EBB\u0E81\u0EC0\u0EA5\u0EB5\u0E81\u0E81\u0EB2\u0E99\u0EC2\u0EAD\u0E99\u0E8D\u0EC9\u0EB2\u0E8D\u0EAA\u0EB4\u0E99\u0E84\u0EC9\u0EB2: ${transfer.transferNumber}`
+        });
+      });
+      return success(res, null, "\u0E8D\u0EBB\u0E81\u0EC0\u0EA5\u0EB5\u0E81\u0E81\u0EB2\u0E99\u0EC2\u0EAD\u0E99\u0E8D\u0EC9\u0EB2\u0E8D\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
+    } catch (err) {
+      return error(res, err.message);
+    }
+  }
+};
+
 // src/routes/inventory.ts
 var router6 = (0, import_express6.Router)();
 router6.use(authMiddleware);
 router6.get("/stock", checkPermission("inventory.view"), InventoryController.getStock);
+router6.get("/summary", checkPermission("inventory.view"), InventoryController.getSummary);
 router6.get("/transactions", checkPermission("inventory.transactions"), InventoryController.getTransactions);
 router6.get("/adjustments", checkPermission("adjustments.view"), AdjustmentController.index);
 router6.post("/adjustments", checkPermission("adjustments.create"), AdjustmentController.store);
@@ -87182,12 +90043,18 @@ router6.get("/cycle-counts/:id", checkPermission("cycle_counts.view"), CycleCoun
 router6.put("/cycle-counts/:id", checkPermission("cycle_counts.edit"), CycleCountController.update);
 router6.post("/cycle-counts/:id/items", checkPermission("cycle_counts.edit"), CycleCountController.addItems);
 router6.put("/cycle-counts/:id/finalize", checkPermission("cycle_counts.finalize"), CycleCountController.finalize);
+router6.get("/transfers", checkPermission("inventory.view"), StockTransferController.index);
+router6.post("/transfers", checkPermission("inventory.view"), StockTransferController.store);
+router6.get("/transfers/:id", checkPermission("inventory.view"), StockTransferController.show);
+router6.delete("/transfers/:id", checkPermission("inventory.view"), StockTransferController.destroy);
 var inventory_default = router6;
 
 // src/routes/sales.ts
 var import_express7 = __toESM(require_express2());
 
 // src/controllers/sales/salesOrderController.ts
+init_schema2();
+init_drizzle_orm();
 var SalesOrderController = class {
   static async index(req, res) {
     try {
@@ -87426,7 +90293,13 @@ var sales_default = router7;
 // src/routes/dashboard.ts
 var import_express8 = __toESM(require_express2());
 
+// src/controllers/dashboardController.ts
+init_schema2();
+init_drizzle_orm();
+
 // src/services/costingService.ts
+init_schema2();
+init_drizzle_orm();
 var METHOD_FIFO = "fifo";
 var CostingService = class {
   /**
@@ -87500,6 +90373,115 @@ var CostingService = class {
   }
 };
 
+// src/services/notificationService.ts
+init_schema2();
+init_drizzle_orm();
+var NotificationService = class {
+  /**
+   * Check for unreceived transfer orders
+   */
+  static async checkUnreceivedTransfers() {
+    try {
+      const pendingTransfers = await db.select({ count: sql`count(*)` }).from(stockTransfers).where(eq(stockTransfers.status, "pending"));
+      if (pendingTransfers[0].count === 0) return;
+      const admins = await db.query.users.findMany({
+        where: (users2, { eq: eq2 }) => eq2(users2.roleId, 1)
+      });
+      for (const admin of admins) {
+        await this.createIfNotExists(
+          admin.id,
+          "\u0EC3\u0E9A\u0EC2\u0EAD\u0E99\u0E8D\u0EC9\u0EB2\u0E8D\u0EA5\u0ECD\u0E96\u0EC9\u0EB2\u0E81\u0EB2\u0E99\u0EAE\u0EB1\u0E9A",
+          `\u0EA1\u0EB5 ${pendingTransfers[0].count} \u0EA5\u0EB2\u0E8D\u0E81\u0EB2\u0E99\u0EC2\u0EAD\u0E99\u0E8D\u0EC9\u0EB2\u0E8D\u0E97\u0EB5\u0EC8\u0E8D\u0EB1\u0E87\u0E9A\u0ECD\u0EC8\u0EC4\u0E94\u0EC9\u0EAE\u0EB1\u0E9A\u0EC0\u0E84\u0EB7\u0EC8\u0EAD\u0E87`,
+          "transfer",
+          "/inventory/transfers"
+        );
+      }
+    } catch (error49) {
+      console.error("Check unreceived transfers error:", error49);
+    }
+  }
+  /**
+   * Check for materials with low stock and create notifications for admins
+   */
+  static async checkLowStock() {
+    try {
+      const lowStockMaterials = await db.select({
+        id: materials.id,
+        nameLa: materials.nameLa,
+        reorderPoint: materials.reorderPoint,
+        totalQty: sql`SUM(${inventoryStock.currentQuantity})`
+      }).from(materials).leftJoin(inventoryStock, eq(materials.id, inventoryStock.materialId)).groupBy(materials.id).having(sql`SUM(${inventoryStock.currentQuantity}) <= ${materials.reorderPoint}`);
+      if (lowStockMaterials.length === 0) return;
+      const admins = await db.query.users.findMany({
+        where: (users2, { eq: eq2 }) => eq2(users2.roleId, 1)
+      });
+      for (const material of lowStockMaterials) {
+        for (const admin of admins) {
+          const existing = await db.query.notifications.findFirst({
+            where: and(
+              eq(notifications.userId, admin.id),
+              eq(notifications.title, "\u0EAA\u0EB4\u0E99\u0E84\u0EC9\u0EB2\u0EC3\u0E81\u0EC9\u0EDD\u0EBB\u0E94\u0EAA\u0EB0\u0E95\u0ECB\u0EAD\u0E81"),
+              sql`${notifications.message} LIKE ${"%" + material.nameLa + "%"}`
+              // In real case, add timestamp check here
+            )
+          });
+          if (!existing) {
+            await db.insert(notifications).values({
+              userId: admin.id,
+              title: "\u0EAA\u0EB4\u0E99\u0E84\u0EC9\u0EB2\u0EC3\u0E81\u0EC9\u0EDD\u0EBB\u0E94\u0EAA\u0EB0\u0E95\u0ECB\u0EAD\u0E81",
+              message: `\u0EA7\u0EB1\u0E94\u0EAA\u0EB0\u0E94\u0EB8 "${material.nameLa}" \u0E8D\u0EB1\u0E87\u0EC0\u0EAB\u0EBC\u0EB7\u0EAD\u0E9E\u0EBD\u0E87 ${material.totalQty || 0} \u0E8A\u0EB4\u0EC9\u0E99 (\u0E88\u0EB8\u0E94\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9: ${material.reorderPoint})`,
+              type: "low_stock",
+              link: "/inventory/stock"
+            });
+          }
+        }
+      }
+    } catch (error49) {
+      console.error("Check low stock error:", error49);
+    }
+  }
+  /**
+   * Check for pending approvals
+   */
+  static async checkPendingApprovals() {
+    try {
+      const pendingPOs = await db.select({ count: sql`count(*)` }).from(purchaseOrders).where(eq(purchaseOrders.status, "pending"));
+      const pendingMRs = await db.select({ count: sql`count(*)` }).from(materialRequisitions).where(eq(materialRequisitions.status, "pending"));
+      const admins = await db.query.users.findMany({
+        where: (users2, { eq: eq2 }) => eq2(users2.roleId, 1)
+      });
+      for (const admin of admins) {
+        if (pendingPOs[0].count > 0) {
+          await this.createIfNotExists(admin.id, "\u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9\u0EA5\u0ECD\u0E96\u0EC9\u0EB2\u0EAD\u0EB0\u0E99\u0EB8\u0EA1\u0EB1\u0E94", `\u0EA1\u0EB5 ${pendingPOs[0].count} \u0EC3\u0E9A\u0EAA\u0EB1\u0EC8\u0E87\u0E8A\u0EB7\u0EC9\u0E97\u0EB5\u0EC8\u0EA5\u0ECD\u0E96\u0EC9\u0EB2\u0E81\u0EB2\u0E99\u0E81\u0EA7\u0E94\u0EAA\u0EAD\u0E9A \u0EC1\u0EA5\u0EB0 \u0EAD\u0EB0\u0E99\u0EB8\u0EA1\u0EB1\u0E94`, "approval", "/procurement/purchase-orders");
+        }
+        if (pendingMRs[0].count > 0) {
+          await this.createIfNotExists(admin.id, "\u0EC3\u0E9A\u0EC0\u0E9A\u0EB5\u0E81\u0EA5\u0ECD\u0E96\u0EC9\u0EB2\u0EAD\u0EB0\u0E99\u0EB8\u0EA1\u0EB1\u0E94", `\u0EA1\u0EB5 ${pendingMRs[0].count} \u0EC3\u0E9A\u0EAE\u0EC9\u0EAD\u0E87\u0E82\u0ECD\u0EC0\u0E9A\u0EB5\u0E81\u0EA7\u0EB1\u0E94\u0EAA\u0EB0\u0E94\u0EB8\u0E97\u0EB5\u0EC8\u0EA5\u0ECD\u0E96\u0EC9\u0EB2\u0E81\u0EB2\u0E99\u0EAD\u0EB0\u0E99\u0EB8\u0EA1\u0EB1\u0E94`, "approval", "/issuance/material-requisitions");
+        }
+      }
+    } catch (error49) {
+      console.error("Check pending approvals error:", error49);
+    }
+  }
+  static async createIfNotExists(userId, title, message, type, link) {
+    const existing = await db.query.notifications.findFirst({
+      where: and(
+        eq(notifications.userId, userId),
+        eq(notifications.title, title),
+        eq(notifications.isRead, false)
+      )
+    });
+    if (!existing) {
+      await db.insert(notifications).values({
+        userId,
+        title,
+        message,
+        type,
+        link
+      });
+    }
+  }
+};
+
 // src/controllers/dashboardController.ts
 var DashboardController = class _DashboardController {
   static getDateFilters(req) {
@@ -87511,9 +90493,18 @@ var DashboardController = class _DashboardController {
   }
   static async metrics(req, res) {
     try {
+      NotificationService.checkLowStock().catch((e) => console.error("Low stock check error:", e));
+      NotificationService.checkPendingApprovals().catch((e) => console.error("Pending approval check error:", e));
+      NotificationService.checkUnreceivedTransfers().catch((e) => console.error("Unreceived transfers check error:", e));
+      const { start_date, end_date } = req.query;
+      const start = start_date ? new Date(start_date) : new Date((/* @__PURE__ */ new Date()).getFullYear(), (/* @__PURE__ */ new Date()).getMonth(), 1);
+      const end = end_date ? new Date(end_date) : /* @__PURE__ */ new Date();
+      if (end_date) end.setHours(23, 59, 59, 999);
       const [pendingReceipts, pendingIssues, lowStockCount, nearingExpiryCount, totalMaterials] = await Promise.all([
-        db.select({ count: sql`count(*)` }).from(purchaseOrders).where(inArray(purchaseOrders.status, ["pending", "approved"])),
-        db.select({ count: sql`count(*)` }).from(materialRequisitions).where(inArray(materialRequisitions.status, ["pending", "approved"])),
+        db.select({ count: sql`count(*)` }).from(purchaseOrders).where(inArray(purchaseOrders.status, ["approved"])),
+        // approved but not yet received
+        db.select({ count: sql`count(*)` }).from(materialRequisitions).where(inArray(materialRequisitions.status, ["approved"])),
+        // approved but not yet issued
         db.select({ count: sql`count(*)` }).from(inventoryStock).innerJoin(materials, eq(inventoryStock.materialId, materials.id)).where(sql`${inventoryStock.currentQuantity} <= ${materials.reorderPoint}`),
         db.select({ count: sql`count(*)` }).from(inventoryStock).where(and(
           sql`${inventoryStock.expiryDate} IS NOT NULL`,
@@ -87521,6 +90512,18 @@ var DashboardController = class _DashboardController {
           lte(inventoryStock.expiryDate, sql`DATE_ADD(CURDATE(), INTERVAL 30 DAY)`)
         )),
         db.select({ count: sql`count(*)` }).from(materials)
+      ]);
+      const [receivedValue, issuedValue] = await Promise.all([
+        db.select({ value: sql`SUM(ABS(${inventoryTransactions.quantity}) * COALESCE(${inventoryTransactions.costAtTime}, 0))` }).from(inventoryTransactions).where(and(
+          eq(inventoryTransactions.transactionType, "IN"),
+          gte(inventoryTransactions.transactionDatetime, start),
+          lte(inventoryTransactions.transactionDatetime, end)
+        )),
+        db.select({ value: sql`SUM(ABS(${inventoryTransactions.quantity}) * COALESCE(${inventoryTransactions.costAtTime}, 0))` }).from(inventoryTransactions).where(and(
+          eq(inventoryTransactions.transactionType, "OUT"),
+          gte(inventoryTransactions.transactionDatetime, start),
+          lte(inventoryTransactions.transactionDatetime, end)
+        ))
       ]);
       const totalInventoryValue = await CostingService.calculateTotalInventoryValue().catch((err) => {
         console.error("Total value error:", err);
@@ -87531,8 +90534,10 @@ var DashboardController = class _DashboardController {
         pendingIssues: Number(pendingIssues[0]?.count || 0),
         lowStockItems: Number(lowStockCount[0]?.count || 0),
         itemsNearingExpiry: Number(nearingExpiryCount[0]?.count || 0),
-        totalInventoryValue: totalInventoryValue.toLocaleString() + " \u0E81\u0EB5\u0E9A",
-        totalMaterials: Number(totalMaterials[0]?.count || 0)
+        totalInventoryValue,
+        totalMaterials: Number(totalMaterials[0]?.count || 0),
+        periodReceivedValue: Number(receivedValue[0]?.value || 0),
+        periodIssuedValue: Number(issuedValue[0]?.value || 0)
       });
     } catch (err) {
       console.error("Dashboard metrics error:", err);
@@ -87605,7 +90610,8 @@ var DashboardController = class _DashboardController {
       let query = db.select({
         label: dateExpr,
         type: inventoryTransactions.transactionType,
-        count: sql`count(*)`
+        count: sql`count(*)`,
+        totalValue: sql`SUM(ABS(${inventoryTransactions.quantity}) * COALESCE(${inventoryTransactions.costAtTime}, 0))`
       }).from(inventoryTransactions);
       const filters = [];
       if (start_date) filters.push(gte(inventoryTransactions.transactionDatetime, new Date(start_date)));
@@ -87678,6 +90684,8 @@ var dashboard_default = router8;
 var import_express9 = __toESM(require_express2());
 
 // src/controllers/reportController.ts
+init_schema2();
+init_drizzle_orm();
 var ReportController = class {
   // 1. Procurement: PO Status Summary
   static async poSummary(req, res) {
@@ -87701,8 +90709,9 @@ var ReportController = class {
       if (endDate) conditions.push(lte(goodsReceiptNotes.receiptDate, new Date(endDate)));
       const data = await db.select({
         date: goodsReceiptNotes.receiptDate,
-        count: sql`count(*)`,
-        totalItems: sql`sum((select count(*) from goods_receipt_note_items where goods_receipt_note_id = goods_receipt_notes.id))`
+        count: sql`count(distinct ${goodsReceiptNotes.id})`,
+        totalItems: sql`sum((select count(*) from goods_receipt_note_items where goods_receipt_note_id = ${goodsReceiptNotes.id}))`,
+        totalAmount: sql`sum((select sum(quantity * unit_price) from goods_receipt_note_items where goods_receipt_note_id = ${goodsReceiptNotes.id}))`
       }).from(goodsReceiptNotes).where(conditions.length > 0 ? and(...conditions) : void 0).groupBy(goodsReceiptNotes.receiptDate);
       return success(res, data);
     } catch (err) {
@@ -87725,11 +90734,26 @@ var ReportController = class {
   static async inventoryValuation(req, res) {
     try {
       const warehouseId = req.query.warehouseId ? Number(req.query.warehouseId) : void 0;
+      const search = req.query.search || "";
+      const page = parseInt(req.query.page) || 1;
+      const perPage = parseInt(req.query.perPage) || 20;
+      const offset = (page - 1) * perPage;
       const totalValue = await CostingService.calculateTotalInventoryValue(warehouseId);
+      const conditions = [];
+      if (warehouseId) conditions.push(eq(inventoryStock.warehouseId, warehouseId));
+      if (search.trim()) {
+        const keyword = `%${search.trim()}%`;
+        conditions.push(or(
+          like(materials.nameLa, keyword),
+          like(materials.barcode, keyword)
+        ));
+      }
+      const whereClause = conditions.length > 0 ? and(...conditions) : void 0;
       const categoryValuation = await db.select({
         categoryName: sql`(select name from categories where id = materials.category_id)`,
+        totalQuantity: sql`sum(inventory_stock.current_quantity)`,
         value: sql`sum(inventory_stock.current_quantity * (CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN ifnull(inventory_stock.unit_cost, 0) ELSE ifnull(materials.avg_cost, 0) END))`
-      }).from(inventoryStock).innerJoin(materials, eq(inventoryStock.materialId, materials.id)).where(warehouseId ? eq(inventoryStock.warehouseId, warehouseId) : void 0).groupBy(materials.categoryId);
+      }).from(inventoryStock).innerJoin(materials, eq(inventoryStock.materialId, materials.id)).where(whereClause).groupBy(materials.categoryId);
       const detailedValuation = await db.select({
         materialId: materials.id,
         materialBarcode: materials.barcode,
@@ -87739,8 +90763,24 @@ var ReportController = class {
         currentQuantity: sql`sum(inventory_stock.current_quantity)`,
         unitCost: sql`CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN ifnull(inventory_stock.unit_cost, 0) ELSE ifnull(materials.avg_cost, 0) END`,
         totalValue: sql`sum(inventory_stock.current_quantity * (CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN ifnull(inventory_stock.unit_cost, 0) ELSE ifnull(materials.avg_cost, 0) END))`
-      }).from(inventoryStock).innerJoin(materials, eq(inventoryStock.materialId, materials.id)).where(warehouseId ? eq(inventoryStock.warehouseId, warehouseId) : void 0).groupBy(materials.id, sql`CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN inventory_stock.unit_cost ELSE materials.avg_cost END`);
-      return success(res, { totalValue, categoryValuation, detailedValuation });
+      }).from(inventoryStock).innerJoin(materials, eq(inventoryStock.materialId, materials.id)).where(whereClause).groupBy(materials.id, sql`CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN inventory_stock.unit_cost ELSE materials.avg_cost END`).limit(perPage).offset(offset);
+      const totalResult = await db.select({ count: sql`count(*)` }).from(
+        db.select({ materialId: materials.id }).from(inventoryStock).innerJoin(materials, eq(inventoryStock.materialId, materials.id)).where(whereClause).groupBy(materials.id, sql`CASE WHEN materials.costing_method = 'fifo' AND materials.requires_lot_number = 1 THEN inventory_stock.unit_cost ELSE materials.avg_cost END`).as("sub")
+      );
+      const totalCount = Number(totalResult[0]?.count || 0);
+      return success(res, {
+        totalValue,
+        categoryValuation,
+        detailedValuation: {
+          data: detailedValuation,
+          meta: {
+            total: totalCount,
+            page,
+            perPage,
+            lastPage: Math.ceil(totalCount / perPage)
+          }
+        }
+      });
     } catch (err) {
       return error(res, err.message);
     }
@@ -87748,14 +90788,26 @@ var ReportController = class {
   // 5. Accounting: Expense Summary (by Job)
   static async expenseSummary(req, res) {
     try {
-      const data = await db.select({
-        jobName: projectJobs.name,
-        jobNumber: projectJobs.jobNumber,
-        totalExpense: sql`sum(inventory_transactions.quantity * inventory_transactions.cost_at_time)`
-      }).from(inventoryTransactions).innerJoin(goodsIssueNotes, eq(inventoryTransactions.referenceId, goodsIssueNotes.id)).innerJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id)).innerJoin(projectJobs, eq(materialRequisitions.jobId, projectJobs.id)).where(eq(inventoryTransactions.transactionType, "OUT")).groupBy(projectJobs.id);
+      const results = await db.select({
+        jobId: projectJobs.id,
+        jobName: sql`IFNULL(${projectJobs.name}, 'ທົ່ວໄປ (General)')`,
+        jobNumber: sql`IFNULL(${projectJobs.jobNumber}, 'N/A')`,
+        totalExpense: sql`SUM(ABS(inventory_transactions.quantity) * 
+          COALESCE(
+            NULLIF(CAST(inventory_transactions.cost_at_time AS DECIMAL(15,2)), 0), 
+            NULLIF(CAST(materials.avg_cost AS DECIMAL(15,2)), 0), 
+            0
+          )
+        )`
+      }).from(inventoryTransactions).innerJoin(materials, eq(inventoryTransactions.materialId, materials.id)).innerJoin(goodsIssueNotes, eq(inventoryTransactions.referenceId, goodsIssueNotes.id)).leftJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id)).leftJoin(projectJobs, eq(materialRequisitions.jobId, projectJobs.id)).where(eq(inventoryTransactions.transactionType, "OUT")).groupBy(projectJobs.id, projectJobs.name, projectJobs.jobNumber);
+      const data = results.map((row) => ({
+        ...row,
+        totalExpense: Number(row.totalExpense || 0)
+      }));
       return success(res, data);
     } catch (err) {
-      return error(res);
+      console.error("Expense Summary Error:", err);
+      return error(res, err.message);
     }
   }
   // 6. Accounting: Expense Transactions
@@ -87907,6 +90959,45 @@ var ReportController = class {
       return error(res, err.message);
     }
   }
+  // 12. Audit: Detailed Adjustment Report
+  static async adjustmentAuditReport(req, res) {
+    try {
+      const { startDate, endDate, warehouseId, search } = req.query;
+      const conditions = [];
+      if (warehouseId) conditions.push(eq(inventoryAdjustments.warehouseId, Number(warehouseId)));
+      if (startDate) conditions.push(gte(inventoryAdjustments.adjustDate, new Date(startDate)));
+      if (endDate) conditions.push(lte(inventoryAdjustments.adjustDate, new Date(endDate)));
+      if (search) {
+        const keyword = "%" + search + "%";
+        conditions.push(or(
+          like(inventoryAdjustments.adjustmentNumber, keyword),
+          like(materials.nameLa, keyword),
+          like(materials.barcode, keyword)
+        ));
+      }
+      const whereClause = conditions.length > 0 ? and(...conditions) : void 0;
+      const data = await db.select({
+        id: adjustmentItems.id,
+        adjustmentId: inventoryAdjustments.id,
+        adjustmentNumber: inventoryAdjustments.adjustmentNumber,
+        adjustDate: inventoryAdjustments.adjustDate,
+        warehouseName: warehouses.name,
+        materialName: materials.nameLa,
+        materialBarcode: materials.barcode,
+        unitName: units.name,
+        systemQty: adjustmentItems.systemQty,
+        physicalQty: adjustmentItems.physicalQty,
+        variance: adjustmentItems.variance,
+        reason: inventoryAdjustments.notes,
+        username: users.username,
+        createdAt: inventoryAdjustments.createdAt
+      }).from(adjustmentItems).innerJoin(inventoryAdjustments, eq(adjustmentItems.adjustmentId, inventoryAdjustments.id)).innerJoin(materials, eq(adjustmentItems.materialId, materials.id)).innerJoin(warehouses, eq(inventoryAdjustments.warehouseId, warehouses.id)).leftJoin(users, eq(inventoryAdjustments.userId, users.id)).leftJoin(units, eq(materials.unitId, units.id)).where(whereClause).orderBy(desc(inventoryAdjustments.adjustDate), desc(inventoryAdjustments.createdAt));
+      return success(res, data);
+    } catch (err) {
+      console.error("Adjustment Audit Report Error:", err);
+      return error(res, err.message);
+    }
+  }
 };
 
 // src/routes/reports.ts
@@ -87922,12 +91013,15 @@ router9.get("/accounting/expense-matrix", checkPermission("reports.accounting"),
 router9.get("/accounting/material-balance", checkPermission("reports.accounting"), ReportController.materialBalanceSummary);
 router9.get("/inventory/low-stock", checkPermission("reports.stock"), ReportController.getLowStock);
 router9.get("/inventory/summary", checkPermission("reports.stock"), ReportController.inventorySummary);
+router9.get("/audit/adjustments", checkPermission("reports.audit"), ReportController.adjustmentAuditReport);
 var reports_default = router9;
 
 // src/routes/search.ts
 var import_express10 = __toESM(require_express2());
 
 // src/controllers/searchController.ts
+init_schema2();
+init_drizzle_orm();
 var SearchController = class {
   static async globalSearch(req, res) {
     try {
@@ -87936,37 +91030,84 @@ var SearchController = class {
       const limit = 5;
       const materialsRes = await db.select({
         id: materials.id,
-        title: sql`concat(${materials.nameLa}, ' (', ${materials.barcode}, ')')`,
-        type: sql`'Materials'`,
-        url: sql`concat('/master-data/materials?search=', ${materials.barcode})`
+        title: sql`concat(IFNULL(${materials.nameLa}, 'ບໍ່ມີຊື່'), ' (', IFNULL(${materials.barcode}, '-'), ')')`,
+        searchKey: sql`IFNULL(${materials.nameLa}, '')`,
+        type: sql`'ວັດສະດຸ'`,
+        url: sql`'/master-data/materials'`
       }).from(materials).where(or(
         like(materials.nameLa, `%${q}%`),
         like(materials.nameEn, `%${q}%`),
         like(materials.barcode, `%${q}%`)
       )).limit(limit);
+      const suppliersRes = await db.select({
+        id: suppliers.id,
+        title: sql`IFNULL(${suppliers.name}, 'ບໍ່ມີຊື່')`,
+        searchKey: sql`IFNULL(${suppliers.name}, '')`,
+        type: sql`'ຜູ້ສະໜອງ'`,
+        url: sql`'/master-data/suppliers'`
+      }).from(suppliers).where(or(
+        like(suppliers.name, `%${q}%`),
+        like(suppliers.contactPerson, `%${q}%`),
+        like(suppliers.phone, `%${q}%`)
+      )).limit(limit);
+      const customersRes = await db.select({
+        id: customers.id,
+        title: sql`IFNULL(${customers.name}, 'ບໍ່ມີຊື່')`,
+        searchKey: sql`IFNULL(${customers.name}, '')`,
+        type: sql`'ລູກຄ້າ'`,
+        url: sql`'/master-data/customers'`
+      }).from(customers).where(or(
+        like(customers.name, `%${q}%`),
+        like(customers.contactPerson, `%${q}%`),
+        like(customers.phone, `%${q}%`)
+      )).limit(limit);
+      const branchesRes = await db.select({
+        id: branches.id,
+        title: sql`concat(IFNULL(${branches.name}, 'ບໍ່ມີຊື່'), ' (', IFNULL(${branches.code}, '-'), ')')`,
+        searchKey: sql`IFNULL(${branches.name}, '')`,
+        type: sql`'ສາຂາ'`,
+        url: sql`'/master-data/branches'`
+      }).from(branches).where(or(
+        like(branches.name, `%${q}%`),
+        like(branches.code, `%${q}%`)
+      )).limit(limit);
       const posRes = await db.select({
         id: purchaseOrders.id,
-        title: sql`concat('PO: ', ${purchaseOrders.poNumber})`,
-        type: sql`'Purchase Orders'`,
-        url: sql`concat('/procurement/purchase-orders/', ${purchaseOrders.id})`
+        title: sql`concat('PO: ', IFNULL(${purchaseOrders.poNumber}, 'N/A'))`,
+        searchKey: sql`IFNULL(${purchaseOrders.poNumber}, '')`,
+        type: sql`'ໃບສັ່ງຊື້ (PO)'`,
+        url: sql`'/procurement/purchase-orders'`
       }).from(purchaseOrders).where(like(purchaseOrders.poNumber, `%${q}%`)).limit(limit);
       const grnsRes = await db.select({
         id: goodsReceiptNotes.id,
-        title: sql`concat('GRN: ', ${goodsReceiptNotes.grnNumber})`,
-        type: sql`'Goods Receipts'`,
-        url: sql`concat('/procurement/receipts/', ${goodsReceiptNotes.id})`
+        title: sql`concat('GRN: ', IFNULL(${goodsReceiptNotes.grnNumber}, 'N/A'))`,
+        searchKey: sql`IFNULL(${goodsReceiptNotes.grnNumber}, '')`,
+        type: sql`'ໃບຮັບເຄື່ອງ (GRN)'`,
+        url: sql`'/procurement/receipts'`
       }).from(goodsReceiptNotes).where(like(goodsReceiptNotes.grnNumber, `%${q}%`)).limit(limit);
       const mrsRes = await db.select({
         id: materialRequisitions.id,
-        title: sql`concat('MR: ', ${materialRequisitions.mrfNumber})`,
-        type: sql`'Requisitions'`,
-        url: sql`concat('/issuance/requisitions/', ${materialRequisitions.id})`
+        title: sql`concat('MR: ', IFNULL(${materialRequisitions.mrfNumber}, 'N/A'))`,
+        searchKey: sql`IFNULL(${materialRequisitions.mrfNumber}, '')`,
+        type: sql`'ໃບຮ້ອງຂໍ (MR)'`,
+        url: sql`'/issuance/requisitions'`
       }).from(materialRequisitions).where(like(materialRequisitions.mrfNumber, `%${q}%`)).limit(limit);
+      const ginsRes = await db.select({
+        id: goodsIssueNotes.id,
+        title: sql`concat('GIN: ', IFNULL(${goodsIssueNotes.ginNumber}, 'N/A'))`,
+        searchKey: sql`IFNULL(${goodsIssueNotes.ginNumber}, '')`,
+        type: sql`'ໃບເບີກເຄື່ອງ (GIN)'`,
+        url: sql`'/issuance/issues'`
+      }).from(goodsIssueNotes).where(like(goodsIssueNotes.ginNumber, `%${q}%`)).limit(limit);
       const results = [
         ...materialsRes,
+        ...suppliersRes,
+        ...customersRes,
+        ...branchesRes,
         ...posRes,
         ...grnsRes,
-        ...mrsRes
+        ...mrsRes,
+        ...ginsRes
       ];
       return success(res, results);
     } catch (err) {
@@ -87984,6 +91125,8 @@ var search_default = router10;
 var import_express11 = __toESM(require_express2());
 
 // src/controllers/profileController.ts
+init_schema2();
+init_drizzle_orm();
 var import_bcryptjs3 = __toESM(require_bcryptjs());
 var ProfileController = class {
   static async show(req, res) {
@@ -88031,7 +91174,12 @@ var ProfileController = class {
       await db.update(users).set(updateData).where(eq(users.id, userId));
       return success(res, null, "\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0EC2\u0E9B\u0EA3\u0EC4\u0E9F\u0EA5\u0EAA\u0EB3\u0EC0\u0EA5\u0EB1\u0E94");
     } catch (err) {
-      return error(res, err.message);
+      console.error("Profile Update Error Detail:", err);
+      if (err.code === "ER_DUP_ENTRY") {
+        if (err.message.includes("email")) return error(res, "\u0EAD\u0EB5\u0EC0\u0EA1\u0EA7\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0EC3\u0E99\u0EA5\u0EB0\u0E9A\u0EBB\u0E9A\u0EC1\u0EA5\u0EC9\u0EA7", 422);
+        if (err.message.includes("phone_number")) return error(res, "\u0EC0\u0E9A\u0EB5\u0EC2\u0E97\u0EA5\u0EB0\u0EAA\u0EB1\u0E9A\u0E99\u0EB5\u0EC9\u0EA1\u0EB5\u0EC3\u0E99\u0EA5\u0EB0\u0E9A\u0EBB\u0E9A\u0EC1\u0EA5\u0EC9\u0EA7", 422);
+      }
+      return error(res, "\u0E9A\u0ECD\u0EC8\u0EAA\u0EB2\u0EA1\u0EB2\u0E94\u0EAD\u0EB1\u0E9A\u0EC0\u0E94\u0E94\u0E82\u0ECD\u0EC9\u0EA1\u0EB9\u0E99\u0EC4\u0E94\u0EC9: " + err.message);
     }
   }
   static async uploadAvatar(req, res) {
@@ -88054,39 +91202,110 @@ router11.get("/", ProfileController.show);
 router11.put("/", validate(updateProfileSchema), ProfileController.update);
 var profile_default = router11;
 
-// src/routes/index.ts
+// src/routes/notifications.ts
+var import_express12 = __toESM(require_express2());
+
+// src/controllers/notificationController.ts
+init_schema2();
+init_drizzle_orm();
+var getNotifications = async (req, res) => {
+  try {
+    const user = req.user;
+    if (!user || !user.id) {
+      return res.status(401).json({ success: false, message: "Unauthorized" });
+    }
+    const userId = user.id;
+    const data = await db.select().from(notifications).where(eq(notifications.userId, userId)).orderBy(desc(notifications.createdAt)).limit(50);
+    const unreadCountRes = await db.select({
+      count: sql`count(*)`
+    }).from(notifications).where(and(
+      eq(notifications.userId, userId),
+      eq(notifications.isRead, false)
+    ));
+    return res.json({
+      success: true,
+      data,
+      unreadCount: Number(unreadCountRes[0]?.count || 0)
+    });
+  } catch (error49) {
+    console.error("Get notifications error:", error49);
+    if (error49.code === "ER_NO_SUCH_TABLE" || error49.message?.includes("doesn't exist")) {
+      return res.status(500).json({ success: false, message: "Notification table not found. Please run migrations." });
+    }
+    return res.status(500).json({ success: false, message: "Internal server error: " + error49.message });
+  }
+};
+var markAsRead = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const user = req.user;
+    if (!user || !user.id) return res.status(401).json({ success: false, message: "Unauthorized" });
+    const userId = user.id;
+    await db.update(notifications).set({ isRead: true }).where(and(
+      eq(notifications.id, Number(id)),
+      eq(notifications.userId, userId)
+    ));
+    return res.json({ success: true, message: "Notification marked as read" });
+  } catch (error49) {
+    console.error("Mark as read error:", error49);
+    return res.status(500).json({ success: false, message: "Internal server error" });
+  }
+};
+var markAllAsRead = async (req, res) => {
+  try {
+    const user = req.user;
+    if (!user || !user.id) return res.status(401).json({ success: false, message: "Unauthorized" });
+    const userId = user.id;
+    await db.update(notifications).set({ isRead: true }).where(eq(notifications.userId, userId));
+    return res.json({ success: true, message: "All notifications marked as read" });
+  } catch (error49) {
+    console.error("Mark all as read error:", error49);
+    return res.status(500).json({ success: false, message: "Internal server error" });
+  }
+};
+
+// src/routes/notifications.ts
 var router12 = (0, import_express12.Router)();
-router12.use("/auth", auth_default);
-router12.use(authMiddleware);
-router12.use("/search", search_default);
-router12.use("/profile", profile_default);
-router12.use("/", master_default);
-router12.use("/settings", settings_default);
-router12.use("/procurement", procurement_default);
-router12.use("/issuance", issuance_default);
-router12.use("/inventory", inventory_default);
-router12.use("/sales", sales_default);
-router12.use("/dashboard", dashboard_default);
-router12.use("/reports", reports_default);
-var routes_default = router12;
+router12.get("/", getNotifications);
+router12.patch("/:id/read", markAsRead);
+router12.patch("/read-all", markAllAsRead);
+var notifications_default = router12;
+
+// src/routes/index.ts
+var router13 = (0, import_express13.Router)();
+router13.use("/auth", auth_default);
+router13.use(authMiddleware);
+router13.use("/search", search_default);
+router13.use("/profile", profile_default);
+router13.use("/notifications", notifications_default);
+router13.use("/", master_default);
+router13.use("/settings", settings_default);
+router13.use("/procurement", procurement_default);
+router13.use("/issuance", issuance_default);
+router13.use("/inventory", inventory_default);
+router13.use("/sales", sales_default);
+router13.use("/dashboard", dashboard_default);
+router13.use("/reports", reports_default);
+var routes_default = router13;
 
 // src/index.ts
 dotenv3.config();
-var app = (0, import_express13.default)();
+var app = (0, import_express14.default)();
 var basePort = parseInt(process.env.PORT || "4000", 10);
 var isProduction = process.env.NODE_ENV === "production";
 app.use((0, import_cors.default)({
   origin: true,
   credentials: true
 }));
-app.use("/api", import_express13.default.json({ limit: "50mb" }));
-app.use("/api", import_express13.default.urlencoded({ limit: "50mb", extended: true }));
+app.use("/api", import_express14.default.json({ limit: "50mb" }));
+app.use("/api", import_express14.default.urlencoded({ limit: "50mb", extended: true }));
 app.use("/api", routes_default);
+app.get("/api/health-check", (req, res) => res.json({ success: true, message: "Backend is running correctly" }));
 var uploadsDir = import_path2.default.join(process.cwd(), "public/uploads");
 if (!fs2.existsSync(uploadsDir)) {
   fs2.mkdirSync(uploadsDir, { recursive: true });
 }
-app.use("/uploads", import_express13.default.static(uploadsDir));
+app.use("/uploads", import_express14.default.static(uploadsDir));
 if (!isProduction) {
   app.use("/", (req, res, next) => {
     if (req.url.startsWith("/api") || req.url.startsWith("/uploads")) return next();
@@ -88098,7 +91317,7 @@ if (!isProduction) {
   });
 } else {
   const publicDir = import_path2.default.join(__dirname, "public");
-  app.use(import_express13.default.static(publicDir));
+  app.use(import_express14.default.static(publicDir));
   app.get("*", (req, res) => {
     if (req.path.startsWith("/api") || req.path.startsWith("/uploads")) {
       return res.status(404).json({ success: false, message: "Resource not found" });

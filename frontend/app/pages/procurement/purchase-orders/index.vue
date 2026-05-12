@@ -294,28 +294,32 @@ async function handleAfterAction() {
 </script>
 
 <template>
-  <div class="space-y-5">
-    <!-- Page Header -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1">
-      <div>
-        <h1 class="text-lg font-black text-primary tracking-tight flex items-center gap-2">
-          <ShoppingBag class="w-5 h-5" />
-          ໃບສັ່ງຊື້ວັດສະດຸ (Purchase Orders)
-        </h1>
-        <p class="text-gray-400 text-[11px] mt-0.5 font-medium italic">ຈັດການ ແລະ ຕິດຕາມຂະບວນການສັ່ງຊື້ວັດສະດຸທັງໝົດໃນລະບົບ</p>
+  <div class="space-y-6 font-lao">
+    <!-- Page Header (Raw HTML style like Jobs) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <FileSpreadsheet class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ໃບສັ່ງຊື້ວັດສະດຸ (Purchase Orders)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ຈັດການ ແລະ ຕິດຕາມຂະບວນການສັ່ງຊື້ວັດສະດຸທັງໝົດໃນລະບົບ</p>
+        </div>
       </div>
-      <button 
-        v-if="can('purchase_orders.create')"
-        @click="openAdd" 
-        class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest"
-      >
-        <Plus class="w-4 h-4" />
-        ສ້າງໃບສັ່ງຊື້ໃໝ່
-      </button>
+      <div class="flex items-center gap-3">
+        <button
+          v-if="can('purchase-orders.create')"
+          @click="openAdd"
+          class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest"
+        >
+          <Plus class="w-4 h-4" />
+          ສ້າງໃບສັ່ງຊື້ໃໝ່
+        </button>
+      </div>
     </div>
 
     <!-- Filters & Search Bar -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-100 font-sans mx-1">
+    <div class="card p-4 mx-1">
       <div class="flex flex-col md:flex-row gap-4">
         <!-- Search -->
         <div class="relative flex-grow group">
@@ -329,24 +333,26 @@ async function handleAfterAction() {
         </div>
 
         <!-- Status Filter -->
-        <div class="w-full md:w-64">
+        <div class="w-full md:w-64 relative group">
+          <Filter class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 pointer-events-none group-focus-within:text-primary transition-colors" />
           <select
             v-model="statusFilter"
-            class="w-full px-4 py-2.5 bg-gray-50/50 border border-gray-100 rounded-xl text-xs font-bold text-gray-700 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all appearance-none cursor-pointer"
+            class="w-full pl-10 pr-10 py-2.5 bg-gray-50/50 border border-gray-100 rounded-xl text-xs font-bold text-gray-700 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all appearance-none cursor-pointer"
           >
             <option v-for="opt in statusOptions" :key="opt.value" :value="opt.value">{{ opt.label }}</option>
           </select>
+          <ChevronDown class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 pointer-events-none" />
         </div>
       </div>
     </div>
 
     <!-- Data Table -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden font-sans mx-1 transition-all hover:shadow-md hover:shadow-gray-100/50">
+    <div class="table-container transition-all hover:shadow-md hover:shadow-gray-100/50">
       <div class="overflow-x-auto">
-        <table class="w-full text-xs text-left">
+        <table class="table-modern">
           <thead>
-            <tr class="bg-gray-50/50 border-b border-gray-100">
-              <th class="px-5 py-3 text-[11px] font-black text-gray-400 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors" @click="toggleSort('poNumber')">
+            <tr class="italic">
+              <th @click="toggleSort('poNumber')" class="cursor-pointer hover:text-primary transition-colors">
                 <div class="flex items-center gap-1">
                   ເລກທີ PO / ວັນທີ
                   <ArrowUpDown v-if="sortBy !== 'poNumber'" class="w-3 h-3 opacity-30" />
@@ -354,9 +360,9 @@ async function handleAfterAction() {
                   <ChevronDown v-else class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-5 py-3 text-[11px] font-black text-gray-400 uppercase tracking-widest">ຜູ້ສະໜອງ</th>
-              <th class="px-5 py-3 text-[11px] font-black text-gray-400 uppercase tracking-widest">ສາງປາຍທາງ</th>
-              <th v-if="can('dashboard.valuation')" class="px-5 py-3 text-right text-[11px] font-black text-gray-400 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors" @click="toggleSort('totalAmount')">
+              <th>ຜູ້ສະໜອງ</th>
+              <th>ສາງປາຍທາງ</th>
+              <th v-if="can('dashboard.valuation')" class="text-right cursor-pointer hover:text-primary transition-colors" @click="toggleSort('totalAmount')">
                 <div class="flex items-center justify-end gap-1">
                   ມູນຄ່າລວມ
                   <ArrowUpDown v-if="sortBy !== 'totalAmount'" class="w-3 h-3 opacity-30" />
@@ -364,8 +370,8 @@ async function handleAfterAction() {
                   <ChevronDown v-else class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-5 py-3 text-center text-[11px] font-black text-gray-400 uppercase tracking-widest">ສະຖານະ</th>
-              <th class="px-5 py-3 text-center text-[11px] font-black text-gray-400 uppercase tracking-widest w-24">ຈັດການ</th>
+              <th class="text-center">ສະຖານະ</th>
+              <th class="text-center w-24">ຈັດການ</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-50">
@@ -382,10 +388,10 @@ async function handleAfterAction() {
                 </div>
               </td>
             </tr>
-            <tr v-for="item in items" :key="item.id" class="hover:bg-primary/[0.01] transition-colors group">
+            <tr v-for="item in items" :key="item.id" class="hover:bg-gray-50/50 transition-colors group cursor-pointer" @click="openView(item.id)">
               <td class="px-5 py-4">
                  <div class="flex flex-col">
-                  <span class="font-black text-primary text-xs tracking-tight group-hover:underline cursor-pointer" @click="openView(item.id)">{{ item.poNumber }}</span>
+                  <span class="font-black text-primary text-xs tracking-tight group-hover:underline cursor-pointer">{{ item.poNumber }}</span>
                   <div class="flex items-center gap-1.5 mt-1 text-[11px] text-gray-400 font-bold uppercase tracking-wider">
                     <Calendar class="w-3 h-3" />
                     {{ formatDate(item.orderDate) }}
@@ -411,14 +417,14 @@ async function handleAfterAction() {
               </td>
               <td v-if="can('dashboard.valuation')" class="px-5 py-4 text-right">
                  <div class="flex flex-col items-end">
-                   <span class="font-black text-gray-800 text-sm leading-none tabular-nums">{{ formatNumber(item.totalAmount || 0) }}</span>
-                </div>
+                    <span class="font-black text-gray-800 text-sm leading-none tabular-nums">{{ formatNumber(item.totalAmount || 0) }}</span>
+                 </div>
               </td>
               <td class="px-5 py-4 text-center">
                  <div class="flex justify-center">
                   <span 
                     :class="[
-                      'px-2 py-1 rounded-lg border text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5 transition-all',
+                      'px-2 py-1 rounded-lg border text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5 transition-all bg-white',
                       getStatusColor(item.status)
                     ]"
                   >
@@ -427,26 +433,26 @@ async function handleAfterAction() {
                   </span>
                 </div>
               </td>
-              <td class="px-5 py-4 text-center">
+              <td class="px-5 py-4 text-center border-l border-gray-50/50" @click.stop>
                 <div class="flex items-center justify-center gap-1">
-                   <button @click="openView(item.id)" class="p-2 bg-gray-50 text-gray-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all" title="ເບິ່ງ"><Eye class="w-4 h-4" /></button>
-                   <button @click="downloadPDF(item.id)" :disabled="downloadingId === item.id" class="p-2 bg-gray-50 text-gray-400 hover:text-emerald-500 hover:bg-emerald-50 rounded-xl transition-all disabled:opacity-50" title="ດາວໂຫຼດ PDF">
+                   <button @click="openView(item.id)" class="p-2 bg-white text-gray-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all border border-gray-100" title="ເບິ່ງ"><Eye class="w-4 h-4" /></button>
+                   <button @click="downloadPDF(item.id)" :disabled="downloadingId === item.id" class="p-2 bg-white text-gray-400 hover:text-emerald-500 hover:bg-emerald-50 rounded-xl transition-all disabled:opacity-50 border border-gray-100" title="ດາວໂຫຼດ PDF">
                      <Loader2 v-if="downloadingId === item.id" class="w-4 h-4 animate-spin" />
                      <Download v-else class="w-4 h-4" />
                    </button>
-                   <button @click="printOrder(item.id)" class="p-2 bg-gray-50 text-gray-400 hover:text-blue-500 hover:bg-blue-50 rounded-xl transition-all" title="ພິມ"><Printer class="w-4 h-4" /></button>
+                   <button @click="printOrder(item.id)" class="p-2 bg-white text-gray-400 hover:text-blue-500 hover:bg-blue-50 rounded-xl transition-all border border-gray-100" title="ພິມ"><Printer class="w-4 h-4" /></button>
                    
                     <template v-if="item.status === 'pending' && can('procurement.approve')">
-                      <button @click="approveOrder(item.id)" class="p-2 bg-emerald-50 text-emerald-500 hover:bg-emerald-500 hover:text-white rounded-xl transition-all" title="ອະນຸມັດ"><CheckCircle2 class="w-4 h-4" /></button>
-                      <button @click="openRejectModal(item.id)" class="p-2 bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white rounded-xl transition-all" title="ປະຕິເສດ"><XCircle class="w-4 h-4" /></button>
+                      <button @click="approveOrder(item.id)" class="p-2 bg-emerald-50 text-emerald-500 hover:bg-emerald-500 hover:text-white rounded-xl transition-all border border-emerald-100" title="ອະນຸມັດ"><CheckCircle2 class="w-4 h-4" /></button>
+                      <button @click="openRejectModal(item.id)" class="p-2 bg-rose-50 text-rose-500 hover:bg-rose-500 hover:text-white rounded-xl transition-all border border-rose-100" title="ປະຕິເສດ"><XCircle class="w-4 h-4" /></button>
                     </template>
 
                     <template v-if="item.status === 'approved' && can('procurement.edit')">
-                      <button @click="cancelOrder(item.id)" class="p-2 bg-gray-100 text-gray-400 hover:text-stone-600 rounded-xl transition-all" title="ຍົກເລີກ"><XCircle class="w-4 h-4" /></button>
+                      <button @click="cancelOrder(item.id)" class="p-2 bg-gray-50 text-gray-400 hover:text-stone-600 rounded-xl transition-all border border-gray-100" title="ຍົກເລີກ"><XCircle class="w-4 h-4" /></button>
                     </template>
 
-                    <button v-if="(item.status === 'pending' || item.status === 'cancelled' || item.status === 'rejected') && can('procurement.edit')" @click="openEdit(item.id)" class="p-2 bg-gray-50 text-gray-400 hover:text-amber-500 hover:bg-amber-50 rounded-xl transition-all" title="ແກ້ໄຂ"><Edit class="w-4 h-4" /></button>
-                    <button v-if="(item.status === 'pending' || item.status === 'cancelled' || item.status === 'rejected') && can('procurement.delete')" @click="deleteItem(item.id)" class="p-2 bg-gray-50 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all" title="ລຶບ"><Trash class="w-4 h-4" /></button>
+                    <button v-if="(item.status === 'pending' || item.status === 'cancelled' || item.status === 'rejected') && can('procurement.edit')" @click="openEdit(item.id)" class="p-2 bg-white text-gray-400 hover:text-amber-500 hover:bg-amber-50 rounded-xl transition-all border border-gray-100" title="ແກ້ໄຂ"><Edit class="w-4 h-4" /></button>
+                    <button v-if="(item.status === 'pending' || item.status === 'cancelled' || item.status === 'rejected') && can('procurement.delete')" @click="deleteItem(item.id)" class="p-2 bg-white text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-xl transition-all border border-gray-100" title="ລຶບ"><Trash class="w-4 h-4" /></button>
                 </div>
               </td>
             </tr>
@@ -457,7 +463,7 @@ async function handleAfterAction() {
       <!-- Pagination -->
       <div v-if="totalItems > 0" class="border-t border-gray-50 px-5 py-3 bg-gray-50/20">
         <UiPagination
-          :current-page="currentPage"
+          v-model:current-page="currentPage"
           :total-pages="totalPages"
           :total-items="totalItems"
           :items-per-page="perPage"
@@ -502,8 +508,8 @@ async function handleAfterAction() {
     </UiBaseModal>
 
     <!-- Hidden Downloader Component -->
-    <div v-if="poToDownload" class="fixed -left-[9999px] top-0 overflow-hidden w-[21cm] h-auto opacity-[0.01] visibility-visible pointer-events-none -z-50">
-      <PurchaseOrderPrintLayout ref="downloadRef" :po="poToDownload" />
+    <div v-if="poToDownload" class="fixed -left-[9999px] top-0 w-[21cm] opacity-0 pointer-events-none">
+       <PurchaseOrderPrintLayout ref="downloadRef" :po="poToDownload" />
     </div>
   </div>
 </template>

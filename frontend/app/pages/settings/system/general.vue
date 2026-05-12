@@ -208,28 +208,29 @@ onMounted(fetchCompany)
 </script>
 
 <template>
-  <div class="w-full space-y-8 font-lao pb-10">
-    <!-- Header -->
-    <div class="flex items-center justify-between px-1">
-      <div>
-        <h1 class="text-2xl font-black text-slate-900 tracking-tight flex items-center gap-3">
-          <div class="p-2 bg-primary rounded-2xl text-white shadow-xl shadow-primary/20">
-            <Building2 class="w-6 h-6" />
-          </div>
-          ການຕັ້ງຄ່າສຳນັກງານ
-        </h1>
-        <p class="text-slate-500 text-sm mt-1 font-medium italic opacity-70 uppercase tracking-wider">Office & General System Settings</p>
+  <div class="space-y-6 font-lao">
+    <!-- Page Header (Raw HTML style like Jobs) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <Building2 class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ການຕັ້ງຄ່າສຳນັກງານ (Office Settings)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ບໍລິຫານຈັດການຂໍ້ມູນອົງກອນ ແລະ ຮູບແບບການສະແດງຜົນພື້ນຖານ</p>
+        </div>
       </div>
-      
-      <BaseButton 
-        @click="saveSettings" 
-        :disabled="saving"
-        class="!bg-primary !text-white !rounded-xl !px-8 hover:!bg-primary/90 transition-all shadow-lg active:scale-95 group"
-      >
-        <Loader2 v-if="saving" class="w-4 h-4 animate-spin mr-2" />
-        <Save v-else class="w-4 h-4 mr-2 group-hover:scale-110 transition-transform" />
-        ບັນທຶກທັງໝົດ
-      </BaseButton>
+      <div class="flex items-center gap-3">
+        <button 
+          @click="saveSettings" 
+          :disabled="saving"
+          class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest disabled:opacity-50"
+        >
+          <Loader2 v-if="saving" class="w-4 h-4 animate-spin" />
+          <Save v-else class="w-4 h-4" />
+          {{ saving ? 'ກຳລັງບັນທຶກ...' : 'ບັນທຶກທັງໝົດ' }}
+        </button>
+      </div>
     </div>
 
     <div v-if="loading" class="flex flex-col items-center justify-center py-20 gap-4 opacity-50">

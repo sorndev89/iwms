@@ -60,7 +60,12 @@ export class AuthController {
       }
 
       // 4. Parse permissions
-      const permissions = (role && Array.isArray(role.permissions)) ? role.permissions : [];
+      let permissions: string[] = [];
+      if (role && role.permissions) {
+        permissions = typeof role.permissions === 'string' 
+          ? JSON.parse(role.permissions) 
+          : (Array.isArray(role.permissions) ? role.permissions : []);
+      }
 
       // 5. Generate JWT token - 30 days if remember is true
       const expiresIn = remember ? '30d' : (env.jwt.expiresIn || '1d');
@@ -96,7 +101,10 @@ export class AuthController {
           gender: user.gender,
           phoneNumber: user.phoneNumber,
           status: user.status,
-          role: role,
+          role: {
+            ...role,
+            permissions: permissions // Use the already parsed permissions array
+          },
           warehouseId: user.warehouseId,
         },
       }, 'ເຂົ້າສູ່ລະບົບສຳເລັດ');
@@ -128,7 +136,16 @@ export class AuthController {
       if (!result || !result.user) return unauthorized(res, 'User not found');
 
       const { password, ...userData } = result.user;
-      return success(res, { ...userData, role: result.role });
+      const roleData = result.role;
+      if (roleData && typeof roleData.permissions === 'string') {
+        try {
+          roleData.permissions = JSON.parse(roleData.permissions);
+        } catch {
+          roleData.permissions = [];
+        }
+      }
+
+      return success(res, { ...userData, role: roleData });
     } catch (err) {
       return error(res, 'ເກີດຂໍ້ຜິດພາດ');
     }
@@ -154,7 +171,12 @@ export class AuthController {
       if (!result || !result.user) return unauthorized(res, 'User not found');
 
       const user = result.user;
-      const permissions = (result.role && Array.isArray(result.role.permissions)) ? result.role.permissions : [];
+      let permissions: string[] = [];
+      if (result.role && result.role.permissions) {
+        permissions = typeof result.role.permissions === 'string'
+          ? JSON.parse(result.role.permissions)
+          : (Array.isArray(result.role.permissions) ? result.role.permissions : []);
+      }
 
       const newToken = jwt.sign(
         {

@@ -172,7 +172,7 @@ onMounted(fetchData)
     </div>
 
     <!-- Filters & Search Bar -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200 font-sans mx-1">
+    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-300 font-sans mx-1">
       <div class="flex flex-col md:flex-row gap-4">
         <!-- Search Area -->
         <div class="relative flex-grow group">
@@ -213,7 +213,7 @@ onMounted(fetchData)
     </div>
 
     <!-- Data Table -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden font-sans mx-1 transition-all hover:shadow-md hover:shadow-gray-100/50">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-300 overflow-hidden font-sans mx-1 transition-all hover:shadow-md hover:shadow-gray-100/50">
       <div class="overflow-x-auto custom-scrollbar">
         <table class="w-full text-xs text-left">
           <thead>

@@ -2,6 +2,7 @@
 import { ref, watch, computed, onMounted } from 'vue'
 import { useApiStore } from '../../stores/api'
 import { useToastStore } from '../../stores/toast'
+import { useAlertStore } from '../../stores/alert'
 import BaseModal from '../ui/BaseModal.vue'
 import InputNumber from '../ui/InputNumber.vue'
 import PurchaseOrderPrintLayout from './PurchaseOrderPrintLayout.vue'
@@ -38,6 +39,7 @@ const emit = defineEmits(['close', 'saved'])
 
 const api = useApiStore()
 const toast = useToastStore()
+const alert = useAlertStore()
 
 // State
 const loading = ref(false)
@@ -170,22 +172,21 @@ const fetchItemStock = async (index: number) => {
   }
 }
 
-// Delete Confirm for Items
-const showItemDeleteConfirm = ref(false)
-const itemDeletingIndex = ref<number | null>(null)
-
 const removeItem = (index: number) => {
-  itemDeletingIndex.value = index
-  showItemDeleteConfirm.value = true
-}
+  const item = form.value.items[index]
+  const materialName = getMaterialName(item?.materialId)
 
-const confirmRemoveItem = () => {
-  if (itemDeletingIndex.value !== null) {
-    form.value.items.splice(itemDeletingIndex.value, 1)
-    toast.success('ລຶບລາຍການອອກແລ້ວ')
-    itemDeletingIndex.value = null
-    showItemDeleteConfirm.value = false
-  }
+  alert.show({
+    title: 'ຢືນຢັນການລຶບລາຍການ?',
+    message: `ທ່ານຕ້ອງການລຶບລາຍການ "${materialName || 'ວັດສະດຸ'}" ນີ້ອອກຈາກໃບສັ່ງຊື້ແທ້ບໍ່?`,
+    type: 'warning',
+    confirmText: 'ຢືນຢັນລຶບ',
+    cancelText: 'ຍົກເລີກ',
+    onConfirm: () => {
+      form.value.items.splice(index, 1)
+      toast.success('ລຶບລາຍການອອກແລ້ວ')
+    }
+  })
 }
 
 const calculateSubtotal = (index: number) => {
@@ -718,32 +719,6 @@ const getMaterialBarcode = (id: number | null) => {
   <div class="hidden-print-container">
     <PurchaseOrderPrintLayout ref="printRef" v-if="form.supplierId" :po="{ ...form, poNumber: props.id ? String(props.id).padStart(5, '0') : 'NEW', supplier: suppliers.find(s => s.id === form.supplierId), debitAccount: accounts.find(a => a.id === form.debitAccountId), creditAccount: accounts.find(a => a.id === form.creditAccountId) }" />
   </div>
-
-  <!-- Delete Confirmation Teleport -->
-  <Teleport to="body">
-    <div v-if="showItemDeleteConfirm" class="fixed inset-0 z-[10000] overflow-y-auto bg-gray-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl shadow-2xl border border-gray-100 w-full max-w-sm overflow-hidden font-sans animate-in fade-in zoom-in duration-300">
-        <div class="flex flex-col items-center gap-4 py-8 text-center">
-          <div class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center">
-            <AlertTriangle class="w-10 h-10 text-red-500 animate-pulse" />
-          </div>
-          <div class="space-y-2 px-8">
-            <h4 class="text-base font-black text-gray-800 uppercase tracking-tight">ທ່ານແນ່ໃຈບໍ?</h4>
-            <p class="text-xs text-gray-400 font-medium leading-relaxed">ທ່ານຕ້ອງການລຶບລາຍການວັດສະດຸນີ້ອອກຈາກໃບສັ່ງຊື້ແທ້ບໍ່? ຂໍ້ມູນນີ້ຈະບໍ່ສາມາດກູ້ຄືນໄດ້.</p>
-          </div>
-        </div>
-        
-        <div class="p-4 bg-gray-50/50 flex gap-3">
-          <button @click="showItemDeleteConfirm = false" class="flex-1 py-3.5 text-xs font-black text-gray-400 uppercase tracking-widest hover:text-gray-600 transition-colors bg-white rounded-2xl border border-gray-100 shadow-sm">
-            ຍົກເລີກ
-          </button>
-          <button @click="confirmRemoveItem" class="flex-1 py-3.5 bg-red-500 text-white text-xs font-black rounded-2xl shadow-lg shadow-red-200 hover:bg-red-600 transition-all uppercase tracking-widest transform active:scale-95">
-            ຢືນຢັນລຶບ
-          </button>
-        </div>
-      </div>
-    </div>
-  </Teleport>
 </template>
 
 <style scoped>

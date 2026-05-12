@@ -10,6 +10,7 @@ import dashboardRoutes from './dashboard';
 import reportRoutes from './reports';
 import searchRoutes from './search';
 import profileRoutes from './profile';
+import notificationRoutes from './notifications';
 import { authMiddleware } from '../middleware/auth';
 
 const router = Router();
@@ -23,6 +24,7 @@ router.use(authMiddleware);
 // Core Modules
 router.use('/search', searchRoutes);
 router.use('/profile', profileRoutes);
+router.use('/notifications', notificationRoutes);
 router.use('/', masterRoutes);
 router.use('/settings', settingRoutes);
 router.use('/procurement', procurementRoutes);

@@ -44,7 +44,9 @@ const EXPECTED_SETTINGS = [
   { key: 'inventory_asset_account', label: 'ບັນຊີສາງວັດສະດຸ', description: 'ບັນຊີທີ່ໃຊ້ຮັບມູນຄ່າເຄື່ອງເຂົ້າສາງ (Debit) ແລະ ຕັດອອກ (Credit)', defaultCode: '1311.2' },
   { key: 'accounts_payable_account', label: 'ບັນຊີເຈົ້າໜີ້ການຄ້າ', description: 'ບັນຊີທີ່ໃຊ້ບັນທຶກໜີ້ສິນຕອນຮັບເຄື່ອງຈາກຜູ້ສະໜອງ (Credit)', defaultCode: '24183' },
   { key: 'internal_supplier_account', label: 'ບັນຊີຜູ້ສະໜອງພາຍໃນ', description: 'ບັນຊີທີ່ໃຊ້ບັນທຶກການຮັບເຄື່ອງຈາກພາຍໃນ (Credit)', defaultCode: '401' },
-  { key: 'default_expense_account', label: 'ບັນຊີລາຍຈ່າຍ (Default)', description: 'ບັນຊີທີ່ໃຊ້ບັນທຶກຕົ້ນທຶນຊົມໃຊ້ຕອນເບີກເຄື່ອງອອກ (Debit)', defaultCode: '602' }
+  { key: 'default_expense_account', label: 'ບັນຊີລາຍຈ່າຍ (Default)', description: 'ບັນຊີທີ່ໃຊ້ບັນທຶກຕົ້ນທຶນຊົມໃຊ້ຕອນເບີກເຄື່ອງອອກ (Debit)', defaultCode: '602' },
+  { key: 'inventory_adjustment_gain_account', label: 'ບັນຊີກຳໄລຈາກການປັບຍອດສາງ', description: 'ບັນຊີທີ່ໃຊ້ບັນທຶກລາຍຮັບເມື່ອມີການປັບຍອດສາງເພີ່ມ (Credit)', defaultCode: '702' },
+  { key: 'inventory_adjustment_loss_account', label: 'ບັນຊີຂາດທຶນຈາກການປັບຍອດສາງ', description: 'ບັນຊີທີ່ໃຊ້ບັນທຶກຄ່າໃຊ້ຈ່າຍເມື່ອມີການປັບຍອດສາງຫຼຸດ (Debit)', defaultCode: '602' }
 ]
 
 // ========== Logic ==========
@@ -96,34 +98,36 @@ onMounted(fetchData)
 </script>
 
 <template>
-  <div class="w-full space-y-8 pb-10">
-    <!-- Page Header (Audit Log Style) -->
+  <div class="space-y-6 font-lao">
+    <!-- Page Header (Raw HTML style like Jobs) -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
-      <div>
-        <h1 class="text-lg font-black text-primary tracking-tight flex items-center gap-2">
-          <Settings2 class="w-5 h-5 shadow-sm" />
-          ການຕັ້ງຄ່າການຜູກບັນຊີ (Accounting Mapping)
-        </h1>
-        <p class="text-gray-400 text-[11px] mt-1 font-medium italic opacity-80 uppercase tracking-widest">ກຳນົດເລກບັນຊີສຳລັບການລົງລາຍວັນອັດຕະໂນມັດຈາກລະບົບສາງ</p>
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <Settings2 class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ການຕັ້ງຄ່າການຜູກບັນຊີ (Accounting Mapping)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ກຳນົດເລກບັນຊີສຳລັບການລົງລາຍວັນອັດຕະໂນມັດຈາກລະບົບສາງ</p>
+        </div>
       </div>
       <div class="flex items-center gap-3">
-         <button @click="fetchData" class="p-3 text-gray-300 hover:text-primary transition-all hover:rotate-180 duration-500 rounded-xl hover:bg-primary/5 border border-gray-100 bg-white">
-            <RefreshCcw class="w-4 h-4" />
-         </button>
-         <button 
-           @click="saveSettings" 
-           :disabled="isSaving"
-           class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest disabled:opacity-50"
-         >
-           <Save class="w-4 h-4 text-white" />
-           {{ isSaving ? 'ກຳລັງບັນທຶກ...' : 'ບັນທຶກການຕັ້ງຄ່າ' }}
-         </button>
+        <button @click="fetchData" class="p-3 text-gray-300 hover:text-primary transition-all hover:rotate-180 duration-500 rounded-xl hover:bg-primary/5 border border-gray-100 bg-white shadow-sm">
+          <RefreshCcw class="w-4 h-4" />
+        </button>
+        <button 
+          @click="saveSettings" 
+          :disabled="isSaving"
+          class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest disabled:opacity-50"
+        >
+          <Save class="w-4 h-4 text-white" />
+          {{ isSaving ? 'ກຳລັງບັນທຶກ...' : 'ບັນທຶກການຕັ້ງຄ່າ' }}
+        </button>
       </div>
     </div>
 
     <!-- Main Container (Audit Log Card Style) -->
     <div v-if="isLoading" class="grid grid-cols-1 gap-4 mx-1">
-       <div v-for="i in 4" :key="i" class="bg-white p-6 rounded-2xl border border-gray-100 animate-pulse">
+       <div v-for="i in 4" :key="i" class="card p-6 animate-pulse">
           <div class="h-5 bg-gray-50 w-40 rounded mb-4"></div>
           <div class="h-10 bg-gray-50 w-full rounded-xl"></div>
        </div>
@@ -132,7 +136,7 @@ onMounted(fetchData)
     <div v-else class="space-y-6 mx-1">
        <!-- Mapping Cards Wrap -->
        <div class="grid grid-cols-1 gap-4">
-          <div v-for="item in settings" :key="item.settingKey" class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm hover:shadow-md transition-all group relative overflow-hidden">
+          <div v-for="item in settings" :key="item.settingKey" class="card p-6 shadow-sm hover:shadow-md transition-all group relative overflow-hidden">
              <div class="absolute top-0 right-0 w-32 h-32 bg-primary/[0.01] rounded-full -mr-16 -mt-16 group-hover:scale-110 transition-transform"></div>
              
              <div class="flex flex-col md:flex-row md:items-center gap-6 relative z-10">
@@ -166,7 +170,7 @@ onMounted(fetchData)
        <!-- Comprehensive Explanation Section (Restored Detailed Version) -->
        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
           <!-- Why Mapping? Card -->
-          <div class="bg-white p-7 rounded-2xl border border-gray-100 shadow-sm space-y-6 hover:shadow-md transition-all">
+          <div class="card p-7 shadow-sm space-y-6 hover:shadow-md transition-all">
              <div class="flex items-center gap-4">
                 <div class="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center text-primary shadow-inner">
                    <Info class="w-6 h-6" />
@@ -202,7 +206,7 @@ onMounted(fetchData)
           </div>
 
           <!-- Benefits Card -->
-          <div class="bg-white p-7 rounded-2xl border border-gray-100 shadow-sm space-y-6 hover:shadow-md transition-all flex flex-col justify-between">
+          <div class="card p-7 shadow-sm space-y-6 hover:shadow-md transition-all flex flex-col justify-between">
              <div class="space-y-6">
                 <div class="flex items-center gap-4">
                    <div class="w-12 h-12 bg-amber-50 rounded-2xl flex items-center justify-center text-amber-500 shadow-inner border border-amber-100">

@@ -23985,10 +23985,14 @@ var import_promise = __toESM(require_promise());
 // src/db/schema.ts
 var schema_exports = {};
 __export(schema_exports, {
+  accountingSettings: () => accountingSettings,
+  accountingSettingsRelations: () => accountingSettingsRelations,
   accounts: () => accounts,
   accountsRelations: () => accountsRelations,
   adjustmentItems: () => adjustmentItems,
   adjustmentItemsRelations: () => adjustmentItemsRelations,
+  auditLogs: () => auditLogs,
+  auditLogsRelations: () => auditLogsRelations,
   branches: () => branches,
   branchesRelations: () => branchesRelations,
   categories: () => categories,
@@ -24029,6 +24033,8 @@ __export(schema_exports, {
   materialsRelations: () => materialsRelations,
   mrItems: () => mrItems,
   mrItemsRelations: () => mrItemsRelations,
+  notifications: () => notifications,
+  notificationsRelations: () => notificationsRelations,
   projectJobs: () => projectJobs,
   projectJobsRelations: () => projectJobsRelations,
   purchaseOrderItems: () => purchaseOrderItems,
@@ -24042,6 +24048,10 @@ __export(schema_exports, {
   salesOrders: () => salesOrders,
   salesOrdersRelations: () => salesOrdersRelations,
   settings: () => settings,
+  stockTransferItems: () => stockTransferItems,
+  stockTransferItemsRelations: () => stockTransferItemsRelations,
+  stockTransfers: () => stockTransfers,
+  stockTransfersRelations: () => stockTransfersRelations,
   suppliers: () => suppliers,
   units: () => units,
   users: () => users,
@@ -24848,6 +24858,29 @@ var salesOrderItems = mysqlTable("sales_order_items", {
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").onUpdateNow()
 });
+var stockTransfers = mysqlTable("stock_transfers", {
+  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+  transferNumber: varchar("transfer_number", { length: 50 }).notNull().unique(),
+  fromWarehouseId: bigint("from_warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+  toWarehouseId: bigint("to_warehouse_id", { mode: "number" }).notNull().references(() => warehouses.id),
+  transferDate: date("transfer_date").notNull(),
+  status: varchar("status", { length: 30 }).default("completed"),
+  // draft, pending, completed, cancelled
+  notes: text("notes"),
+  userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").onUpdateNow()
+});
+var stockTransferItems = mysqlTable("stock_transfer_items", {
+  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+  transferId: bigint("transfer_id", { mode: "number" }).notNull().references(() => stockTransfers.id, { onDelete: "cascade" }),
+  materialId: bigint("material_id", { mode: "number" }).notNull().references(() => materials.id),
+  quantity: int("quantity").notNull(),
+  fromLocationId: bigint("from_location_id", { mode: "number" }).notNull().references(() => locations.id),
+  toLocationId: bigint("to_location_id", { mode: "number" }).notNull().references(() => locations.id),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").onUpdateNow()
+});
 var accounts = mysqlTable("accounts", {
   id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
   code: varchar("code", { length: 50 }).notNull().unique(),
@@ -24882,6 +24915,39 @@ var journalEntryLines = mysqlTable("journal_entry_lines", {
   debit: decimal("debit", { precision: 15, scale: 2 }).default("0"),
   credit: decimal("credit", { precision: 15, scale: 2 }).default("0"),
   description: varchar("description", { length: 255 }),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").onUpdateNow()
+});
+var accountingSettings = mysqlTable("accounting_settings", {
+  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+  settingKey: varchar("setting_key", { length: 100 }).notNull().unique(),
+  accountId: bigint("account_id", { mode: "number" }).notNull().references(() => accounts.id),
+  description: varchar("description", { length: 255 }),
+  updatedAt: timestamp("updated_at").onUpdateNow()
+});
+var auditLogs = mysqlTable("audit_logs", {
+  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+  userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
+  action: varchar("action", { length: 50 }).notNull(),
+  // create, update, delete, login
+  tableName: varchar("table_name", { length: 100 }),
+  recordId: bigint("record_id", { mode: "number" }),
+  oldValues: text("old_values"),
+  newValues: text("new_values"),
+  description: text("description"),
+  ipAddress: varchar("ip_address", { length: 45 }),
+  userAgent: text("user_agent"),
+  createdAt: timestamp("created_at").defaultNow()
+});
+var notifications = mysqlTable("notifications", {
+  id: bigint("id", { mode: "number" }).primaryKey().autoincrement(),
+  userId: bigint("user_id", { mode: "number" }).notNull().references(() => users.id),
+  title: varchar("title", { length: 255 }).notNull(),
+  message: text("message").notNull(),
+  type: varchar("type", { length: 50 }).notNull(),
+  // info, success, warning, error, low_stock, approval, transfer
+  isRead: boolean("is_read").default(false),
+  link: varchar("link", { length: 255 }),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").onUpdateNow()
 });
@@ -25022,6 +25088,15 @@ var journalEntryLinesRelations = relations(journalEntryLines, ({ one }) => ({
   journalEntry: one(journalEntries, { fields: [journalEntryLines.journalEntryId], references: [journalEntries.id] }),
   account: one(accounts, { fields: [journalEntryLines.accountId], references: [accounts.id] })
 }));
+var accountingSettingsRelations = relations(accountingSettings, ({ one }) => ({
+  account: one(accounts, { fields: [accountingSettings.accountId], references: [accounts.id] })
+}));
+var auditLogsRelations = relations(auditLogs, ({ one }) => ({
+  user: one(users, { fields: [auditLogs.userId], references: [users.id] })
+}));
+var notificationsRelations = relations(notifications, ({ one }) => ({
+  user: one(users, { fields: [notifications.userId], references: [users.id] })
+}));
 var projectJobsRelations = relations(projectJobs, ({ one, many }) => ({
   expenseAccount: one(accounts, { fields: [projectJobs.expenseAccountId], references: [accounts.id] }),
   requisitions: many(materialRequisitions)
@@ -25058,6 +25133,18 @@ var accountsRelations = relations(accounts, ({ one, many }) => ({
   parent: one(accounts, { fields: [accounts.parentId], references: [accounts.id], relationName: "parentChild" }),
   children: many(accounts, { relationName: "parentChild" })
 }));
+var stockTransfersRelations = relations(stockTransfers, ({ one, many }) => ({
+  fromWarehouse: one(warehouses, { fields: [stockTransfers.fromWarehouseId], references: [warehouses.id], relationName: "fromWarehouse" }),
+  toWarehouse: one(warehouses, { fields: [stockTransfers.toWarehouseId], references: [warehouses.id], relationName: "toWarehouse" }),
+  user: one(users, { fields: [stockTransfers.userId], references: [users.id] }),
+  items: many(stockTransferItems)
+}));
+var stockTransferItemsRelations = relations(stockTransferItems, ({ one }) => ({
+  transfer: one(stockTransfers, { fields: [stockTransferItems.transferId], references: [stockTransfers.id] }),
+  material: one(materials, { fields: [stockTransferItems.materialId], references: [materials.id] }),
+  fromLocation: one(locations, { fields: [stockTransferItems.fromLocationId], references: [locations.id], relationName: "fromLocation" }),
+  toLocation: one(locations, { fields: [stockTransferItems.toLocationId], references: [locations.id], relationName: "toLocation" })
+}));
 
 // src/db/index.ts
 var dotenv = __toESM(require_main());
@@ -25074,13 +25161,7 @@ var db = drizzle(poolConnection, { schema: schema_exports, mode: "default" });
 var fs = __toESM(require("fs"));
 var import_path = __toESM(require("path"));
 async function baseline() {
-  let drizzleDir = import_path.default.join(process.cwd(), "drizzle");
-  if (!fs.existsSync(drizzleDir)) {
-    drizzleDir = import_path.default.join(__dirname, "drizzle");
-  }
-  if (!fs.existsSync(drizzleDir)) {
-    drizzleDir = import_path.default.join(__dirname, "../drizzle");
-  }
+  const drizzleDir = import_path.default.join(process.cwd(), "drizzle");
   if (!fs.existsSync(drizzleDir)) {
     console.error("\u274C Error: drizzle directory not found.");
     process.exit(1);

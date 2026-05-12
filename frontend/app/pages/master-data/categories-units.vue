@@ -317,46 +317,48 @@ onMounted(() => { fetchCategories(); fetchUnits() })
 </script>
 
 <template>
-  <div class="space-y-5">
-    <!-- Header -->
-    <div class="flex items-center justify-between px-1">
-      <div>
-        <h1 class="text-lg font-black text-primary tracking-tight flex items-center gap-2">
-          <Package class="w-5 h-5" />
-          ຂໍ້ມູນພື້ນຖານ
-        </h1>
-        <p class="text-gray-600 text-xs mt-1.5 font-medium italic opacity-70 uppercase tracking-widest leading-none">ຈັດການໝວດໝູ່ສິນຄ້າ ແລະ ຫົວໜ່ວຍວັດສະດຸທັງໝົດໃນລະບົບໃຫ້ເປັນລະບຽບ</p>
+  <div class="space-y-5 font-lao pb-10">
+    <!-- Page Header (Standardized Raw Style) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <Package class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ຈັດການຂໍ້ມູນພື້ນຖານ (Master Data)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ຈັດການໝວດໝູ່ສິນຄ້າ ແລະ ຫົວໜ່ວຍວັດສະດຸທັງໝົດໃນລະບົບໃຫ້ເປັນລະບຽບ</p>
+        </div>
       </div>
     </div>
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start px-1 font-sans">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start px-1 font-sans">
       
       <!-- ================= CAT CARD ================= -->
-      <section class="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden flex flex-col h-[650px] transition-all hover:shadow-md hover:shadow-gray-100/50">
-        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+      <section class="bg-white rounded-xl shadow-sm border border-gray-300 overflow-hidden flex flex-col h-[650px] transition-all hover:shadow-md hover:shadow-gray-100/50">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
           <div class="flex items-center gap-2">
             <div class="w-1.5 h-4 bg-primary rounded-full shadow-sm shadow-primary/30"></div>
-            <h2 class="text-[11px] font-black text-gray-700 uppercase tracking-[0.2em]">ໝວດໝູ່</h2>
+            <h2 class="text-[11px] font-black text-slate-700 uppercase tracking-[0.2em]">ໝວດໝູ່ (Categories)</h2>
           </div>
-          <button @click="openCatAdd" class="w-9 h-9 flex items-center justify-center bg-primary text-white rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:bg-primary/90 transition-all hover:-translate-y-0.5 group">
+          <button @click="openCatAdd" class="w-9 h-9 flex items-center justify-center bg-primary text-white rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:bg-primary/90 transition-all hover:scale-110 active:scale-90 group">
             <Plus class="w-5 h-5 group-hover:scale-110 transition-transform" />
           </button>
         </div>
 
         <!-- Search Area -->
-        <div class="px-5 py-4 border-b border-gray-50 bg-white">
+        <div class="px-5 py-4 border-b border-slate-50 bg-white">
           <div class="relative group">
-            <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none group-focus-within:text-primary transition-colors" />
-            <input v-model="catSearch" type="text" placeholder="ຄົ້ນຫາໝວດໝູ່..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50/80 border border-gray-200 rounded-xl text-xs font-bold text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all uppercase tracking-tighter" />
+            <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none group-focus-within:text-primary transition-colors" />
+            <input v-model="catSearch" type="text" placeholder="ຄົ້ນຫາໝວດໝູ່..." class="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all" />
           </div>
         </div>
 
         <!-- Table Area -->
         <div class="flex-1 overflow-y-auto custom-scrollbar">
           <table class="w-full text-xs text-left">
-            <thead class="sticky top-0 bg-white border-b border-gray-100 z-10">
-              <tr class="bg-gray-50/20">
-                <th @click="toggleCatSort('id')" class="px-5 py-4 font-black text-xs text-gray-600 uppercase tracking-widest w-20 cursor-pointer hover:text-primary transition-colors">
+            <thead class="sticky top-0 bg-white border-b border-slate-100 z-10 italic">
+              <tr class="bg-slate-50/20">
+                <th @click="toggleCatSort('id')" class="px-5 py-4 font-black text-[11px] text-slate-500 uppercase tracking-widest w-20 cursor-pointer hover:text-primary transition-colors">
                    <div class="flex items-center gap-1">
                      ID
                      <ArrowUpDown v-if="catSortBy !== 'id'" class="w-3 h-3 opacity-30" />
@@ -364,7 +366,7 @@ onMounted(() => { fetchCategories(); fetchUnits() })
                      <ChevronDown v-else class="w-3 h-3 text-primary" />
                    </div>
                 </th>
-                <th @click="toggleCatSort('name')" class="px-0 py-4 font-black text-xs text-gray-600 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors">
+                <th @click="toggleCatSort('name')" class="px-0 py-4 font-black text-[11px] text-slate-500 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors">
                   <div class="flex items-center gap-1">
                     ຊື່ລາຍການ
                     <ArrowUpDown v-if="catSortBy !== 'name'" class="w-3 h-3 opacity-30" />
@@ -372,22 +374,22 @@ onMounted(() => { fetchCategories(); fetchUnits() })
                     <ChevronDown v-else class="w-3 h-3 text-primary" />
                   </div>
                 </th>
-                <th class="px-5 py-4 font-black text-xs text-gray-600 uppercase tracking-widest text-center w-24 shadow-inner">ຈັດການ</th>
+                <th class="px-5 py-4 font-black text-[11px] text-slate-500 uppercase tracking-widest text-center w-24">ຈັດການ</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
-              <tr v-for="item in (catItems as Category[])" :key="item.id ?? 0" class="group hover:bg-primary/[0.01] transition-colors">
-                <td class="px-5 py-4 font-black text-gray-600 text-[11px]">{{ item.id }}</td>
+            <tbody class="divide-y divide-slate-100">
+              <tr v-for="item in (catItems as Category[])" :key="item.id ?? 0" class="group hover:bg-primary/[0.01] transition-colors cursor-pointer" @click="openCatEdit(item.id!)">
+                <td class="px-5 py-4 font-black text-slate-400 text-xs tabular-nums">{{ item.id }}</td>
                 <td class="px-0 py-4">
                    <div class="flex flex-col">
-                     <span class="font-bold text-gray-900 tracking-tight text-xs uppercase">{{ item.name }}</span>
-                     <span v-if="item.account" class="text-[11px] text-gray-500 font-medium italic mt-1 tracking-tighter opacity-60">ບັນຊີ: {{ item.account.nameLa }}</span>
+                     <span class="font-black text-slate-800 tracking-tight text-xs uppercase group-hover:text-primary transition-colors leading-none mb-1">{{ item.name }}</span>
+                     <span v-if="item.account" class="text-[10px] text-slate-400 font-bold italic tracking-tighter opacity-70">ACCOUNT: {{ item.account.nameLa }}</span>
                    </div>
                 </td>
-                <td class="px-5 py-4 text-center">
+                <td class="px-5 py-4 text-center border-l border-slate-50/50" @click.stop>
                   <div class="flex items-center justify-center gap-1">
-                    <button @click="openCatEdit(item.id!)" class="p-2 bg-gray-50 text-gray-600 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm transform active:scale-95"><Edit3 class="w-4 h-4" /></button>
-                    <button @click="confirmDeleteCat(item.id!)" class="p-2 bg-gray-50 text-gray-600 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all shadow-sm transform active:scale-95"><Trash2 class="w-4 h-4" /></button>
+                    <button @click="openCatEdit(item.id!)" class="p-2 bg-slate-50 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm border border-transparent hover:border-primary/20 transform active:scale-95"><Edit3 class="w-4 h-4 shadow-sm" /></button>
+                    <button @click="confirmDeleteCat(item.id!)" class="p-2 bg-slate-50 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all shadow-sm border border-transparent hover:border-rose-200 transform active:scale-95"><Trash2 class="w-4 h-4 shadow-sm" /></button>
                   </div>
                 </td>
               </tr>
@@ -395,8 +397,8 @@ onMounted(() => { fetchCategories(); fetchUnits() })
                 <UiSkeleton type="table-row" :count="10" />
               </template>
               <tr v-if="!catLoading && catItems.length === 0">
-                <td colspan="3" class="text-center py-24 text-gray-300">
-                   <div class="flex flex-col items-center gap-3 opacity-20 group hover:opacity-100 transition-opacity">
+                <td colspan="3" class="text-center py-24">
+                   <div class="flex flex-col items-center gap-3 opacity-20 group hover:opacity-100 transition-opacity italic">
                       <Layers class="w-12 h-12 mb-2 group-hover:scale-110 transition-transform duration-700" />
                       <p class="text-[11px] font-black uppercase tracking-widest">ບໍ່ພົບຂໍ້ມູນໝວດໝູ່</p>
                    </div>
@@ -406,9 +408,9 @@ onMounted(() => { fetchCategories(); fetchUnits() })
           </table>
         </div>
 
-        <div class="px-5 py-4 border-t border-gray-100 bg-gray-50/30">
+        <div class="px-5 py-3 border-t border-slate-100 bg-slate-50/20">
           <UiPagination 
-            :current-page="catPage" 
+            v-model:current-page="catPage" 
             :total-pages="catTotalPages" 
             :total-items="catTotal" 
             :items-per-page="catPerPage" 
@@ -419,29 +421,29 @@ onMounted(() => { fetchCategories(); fetchUnits() })
       </section>
 
       <!-- ================= UNIT CARD ================= -->
-      <section class="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden flex flex-col h-[650px] transition-all hover:shadow-md hover:shadow-gray-100/50">
-        <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+      <section class="bg-white rounded-xl shadow-sm border border-gray-300 overflow-hidden flex flex-col h-[650px] transition-all hover:shadow-md hover:shadow-gray-100/50">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
           <div class="flex items-center gap-2">
-            <div class="w-1.5 h-4 bg-accent rounded-full shadow-sm shadow-accent/30"></div>
-            <h2 class="text-[11px] font-black text-gray-700 uppercase tracking-[0.2em]">ຫົວໜ່ວຍ</h2>
+            <div class="w-1.5 h-4 bg-amber-400 rounded-full shadow-sm shadow-amber-400/30"></div>
+            <h2 class="text-[11px] font-black text-slate-700 uppercase tracking-[0.2em]">ຫົວໜ່ວຍ (Units)</h2>
           </div>
-          <button @click="openUnitAdd" class="w-9 h-9 flex items-center justify-center bg-primary text-white rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:bg-primary/90 transition-all hover:-translate-y-0.5 group">
+          <button @click="openUnitAdd" class="w-9 h-9 flex items-center justify-center bg-primary text-white rounded-xl shadow-lg shadow-primary/20 hover:shadow-xl hover:bg-primary/90 transition-all hover:scale-110 active:scale-90 group">
             <Plus class="w-5 h-5 group-hover:scale-110 transition-transform" />
           </button>
         </div>
 
-        <div class="px-5 py-4 border-b border-gray-50 bg-white">
+        <div class="px-5 py-4 border-b border-slate-50 bg-white">
           <div class="relative group">
-            <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none group-focus-within:text-primary transition-colors" />
-            <input v-model="unitSearch" type="text" placeholder="ຄົ້ນຫາຫົວໜ່ວຍ..." class="w-full pl-10 pr-4 py-2.5 bg-gray-50/80 border border-gray-200 rounded-xl text-xs font-bold text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all uppercase tracking-tighter" />
+            <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none group-focus-within:text-primary transition-colors" />
+            <input v-model="unitSearch" type="text" placeholder="ຄົ້ນຫາຫົວໜ່ວຍ..." class="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all" />
           </div>
         </div>
 
         <div class="flex-1 overflow-y-auto custom-scrollbar">
           <table class="w-full text-xs text-left">
-            <thead class="sticky top-0 bg-white border-b border-gray-100 z-10">
-              <tr class="bg-blue-50/10">
-                <th @click="toggleUnitSort('id')" class="px-5 py-4 font-black text-xs text-gray-600 uppercase tracking-widest w-20 cursor-pointer hover:text-primary transition-colors">
+            <thead class="sticky top-0 bg-white border-b border-slate-100 z-10 italic">
+              <tr class="bg-slate-50/20">
+                <th @click="toggleUnitSort('id')" class="px-5 py-4 font-black text-[11px] text-slate-500 uppercase tracking-widest w-20 cursor-pointer hover:text-primary transition-colors">
                   <div class="flex items-center gap-1">
                     ID
                     <ArrowUpDown v-if="unitSortBy !== 'id'" class="w-3 h-3 opacity-30" />
@@ -449,7 +451,7 @@ onMounted(() => { fetchCategories(); fetchUnits() })
                     <ChevronDown v-else class="w-3 h-3 text-primary" />
                   </div>
                 </th>
-                <th @click="toggleUnitSort('name')" class="px-0 py-4 font-black text-xs text-gray-600 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors">
+                <th @click="toggleUnitSort('name')" class="px-0 py-4 font-black text-[11px] text-slate-500 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors">
                   <div class="flex items-center gap-1">
                     ຊື່ລາຍການ
                     <ArrowUpDown v-if="unitSortBy !== 'name'" class="w-3 h-3 opacity-30" />
@@ -457,7 +459,7 @@ onMounted(() => { fetchCategories(); fetchUnits() })
                     <ChevronDown v-else class="w-3 h-3 text-primary" />
                   </div>
                 </th>
-                <th @click="toggleUnitSort('abbreviation')" class="px-4 py-4 font-black text-xs text-gray-600 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors">
+                <th @click="toggleUnitSort('abbreviation')" class="px-4 py-4 font-black text-[11px] text-slate-500 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors">
                   <div class="flex items-center gap-1">
                     ຕົວຫຍໍ້
                     <ArrowUpDown v-if="unitSortBy !== 'abbreviation'" class="w-3 h-3 opacity-30" />
@@ -465,22 +467,22 @@ onMounted(() => { fetchCategories(); fetchUnits() })
                     <ChevronDown v-else class="w-3 h-3 text-primary" />
                   </div>
                 </th>
-                <th class="px-5 py-4 font-black text-xs text-gray-600 uppercase tracking-widest text-center w-24 shadow-inner">ຈັດການ</th>
+                <th class="px-5 py-4 font-black text-[11px] text-slate-500 uppercase tracking-widest text-center w-24">ຈັດການ</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-gray-100">
-              <tr v-for="item in (unitItems as Unit[])" :key="item.id ?? 0" class="group hover:bg-primary/[0.01] transition-colors">
-                <td class="px-5 py-4 font-black text-gray-600 text-[11px]">{{ item.id }}</td>
-                <td class="px-0 py-4 font-bold text-gray-900 tracking-tight text-xs uppercase">{{ item.name }}</td>
+            <tbody class="divide-y divide-slate-100">
+              <tr v-for="item in (unitItems as Unit[])" :key="item.id ?? 0" class="group hover:bg-primary/[0.01] transition-colors cursor-pointer" @click="openUnitEdit(item.id!)">
+                <td class="px-5 py-4 font-black text-slate-400 text-xs tabular-nums">{{ item.id }}</td>
+                <td class="px-0 py-4 font-black text-slate-800 tracking-tight text-xs uppercase group-hover:text-primary transition-colors leading-none">{{ item.name }}</td>
                 <td class="px-4 py-4">
-                   <div class="inline-flex items-center px-2 py-1 bg-amber-50 text-amber-600 rounded-lg border border-amber-100/50 text-[11px] font-black uppercase tracking-widest italic leading-none opacity-80">
+                   <div class="inline-flex items-center px-2 py-1 bg-amber-50 text-amber-600 rounded-lg border border-amber-100/50 text-[10px] font-black uppercase tracking-widest italic leading-none opacity-80">
                       {{ item.abbreviation || '---' }}
                    </div>
                 </td>
-                <td class="px-5 py-4 text-center">
+                <td class="px-5 py-4 text-center border-l border-slate-50/50" @click.stop>
                   <div class="flex items-center justify-center gap-1">
-                    <button @click="openUnitEdit(item.id!)" class="p-2 bg-gray-50 text-gray-600 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm transform active:scale-95"><Edit3 class="w-4 h-4" /></button>
-                    <button @click="confirmDeleteUnit(item.id!)" class="p-2 bg-gray-50 text-gray-600 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all shadow-sm transform active:scale-95"><Trash2 class="w-4 h-4" /></button>
+                    <button @click="openUnitEdit(item.id!)" class="p-2 bg-slate-50 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm border border-transparent hover:border-primary/20 transform active:scale-95"><Edit3 class="w-4 h-4 shadow-sm" /></button>
+                    <button @click="confirmDeleteUnit(item.id!)" class="p-2 bg-slate-50 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all shadow-sm border border-transparent hover:border-rose-200 transform active:scale-95"><Trash2 class="w-4 h-4 shadow-sm" /></button>
                   </div>
                 </td>
               </tr>
@@ -488,8 +490,8 @@ onMounted(() => { fetchCategories(); fetchUnits() })
                 <UiSkeleton type="table-row" :count="10" />
               </template>
               <tr v-if="!unitLoading && unitItems.length === 0">
-                <td colspan="4" class="text-center py-24 text-gray-300">
-                   <div class="flex flex-col items-center gap-3 opacity-20 group hover:opacity-100 transition-opacity">
+                <td colspan="4" class="text-center py-24">
+                   <div class="flex flex-col items-center gap-3 opacity-20 group hover:opacity-100 transition-opacity italic">
                       <Ruler class="w-12 h-12 mb-2 group-hover:scale-110 transition-transform duration-700" />
                       <p class="text-[11px] font-black uppercase tracking-widest">ບໍ່ພົບຂໍ້ມູນຫົວໜ່ວຍ</p>
                    </div>
@@ -499,9 +501,9 @@ onMounted(() => { fetchCategories(); fetchUnits() })
           </table>
         </div>
 
-        <div class="px-5 py-4 border-t border-gray-100 bg-gray-50/30">
+        <div class="px-5 py-3 border-t border-slate-100 bg-slate-50/20">
           <UiPagination 
-            :current-page="unitPage" 
+            v-model:current-page="unitPage" 
             :total-pages="unitTotalPages" 
             :total-items="unitTotal" 
             :items-per-page="unitPerPage" 

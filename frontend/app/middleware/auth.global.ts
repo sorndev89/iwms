@@ -22,13 +22,16 @@ export default defineNuxtRouteMiddleware(async (to) => {
   }
 
   // ④ Permission Check
-  // Use page meta to check for required permissions
   const requiredPermission = to.meta.permission as string | undefined
+  const { can } = usePermission()
+  
   if (requiredPermission) {
-    const { can } = usePermission()
-    if (!can(requiredPermission)) {
+    const hasAccess = can(requiredPermission)
+    console.log(`[Middleware Debug] Path: ${to.path}, Required: ${requiredPermission}, User: ${auth.user?.username}, Role: ${auth.user?.role?.name}, Can access: ${hasAccess}`)
+    
+    if (!hasAccess) {
       console.warn(`[Auth] Access denied to ${to.path}. Missing permission: ${requiredPermission}`)
-      return navigateTo('/dashboard') // Or a 403 page
+      return navigateTo('/dashboard')
     }
   }
 })

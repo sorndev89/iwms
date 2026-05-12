@@ -52,7 +52,8 @@ export class MaterialController {
       if (categoryId) {
         conditions.push(eq(materials.categoryId, Number(categoryId)));
       }
-      if (filterByWarehouse && warehouseId) {
+      if (filterByWarehouse && warehouseId && !search) {
+        // Only apply strict filter if no search is active
         conditions.push(sql`EXISTS (SELECT 1 FROM inventory_stock WHERE material_id = materials.id AND warehouse_id = ${Number(warehouseId)})`);
       }
 

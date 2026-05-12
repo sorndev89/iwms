@@ -100,9 +100,7 @@ export class CycleCountController {
         }
       });
 
-      const newCC = await db.query.cycleCounts.findFirst({
-        where: eq(cycleCounts.id, transaction)
-      });
+      const [newCC] = await db.select().from(cycleCounts).where(eq(cycleCounts.id, transaction)).limit(1);
 
       // Log the action
       await AuditService.log(req, {
@@ -161,13 +159,13 @@ export class CycleCountController {
     const ccId = Number(req.params.id);
     try {
       const { status, notes } = req.body;
-      const oldCC = await db.query.cycleCounts.findFirst({ where: eq(cycleCounts.id, ccId) });
+      const [oldCC] = await db.select().from(cycleCounts).where(eq(cycleCounts.id, ccId)).limit(1);
 
       await db.update(cycleCounts)
         .set({ status, notes, updatedAt: new Date() })
         .where(eq(cycleCounts.id, ccId));
       
-      const newCC = await db.query.cycleCounts.findFirst({ where: eq(cycleCounts.id, ccId) });
+      const [newCC] = await db.select().from(cycleCounts).where(eq(cycleCounts.id, ccId)).limit(1);
 
       // Log the action
       await AuditService.log(req, {

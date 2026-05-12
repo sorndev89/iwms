@@ -25,11 +25,13 @@ import {
   Printer, 
   Download, 
   CircleUser,
-  Loader2
+  Loader2,
+  Briefcase
 } from 'lucide-vue-next'
 
 definePageMeta({
-  layout: 'default'
+  layout: 'default',
+  permission: 'requisitions.view'
 })
 
 const api = useApiStore()
@@ -321,6 +323,7 @@ const handleDownloadPDF = async (id: number) => {
             <tr class="bg-gray-50/50 border-b border-gray-100 text-gray-400 font-black uppercase tracking-[0.2em] text-[11px]">
               <th class="px-6 py-5 leading-none">ເລກທີ MRF / ວັນທີ</th>
               <th class="px-6 py-5 leading-none">ສາງທີ່ເບີກ</th>
+              <th class="px-6 py-5 leading-none">ໂຄງການ / ວຽກ</th>
               <th class="px-6 py-5 leading-none">ຜູ້ສະເໜີເບີກ</th>
               <th class="px-6 py-5 text-center leading-none">ສະຖານະ</th>
               <th class="px-6 py-5 text-center leading-none w-24 shadow-inner">Actions</th>
@@ -364,6 +367,20 @@ const handleDownloadPDF = async (id: number) => {
                      <span class="font-black text-gray-800 text-[11px] tracking-tight leading-none uppercase truncate max-w-[120px]">{{ item.warehouse?.name }}</span>
                      <span class="text-[11px] text-gray-400 font-black uppercase tracking-widest leading-none opacity-50">{{ item.warehouse?.code || '---' }}</span>
                   </div>
+                </div>
+              </td>
+              <td class="px-6 py-5">
+                <div v-if="item.job" class="flex items-center gap-3">
+                  <div class="w-9 h-9 bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-center text-slate-400 group-hover:bg-amber-500 group-hover:text-white transition-all shadow-sm">
+                    <Briefcase class="w-4 h-4" />
+                  </div>
+                  <div class="flex flex-col gap-1">
+                     <span class="font-black text-slate-800 text-[11px] tracking-tight leading-none uppercase truncate max-w-[150px]">{{ item.job?.name }}</span>
+                     <span class="text-[10px] text-slate-400 font-black uppercase tracking-widest leading-none opacity-50">{{ item.job?.jobNumber }}</span>
+                  </div>
+                </div>
+                <div v-else class="text-[10px] text-gray-300 italic font-black uppercase tracking-widest px-2 opacity-30">
+                   -- ບໍ່ລະບຸ --
                 </div>
               </td>
               <td class="px-6 py-5">

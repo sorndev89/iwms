@@ -264,5 +264,73 @@ export class InventoryController {
       return error(res, err.message);
     }
   }
-}
 
+  /**
+   * Get Inventory Dashboard Summary Metrics
+   */
+  static async getSummary(req: Request, res: Response) {
+    try {
+      // 1. Total Stock Value & Items
+      const stockValueResult = await db.select({
+        totalValue: sql<number>`SUM(${inventoryStock.currentQuantity} * ${inventoryStock.unitCost})`,
+        totalItems: sql<number>`COUNT(DISTINCT ${inventoryStock.materialId})`
+      })
+      .from(inventoryStock);
+
+      // 2. Low Stock Count
+      // We need to compare total material quantity vs reorderPoint
+      const lowStockResult = await db.select({
+        count: sql<number>`count(*)`
+      })
+      .from(db.select({
+        materialId: inventoryStock.materialId,
+        totalQty: sql`SUM(${inventoryStock.currentQuantity})`,
+        reorderPoint: materials.reorderPoint
+      })
+      .from(inventoryStock)
+      .innerJoin(materials, eq(inventoryStock.materialId, materials.id))
+      .groupBy(inventoryStock.materialId, materials.id)
+      .having(sql`SUM(${inventoryStock.currentQuantity}) <= ${materials.reorderPoint}`)
+      .as('low_stock_query'));
+
+      // 3. Warehouse Summary
+      const warehouseSummary = await db.select({
+        id: warehouses.id,
+        name: warehouses.name,
+        itemCount: sql<number>`COUNT(DISTINCT ${inventoryStock.materialId})`,
+        totalValue: sql<number>`SUM(${inventoryStock.currentQuantity} * ${inventoryStock.unitCost})`
+      })
+      .from(warehouses)
+      .leftJoin(inventoryStock, eq(warehouses.id, inventoryStock.warehouseId))
+      .groupBy(warehouses.id, warehouses.name);
+
+      // 4. Recent Transactions (Last 10)
+      const recentTransactions = await db.select({
+        id: inventoryTransactions.id,
+        materialName: materials.nameLa,
+        type: inventoryTransactions.transactionType,
+        quantity: inventoryTransactions.quantity,
+        date: inventoryTransactions.transactionDatetime,
+        refNumber: inventoryTransactions.referenceNumber
+      })
+      .from(inventoryTransactions)
+      .leftJoin(materials, eq(inventoryTransactions.materialId, materials.id))
+      .orderBy(desc(inventoryTransactions.id))
+      .limit(10);
+
+      return success(res, {
+        totalStockValue: Number(stockValueResult[0]?.totalValue || 0),
+        totalItems: Number(stockValueResult[0]?.totalItems || 0),
+        lowStockCount: Number(lowStockResult[0]?.count || 0),
+        warehouseSummary: warehouseSummary.map(w => ({
+          ...w,
+          totalValue: Number(w.totalValue || 0),
+          itemCount: Number(w.itemCount || 0)
+        })),
+        recentTransactions
+      });
+    } catch (err: any) {
+      return error(res, 'Failed to fetch inventory summary');
+    }
+  }
+}

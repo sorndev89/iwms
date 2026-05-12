@@ -19,6 +19,7 @@ import {
   CircleUser,
   ClipboardList,
   Building,
+  Briefcase,
   Info
 } from 'lucide-vue-next'
 import BaseModal from '../ui/BaseModal.vue'
@@ -43,6 +44,7 @@ const materials = ref<any[]>([])
 const usersList = ref<any[]>([])
 const branchesList = ref<any[]>([])
 const accountsList = ref<any[]>([])
+const jobsList = ref<any[]>([])
 
 interface MRItem {
   materialId: number | null
@@ -63,6 +65,7 @@ interface MRForm {
   creditAccountCode: string
   branchId: number | null
   destinationLocation: string
+  jobId: number | null
 }
 
 const getInitialForm = (): MRForm => ({
@@ -76,7 +79,8 @@ const getInitialForm = (): MRForm => ({
   debitAccountCode: '602.5',
   creditAccountCode: '1312',
   branchId: null,
-  destinationLocation: ''
+  destinationLocation: '',
+  jobId: null
 })
 
 const form = ref<MRForm>(getInitialForm())
@@ -90,7 +94,8 @@ const fetchData = async () => {
       api.get('/materials', { limit: 1000 }),
       api.get('/users', { limit: 100 }),
       api.get('/branches', { limit: 100 }),
-      api.get('/accounts', { per_page: -1 })
+      api.get('/accounts', { per_page: -1 }),
+      api.get('/jobs', { limit: 1000 })
     ]
     
     if (props.id) {
@@ -103,6 +108,7 @@ const fetchData = async () => {
     usersList.value = results[2].data?.data || results[2].data || []
     branchesList.value = results[3].data?.data || results[3].data || []
     accountsList.value = results[4].data?.data || results[4].data || []
+    jobsList.value = results[5].data?.data || results[5].data || []
     
     if (props.id) {
       const mrRes = results[results.length - 1]
@@ -119,6 +125,7 @@ const fetchData = async () => {
         creditAccountCode: mr.creditAccountCode || '1312',
         branchId: mr.branchId || null,
         destinationLocation: mr.destinationLocation || '',
+        jobId: mr.jobId || null,
         items: (mr.items || []).map((i: any) => ({
           materialId: i.materialId,
           requestedQty: Number(i.requestedQty),
@@ -294,6 +301,15 @@ const getMaterialBarcode = (id: number | null) => {
   return m ? m.barcode || 'N/A' : '...'
 }
 
+watch(() => form.value.jobId, (newJobId) => {
+  if (newJobId) {
+    const job = jobsList.value.find(j => j.id === newJobId)
+    if (job && job.expenseAccount) {
+      form.value.debitAccountCode = job.expenseAccount.code
+    }
+  }
+})
+
 const isValid = computed(() => {
   const baseValid = (
     form.value.warehouseId !== null &&
@@ -378,6 +394,26 @@ const modalTitle = computed(() => {
                   </select>
                   <ChevronDown class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
                </div>
+            </div>
+
+            <!-- Project/Job Selection -->
+            <div class="space-y-3 relative">
+               <label class="text-[11px] font-black text-gray-400 uppercase tracking-widest ml-1 italic text-primary/80">ໂຄງການ / ວຽກ (Project/Job)</label>
+               <div class="relative group/job">
+                  <Briefcase class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 group-focus-within/job:text-primary transition-colors" />
+                  <select
+                    v-model="form.jobId"
+                    :disabled="readonly"
+                    class="w-full pl-11 pr-10 py-2.5 bg-slate-50 border border-gray-200 rounded-lg text-xs font-black text-gray-800 focus:bg-white focus:ring-4 focus:ring-primary/5 transition-all outline-none appearance-none cursor-pointer disabled:bg-gray-100 uppercase tracking-tighter"
+                  >
+                    <option :value="null">-- ບໍ່ລະບຸໂຄງການ (Default) --</option>
+                    <option v-for="j in jobsList" :key="j.id" :value="j.id">{{ j.jobNumber }} - {{ j.name }}</option>
+                  </select>
+                  <ChevronDown class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+               </div>
+               <p v-if="form.jobId" class="text-[10px] text-amber-600 font-bold italic px-1 animate-pulse">
+                 * ລະບົບຈະໃຊ້ຜັງບັນຊີຕາມທີ່ກຳນົດໃນໂຄງການນີ້
+               </p>
             </div>
             
             <!-- Warehouse Source -->

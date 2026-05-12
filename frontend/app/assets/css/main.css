@@ -320,7 +320,7 @@
 
 /* Modern Card Effect */
 .card {
-  @apply bg-white rounded-xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] p-6;
+  @apply bg-white rounded-xl shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] p-4 md:p-6;
   border: var(--app-border-width, 1px) solid var(--app-border-color, var(--border-color));
 }
 
@@ -362,7 +362,7 @@
 }
 
 .table-modern th {
-  @apply px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-widest;
+  @apply px-4 md:px-6 py-3 md:py-4 text-[10px] md:text-[11px] font-black text-slate-500 uppercase tracking-widest;
 }
 
 .table-modern tbody tr {
@@ -376,7 +376,7 @@
 }
 
 .table-modern td {
-  @apply px-6 py-4;
+  @apply px-4 md:px-6 py-3 md:py-4;
 }
 
 /* Existing Modal Styles (Enhanced) */
@@ -400,3 +400,45 @@
 
 .fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
+
+/* Micro-animations Utilities */
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slide-down {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slide-left {
+  from { transform: translateX(20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-right {
+  from { transform: translateX(-20px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-slide-up { animation: slide-up 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-down { animation: slide-down 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-left { animation: slide-left 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-slide-right { animation: slide-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.animate-scale-in { animation: scale-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+.hover-scale { @apply transition-transform duration-300 hover:scale-[1.02] active:scale-[0.98]; }
+.hover-lift { @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg; }
+
+/* Staggered animation delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }

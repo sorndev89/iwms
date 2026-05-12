@@ -11,6 +11,7 @@ import {
 import { eq, and, sql, gte, lte, desc, inArray } from 'drizzle-orm';
 import { success, error } from '../utils/response';
 import { CostingService } from '../services/costingService';
+import { NotificationService } from '../services/notificationService';
 
 export class DashboardController {
   private static getDateFilters(req: Request) {
@@ -23,6 +24,11 @@ export class DashboardController {
 
   static async metrics(req: Request, res: Response) {
     try {
+      // Trigger Smart Notifications
+      NotificationService.checkLowStock().catch(e => console.error('Low stock check error:', e));
+      NotificationService.checkPendingApprovals().catch(e => console.error('Pending approval check error:', e));
+      NotificationService.checkUnreceivedTransfers().catch(e => console.error('Unreceived transfers check error:', e));
+
       const { start_date, end_date } = req.query;
       const start = start_date ? new Date(start_date as string) : new Date(new Date().getFullYear(), new Date().getMonth(), 1);
       const end = end_date ? new Date(end_date as string) : new Date();

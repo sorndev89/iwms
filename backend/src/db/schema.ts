@@ -412,6 +412,34 @@ export const salesOrderItems = mysqlTable('sales_order_items', {
 });
 
 // ─────────────────────────────────────────────────
+// Module 6.5: Stock Transfers
+// ─────────────────────────────────────────────────
+
+export const stockTransfers = mysqlTable('stock_transfers', {
+  id: bigint('id', { mode: 'number' }).primaryKey().autoincrement(),
+  transferNumber: varchar('transfer_number', { length: 50 }).notNull().unique(),
+  fromWarehouseId: bigint('from_warehouse_id', { mode: 'number' }).notNull().references(() => warehouses.id),
+  toWarehouseId: bigint('to_warehouse_id', { mode: 'number' }).notNull().references(() => warehouses.id),
+  transferDate: date('transfer_date').notNull(),
+  status: varchar('status', { length: 30 }).default('completed'), // draft, pending, completed, cancelled
+  notes: text('notes'),
+  userId: bigint('user_id', { mode: 'number' }).notNull().references(() => users.id),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').onUpdateNow(),
+});
+
+export const stockTransferItems = mysqlTable('stock_transfer_items', {
+  id: bigint('id', { mode: 'number' }).primaryKey().autoincrement(),
+  transferId: bigint('transfer_id', { mode: 'number' }).notNull().references(() => stockTransfers.id, { onDelete: 'cascade' }),
+  materialId: bigint('material_id', { mode: 'number' }).notNull().references(() => materials.id),
+  quantity: int('quantity').notNull(),
+  fromLocationId: bigint('from_location_id', { mode: 'number' }).notNull().references(() => locations.id),
+  toLocationId: bigint('to_location_id', { mode: 'number' }).notNull().references(() => locations.id),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').onUpdateNow(),
+});
+
+// ─────────────────────────────────────────────────
 // Module 7: Accounting
 // ─────────────────────────────────────────────────
 
@@ -472,6 +500,18 @@ export const auditLogs = mysqlTable('audit_logs', {
   ipAddress: varchar('ip_address', { length: 45 }),
   userAgent: text('user_agent'),
   createdAt: timestamp('created_at').defaultNow(),
+});
+
+export const notifications = mysqlTable('notifications', {
+  id: bigint('id', { mode: 'number' }).primaryKey().autoincrement(),
+  userId: bigint('user_id', { mode: 'number' }).notNull().references(() => users.id),
+  title: varchar('title', { length: 255 }).notNull(),
+  message: text('message').notNull(),
+  type: varchar('type', { length: 50 }).notNull(), // info, success, warning, error, low_stock, approval, transfer
+  isRead: boolean('is_read').default(false),
+  link: varchar('link', { length: 255 }),
+  createdAt: timestamp('created_at').defaultNow(),
+  updatedAt: timestamp('updated_at').onUpdateNow(),
 });
 
 // ─────────────────────────────────────────────────
@@ -647,6 +687,10 @@ export const auditLogsRelations = relations(auditLogs, ({ one }) => ({
   user: one(users, { fields: [auditLogs.userId], references: [users.id] }),
 }));
 
+export const notificationsRelations = relations(notifications, ({ one }) => ({
+  user: one(users, { fields: [notifications.userId], references: [users.id] }),
+}));
+
 export const projectJobsRelations = relations(projectJobs, ({ one, many }) => ({
   expenseAccount: one(accounts, { fields: [projectJobs.expenseAccountId], references: [accounts.id] }),
   requisitions: many(materialRequisitions),
@@ -689,4 +733,18 @@ export const jobAttachmentsRelations = relations(jobAttachments, ({ one }) => ({
 export const accountsRelations = relations(accounts, ({ one, many }) => ({
   parent: one(accounts, { fields: [accounts.parentId], references: [accounts.id], relationName: 'parentChild' }),
   children: many(accounts, { relationName: 'parentChild' }),
+}));
+
+export const stockTransfersRelations = relations(stockTransfers, ({ one, many }) => ({
+  fromWarehouse: one(warehouses, { fields: [stockTransfers.fromWarehouseId], references: [warehouses.id], relationName: 'fromWarehouse' }),
+  toWarehouse: one(warehouses, { fields: [stockTransfers.toWarehouseId], references: [warehouses.id], relationName: 'toWarehouse' }),
+  user: one(users, { fields: [stockTransfers.userId], references: [users.id] }),
+  items: many(stockTransferItems),
+}));
+
+export const stockTransferItemsRelations = relations(stockTransferItems, ({ one }) => ({
+  transfer: one(stockTransfers, { fields: [stockTransferItems.transferId], references: [stockTransfers.id] }),
+  material: one(materials, { fields: [stockTransferItems.materialId], references: [materials.id] }),
+  fromLocation: one(locations, { fields: [stockTransferItems.fromLocationId], references: [locations.id], relationName: 'fromLocation' }),
+  toLocation: one(locations, { fields: [stockTransferItems.toLocationId], references: [locations.id], relationName: 'toLocation' }),
 }));

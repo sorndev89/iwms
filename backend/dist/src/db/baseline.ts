@@ -5,13 +5,7 @@ import path from 'path';
 
 async function baseline() {
   // ຊອກຫາ Folder drizzle
-  let drizzleDir = path.join(process.cwd(), 'drizzle');
-  if (!fs.existsSync(drizzleDir)) {
-      drizzleDir = path.join(__dirname, 'drizzle');
-  }
-  if (!fs.existsSync(drizzleDir)) {
-      drizzleDir = path.join(__dirname, '../drizzle');
-  }
+  const drizzleDir = path.join(process.cwd(), 'drizzle');
 
   if (!fs.existsSync(drizzleDir)) {
       console.error('❌ Error: drizzle directory not found.');

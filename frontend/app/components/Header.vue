@@ -3,7 +3,7 @@ import { Search, Bell, UserCircle, LogOut, ChevronLeft, User, Settings, Shield, 
 import { useUiStore } from '~/stores/ui'
 import { useAuthStore } from '~/stores/auth'
 import { useApiStore } from '~/stores/api'
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, onMounted, onUnmounted } from 'vue'
 
 const uiStore = useUiStore()
 const authStore = useAuthStore()
@@ -85,10 +85,28 @@ const handleResultClick = (result: any) => {
   showResults.value = false
   searchQuery.value = ''
 }
+
+// Click outside logic
+const headerRef = ref<HTMLElement | null>(null)
+
+const handleClickOutside = (event: MouseEvent) => {
+  if (headerRef.value && !headerRef.value.contains(event.target as Node)) {
+    isUserMenuOpen.value = false
+    showResults.value = false
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('click', handleClickOutside)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('click', handleClickOutside)
+})
 </script>
 
 <template>
-  <header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-border dark:border-slate-800 sticky top-0 z-30 flex items-center justify-between px-8 h-20 shrink-0">
+  <header ref="headerRef" class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border-b border-border dark:border-slate-800 sticky top-0 z-30 flex items-center justify-between px-8 h-20 shrink-0">
     <div class="flex items-center gap-4">
       <!-- Sidebar Toggle (Hide if TOP mode) -->
       <button 
@@ -159,18 +177,13 @@ const handleResultClick = (result: any) => {
            </div>
         </div>
 
-        <!-- Overlay to close results -->
-        <div v-if="showResults" @click="showResults = false" class="fixed inset-0 z-40"></div>
       </div>
     </div>
 
     <!-- Actions -->
     <div class="flex items-center gap-6">
       <!-- Notifications -->
-      <button class="relative p-2 text-gray-500 hover:text-primary transition-colors">
-        <Bell class="w-6 h-6" />
-        <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-red-500 border-2 border-white rounded-full"></span>
-      </button>
+      <NotificationCenter />
 
       <!-- User Profile Dropdown -->
       <div class="relative group">
@@ -231,12 +244,6 @@ const handleResultClick = (result: any) => {
           </div>
         </div>
 
-        <!-- Click Outside Overlay -->
-        <div 
-          v-if="isUserMenuOpen" 
-          @click="isUserMenuOpen = false"
-          class="fixed inset-0 z-40"
-        ></div>
       </div>
     </div>
   </header>

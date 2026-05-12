@@ -16,7 +16,8 @@ import {
   ArrowUpDown, 
   ChevronUp, 
   ChevronDown,
-  Contact
+  Contact,
+  AlertCircle
 } from 'lucide-vue-next'
 import SupplierModal from '~/components/MasterData/SupplierModal.vue'
 import { usePermission } from '~/composables/usePermission'
@@ -206,56 +207,65 @@ const confirmDelete = async (id: number) => {
 const route = useRoute()
 
 onMounted(() => {
+  console.log('[Suppliers Page] Page Initializing...')
   if (route.query.search) {
     search.value = String(route.query.search)
   }
-  fetchSuppliers()
+  fetchSuppliers().then(() => {
+    console.log('[Suppliers Page] Data fetched successfully')
+  }).catch(err => {
+    console.error('[Suppliers Page] Initial fetch failed:', err)
+  })
 })
 </script>
 
 <template>
-  <div class="space-y-5 flex flex-col animate-fade">
-    <!-- Page Header -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1 font-sans">
-      <div>
-        <h1 class="text-xl font-black text-primary tracking-tight flex items-center gap-2">
-          <Truck class="w-5 h-5" />
-          ລາຍຊື່ຜູ້ສະໜອງ
-        </h1>
-        <p class="text-gray-600 text-xs mt-1.5 font-medium italic opacity-70 uppercase tracking-widest leading-none">ຈັດການ ແລະ ບັນທຶກຂໍ້ມູນບໍລິສັດຜູ້ສະໜອງວັດສະດຸ</p>
+  <div class="space-y-5 font-lao pb-10">
+    <!-- Page Header (Standardized Raw Style) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <Truck class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ລາຍຊື່ຜູ້ສະໜອງ (Suppliers)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ຈັດການ ແລະ ບັນທຶກຂໍ້ມູນບໍລິສັດຜູ້ສະໜອງວັດສະດຸ</p>
+        </div>
       </div>
-      <button
-        v-if="can('suppliers.create')"
-        @click="openAdd"
-        class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-[11px] font-black rounded-xl shadow-lg shadow-primary/20 hover:bg-primary/90 hover:-translate-y-0.5 transition-all uppercase tracking-widest border-b-4 border-primary/20 transform active:scale-95"
-      >
-        <Plus class="w-4 h-4 shadow-sm" />
-        ເພີ່ມຜູ້ສະໜອງໃໝ່
-      </button>
+      <div class="flex items-center gap-2">
+        <button
+          v-if="can('suppliers.create')"
+          @click="openAdd"
+          class="btn-primary flex items-center gap-2 text-xs uppercase tracking-widest"
+        >
+          <Plus class="w-4 h-4" />
+          ເພີ່ມຜູ້ສະໜອງໃໝ່
+        </button>
+      </div>
     </div>
 
     <!-- Filters & Search Bar -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200 font-sans mx-1 transition-all hover:shadow-md">
+    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-300 font-sans mx-1">
       <div class="flex flex-col md:flex-row gap-4">
         <div class="relative flex-grow group">
-          <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none group-focus-within:text-primary transition-colors" />
+          <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none group-focus-within:text-primary transition-colors" />
           <input
             v-model="search"
             type="text"
-            placeholder="ຄົ້ນຫາຊື່ຜູ້ສະໜອງ, ເບີໂທ, ອີເມວ..." 
-            class="w-full pl-10 pr-4 py-3 bg-gray-50/80 border border-gray-200 rounded-xl text-xs font-bold text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all uppercase tracking-tighter"
+            placeholder="ຄົ້ນຫາຊື່ຜູ້ສະໜອງ, ເບີໂທ, ອີເມວ..."
+            class="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all"
           />
         </div>
       </div>
     </div>
 
     <!-- Data Table -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden font-sans mx-1 transition-all hover:shadow-md hover:shadow-gray-100/50">
+    <div class="table-container transition-all hover:shadow-md hover:shadow-gray-100/50">
       <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-xs text-left">
+        <table class="table-modern">
           <thead>
-            <tr class="bg-gray-50/80 border-b border-gray-200">
-              <th class="px-5 py-4 w-16 text-[11px] font-black text-gray-500 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors italic leading-none" @click="toggleSort('id')">
+            <tr class="italic">
+              <th class="w-16 cursor-pointer hover:text-primary transition-colors" @click="toggleSort('id')">
                 <div class="flex items-center gap-1">
                   ID
                   <ArrowUpDown v-if="sortBy !== 'id'" class="w-3 h-3 opacity-30" />
@@ -263,7 +273,7 @@ onMounted(() => {
                   <ChevronDown v-else class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-5 py-4 text-[11px] font-black text-gray-500 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors italic leading-none" @click="toggleSort('name')">
+              <th class="cursor-pointer hover:text-primary transition-colors" @click="toggleSort('name')">
                 <div class="flex items-center gap-1">
                    ຜູ້ສະໜອງ / ບໍລິສັດ
                    <ArrowUpDown v-if="sortBy !== 'name'" class="w-3 h-3 opacity-30" />
@@ -271,7 +281,7 @@ onMounted(() => {
                    <ChevronDown v-else class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-5 py-4 text-[11px] font-black text-gray-500 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors hidden sm:table-cell italic leading-none" @click="toggleSort('contactPerson')">
+              <th class="hidden sm:table-cell cursor-pointer hover:text-primary transition-colors" @click="toggleSort('contactPerson')">
                 <div class="flex items-center gap-1">
                    ຜູ້ຕິດຕໍ່
                    <ArrowUpDown v-if="sortBy !== 'contactPerson'" class="w-3 h-3 opacity-30" />
@@ -279,24 +289,29 @@ onMounted(() => {
                    <ChevronDown v-else class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-5 py-4 text-[11px] font-black text-gray-500 uppercase tracking-widest italic leading-none">ການຕິດຕໍ່</th>
-              <th class="px-5 py-4 text-[11px] font-black text-gray-500 uppercase tracking-widest hidden md:table-cell italic leading-none">ທີ່ຢູ່</th>
-              <th class="px-5 py-4 text-center text-[11px] font-black text-gray-500 uppercase tracking-widest w-24 italic leading-none shadow-inner">ACTIONS</th>
+              <th>ການຕິດຕໍ່</th>
+              <th class="hidden md:table-cell">ທີ່ຢູ່</th>
+              <th class="text-center w-24">ACTIONS</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-100 italic">
-            <template v-if="loading && suppliers.length === 0">
-              <UiSkeleton type="table-row" :count="perPage" />
-            </template>
-            <tr v-for="s in suppliers" :key="s.id ?? 0" class="hover:bg-primary/[0.01] transition-colors group group/row not-italic">
-              <td class="px-5 py-4 font-black text-gray-400 text-xs">{{ s.id }}</td>
+            <!-- Loading State -->
+            <tr v-if="loading && suppliers.length === 0">
+              <td colspan="6" class="p-0">
+                <UiSkeleton type="table-row" :count="perPage" />
+              </td>
+            </tr>
+
+            <!-- Data State -->
+            <tr v-for="s in suppliers" :key="s.id || 0" class="hover:bg-primary/[0.01] transition-colors group group/row not-italic cursor-pointer" @click="openEdit(s.id!)">
+              <td class="px-5 py-4 font-black text-slate-400 text-xs tabular-nums">{{ s.id }}</td>
               <td class="px-5 py-4">
                 <div class="flex items-center gap-3">
-                   <div class="w-9 h-9 bg-gray-50 rounded-xl flex items-center justify-center text-gray-300 group-hover/row:bg-primary group-hover/row:text-white transition-all shadow-sm">
+                   <div class="w-9 h-9 bg-slate-50 rounded-xl flex items-center justify-center text-slate-300 group-hover/row:bg-primary group-hover/row:text-white transition-all shadow-sm">
                       <Truck class="w-5 h-5 shadow-sm" />
                    </div>
                    <div class="flex flex-col max-w-[250px] overflow-hidden">
-                      <span class="font-black text-gray-800 tracking-tight text-xs truncate uppercase group-hover/row:text-primary transition-colors leading-none mb-1">{{ s.name }}</span>
+                      <span class="font-black text-slate-800 tracking-tight text-xs truncate uppercase group-hover/row:text-primary transition-colors leading-none mb-1">{{ s.name }}</span>
                       <span v-if="s.isInternal" class="text-[11px] px-1.5 py-0.5 bg-primary/10 text-primary rounded-lg font-black uppercase tracking-widest w-fit italic leading-none">ພາຍໃນ</span>
                    </div>
                 </div>
@@ -309,12 +324,12 @@ onMounted(() => {
               </td>
               <td class="px-5 py-4">
                 <div class="flex flex-col">
-                   <div class="flex items-center gap-1.5 font-black text-gray-700 text-[11px]">
+                   <div class="flex items-center gap-1.5 font-black text-slate-700 text-[11px]">
                       <Phone class="w-3 h-3 text-primary opacity-40 shadow-sm" />
                        {{ s.phone || '---' }}
                    </div>
-                   <div v-if="s.email" class="flex items-center gap-1.5 font-bold text-gray-400 text-[11px] mt-1 italic opacity-60">
-                      <Mail class="w-3 h-3 text-gray-300 shadow-sm" />
+                   <div v-if="s.email" class="flex items-center gap-1.5 font-bold text-slate-400 text-[11px] mt-1 italic opacity-60">
+                      <Mail class="w-3 h-3 text-slate-300 shadow-sm" />
                       {{ s.email }}
                    </div>
                 </div>
@@ -322,23 +337,23 @@ onMounted(() => {
               <td class="px-5 py-4 hidden md:table-cell">
                 <div class="flex items-start gap-1.5 max-w-[200px] overflow-hidden leading-relaxed">
                    <MapPin class="w-3.5 h-3.5 text-rose-400 opacity-40 flex-shrink-0 mt-0.5 shadow-sm" />
-                   <span class="text-[11px] text-gray-500 font-medium italic truncate group-hover/row:text-gray-700 transition-colors">{{ s.address || '---' }}</span>
+                   <span class="text-[11px] text-slate-500 font-medium italic truncate group-hover/row:text-slate-700 transition-colors">{{ s.address || '---' }}</span>
                 </div>
               </td>
-              <td class="px-5 py-4 text-center">
+              <td class="px-5 py-4 text-center border-l border-slate-50/50" @click.stop>
                 <div class="flex items-center justify-center gap-1">
-                  <button v-if="can('suppliers.edit')" @click="openEdit(s.id!)" class="p-2.5 bg-gray-50 text-gray-400 hover:text-primary hover:bg-white rounded-xl transition-all shadow-sm border border-transparent hover:border-primary/20 transform active:scale-95"><Edit3 class="w-4 h-4 shadow-sm" /></button>
-                  <button v-if="can('suppliers.delete')" @click="confirmDelete(s.id!)" class="p-2.5 bg-gray-50 text-gray-400 hover:text-rose-500 hover:bg-white rounded-xl transition-all shadow-sm border border-transparent hover:border-rose-200 transform active:scale-95"><Trash2 class="w-4 h-4 shadow-sm" /></button>
+                  <button v-if="can('suppliers.edit')" @click="openEdit(s.id!)" class="p-2.5 bg-slate-50 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm border border-transparent hover:border-primary/20 transform active:scale-95"><Edit3 class="w-4 h-4 shadow-sm" /></button>
+                  <button v-if="can('suppliers.delete')" @click="confirmDelete(s.id!)" class="p-2.5 bg-slate-50 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all shadow-sm border border-transparent hover:border-rose-200 transform active:scale-95"><Trash2 class="w-4 h-4 shadow-sm" /></button>
                 </div>
               </td>
             </tr>
             <tr v-if="suppliers.length === 0 && !loading">
-              <td colspan="6" class="px-6 py-24 text-center">
+              <td colspan="6" class="px-5 py-24 text-center">
                 <div class="flex flex-col items-center gap-4 opacity-10 group hover:opacity-100 transition-opacity italic">
                   <Truck class="w-20 h-20 mb-2 group-hover:scale-110 transition-transform duration-700" />
                   <div class="space-y-1">
                     <p class="text-[11px] font-black uppercase tracking-[0.4em]">ບໍ່ມີລາຍຊື່ຜູ້ສະໜອງ</p>
-                    <p class="text-[11px] font-bold text-gray-400 uppercase tracking-widest italic opacity-50 leading-none">ຈັດການລາຍຊື່ຜູ້ສະໜອງຂອງທ່ານຢູ່ບ່ອນນີ້</p>
+                    <p class="text-[11px] font-bold text-slate-400 uppercase tracking-widest italic opacity-50 leading-none">ຈັດການລາຍຊື່ຜູ້ສະໜອງຂອງທ່ານຢູ່ບ່ອນນີ້</p>
                   </div>
                 </div>
               </td>
@@ -348,10 +363,9 @@ onMounted(() => {
       </div>
 
       <!-- Pagination Wrap -->
-      <div v-if="totalItems > 0" class="border-t border-gray-100 px-8 py-5 bg-gray-50/20 flex items-center justify-between font-sans shadow-inner">
-         <p class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] italic leading-none opacity-60">ຈຳນວນທັງໝົດ: {{ totalItems }} ລາຍການ</p>
+      <div v-if="totalItems > 0" class="border-t border-slate-100 px-5 py-3 bg-slate-50/20">
          <UiPagination
-           :current-page="currentPage"
+           v-model:current-page="currentPage"
            :total-pages="totalPages"
            :total-items="totalItems"
            :items-per-page="perPage"
@@ -379,21 +393,5 @@ onMounted(() => {
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: rgba(0, 0, 0, 0.05);
   border-radius: 10px;
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-4px); }
-  75% { transform: translateX(4px); }
-}
-.animate-shake {
-  animation: shake 0.4s ease-in-out;
-}
-.animate-fade {
-  animation: fadeIn 0.4s ease-out;
-}
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 </style>

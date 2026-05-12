@@ -15,6 +15,7 @@ import { success, created, error, notFound, paginated } from '../../utils/respon
 import { getPagination } from '../../utils/pagination';
 import { InventoryService } from '../../services/inventoryService';
 import { AuditService } from '../../utils/audit';
+import { AccountingService } from '../../services/accountingService';
 
 export class AdjustmentController {
   static async index(req: Request, res: Response) {
@@ -83,10 +84,12 @@ export class AdjustmentController {
       const prefix = `ADJ-${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}-`;
       
       const result = await db.transaction(async (tx) => {
-        const lastAdj = await tx.query.inventoryAdjustments.findFirst({
-          where: sql`${inventoryAdjustments.adjustmentNumber} LIKE ${prefix + '%'}`,
-          orderBy: [desc(inventoryAdjustments.adjustmentNumber)]
-        });
+        const lastAdj = await tx.select({ adjustmentNumber: inventoryAdjustments.adjustmentNumber })
+          .from(inventoryAdjustments)
+          .where(sql`${inventoryAdjustments.adjustmentNumber} LIKE ${prefix + '%'}`)
+          .orderBy(desc(inventoryAdjustments.adjustmentNumber))
+          .limit(1)
+          .then(res => res[0]);
 
         let newNumber = '0001';
         if (lastAdj) {
@@ -131,6 +134,9 @@ export class AdjustmentController {
             variance: item.quantity
           });
         }
+
+        // 5. Post Accounting Entry
+        await AccountingService.postAdjustmentEntry(tx, adjustmentId);
 
         return { id: adjustmentId, adjustmentNumber };
       });
@@ -231,19 +237,15 @@ export class AdjustmentController {
     const adjId = Number(req.params.id);
     await db.transaction(async (tx) => {
       try {
-        const adj = await tx.query.inventoryAdjustments.findFirst({
-          where: eq(inventoryAdjustments.id, adjId),
-          with: { items: true }
-        });
+        const [adj] = await tx.select().from(inventoryAdjustments).where(eq(inventoryAdjustments.id, adjId)).limit(1);
+        const items = await tx.select().from(adjustmentItems).where(eq(adjustmentItems.adjustmentId, adjId));
 
         if (!adj) throw new Error('Adjustment not found');
 
-        for (const item of adj.items) {
+        for (const item of items) {
           if (!item.stockId) continue;
 
-          const stock = await tx.query.inventoryStock.findFirst({
-            where: eq(inventoryStock.id, Number(item.stockId))
-          });
+          const [stock] = await tx.select().from(inventoryStock).where(eq(inventoryStock.id, Number(item.stockId))).limit(1);
 
           if (stock) {
             await tx.update(inventoryStock)

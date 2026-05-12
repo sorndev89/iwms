@@ -25,6 +25,7 @@ app.use(cors({
 app.use('/api', express.json({ limit: '50mb' }));
 app.use('/api', express.urlencoded({ limit: '50mb', extended: true }));
 app.use('/api', routes);
+app.get('/api/health-check', (req, res) => res.json({ success: true, message: 'Backend is running correctly' }));
 
 // ─────────────────────────────────────────────────
 // Static Files & Frontend Integration

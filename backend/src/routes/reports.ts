@@ -19,5 +19,6 @@ router.get('/accounting/material-balance', checkPermission('reports.accounting')
 
 router.get('/inventory/low-stock', checkPermission('reports.stock'), ReportController.getLowStock);
 router.get('/inventory/summary', checkPermission('reports.stock'), ReportController.inventorySummary);
+router.get('/audit/adjustments', checkPermission('reports.audit'), ReportController.adjustmentAuditReport);
 
 export default router;

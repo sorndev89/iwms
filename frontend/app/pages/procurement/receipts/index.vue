@@ -83,28 +83,32 @@ const handleDelete = (id: number) => {
 </script>
 
 <template>
-  <div class="space-y-6 font-lao px-1 md:px-0">
-    <!-- Header Section -->
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-1">
-      <div>
-        <h1 class="text-xl font-black text-gray-800 uppercase tracking-tight flex items-center gap-3">
-          <FileCheck class="w-6 h-6 text-emerald-500 shadow-sm shadow-emerald-100" />
-          ໃບຮັບສິນຄ້າ (Goods Receipts)
-        </h1>
-        <p class="text-gray-400 text-[11px] mt-1 font-medium italic opacity-80 uppercase tracking-widest leading-none">ຈັດການການຮັບວັດສະດຸເຂົ້າສາງ ແລະ ອັບເດດສະຕັອກ</p>
+  <div class="space-y-6 font-lao">
+    <!-- Page Header (Raw HTML style like Jobs) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-emerald-50 rounded-xl border border-emerald-100 shadow-sm transition-transform">
+          <FileCheck class="w-5 h-5 text-emerald-600 shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-emerald-600 tracking-tight leading-tight uppercase">ໃບຮັບສິນຄ້າ (Goods Receipts)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ຈັດການການຮັບວັດສະດຸເຂົ້າສາງ ແລະ ອັບເດດສະຕັອກ</p>
+        </div>
       </div>
-      <button 
-        v-if="can('receipts.create')"
-        @click="openModal()"
-        class="inline-flex items-center gap-2 px-5 py-2.5 bg-emerald-600 text-white text-xs font-black rounded-xl shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-all transform active:scale-95 uppercase tracking-widest shrink-0"
-      >
-        <Plus class="w-5 h-5" />
-        ຮັບເຄື່ອງເຂົ້າສາງ
-      </button>
+      <div class="flex items-center gap-3">
+        <button 
+          v-if="can('receipts.create')"
+          @click="openModal()"
+          class="flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-emerald-200 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest"
+        >
+          <Plus class="w-5 h-5" />
+          ຮັບເຄື່ອງເຂົ້າສາງ
+        </button>
+      </div>
     </div>
 
     <!-- Filters & Search -->
-    <div class="bg-white p-5 rounded-[1.5rem] border border-gray-100 shadow-sm flex flex-col md:flex-row items-center gap-4 mx-1 transition-all hover:shadow-md">
+    <div class="card p-5 flex flex-col md:flex-row items-center gap-4 mx-1 transition-all hover:shadow-md">
       <div class="flex-grow w-full md:max-w-md relative group">
         <Search class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 pointer-events-none group-focus-within:text-emerald-500 transition-colors" />
         <input 
@@ -117,11 +121,11 @@ const handleDelete = (id: number) => {
     </div>
 
     <!-- Table Section -->
-    <div class="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden mx-1 transition-all hover:shadow-md">
+    <div class="table-container transition-all hover:shadow-md">
       <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-[11px] text-left">
+        <table class="table-modern">
           <thead>
-            <tr class="bg-gray-50/50 border-b border-gray-100 text-gray-400 font-black uppercase tracking-[0.2em] text-[11px]">
+            <tr class="italic">
               <th class="px-6 py-5 leading-none">ເລກທີ GRN / ວັນທີ</th>
               <th class="px-6 py-5 leading-none">ອ້າງອີງ PO</th>
               <th class="px-6 py-5 leading-none">ສາງທີ່ຮັບເຂົ້າ</th>
@@ -234,14 +238,7 @@ const handleDelete = (id: number) => {
     </div>
 
     <!-- Modals -->
-    <ProcurementGoodsReceiptModal 
-      v-if="showModal"
-      :show="showModal"
-      :id="selectedId"
-      :readonly="isReadonly"
-      @close="showModal = false"
-      @saved="fetchData"
-    />
+    <ReceiptModal :show="showModal" :id="selectedId" :readonly="readonly" @close="showModal = false" @saved="fetchData" />
   </div>
 </template>
 

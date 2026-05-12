@@ -17,7 +17,9 @@ import {
   Layers,
   UserCircle,
   Building,
-  ClipboardList
+  ClipboardList,
+  Briefcase,
+  ArrowRightLeft
 } from 'lucide-vue-next'
 
 export const menuGroups = [
@@ -31,6 +33,7 @@ export const menuGroups = [
     header: 'ຂໍ້ມູນຫຼັກ',
     items: [
       { name: 'ວັດສະດຸ', icon: Package, path: '/master-data/materials', permission: 'materials.view' },
+      { name: 'ໂຄງການ/ວຽກ', icon: Briefcase, path: '/master-data/jobs', permission: 'jobs.view' },
       { name: 'ຜູ້ສະໜອງ', icon: UserCircle, path: '/master-data/suppliers', permission: 'suppliers.view' },
       { name: 'ລູກຄ້າ', icon: Users, path: '/master-data/customers', permission: 'customers.view' },
       {
@@ -48,7 +51,7 @@ export const menuGroups = [
   {
     header: 'ການຈັດຊື້',
     items: [
-      { name: 'ໃບສັ່ງຊື້', icon: ShoppingCart, path: '/procurement/purchase-orders', permission: 'procurement.view' },
+      { name: 'ໃບສັ່ງຊື້', icon: ShoppingCart, path: '/procurement/purchase-orders', permission: 'purchase_orders.view' },
       { name: 'ໃບຮັບສິນຄ້າ', icon: FileCheck, path: '/procurement/receipts', permission: 'receipts.view' },
     ]
   },
@@ -62,9 +65,11 @@ export const menuGroups = [
   {
     header: 'ຄວບຄຸມສິນຄ້າຄົງຄັງ',
     items: [
-      { name: 'ພາບລວມສິນຄ້າຄົງຄັງ', icon: Database, path: '/inventory/stock', permission: 'inventory.view' },
+      { name: 'ພາບລວມສິນຄ້າຄົງຄັງ', icon: BarChart3, path: '/inventory/dashboard', permission: 'inventory.view' },
+      { name: 'ລາຍການສິນຄ້າຄົງຄັງ', icon: Database, path: '/inventory/stock', permission: 'inventory.view' },
       { name: 'ກວດນັບສິນຄ້າ', icon: Scan, path: '/inventory/cycle-count', permission: 'cycle_counts.view' },
       { name: 'ປັບປຸງຍອດ', icon: Sliders, path: '/inventory/adjustments', permission: 'adjustments.view' },
+      { name: 'ໂອນຍ້າຍສາງ', icon: ArrowRightLeft, path: '/inventory/transfers', permission: 'inventory.view' },
       { name: 'ລາຍການເຄື່ອນໄຫວ', icon: History, path: '/inventory/transactions', permission: 'inventory.transactions' },
     ]
   },
@@ -75,9 +80,9 @@ export const menuGroups = [
         name: 'ລາຍງານສິນຄ້າຄົງຄັງ',
         icon: BarChart3,
         children: [
-          { name: 'ສິນຄ້າໃກ້ໝົດ', path: '/reports/inventory/low-stock', permission: 'reports.stock' },
-          { name: 'ມູນຄ່າສິນຄ້າຄົງຄັງ', path: '/reports/inventory/valuation', permission: 'reports.valuation' },
-          { name: 'ສັງລວມເຄື່ອງໃນສາງ', path: '/reports/inventory/summary', permission: 'reports.stock' },
+          { name: 'ສິນຄ້າໃກ້ໝົດ', path: '/reports/inventory/low-stock', permission: 'reports.inventory' },
+          { name: 'ມູນຄ່າສິນຄ້າຄົງຄັງ', path: '/reports/inventory/valuation', permission: 'reports.inventory' },
+          { name: 'ສັງລວມເຄື່ອງໃນສາງ', path: '/reports/inventory/summary', permission: 'reports.inventory' },
         ]
       },
       {
@@ -110,6 +115,7 @@ export const menuGroups = [
         children: [
           { name: 'ລາຍຈ່າຍລະອຽດ', path: '/reports/accounting/expense-transactions', permission: 'reports.accounting' },
           { name: 'ສະຫຼຸບລາຍຈ່າຍ', path: '/reports/accounting/expense-summary', permission: 'reports.accounting' },
+          { name: 'ສະຫຼຸບຍອດເຫຼືອວັດສະດຸ', path: '/reports/accounting/material-balance', permission: 'reports.accounting' },
         ]
       },
     ]
@@ -130,7 +136,7 @@ export const menuGroups = [
         name: 'ຕັ້ງຄ່າລະບົບ', 
         icon: Settings, 
         children: [
-          { name: 'ຕັ້ງຄ່າທົ່ວໄປ', path: '/settings/system', permission: 'system.view' },
+          { name: 'ຕັ້ງຄ່າລະບົບ', path: '/settings/system', permission: 'system.view' },
           { name: 'ການຜູກບັນຊີ', path: '/settings/accounting', permission: 'system.view' },
           { name: 'ປະຫວັດການເຄື່ອນໄຫວ', path: '/settings/audit-logs', permission: 'system.view' },
         ]

@@ -7,17 +7,8 @@ async function runMigration() {
   console.log('⏳ Running migrations...');
   
   try {
-    // ຊອກຫາ Folder drizzle ທີ່ເກັບໄຟລ໌ SQL
-    let migrationsFolder = path.join(process.cwd(), 'drizzle');
-    
-    // ຖ້າເປັນ Production ແລະ ໄຟລ໌ SQL ຖືກຍ້າຍໄປບ່ອນອື່ນ
-    if (!fs.existsSync(migrationsFolder)) {
-      migrationsFolder = path.join(__dirname, 'drizzle');
-    }
-    
-    if (!fs.existsSync(migrationsFolder)) {
-      migrationsFolder = path.join(__dirname, '../drizzle');
-    }
+    // ຊອກຫາ Folder drizzle ທີ່ຢູ່ຂ້າງນອກ src
+    const migrationsFolder = path.join(process.cwd(), 'drizzle');
 
     console.log(`📂 Using migrations from: ${migrationsFolder}`);
     

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, watch, computed } from 'vue'
-import { Settings, Search, Download, ChevronDown, Warehouse, ShieldCheck, FileSpreadsheet, RefreshCw, ClipboardCheck, Boxes } from 'lucide-vue-next'
+import { Search, FileSpreadsheet, RefreshCw, ShieldCheck, ClipboardCheck, Boxes, ChevronDown } from 'lucide-vue-next'
 import { useApiStore } from '~/stores/api'
 import { formatDate } from '~/utils/formatter'
 import { exportReport } from '~/utils/export'
@@ -25,26 +25,26 @@ const fetchData = async () => {
   isLoading.value = true
   try {
     const [adjRes, warRes] = await Promise.all([
-      api.get('/inventory/adjustments', {
+      api.get('/reports/audit/adjustments', {
         search: search.value,
         warehouseId: warehouseId.value,
         startDate: startDate.value,
-        endDate: endDate.value,
-        limit: 100
+        endDate: endDate.value
       }),
       api.get('/warehouses', { limit: 100 })
     ])
-    reportData.value = adjRes.data?.data || adjRes.data || []
+    reportData.value = adjRes.data || []
     warehouses.value = warRes.data?.data || warRes.data || []
   } catch (err) {
+    console.error('Fetch Data Error:', err)
   } finally {
     isLoading.value = false
   }
 }
 
 const metrics = computed(() => {
-  const total = reportData.value.length
-  const totalItems = reportData.value.reduce((acc, curr) => acc + (curr.items?.length || 0), 0)
+  const total = new Set(reportData.value.map(r => r.adjustmentId)).size
+  const totalItems = reportData.value.length
   return { total, totalItems }
 })
 
@@ -57,14 +57,19 @@ watch(search, () => {
 watch([warehouseId, startDate, endDate], fetchData)
 
 const exportExcel = () => {
-  exportReport(reportData.value, 'adjustment_report', [
-    { key: 'createdAt', label: 'ວັນທີ (Date)', transform: (v) => formatDate(v) },
+  exportReport(reportData.value, 'adjustment_audit_report', [
+    { key: 'adjustDate', label: 'ວັນທີປັບປຸງ (Adj Date)', transform: (v) => formatDate(v) },
     { key: 'adjustmentNumber', label: 'ເລກທີ (Adjustment No.)' },
-    { key: 'status', label: 'ສະຖານະ (Status)' },
-    { key: 'items.length', label: 'ຈຳນວນລາຍການ (Items)' },
-    { key: 'reason', label: 'ເຫດຜົນ (Reason)' }
+    { key: 'warehouseName', label: 'ສາງ (Warehouse)' },
+    { key: 'materialName', label: 'ວັດສະດຸ (Material)' },
+    { key: 'materialBarcode', label: 'ບາໂຄດ (Barcode)' },
+    { key: 'systemQty', label: 'ຈຳນວນໃນລະບົບ (System Qty)' },
+    { key: 'physicalQty', label: 'ຈຳນວນກວດນັບ (Physical Qty)' },
+    { key: 'variance', label: 'ຜົນຕ່າງ (Variance)' },
+    { key: 'username', label: 'ຜູ້ບັນທຶກ (User)' },
+    { key: 'reason', label: 'ໝາຍເຫດ (Notes)' }
   ], {
-    title: 'ລາຍງານການປັບປຸງສະຕ໋ອກ (Stock Adjustment Report)',
+    title: 'ລາຍງານການກວດສອບການປັບປຸງສະຕ໋ອກ (Detailed Adjustment Audit Report)',
     subtitle: `ໄລຍະເວລາ: ${formatDate(startDate.value)} ຫາ ${formatDate(endDate.value)}`
   })
 }
@@ -73,48 +78,58 @@ onMounted(fetchData)
 </script>
 
 <template>
-  <div class="space-y-6 font-lao">
+  <div class="space-y-6 font-lao text-[11px]">
     <!-- Page Header -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
-      <div>
-        <h1 class="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-          <div class="p-1.5 bg-orange-500 rounded-xl text-white shadow-lg shadow-orange-500/20">
-            <ShieldCheck class="w-5 h-5" />
-          </div>
-          ລາຍງານການປັບປຸງສະຕ໋ອກ
-        </h1>
-        <p class="text-slate-500 text-xs mt-1.5 font-medium italic">ບັນທຶກການປັບປຸງຈຳນວນສິນຄ້າດ້ວຍມື (Manual Adjustments) ເພື່ອການບໍລິຫານ.</p>
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-orange-50 rounded-xl border border-orange-100 shadow-sm transition-transform">
+          <ShieldCheck class="w-5 h-5 text-orange-600 shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-orange-600 tracking-tight leading-tight uppercase">ລາຍງານການກວດສອບການປັບປຸງສະຕ໋ອກ (Adjustment Audit)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ລາຍລະອຽດການປັບປຸງສະຕ໋ອກແຍກຕາມລາຍການວັດສະດຸ</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button 
+          @click="exportExcel" 
+          :disabled="isLoading"
+          class="flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-emerald-600/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest disabled:opacity-50"
+        >
+          <FileSpreadsheet class="w-4 h-4" />
+          {{ isLoading ? 'ກຳລັງປະມວນຜົນ...' : 'ສົ່ງອອກ EXCEL' }}
+        </button>
       </div>
     </div>
 
     <!-- Summary Dashboard -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-        <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Total Adjustments</p>
+      <div class="card p-5">
+        <p class="text-[11px] font-black text-slate-400 uppercase tracking-widest mb-2">Total Tickets</p>
         <p class="text-2xl font-black text-slate-900 tabular-nums">{{ metrics.total }}</p>
         <div class="mt-4 flex items-center gap-1.5">
           <ClipboardCheck class="w-3.5 h-3.5 text-orange-400" />
-          <span class="text-[11px] font-bold text-slate-400 uppercase">Audit Records</span>
+          <span class="text-[11px] font-bold text-slate-400 uppercase">Adjustment Vouchers</span>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-0 overflow-hidden relative border-t-4 border-t-orange-500 shadow-lg shadow-orange-900/5 col-span-1 md:col-span-2">
+      <div class="card p-0 overflow-hidden relative border-t-4 border-t-orange-500 shadow-lg shadow-orange-900/5 col-span-1 md:col-span-2">
         <div class="p-5 relative">
-          <p class="text-[11px] font-black text-orange-400 uppercase tracking-widest mb-2">Items Modified</p>
+          <p class="text-[11px] font-black text-orange-400 uppercase tracking-widest mb-2">Detailed Audit Lines</p>
           <div class="flex items-end gap-2">
             <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ metrics.totalItems }}</p>
-            <span class="text-[11px] font-black text-slate-300 mb-1.5 uppercase tracking-widest leading-none">SKU Lines</span>
+            <span class="text-[11px] font-black text-slate-300 mb-1.5 uppercase tracking-widest leading-none">Adjusted Items</span>
           </div>
         </div>
         <div class="px-5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
-           <span class="text-[11px] font-black text-slate-400 uppercase tracking-widest">Stock Level Variance Log</span>
+           <span class="text-[11px] font-black text-slate-400 uppercase tracking-widest">Historical Variance Log</span>
            <Boxes class="w-3.5 h-3.5 text-orange-500" />
         </div>
       </div>
     </div>
 
     <!-- Main Content Section -->
-    <div class="table-container">
+    <div class="bg-white rounded-xl shadow-sm border border-gray-300 overflow-hidden transition-all hover:shadow-md hover:shadow-gray-100/50">
       <div class="p-4 border-b border-slate-100 bg-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-4">
           <!-- Search -->
@@ -123,7 +138,7 @@ onMounted(fetchData)
             <input 
               v-model="search"
               type="text" 
-              placeholder="ຄົ້ນຫາໃບປັບປຸງ..." 
+              placeholder="ຄົ້ນຫາວັດສະດຸ ຫຼື ເລກທີໃບປັບປຸງ..." 
               class="pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold outline-none focus:border-orange-500 focus:bg-white w-[250px] transition-all uppercase"
             />
           </div>
@@ -150,51 +165,60 @@ onMounted(fetchData)
         </div>
         
         <div class="flex items-center gap-3">
-           <button 
-             @click="exportExcel" 
-             class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black transition-all active:scale-95 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md text-[11px] group"
-           >
-             <FileSpreadsheet class="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
-             ສົ່ງອອກ EXCEL
-           </button>
+           <span class="px-2.5 py-1 bg-orange-50 text-orange-600 rounded-lg text-[11px] font-black uppercase tracking-widest border border-orange-100">
+              {{ reportData.length }} ລາຍການເຄື່ອນໄຫວ
+           </span>
         </div>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="table-modern text-xs">
-          <thead>
-            <tr>
-              <th>ວັນທີປັບປຸງ</th>
-              <th>ເລກທີໃບປັບປຸງ</th>
-              <th class="text-center">ສະຖານະ</th>
-              <th class="text-center">ຈຳນວນລາຍການ</th>
-              <th class="pr-6">ໝາຍເຫດ (Reason)</th>
+      <div class="overflow-x-auto overflow-y-auto max-h-[600px] custom-scrollbar">
+        <table class="w-full text-left border-collapse">
+          <thead class="sticky top-0 z-10 bg-slate-50 shadow-sm">
+            <tr class="border-b border-slate-200">
+              <th class="py-3 px-4 font-black text-slate-400 uppercase tracking-widest text-[10px]">ວັນທີ</th>
+              <th class="py-3 px-4 font-black text-slate-400 uppercase tracking-widest text-[10px]">ເລກທີໃບປັບປຸງ</th>
+              <th class="py-3 px-4 font-black text-slate-400 uppercase tracking-widest text-[10px]">ສາງ (Warehouse)</th>
+              <th class="py-3 px-4 font-black text-slate-400 uppercase tracking-widest text-[10px]">ວັດສະດຸ (Material)</th>
+              <th class="py-3 px-4 font-black text-slate-400 uppercase tracking-widest text-[10px] text-right">System Qty</th>
+              <th class="py-3 px-4 font-black text-slate-400 uppercase tracking-widest text-[10px] text-right">Physical Qty</th>
+              <th class="py-3 px-4 font-black text-slate-400 uppercase tracking-widest text-[10px] text-center">ຜົນຕ່າງ</th>
+              <th class="py-3 px-4 font-black text-slate-400 uppercase tracking-widest text-[10px]">ຜູ້ບັນທຶກ</th>
             </tr>
           </thead>
           <tbody>
-            <tr v-for="row in reportData" :key="row.id" class="hover:bg-orange-50/30 transition-colors group">
-              <td class="py-4">
-                <span class="font-bold text-slate-500 tabular-nums">{{ formatDate(row.createdAt) }}</span>
+            <tr v-for="row in reportData" :key="row.id" class="hover:bg-orange-50/30 border-b border-slate-50 transition-colors group">
+              <td class="py-3 px-4 font-bold text-slate-500 tabular-nums">{{ formatDate(row.adjustDate) }}</td>
+              <td class="py-3 px-4 font-black text-slate-900 uppercase tracking-tighter">{{ row.adjustmentNumber }}</td>
+              <td class="py-3 px-4 font-bold text-slate-600">{{ row.warehouseName }}</td>
+              <td class="py-3 px-4">
+                <div class="flex flex-col">
+                  <span class="font-black text-slate-900">{{ row.materialName }}</span>
+                  <span class="text-[9px] text-slate-400 uppercase tracking-widest font-black">{{ row.materialBarcode }}</span>
+                </div>
               </td>
-              <td class="py-4">
-                <span class="font-black text-slate-900 uppercase tracking-tighter text-[13px]">{{ row.adjustmentNumber }}</span>
-              </td>
-              <td class="py-4 text-center">
-                 <span class="px-3 py-1 bg-slate-100 rounded-full text-[10px] font-black tracking-widest uppercase text-slate-500 border border-slate-200 inline-block">
-                    {{ row.status }}
+              <td class="py-3 px-4 text-right font-bold text-slate-500 tabular-nums">{{ row.systemQty }}</td>
+              <td class="py-3 px-4 text-right font-black text-slate-900 tabular-nums">{{ row.physicalQty }}</td>
+              <td class="py-3 px-4 text-center">
+                 <span 
+                   class="px-2 py-0.5 rounded text-[10px] font-black tabular-nums border"
+                   :class="row.variance > 0 ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-rose-50 text-rose-600 border-rose-100'"
+                 >
+                    {{ row.variance > 0 ? '+' : '' }}{{ row.variance }}
                  </span>
               </td>
-              <td class="py-4 text-center font-black text-slate-900 tabular-nums tracking-tighter text-[13px]">
-                {{ row.items?.length || 0 }} <span class="text-[10px] text-slate-300 uppercase ml-0.5">Lines</span>
-              </td>
-              <td class="py-4 pr-6">
-                <span class="text-[11px] font-medium text-slate-500 italic max-w-md truncate block">{{ row.reason || '-' }}</span>
+              <td class="py-3 px-4">
+                <div class="flex items-center gap-1.5">
+                   <div class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center text-[9px] font-black text-slate-400 uppercase">
+                      {{ row.username?.charAt(0) }}
+                   </div>
+                   <span class="font-bold text-slate-600">{{ row.username }}</span>
+                </div>
               </td>
             </tr>
             <tr v-if="reportData.length === 0 && !isLoading">
-               <td colspan="5" class="py-20 text-center opacity-30">
+               <td colspan="8" class="py-20 text-center opacity-30">
                   <ShieldCheck class="w-12 h-12 mx-auto mb-3" />
-                  <p class="text-[11px] font-black uppercase tracking-widest italic">No adjustment records found</p>
+                  <p class="text-[11px] font-black uppercase tracking-widest italic">No detailed audit records found</p>
                </td>
             </tr>
           </tbody>
@@ -203,16 +227,6 @@ onMounted(fetchData)
     </div>
   </div>
 </template>
-
-<style scoped>
-.custom-scrollbar::-webkit-scrollbar {
-  width: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 10px;
-}
-</style>
 
 <style scoped>
 .custom-scrollbar::-webkit-scrollbar {

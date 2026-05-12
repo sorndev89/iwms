@@ -141,7 +141,7 @@ const groupedItems = computed(() => {
       itemsByCategory[catId] = []
       categoryNames[catId] = item.categoryName || 'ໝວດໝູ່ທົ່ວໄປ (General)'
     }
-    itemsByCategory[catId].push(item)
+    itemsByCategory[catId]!.push(item)
   })
 
   Object.entries(itemsByCategory).forEach(([catIdStr, catItems]) => {
@@ -413,26 +413,33 @@ const toast = useToastStore()
 const getReportHtml = () => {
   const { startDate, endDate } = getDateRange()
   const year = reportYear.value
-  const prevYear = year - 1
   
-  let lastMonthOfPeriod = reportMonth.value
-  if (reportPeriod.value === 'quarterly') {
-    lastMonthOfPeriod = reportQuarter.value * 3
-  } else if (reportPeriod.value === 'yearly') {
-    lastMonthOfPeriod = 12
-  }
+  // Use the discovered logo or a placeholder if not found
+  const logoUrl = '/uploads/logos/logo-1778404064983-366975482.png'
   
-  const lastMonthYear = `${String(lastMonthOfPeriod).padStart(2, '0')}.${String(year).slice(-2)}`
-  
-  // Professional HTML Template with Inline Styles (Avoids Tailwind/oklch issues)
+  // Professional HTML Template with Inline Styles
   let html = `
     <div style="font-family: 'Phetsarath OT', Arial, sans-serif; padding: 10mm; background: white; color: #000;">
-      <div style="text-align: center; margin-bottom: 20px;">
-        <h2 style="font-size: 16px; font-weight: bold; margin-bottom: 4px; text-transform: uppercase;">ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ</h2>
-        <h3 style="font-size: 14px; font-weight: bold; margin-bottom: 20px; text-transform: uppercase;">ສັນຕິພາບ ເອກະລາດ ປະຊາທິປະໄຕ ເອກະພາບ ວັດທະນະຖາວອນ</h3>
-        <h1 style="font-size: 18px; font-weight: bold; margin-top: 20px; margin-bottom: 4px;">${reportTitle.value}</h1>
-        <p style="font-size: 12px; color: #666;">ໄລຍະເວລາ: ${startDate} ຫາ ${endDate}</p>
-      </div>
+      <!-- Header Section -->
+      <table style="width: 100%; margin-bottom: 20px;">
+        <tr>
+          <td style="width: 20%; vertical-align: top;">
+            <img src="${logoUrl}" style="height: 60px; object-fit: contain;" />
+          </td>
+          <td style="width: 60%; text-align: center;">
+            <h2 style="font-size: 14px; font-weight: bold; margin: 0; text-transform: uppercase;">ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ</h2>
+            <h3 style="font-size: 12px; font-weight: bold; margin: 5px 0; text-transform: uppercase;">ສັນຕິພາບ ເອກະລາດ ປະຊາທິປະໄຕ ເອກະພາບ ວັດທະນະຖາວອນ</h3>
+            <div style="margin-top: 15px;">
+              <h1 style="font-size: 16px; font-weight: bold; margin: 0;">${reportTitle.value}</h1>
+              <p style="font-size: 11px; color: #444; margin: 5px 0;">ໄລຍະເວລາ: ${startDate} ຫາ ${endDate}</p>
+            </div>
+          </td>
+          <td style="width: 20%; text-align: right; vertical-align: top; font-size: 10px;">
+            <p style="margin: 0;">ເລກທີ: ........../ນປປ.ວຖ</p>
+            <p style="margin: 5px 0 0 0;">ວັນທີ: ${new Date().toLocaleDateString('lo-LA')}</p>
+          </td>
+        </tr>
+      </table>
 
       <table style="width: 100%; border-collapse: collapse; font-size: 10px; margin-bottom: 30px;">
         <thead>
@@ -498,17 +505,23 @@ const getReportHtml = () => {
         </tfoot>
       </table>
 
-      <div style="display: table; width: 100%; margin-top: 50px; text-align: center; font-size: 11px; font-weight: bold;">
-        <div style="display: table-cell; width: 25%;">ອຳນວຍການ</div>
-        <div style="display: table-cell; width: 25%;">ຫົວໜ້າ ຂະແໜງວັດຖຸ-ກົນຈັກ</div>
-        <div style="display: table-cell; width: 25%;">ບັນຊີວັດຖຸ</div>
-        <div style="display: table-cell; width: 25%;">ນາຍສາງ</div>
-      </div>
-      <div style="display: table; width: 100%; margin-top: 60px; text-align: center; font-size: 11px;">
-        <div style="display: table-cell; width: 25%;">...................................</div>
-        <div style="display: table-cell; width: 25%;">...................................</div>
-        <div style="display: table-cell; width: 25%;">...................................</div>
-        <div style="display: table-cell; width: 25%;">...................................</div>
+      <div style="display: table; width: 100%; margin-top: 50px; text-align: center; font-size: 11px;">
+        <div style="display: table-cell; width: 25%; vertical-align: top;">
+          <p style="font-weight: bold; margin-bottom: 50px;">ນາຍສາງ</p>
+          <p>...................................</p>
+        </div>
+        <div style="display: table-cell; width: 25%; vertical-align: top;">
+          <p style="font-weight: bold; margin-bottom: 50px;">ບັນຊີວັດຖຸ</p>
+          <p>...................................</p>
+        </div>
+        <div style="display: table-cell; width: 25%; vertical-align: top;">
+          <p style="font-weight: bold; margin-bottom: 50px;">ຫົວໜ້າ ຂະແໜງວັດຖຸ-ກົນຈັກ</p>
+          <p>...................................</p>
+        </div>
+        <div style="display: table-cell; width: 25%; vertical-align: top;">
+          <p style="font-weight: bold; margin-bottom: 50px;">ອຳນວຍການ</p>
+          <p>...................................</p>
+        </div>
       </div>
     </div>
   `
@@ -566,40 +579,39 @@ const printPdf = () => {
 
 <template>
   <div ref="reportContent" :class="{ 'is-pdf-exporting': isGeneratingPdf }" class="space-y-6 font-lao print:space-y-0">
-    <!-- Page Header (Hide on Print) -->
+    <!-- Page Header (Raw HTML style like Jobs) -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1 print:hidden">
-      <div>
-        <h1 class="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-          <div class="p-1.5 bg-blue-500 rounded-xl text-white shadow-lg shadow-blue-500/20">
-            <FileText class="w-5 h-5" />
-          </div>
-          ລາຍງານສັງລວມເຄື່ອງໃນສາງ
-        </h1>
-        <p class="text-slate-500 text-xs mt-1.5 font-medium italic uppercase tracking-wider opacity-70">Inventory Movement & Balance Summary Report</p>
-      </div>
-      
       <div class="flex items-center gap-3">
-          <button 
-            @click="downloadPdf"
-            :disabled="isGeneratingPdf"
-            class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black transition-all active:scale-95 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-[11px] group disabled:opacity-50"
-          >
-            <FileType v-if="!isGeneratingPdf" class="w-3.5 h-3.5 opacity-60 group-hover:scale-110 transition-transform" />
-            <div v-else class="w-3.5 h-3.5 border-2 border-slate-200 border-t-blue-500 rounded-full animate-spin"></div>
-            {{ isGeneratingPdf ? 'ກຳລັງສ້າງ PDF...' : 'DOWNLOAD PDF' }}
-          </button>
-         <button 
-           @click="exportExcel" 
-           class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black transition-all active:scale-95 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md text-[11px] group"
-         >
-           <FileSpreadsheet class="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
-           ສົ່ງອອກ EXCEL
-         </button>
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <FileText class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ລາຍງານສັງລວມເຄື່ອງໃນສາງ (Inventory Summary)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">Inventory Movement & Balance Summary Report</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button 
+          @click="downloadPdf"
+          :disabled="isGeneratingPdf"
+          class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black transition-all active:scale-95 bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 text-[11px] group disabled:opacity-50"
+        >
+          <FileType v-if="!isGeneratingPdf" class="w-3.5 h-3.5 opacity-60 group-hover:scale-110 transition-transform" />
+          <div v-else class="w-3.5 h-3.5 border-2 border-slate-200 border-t-blue-500 rounded-full animate-spin"></div>
+          {{ isGeneratingPdf ? 'ກຳລັງສ້າງ PDF...' : 'DOWNLOAD PDF' }}
+        </button>
+        <button 
+          @click="exportExcel" 
+          class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black transition-all active:scale-95 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md text-[11px] group"
+        >
+          <FileSpreadsheet class="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+          ສົ່ງອອກ EXCEL
+        </button>
       </div>
     </div>
 
     <!-- Filter Bar (Hide on Print) -->
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-wrap items-center gap-6 print:hidden">
+    <div class="card p-4 flex flex-wrap items-center gap-6 print:hidden mb-6">
       <!-- Period Type -->
       <div class="flex flex-col gap-1.5">
         <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1">
@@ -673,7 +685,7 @@ const printPdf = () => {
     </div>
 
     <!-- Report Table Container -->
-    <div class="table-container bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col">
+    <div class="table-container transition-all hover:shadow-md hover:shadow-gray-100/50">
       <!-- Print Header (Visible only on print) -->
       <div class="hidden print:block p-8 text-center space-y-2">
          <h2 class="text-lg font-black uppercase">ສາທາລະນະລັດ ປະຊາທິປະໄຕ ປະຊາຊົນລາວ</h2>

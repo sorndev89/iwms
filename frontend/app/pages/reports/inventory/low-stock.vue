@@ -91,22 +91,32 @@ onMounted(fetchData)
 
 <template>
   <div class="space-y-6 font-lao">
-    <!-- Page Header -->
+    <!-- Page Header (Raw HTML style like Jobs) -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
-      <div>
-        <h1 class="text-xl font-black text-slate-900 tracking-tight flex items-center gap-2">
-          <div class="p-1.5 bg-rose-500 rounded-xl text-white shadow-lg shadow-rose-500/20">
-            <AlertCircle class="w-5 h-5" />
-          </div>
-          ລາຍງານສິນຄ້າຕ່ຳກວ່າເກນ
-        </h1>
-        <p class="text-slate-500 text-xs mt-1.5 font-medium italic">ສະແດງລາຍການສິນຄ້າທີ່ຈຳນວນຄົງເຫຼືອໜ້ອຍກວ່າຈຸດສັ່ງຊື້ຄືນ (Reorder Point)</p>
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-rose-50 rounded-xl border border-rose-100 shadow-sm transition-transform">
+          <AlertCircle class="w-5 h-5 text-rose-500 shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-rose-500 tracking-tight leading-tight uppercase">ລາຍງານສິນຄ້າຕ່ຳກວ່າເກນ (Low Stock Report)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ສະແດງລາຍການສິນຄ້າທີ່ຈຳນວນຄົງເຫຼືອໜ້ອຍກວ່າຈຸດສັ່ງຊື້ຄືນ (Reorder Point)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button 
+          @click="exportExcel" 
+          :disabled="isLoading"
+          class="flex items-center gap-2 bg-emerald-600 text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-emerald-600/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest disabled:opacity-50"
+        >
+          <FileSpreadsheet class="w-4 h-4" />
+          {{ isLoading ? 'ກຳລັງປະມວນຜົນ...' : 'ສົ່ງອອກ EXCEL' }}
+        </button>
       </div>
     </div>
 
     <!-- Summary Dashboard -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="card p-5">
         <p class="text-[11px] font-black text-rose-500 uppercase tracking-widest mb-2">Critical Items</p>
         <p class="text-2xl font-black text-slate-900 tabular-nums">{{ metrics.critical }}</p>
         <div class="mt-4 flex items-center gap-1.5">
@@ -115,7 +125,7 @@ onMounted(fetchData)
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+      <div class="card p-5">
         <p class="text-[11px] font-black text-orange-500 uppercase tracking-widest mb-2">Warning Level</p>
         <p class="text-2xl font-black text-slate-900 tabular-nums">{{ metrics.warning }}</p>
         <div class="mt-4 flex items-center gap-1.5">
@@ -124,7 +134,7 @@ onMounted(fetchData)
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-0 overflow-hidden relative border-t-4 border-t-rose-500 shadow-lg shadow-rose-900/5">
+      <div class="card p-0 overflow-hidden relative border-t-4 border-t-rose-500 shadow-lg shadow-rose-900/5">
         <div class="p-5 relative">
           <p class="text-[11px] font-black text-rose-400 uppercase tracking-widest mb-2">Total Low Stock SKU</p>
           <div class="flex items-end gap-2">
@@ -140,7 +150,7 @@ onMounted(fetchData)
     </div>
 
     <!-- Main Content Section -->
-    <div class="table-container">
+    <div class="table-container transition-all hover:shadow-md hover:shadow-gray-100/50">
       <div class="p-4 border-b border-slate-100 bg-white flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div class="flex flex-wrap items-center gap-4">
           <!-- Search -->
@@ -169,13 +179,9 @@ onMounted(fetchData)
         </div>
         
         <div class="flex items-center gap-3">
-           <button 
-             @click="exportExcel" 
-             class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl font-black transition-all active:scale-95 bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm hover:shadow-md text-[11px] group"
-           >
-             <FileSpreadsheet class="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
-             ສົ່ງອອກ EXCEL
-           </button>
+           <span class="px-2.5 py-1 bg-emerald-50 text-emerald-600 rounded-lg text-[11px] font-black uppercase tracking-widest border border-emerald-100">
+              {{ reportData.length }} ລາຍການ
+           </span>
         </div>
       </div>
 

@@ -12,7 +12,7 @@ import {
   accounts,
   projectJobs,
   warehouses,
-  categories
+  categories, inventoryAdjustments, adjustmentItems, users, units
 } from '../db/schema';
 import { eq, and, sql, gte, lte, desc, or, like } from 'drizzle-orm';
 import { success, error } from '../utils/response';
@@ -403,6 +403,58 @@ export class ReportController {
 
       return success(res, data);
     } catch (err: any) {
+      return error(res, err.message);
+    }
+  }
+  // 12. Audit: Detailed Adjustment Report
+  static async adjustmentAuditReport(req: Request, res: Response) {
+    try {
+      const { startDate, endDate, warehouseId, search } = req.query;
+      
+      const conditions: any[] = [];
+      if (warehouseId) conditions.push(eq(inventoryAdjustments.warehouseId, Number(warehouseId)));
+      if (startDate) conditions.push(gte(inventoryAdjustments.adjustDate, new Date(startDate as string)));
+      if (endDate) conditions.push(lte(inventoryAdjustments.adjustDate, new Date(endDate as string)));
+      
+      if (search) {
+        const keyword = '%' + (search as string) + '%';
+        conditions.push(or(
+          like(inventoryAdjustments.adjustmentNumber, keyword),
+          like(materials.nameLa, keyword),
+          like(materials.barcode, keyword)
+        ));
+      }
+
+      const whereClause = conditions.length > 0 ? and(...conditions) : undefined;
+
+      const data = await db.select({
+        id: adjustmentItems.id,
+        adjustmentId: inventoryAdjustments.id,
+        adjustmentNumber: inventoryAdjustments.adjustmentNumber,
+        adjustDate: inventoryAdjustments.adjustDate,
+        warehouseName: warehouses.name,
+        materialName: materials.nameLa,
+        materialBarcode: materials.barcode,
+        unitName: units.name,
+        systemQty: adjustmentItems.systemQty,
+        physicalQty: adjustmentItems.physicalQty,
+        variance: adjustmentItems.variance,
+        reason: inventoryAdjustments.notes,
+        username: users.username,
+        createdAt: inventoryAdjustments.createdAt
+      })
+      .from(adjustmentItems)
+      .innerJoin(inventoryAdjustments, eq(adjustmentItems.adjustmentId, inventoryAdjustments.id))
+      .innerJoin(materials, eq(adjustmentItems.materialId, materials.id))
+      .innerJoin(warehouses, eq(inventoryAdjustments.warehouseId, warehouses.id))
+      .leftJoin(users, eq(inventoryAdjustments.userId, users.id))
+      .leftJoin(units, eq(materials.unitId, units.id))
+      .where(whereClause)
+      .orderBy(desc(inventoryAdjustments.adjustDate), desc(inventoryAdjustments.createdAt));
+
+      return success(res, data);
+    } catch (err: any) {
+      console.error('Adjustment Audit Report Error:', err);
       return error(res, err.message);
     }
   }

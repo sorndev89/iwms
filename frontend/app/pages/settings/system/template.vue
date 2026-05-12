@@ -87,26 +87,30 @@ const updateSetting = (key: string, value: any) => {
 </script>
 
 <template>
-  <div class="space-y-6 pb-20">
-    <!-- Page Header (Audit Log Style) -->
+  <div class="space-y-6 font-lao">
+    <!-- Page Header (Raw HTML style like Jobs) -->
     <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
-      <div>
-        <h1 class="text-lg font-black text-primary tracking-tight flex items-center gap-2">
-          <Palette class="w-5 h-5 shadow-sm" />
-          ປັບແຕ່ງ Template (UI Settings)
-        </h1>
-        <p class="text-gray-400 text-[11px] mt-1 font-medium italic opacity-80 uppercase tracking-widest">ປັບແຕ່ງໂທນສີ ແລະ ຮູບແບບການສະແດງຜົນຂອງລະບົບ</p>
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <Palette class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ປັບແຕ່ງ Template (UI Settings)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ປັບແຕ່ງໂທນສີ ແລະ ຮູບແບບການສະແດງຜົນຂອງລະບົບ</p>
+        </div>
       </div>
-      <button class="p-3 text-gray-300 hover:text-primary transition-all hover:rotate-180 duration-500 rounded-xl hover:bg-primary/5 border border-gray-100 bg-white">
-        <RefreshCcw class="w-4 h-4" />
-      </button>
+      <div class="flex items-center gap-3">
+        <button @click="uiStore.resetThemeSettings" class="p-3 text-gray-300 hover:text-primary transition-all hover:rotate-180 duration-500 rounded-xl hover:bg-primary/5 border border-gray-100 bg-white shadow-sm">
+          <RefreshCcw class="w-4 h-4" />
+        </button>
+      </div>
     </div>
 
     <!-- Main Content Cards -->
     <div class="space-y-6 mx-1">
       
       <!-- Color Theme -->
-      <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div class="card p-6 shadow-sm">
         <div class="flex items-center gap-3 mb-6">
           <div class="p-1.5 bg-primary/5 rounded-lg">
              <Palette class="w-4 h-4 text-primary" />
@@ -132,7 +136,7 @@ const updateSetting = (key: string, value: any) => {
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Border Radius -->
-        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div class="card p-6 shadow-sm">
           <div class="flex items-center gap-3 mb-6">
             <div class="p-1.5 bg-primary/5 rounded-lg">
                <Box class="w-4 h-4 text-primary" />
@@ -155,7 +159,7 @@ const updateSetting = (key: string, value: any) => {
         </div>
 
         <!-- Dark Mode -->
-        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div class="card p-6 shadow-sm">
           <div class="flex items-center gap-3 mb-6">
             <div class="p-1.5 bg-primary/5 rounded-lg">
                <Monitor class="w-4 h-4 text-primary" />
@@ -197,7 +201,7 @@ const updateSetting = (key: string, value: any) => {
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Font Weight -->
-        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div class="card p-6 shadow-sm">
           <div class="flex items-center gap-3 mb-6">
             <div class="p-1.5 bg-primary/5 rounded-lg">
                <Type class="w-4 h-4 text-primary" />
@@ -219,7 +223,7 @@ const updateSetting = (key: string, value: any) => {
         </div>
 
         <!-- Border Intensity -->
-        <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+        <div class="card p-6 shadow-sm">
           <div class="flex items-center gap-3 mb-6">
             <div class="p-1.5 bg-primary/5 rounded-lg">
                <Layers class="w-4 h-4 text-primary" />
@@ -242,7 +246,7 @@ const updateSetting = (key: string, value: any) => {
       </div>
 
       <!-- Sidebar Settings -->
-      <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm">
+      <div class="card p-6 shadow-sm">
         <div class="flex items-center gap-3 mb-6">
           <div class="p-1.5 bg-primary/5 rounded-lg">
              <Layout class="w-4 h-4 text-primary" />

@@ -66,21 +66,17 @@ onMounted(fetchProfile)
 </script>
 
 <template>
-  <div class="p-6 max-w-5xl mx-auto space-y-8">
-    <div class="flex items-center gap-4">
-      <div class="p-3 bg-primary/10 rounded-2xl text-primary">
-        <User class="w-8 h-8" />
-      </div>
-      <div>
-        <h1 class="text-3xl font-black text-slate-800">ຕັ້ງຄ່າໂປຣໄຟລສ່ວນຕົວ</h1>
-        <p class="text-slate-500 font-medium">ຈັດການຂໍ້ມູນສ່ວນຕົວ ແລະ ຄວາມປອດໄພຂອງບັນຊີທ່ານ</p>
-      </div>
-    </div>
+  <UiPageContainer>
+    <UiPageHeader 
+      title="ຕັ້ງຄ່າໂປຣໄຟລສ່ວນຕົວ" 
+      description="ຈັດການຂໍ້ມູນສ່ວນຕົວ ແລະ ຄວາມປອດໄພຂອງບັນຊີທ່ານ"
+      :icon="User"
+    />
 
-    <div v-if="profile" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <div v-if="profile" class="grid grid-cols-1 lg:grid-cols-3 gap-8 mx-1">
       <!-- Left Card: Profile Cover -->
       <div class="lg:col-span-1 space-y-6">
-        <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-100 flex flex-col items-center text-center relative overflow-hidden group">
+        <div class="card p-8 flex flex-col items-center text-center relative overflow-hidden group">
           <div class="absolute top-0 left-0 w-full h-24 bg-gradient-to-br from-primary to-primary-dark"></div>
           
           <div class="relative mt-8 group">
@@ -106,10 +102,10 @@ onMounted(fetchProfile)
                 <p class="text-sm font-bold text-slate-700">{{ profile.warehouseName || 'ສາງກາງ' }}</p>
               </div>
             </div>
-            <div class="flex items-center gap-3 p-4 bg-slate-50 rounded-2xl">
-              <ShieldCheck class="w-5 h-5 text-slate-400" />
+            <div class="flex items-center gap-3 p-4 bg-gray-50 rounded-2xl">
+              <ShieldCheck class="w-5 h-5 text-gray-400" />
               <div class="text-left leading-tight">
-                <p class="text-[11px] uppercase font-black text-slate-400">ສະຖານະບັນຊີ</p>
+                <p class="text-[11px] uppercase font-black text-gray-400">ສະຖານະບັນຊີ</p>
                 <p class="text-sm font-bold text-emerald-600 uppercase">ຢືນຢັນແລ້ວ</p>
               </div>
             </div>
@@ -120,7 +116,7 @@ onMounted(fetchProfile)
       <!-- Right Column: Settings Form -->
       <div class="lg:col-span-2 space-y-8">
         <!-- Basic Info Form -->
-        <div class="bg-white rounded-[2rem] p-8 shadow-sm border border-slate-100">
+        <div class="card p-8 shadow-sm">
           <div class="flex items-center gap-2 mb-8">
             <h3 class="text-lg font-black text-slate-800 uppercase tracking-wider">ຂໍ້ມູນພື້ນຖານ</h3>
             <div class="flex-grow h-px bg-slate-50 ml-4"></div>
@@ -197,6 +193,6 @@ onMounted(fetchProfile)
     </div>
 
     <!-- Loading Placeholder -->
-    <div v-else class="h-96 bg-white rounded-[2rem] animate-pulse"></div>
-  </div>
+    <div v-else class="h-96 card animate-pulse"></div>
+  </UiPageContainer>
 </template>

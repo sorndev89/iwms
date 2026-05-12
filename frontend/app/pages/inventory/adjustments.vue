@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
-import { Sliders, Plus, Search, Filter, AlertTriangle, Trash2, Eye, Calendar, User, Warehouse, RefreshCcw, MapPin, ChevronUp, ChevronDown } from 'lucide-vue-next'
+import { Sliders, Plus, Search, Filter, AlertTriangle, Trash2, Eye, Calendar, User, Warehouse, RefreshCcw, MapPin, ChevronUp, ChevronDown, Settings2 } from 'lucide-vue-next'
 import { useApiStore } from '~/stores/api'
 import { useToastStore } from '~/stores/toast'
 import { useAlertStore } from '~/stores/alert'
@@ -129,27 +129,26 @@ onMounted(fetchData)
 </script>
 
 <template>
-  <div class="space-y-5">
-    <!-- Page Header -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1">
-      <div>
-        <h1 class="text-lg font-black text-primary tracking-tight flex items-center gap-2">
-          <Sliders class="w-5 h-5 shadow-sm" />
-          ປັບປຸງຍອດສະຕັອກ (Inventory Adjustments)
-        </h1>
-        <p class="text-gray-600 text-xs mt-1.5 font-medium italic">ສ້າງ, ແກ້ໄຂ ແລະ ຕິດຕາມການປັບປຸງຍອດສິນຄ້າໃນສາງ</p>
-      </div>
-      <div class="flex items-center gap-4">
-        <div class="hidden md:flex items-center gap-2 font-sans font-black uppercase tracking-widest text-[11px] text-gray-400">
-           <div class="px-3 py-1 bg-white border border-gray-100 rounded-xl shadow-sm">Total: {{ totalItems }} records</div>
+  <div class="space-y-6 font-lao">
+    <!-- Page Header (Raw HTML style like Jobs) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-amber-50 rounded-xl border border-amber-100 shadow-sm transition-transform">
+          <Settings2 class="w-5 h-5 text-amber-600 shadow-sm" />
         </div>
+        <div>
+          <h1 class="text-lg font-black text-amber-600 tracking-tight leading-tight uppercase">ປັບປຸງຍອດສະຕັອກ (Inventory Adjustments)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ສ້າງ, ແກ້ໄຂ ແລະ ຕິດຕາມການປັບປຸງຍອດສິນຄ້າໃນສາງ</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
         <button
-          v-if="can('adjustments.create')"
+          v-if="can('inventory.adjust')"
           @click="openAdd"
-          class="flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest"
+          class="flex items-center gap-2 bg-amber-600 text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-amber-200 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest"
         >
-          <Plus class="w-4 h-4 text-white" />
-          ສ້າງໃບປັບປຸງໃໝ່
+          <Plus class="w-4 h-4" />
+          ສ້າງລາຍການປັບປຸງ
         </button>
       </div>
     </div>
@@ -157,7 +156,7 @@ onMounted(fetchData)
     <!-- Warnings & Filters Wrap -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mx-1">
       <!-- Warning Alert -->
-      <div class="lg:col-span-4 bg-amber-50/50 border border-amber-200 rounded-2xl p-4 relative overflow-hidden group shadow-sm transition-all hover:shadow-md">
+      <div class="lg:col-span-4 bg-amber-50/50 rounded-xl border border-amber-200 p-4 relative overflow-hidden group shadow-sm transition-all hover:shadow-md">
         <div class="relative z-10 space-y-3">
           <div class="p-2 bg-white shadow-sm border border-amber-100 rounded-xl text-amber-600 w-fit">
             <AlertTriangle class="w-4 h-4 flex-shrink-0 animate-pulse" />
@@ -174,11 +173,11 @@ onMounted(fetchData)
       </div>
 
       <!-- Filters -->
-      <div class="lg:col-span-8 bg-white rounded-2xl p-4 shadow-sm border border-gray-100 flex flex-col justify-center gap-4 transition-all hover:shadow-md">
+      <div class="lg:col-span-8 bg-white rounded-xl shadow-sm border border-gray-300 p-4 flex flex-col justify-center gap-4 transition-all hover:shadow-md">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
            <!-- Search Area -->
            <div class="relative group">
-              <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-600 pointer-events-none group-focus-within:text-primary transition-colors" />
+              <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none group-focus-within:text-primary transition-colors" />
               <input v-model="search" type="text" placeholder="ຄົ້ນຫາເລກທີໃບປັບປຸງ ຫຼື ໝາຍເຫດ..." class="w-full pl-10 pr-4 py-3 bg-gray-50/80 border border-gray-200 rounded-xl text-xs font-bold text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all uppercase tracking-tighter">
            </div>
            <!-- Warehouse Filter -->
@@ -202,21 +201,21 @@ onMounted(fetchData)
     </div>
 
     <!-- Data Table -->
-    <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden font-sans mx-1 transition-all hover:shadow-md hover:shadow-gray-100/50">
+    <div class="table-container transition-all hover:shadow-md hover:shadow-gray-100/50">
       <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-xs text-left">
+        <table class="table-modern">
           <thead>
-            <tr class="bg-gray-50/80 border-b border-gray-200">
-              <th @click="toggleSort('adjustmentNumber')" class="px-5 py-4 text-xs font-black text-gray-600 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors">
+            <tr class="italic">
+              <th @click="toggleSort('adjustmentNumber')" class="cursor-pointer hover:text-primary transition-colors">
                 <div class="flex items-center gap-1">
                   ເລກທີໃບປັບປຸງ / ສາງ
                   <ChevronUp v-if="sortBy === 'adjustmentNumber' && sortDirection === 'asc'" class="w-3 h-3 text-primary" />
                   <ChevronDown v-if="sortBy === 'adjustmentNumber' && sortDirection === 'desc'" class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-5 py-4 text-xs font-black text-gray-600 uppercase tracking-widest">ສະຖານະ</th>
-              <th class="px-5 py-4 text-xs font-black text-gray-600 uppercase tracking-widest">ຜູ້ກວດສອບ</th>
-              <th @click="toggleSort('adjustDate')" class="px-5 py-4 text-center text-xs font-black text-gray-600 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors">
+              <th>ສະຖານະ</th>
+              <th>ຜູ້ກວດສອບ</th>
+              <th @click="toggleSort('adjustDate')" class="text-center cursor-pointer hover:text-primary transition-colors">
                 <div class="flex items-center justify-center gap-1">
                   ວັນທີດຳເນີນການ
                   <ChevronUp v-if="sortBy === 'adjustDate' && sortDirection === 'asc'" class="w-3 h-3 text-primary" />
@@ -238,10 +237,10 @@ onMounted(fetchData)
                 </div>
               </td>
             </tr>
-            <tr v-for="row in adjData" :key="row.id" class="group hover:bg-primary/[0.01] transition-colors border-l-4 border-l-transparent hover:border-l-primary">
+            <tr v-for="row in adjData" :key="row.id" class="group hover:bg-gray-50/50 transition-colors border-l-4 border-l-transparent hover:border-l-primary cursor-pointer" @click="openView(row.id)">
               <td class="px-5 py-4">
                 <div class="flex flex-col gap-1.5">
-                  <span class="font-black text-primary tracking-tight text-xs uppercase hover:underline cursor-pointer transition-all leading-none" @click="openView(row.id)">{{ row.adjustmentNumber }}</span>
+                  <span class="font-black text-primary tracking-tight text-xs uppercase hover:underline cursor-pointer transition-all leading-none">{{ row.adjustmentNumber }}</span>
                   <div class="flex items-center gap-1.5 text-gray-400">
                     <MapPin class="w-3 h-3 opacity-50" />
                     <span class="text-[11px] font-black uppercase tracking-widest leading-none">{{ row.warehouse?.name || 'N/A' }}</span>
@@ -249,7 +248,7 @@ onMounted(fetchData)
                 </div>
               </td>
               <td class="px-5 py-4">
-                <span :class="['px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-widest border transition-all shadow-sm leading-none', 
+                <span :class="['px-3 py-1.5 rounded-xl text-[11px] font-black uppercase tracking-widest border transition-all shadow-sm leading-none bg-white', 
                   row.status === 'completed' ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-gray-50 text-gray-400 border-gray-100'
                 ]">
                   {{ row.status === 'completed' ? 'ສຳເລັດແລ້ວ' : 'ລໍຖ້າການຢືນຢັນ' }}
@@ -272,12 +271,12 @@ onMounted(fetchData)
                   <span class="text-[11px] uppercase tracking-widest leading-none">{{ formatDate(row.adjustDate) }}</span>
                 </div>
               </td>
-              <td class="px-5 py-4 text-center">
+              <td class="px-5 py-4 text-center border-l border-gray-50/50" @click.stop>
                 <div class="flex items-center justify-center gap-1">
-                  <button @click="openView(row.id)" class="p-2 bg-gray-50 text-gray-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm transform active:scale-95" title="ເບິ່ງລາຍລະອຽດ">
+                  <button @click="openView(row.id)" class="p-2 bg-white text-gray-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm transform active:scale-95 border border-gray-100" title="ເບິ່ງລາຍລະອຽດ">
                     <Eye class="w-4 h-4" />
                   </button>
-                  <button v-if="can('adjustments.delete')" @click="handleDelete(row.id)" class="p-2 bg-gray-50 text-gray-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all shadow-sm transform active:scale-95" title="ລຶບລາຍການ">
+                  <button v-if="can('adjustments.delete')" @click="handleDelete(row.id)" class="p-2 bg-white text-gray-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all shadow-sm transform active:scale-95 border border-gray-100" title="ລຶບລາຍການ">
                     <Trash2 class="w-4 h-4" />
                   </button>
                 </div>
@@ -290,24 +289,18 @@ onMounted(fetchData)
       <!-- Pagination -->
       <div v-if="totalItems > 0" class="border-t border-gray-50 px-5 py-3 bg-gray-50/20">
         <UiPagination 
-          :current-page="currentPage" 
+          v-model:current-page="currentPage" 
           :total-pages="totalPages" 
           :total-items="totalItems" 
           :items-per-page="perPage" 
-          @update:currentPage="currentPage = $event"
+          @update:current-page="currentPage = $event"
           @update:items-per-page="(v: number) => { perPage = v; currentPage = 1; fetchData() }"
         />
       </div>
     </div>
 
     <!-- Modal -->
-    <AdjustmentModal 
-      :show="showModal" 
-      :id="selectedId" 
-      :readonly="isReadOnly"
-      @close="showModal = false" 
-      @saved="fetchData" 
-    />
+    <InventoryAdjustmentModal :show="showModal" :id="selectedId" :readonly="isReadOnly" @close="showModal = false" @saved="fetchData" />
   </div>
 </template>
 

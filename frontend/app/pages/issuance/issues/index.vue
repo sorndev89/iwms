@@ -24,7 +24,8 @@ import {
 import { usePermission } from '~/composables/usePermission'
 
 definePageMeta({
-  layout: 'default'
+  layout: 'default',
+  permission: 'issues.view'
 })
 
 const api = useApiStore()
@@ -128,7 +129,7 @@ const handleDownloadPDF = async (id: number) => {
       filename: `GIN-${data.ginNumber || id}.pdf`,
       image: { type: 'jpeg' as const, quality: 0.98 },
       html2canvas: { scale: 2, useCORS: true, logging: false, letterRendering: true },
-      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' as const }
     }
 
     await html2pdf().set(opt).from(element).save()
@@ -191,102 +192,102 @@ const getStatusInfo = (status: string) => {
 </script>
 
 <template>
-  <div class="space-y-6 px-1 md:px-0 font-lao">
-    <!-- Page Header -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1">
-      <div>
-        <h1 class="text-xl font-black text-emerald-600 tracking-tight flex items-center gap-3">
-          <FileOutput class="w-6 h-6 shadow-sm shadow-emerald-100" />
-          ໃບເບີກຈ່າຍວັດສະດຸ (Goods Issue Notes)
-        </h1>
-        <p class="text-gray-400 text-[11px] mt-1 font-medium italic opacity-80 uppercase tracking-widest leading-none">ຈັດການການເບີກເຄື່ອງອອກຈາກສາງ ແລະ ອັບເດດສະຕັອກ</p>
-      </div>
-      <button
-        v-if="can('issues.create')"
-        @click="openCreate"
-        class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-emerald-600 text-white text-xs font-black rounded-xl hover:bg-emerald-700 transition-all shadow-lg shadow-emerald-200 active:scale-95 uppercase tracking-widest shrink-0"
-      >
-        <Plus class="w-5 h-5" />
-        ສ້າງໃບເບີກຈ່າຍໃໝ່
-      </button>
-    </div>
+  <UiPageContainer>
+    <UiPageHeader 
+      title="ໃບເບີກຈ່າຍວັດສະດຸ (Goods Issue Notes)" 
+      description="ຈັດການການເບີກເຄື່ອງອອກຈາກສາງ ແລະ ອັບເດດສະຕັອກ"
+      :icon="FileOutput"
+    >
+      <template #actions>
+        <button
+          v-if="can('issues.create')"
+          @click="openCreate"
+          class="flex items-center gap-2 bg-emerald-500 text-white px-6 py-3 rounded-xl font-black text-xs shadow-lg shadow-emerald-500/20 hover:scale-105 active:scale-95 transition-all uppercase tracking-widest"
+        >
+          <Plus class="w-5 h-5" />
+          ສ້າງໃບເບີກຈ່າຍໃໝ່
+        </button>
+      </template>
+    </UiPageHeader>
 
     <!-- Filters & Search -->
-    <div class="bg-white p-5 rounded-[1.5rem] border border-gray-100 shadow-sm flex flex-col md:flex-row items-center gap-4 mx-1 transition-all hover:shadow-md">
-      <div class="flex-grow w-full md:max-w-md relative group">
-        <Search class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 pointer-events-none group-focus-within:text-emerald-500 transition-colors" />
-        <input 
-          v-model="search"
-          type="text" 
-          placeholder="ຄົ້ນຫາເລກທີ GIN, MRF..." 
-          class="w-full pl-11 pr-4 py-3 bg-gray-50/50 border border-gray-100 rounded-xl text-xs font-black text-gray-900 placeholder-gray-300 focus:outline-none focus:ring-4 focus:ring-emerald-500/5 transition-all outline-none"
-        >
+    <div class="card p-6 mx-1 transition-all hover:shadow-md">
+      <div class="flex flex-col md:flex-row gap-4">
+        <div class="relative flex-grow group">
+          <Search class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-300 pointer-events-none group-focus-within:text-emerald-500 transition-colors" />
+          <input 
+            v-model="search"
+            type="text" 
+            placeholder="ຄົ້ນຫາເລກທີ GIN, MRF..." 
+            class="w-full pl-12 pr-4 py-4 bg-gray-50/50 border border-gray-100 rounded-xl text-xs font-bold text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-emerald-500/5 transition-all uppercase tracking-tighter"
+          >
+        </div>
       </div>
     </div>
 
     <!-- Table Section -->
-    <div class="bg-white rounded-[2.5rem] border border-gray-100 shadow-sm overflow-hidden mx-1 transition-all hover:shadow-md">
+    <div class="table-container transition-all hover:shadow-xl hover:shadow-gray-200/50">
       <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-[11px] text-left">
+        <table class="table-modern">
           <thead>
-            <tr class="bg-gray-50/50 border-b border-gray-100 text-gray-400 font-black uppercase tracking-[0.2em] text-[11px]">
-              <th class="px-6 py-5 leading-none">ເລກທີ GIN / ວັນທີ</th>
-              <th class="px-6 py-5 leading-none">ອ້າງອີງ (Ref MRF)</th>
-              <th class="px-6 py-5 leading-none">ອອກຈາກສາງ</th>
-              <th class="px-6 py-5 text-center leading-none">ສະຖານະ</th>
-              <th class="px-6 py-5 text-center leading-none w-24 shadow-inner">Actions</th>
+            <tr class="italic">
+              <th class="px-8 py-5">ເລກທີ GIN / ວັນທີ</th>
+              <th class="px-8 py-5">ອ້າງອີງ (Ref MRF)</th>
+              <th class="px-8 py-5">ອອກຈາກສາງ</th>
+              <th class="px-8 py-5 text-center">ສະຖານະ</th>
+              <th class="px-8 py-5 text-center shadow-inner w-48">ຈັດການ</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-50/50">
+          <tbody class="divide-y divide-gray-50">
             <template v-if="loading && items.length === 0">
                <tr v-for="i in 5" :key="i" class="animate-pulse">
-                  <td v-for="j in 5" :key="j" class="px-6 py-6"><div class="h-10 bg-gray-50/50 rounded-xl w-full"></div></td>
+                  <td colspan="5" class="px-8 py-6"><div class="h-10 bg-gray-50 rounded-2xl w-full"></div></td>
                </tr>
             </template>
             <tr v-else-if="items.length === 0 && !loading">
-              <td colspan="5" class="py-24 text-center">
-                <div class="flex flex-col items-center gap-4 opacity-20 translate-y-4">
-                  <FileOutput class="w-16 h-16 text-gray-400" />
-                  <p class="text-[11px] font-black uppercase tracking-widest italic leading-none">ບໍ່ມີຂໍ້ມູນໃບເບີກຈ່າຍທີ່ຈະສະແດງ</p>
+              <td colspan="5" class="px-8 py-24 text-center">
+                <div class="flex flex-col items-center gap-4 opacity-20">
+                  <FileOutput class="w-20 h-20 text-gray-300" />
+                  <p class="text-[11px] font-black uppercase tracking-[0.4em] italic leading-none">ບໍ່ມີຂໍ້ມູນໃບເບີກຈ່າຍທີ່ຈະສະແດງ</p>
                 </div>
               </td>
             </tr>
             <tr 
               v-for="item in items" 
               :key="item.id"
-              class="group hover:bg-emerald-50/[0.01] transition-colors cursor-pointer"
+              class="group hover:bg-gray-50/50 transition-colors cursor-pointer"
               @click="openView(item.id)"
             >
-              <td class="px-6 py-5">
+              <td class="px-8 py-6">
                 <div class="flex flex-col gap-1.5">
                   <span class="text-xs font-black text-emerald-600 tracking-tight leading-none group-hover:underline decoration-emerald-200 underline-offset-4 uppercase">{{ item.ginNumber }}</span>
-                  <div class="flex items-center gap-1.5 text-[11px] text-gray-400 font-black uppercase tracking-widest italic leading-none opacity-60">
+                  <div class="flex items-center gap-1.5 text-[10px] text-gray-400 font-black uppercase tracking-widest italic leading-none opacity-60">
                     <Calendar class="w-3 h-3 opacity-40 shrink-0" />
                     {{ formatDate(item.issueDate) }}
                   </div>
                 </div>
               </td>
-              <td class="px-6 py-5">
-                 <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-gray-50/50 border border-gray-100 rounded-xl text-[11px] font-black text-gray-400 font-mono tracking-widest shadow-sm leading-none group-hover:bg-white transition-colors">
+              <td class="px-8 py-6">
+                 <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-gray-50 border border-gray-100 rounded-xl text-[10px] font-black text-gray-400 font-mono tracking-widest shadow-sm leading-none group-hover:bg-white transition-colors">
                    <FileText class="w-3.5 h-3.5 opacity-30 shrink-0" />
                    {{ item.materialRequisition?.mrfNumber || 'MANUAL_ENTRY' }}
                  </div>
               </td>
-              <td class="px-6 py-5">
+              <td class="px-8 py-6">
                 <div class="flex items-center gap-3">
-                  <div class="w-9 h-9 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center text-gray-300 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-sm">
+                  <div class="w-10 h-10 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center text-gray-300 group-hover:bg-emerald-500 group-hover:text-white transition-all shadow-sm">
                     <Warehouse class="w-4.5 h-4.5" />
                   </div>
                   <div class="flex flex-col gap-1">
-                     <span class="font-black text-gray-800 text-[11px] tracking-tight leading-none truncate max-w-[120px] uppercase">{{ item.warehouse?.name }}</span>
-                     <span class="text-[11px] text-gray-400 font-black uppercase tracking-widest leading-none opacity-50">{{ item.warehouse?.code || '---' }}</span>
+                     <span class="font-black text-gray-900 text-[11px] tracking-tight leading-none truncate max-w-[120px] uppercase group-hover:text-primary transition-colors">{{ item.warehouse?.name }}</span>
+                     <span class="text-[10px] text-gray-400 font-black uppercase tracking-widest leading-none opacity-50">{{ item.warehouse?.code || '---' }}</span>
                   </div>
                 </div>
               </td>
-              <td class="px-6 py-5 text-center">
+              <td class="px-8 py-6 text-center">
                 <div class="flex justify-center">
                   <span 
-                    class="px-3.5 py-1.5 rounded-xl border text-[11px] font-black uppercase tracking-widest flex items-center gap-2 shadow-sm transition-all leading-none bg-white font-lao"
+                    class="px-3.5 py-1.5 rounded-xl border text-[10px] font-black uppercase tracking-widest flex items-center gap-2 shadow-sm transition-all leading-none bg-white"
                     :class="getStatusInfo(item.status).class"
                   >
                     <div class="w-1.5 h-1.5 rounded-full animate-pulse" :class="item.status === 'issued' ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]' : (item.status === 'pending' ? 'bg-amber-500' : 'bg-blue-500')"></div>
@@ -294,17 +295,17 @@ const getStatusInfo = (status: string) => {
                   </span>
                 </div>
               </td>
-              <td class="px-6 py-5 text-center border-l border-gray-50/50" @click.stop>
-                <div class="flex items-center justify-center gap-1.5 translate-x-1 group-hover:translate-x-0 transition-transform">
-                   <button @click="openView(item.id)" class="p-2.5 transition-all text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-xl shadow-sm bg-white active:scale-95" title="ເບິ່ງລາຍລະອຽດ">
+              <td class="px-8 py-6 text-center border-l border-gray-50/50" @click.stop>
+                <div class="flex items-center justify-center gap-2 translate-x-1 group-hover:translate-x-0 transition-transform">
+                   <button @click="openView(item.id)" class="p-3 transition-all text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-2xl shadow-sm bg-white active:scale-95 border border-gray-100" title="ເບິ່ງລາຍລະອຽດ">
                      <Eye class="w-4.5 h-4.5" />
                    </button>
                    
-                   <button @click="handlePrint(item.id)" class="p-2.5 bg-white text-gray-400 hover:text-blue-500 hover:bg-blue-50 rounded-xl shadow-sm active:scale-95" title="ພິມ"><Printer class="w-4.5 h-4.5" /></button>
+                   <button @click="handlePrint(item.id)" class="p-3 bg-white text-gray-400 hover:text-blue-500 hover:bg-blue-50 rounded-2xl shadow-sm active:scale-95 border border-gray-100" title="ພິມ"><Printer class="w-4.5 h-4.5" /></button>
                    
                    <button 
                      @click="handleDownloadPDF(item.id)" 
-                     class="p-2.5 rounded-xl shadow-sm active:scale-95 transition-all flex items-center justify-center min-w-[40px]"
+                     class="p-3 rounded-2xl shadow-sm active:scale-95 transition-all flex items-center justify-center min-w-[44px] border border-gray-100"
                      :class="downloadingId === item.id ? 'bg-emerald-50 text-emerald-500' : 'bg-white text-gray-400 hover:text-emerald-500 hover:bg-emerald-50'"
                      title="ດາວໂຫລດ PDF"
                    >
@@ -312,11 +313,11 @@ const getStatusInfo = (status: string) => {
                       <Download v-else class="w-4.5 h-4.5" />
                    </button>
 
-                   <button v-if="can('issues.edit')" @click="openEdit(item.id)" class="p-2.5 transition-all text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl shadow-sm bg-white active:scale-95" title="ແກ້ໄຂ">
+                   <button v-if="can('issues.edit')" @click="openEdit(item.id)" class="p-3 transition-all text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-2xl shadow-sm bg-white active:scale-95 border border-gray-100" title="ແກ້ໄຂ">
                      <Edit class="w-4.5 h-4.5" />
                    </button>
                    
-                   <button v-if="can('issues.delete')" @click="deleteItem(item.id)" class="p-2.5 transition-all text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl shadow-sm bg-white active:scale-95" title="ລຶບ">
+                   <button v-if="can('issues.delete')" @click="deleteItem(item.id)" class="p-3 transition-all text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-2xl shadow-sm bg-white active:scale-95 border border-gray-100" title="ລຶບ">
                      <Trash2 class="w-4.5 h-4.5" />
                    </button>
                 </div>
@@ -327,8 +328,8 @@ const getStatusInfo = (status: string) => {
       </div>
 
       <!-- Pagination Section -->
-      <div v-if="totalItems > 0" class="px-8 py-5 border-t border-gray-100 bg-gray-50/30 flex items-center justify-between">
-        <p class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] italic leading-none">TOTAL {{ totalItems }} GIN RECORDS</p>
+      <div v-if="totalItems > 0" class="border-t border-gray-50 px-10 py-6 bg-gray-50/30 flex items-center justify-between">
+        <p class="text-[10px] font-black text-gray-400 uppercase tracking-widest italic opacity-60 leading-none">ທັງໝົດ {{ totalItems }} ລາຍການ GIN</p>
         <UiPagination 
           v-model:current-page="currentPage"
           :total-pages="Math.ceil(totalItems / perPage)"
@@ -357,7 +358,7 @@ const getStatusInfo = (status: string) => {
     <div v-if="ginToDownload" class="fixed top-0 left-0 w-[21cm] opacity-[0.01] pointer-events-none -z-[9999] bg-white">
       <GoodsIssuePrintLayout ref="downloadRef" :gin="ginToDownload" />
     </div>
-  </div>
+  </UiPageContainer>
 </template>
 
 <style scoped>
@@ -365,7 +366,7 @@ const getStatusInfo = (status: string) => {
   height: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(16, 185, 129, 0.05);
+  background: rgba(16, 185, 129, 0.1);
   border-radius: 10px;
 }
 </style>

@@ -21519,6 +21519,7 @@ async function seedRoles() {
         "dashboard.*",
         "inventory.*",
         "procurement.*",
+        "purchase_orders.*",
         "receipts.*",
         "requisitions.*",
         "issues.*",
@@ -21533,17 +21534,20 @@ async function seedRoles() {
         "branches.*",
         "accounts.*",
         "jobs.*",
-        "system.view",
+        "system.*",
+        "users.*",
+        "roles.*",
+        "cycle_counts.*",
+        "adjustments.*",
         "procurement.approve",
         "requisitions.approve"
       ]), null],
       ["\u0E9E\u0EB0\u0E99\u0EB1\u0E81\u0E87\u0EB2\u0E99\u0E9A\u0EB1\u0E99\u0E8A\u0EB5\u0EAA\u0EB2\u0E87", JSON.stringify([
         "dashboard.view",
         "dashboard.valuation",
-        "procurement.view",
-        "procurement.create",
-        "procurement.edit",
-        "procurement.delete",
+        "purchase_orders.view",
+        "purchase_orders.create",
+        "purchase_orders.edit",
         "receipts.view",
         "receipts.create",
         "receipts.edit",
@@ -21560,8 +21564,7 @@ async function seedRoles() {
         "accounts.view",
         "accounts.create",
         "accounts.edit",
-        "reports.stock",
-        "reports.valuation",
+        "reports.inventory",
         "reports.procurement",
         "reports.accounting",
         "system.view"
@@ -21589,7 +21592,7 @@ async function seedRoles() {
         "categories.view",
         "units.view",
         "branches.view",
-        "reports.stock",
+        "reports.inventory",
         "reports.issuance"
       ]), null]
     ];

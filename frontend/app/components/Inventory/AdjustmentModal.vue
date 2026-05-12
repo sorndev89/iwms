@@ -477,11 +477,11 @@ const modalTitle = computed(() => {
               <table class="w-full text-xs text-left border-collapse">
                 <thead class="sticky top-0 z-10 bg-gray-50/80 backdrop-blur-md">
                   <tr class="uppercase tracking-[0.2em] font-black text-gray-500 border-b border-gray-200">
-                    <th class="px-6 py-4">ເລືອກວັດສະດຸ</th>
-                    <th class="px-6 py-4">ບ່ອນເກັບ</th>
-                    <th class="px-6 py-4 text-center">ຍອດເດີມ</th>
-                    <th class="px-6 py-4 text-center">ປັບປຸງ (+/-)</th>
-                    <th class="px-6 py-4">ສາເຫດປັບປຸງ</th>
+                    <th class="px-6 py-4 min-w-[280px]">ເລືອກວັດສະດຸ</th>
+                    <th class="px-6 py-4 min-w-[180px]">ບ່ອນເກັບ</th>
+                    <th class="px-6 py-4 text-center min-w-[100px]">ຍອດເດີມ</th>
+                    <th class="px-6 py-4 text-center min-w-[160px]">ປັບປຸງ (+/-)</th>
+                    <th class="px-6 py-4 min-w-[250px]">ສາເຫດປັບປຸງ</th>
                     <th v-if="!readonly" class="px-6 py-4 w-16"></th>
                   </tr>
                 </thead>
@@ -516,7 +516,7 @@ const modalTitle = computed(() => {
                         <ChevronDown class="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-300 pointer-events-none" />
                       </div>
                     </td>
-                    <td class="px-6 py-5 text-center">
+                    <td class="px-6 py-5 text-center min-w-[100px]">
                       <div class="inline-flex flex-col items-center gap-1">
                         <div class="px-3 py-1.5 bg-gray-50 border border-gray-200 rounded-xl text-[11px] font-black text-gray-400 font-mono shadow-inner">
                            {{ Number(item.currentQty || 0).toLocaleString() }}
@@ -524,7 +524,7 @@ const modalTitle = computed(() => {
                         <span class="text-[11px] font-black text-gray-300 uppercase tracking-widest italic opacity-60">System Qty</span>
                       </div>
                     </td>
-                    <td class="px-6 py-5">
+                    <td class="px-6 py-5 min-w-[160px]">
                       <div class="flex items-center gap-2">
                         <button 
                           v-if="!readonly"

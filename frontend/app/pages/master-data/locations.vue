@@ -228,136 +228,142 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="space-y-5">
-    <!-- Page Header -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1 font-sans">
-      <div>
-        <h1 class="text-lg font-black text-primary tracking-tight flex items-center gap-2">
-          <MapPin class="w-6 h-6" />
-          ຈັດການສະຖານທີ່ເກັບມ້ຽນ
-        </h1>
-        <p class="text-gray-600 text-xs mt-1.5 font-medium italic opacity-70 uppercase tracking-widest leading-none">ຈັດການຈຸດເກັບເຄື່ອງພາຍໃນແຕ່ລະສາງ (Shelf, Row, Level) ເພື່ອຄວາມຊັດເຈນ</p>
+  <div class="space-y-5 font-lao pb-10">
+    <!-- Page Header (Standardized Raw Style) -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 px-1">
+      <div class="flex items-center gap-3">
+        <div class="p-2.5 bg-primary/5 rounded-xl border border-primary/10 shadow-sm transition-transform">
+          <MapPin class="w-5 h-5 text-primary shadow-sm" />
+        </div>
+        <div>
+          <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ຈັດການສະຖານທີ່ເກັບມ້ຽນ (Location Management)</h1>
+          <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ຈັດການຈຸດເກັບເຄື່ອງພາຍໃນແຕ່ລະສາງ (Shelf, Row, Level) ເພື່ອຄວາມຊັດເຈນ</p>
+        </div>
       </div>
-      <button
-        @click="openAdd"
-        class="inline-flex items-center gap-1.5 px-5 py-2.5 bg-primary text-white text-xs font-black rounded-xl hover:bg-primary/90 transition-all shadow-md shadow-primary/20 hover:shadow-lg hover:shadow-primary/30 hover:-translate-y-0.5 uppercase tracking-widest"
-      >
-        <Plus class="w-4 h-4" />
-        ເພີ່ມຈຸດເກັບໃໝ່
-      </button>
+      <div class="flex items-center gap-2">
+        <button
+          @click="openAdd"
+          class="btn-primary flex items-center gap-2 text-xs uppercase tracking-widest"
+        >
+          <Plus class="w-4 h-4" />
+          ເພີ່ມຈຸດເກັບໃໝ່
+        </button>
+      </div>
     </div>
 
     <!-- Filters & Search Bar -->
-    <div class="bg-white rounded-2xl p-4 shadow-sm border border-gray-200 font-sans mx-1">
+    <div class="bg-white rounded-xl p-4 shadow-sm border border-gray-300 font-sans mx-1">
       <div class="flex flex-col md:flex-row gap-4">
         <!-- Search Area -->
         <div class="relative flex-grow group">
-          <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none group-focus-within:text-primary transition-colors" />
+          <Search class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none group-focus-within:text-primary transition-colors" />
           <input
             v-model="search"
             type="text"
             placeholder="ຄົ້ນຫາຊື່ ຫຼື ລະຫັດຈຸດເກັບເຄື່ອງ..."
-            class="w-full pl-10 pr-4 py-3 bg-gray-50/80 border border-gray-200 rounded-xl text-xs font-bold text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all uppercase tracking-tighter"
+            class="w-full pl-10 pr-4 py-3 bg-slate-50/80 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all"
           />
         </div>
         <!-- Warehouse Filter -->
         <div class="w-full md:w-72 relative group">
-           <Building class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none group-focus-within:text-primary transition-colors" />
+           <Building class="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none group-focus-within:text-primary transition-colors" />
            <select 
              v-model="filterWarehouseId" 
-             class="w-full pl-10 pr-10 py-3 bg-gray-50/80 border border-gray-200 rounded-xl text-xs font-black text-gray-700 focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all appearance-none cursor-pointer font-sans shadow-sm"
+             class="w-full pl-12 pr-10 py-3 bg-slate-50/50 border border-slate-200 rounded-xl text-xs font-black text-gray-700 focus:outline-none focus:ring-4 focus:ring-primary/10 transition-all appearance-none cursor-pointer shadow-sm"
            >
-             <option :value="null">ທັງໝົດ</option>
+             <option :value="null">ສາງທັງໝົດ (All Warehouses)</option>
              <option v-for="wh in (warehouses as Warehouse[])" :key="wh.id" :value="wh.id">
                {{ wh.name }} ({{ wh.code || 'NO-CODE' }})
              </option>
            </select>
-           <ChevronDown class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
+           <ChevronDown class="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
         </div>
       </div>
     </div>
 
     <!-- Data Table -->
-    <div class="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden font-sans mx-1 transition-all hover:shadow-md hover:shadow-gray-100/50">
+    <div class="table-container transition-all hover:shadow-xl hover:shadow-gray-200/50">
       <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-xs text-left">
+        <table class="table-modern">
           <thead>
-            <tr class="bg-gray-50/80 border-b border-gray-200">
-              <th class="px-6 py-4 w-16 text-xs font-black text-gray-600 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors" @click="toggleSort('id')">
-                <div class="flex items-center gap-1">
+            <tr class="italic">
+              <th class="cursor-pointer hover:text-primary transition-colors" @click="toggleSort('id')">
+                <div class="flex items-center gap-2">
                   ID
                   <ArrowUpDown v-if="sortBy !== 'id'" class="w-3 h-3 opacity-30" />
                   <ChevronUp v-else-if="sortDirection === 'asc'" class="w-3 h-3 text-primary" />
                   <ChevronDown v-else class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-6 py-4 text-xs font-black text-gray-600 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors" @click="toggleSort('warehouse_id')">
-                <div class="flex items-center gap-1">
+              <th class="cursor-pointer hover:text-primary transition-colors" @click="toggleSort('warehouse_id')">
+                <div class="flex items-center gap-2">
                    ສາງສິນຄ້າ
                    <ArrowUpDown v-if="sortBy !== 'warehouse_id'" class="w-3 h-3 opacity-30" />
                    <ChevronUp v-else-if="sortDirection === 'asc'" class="w-3 h-3 text-primary" />
                    <ChevronDown v-else class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-6 py-4 text-xs font-black text-gray-600 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors" @click="toggleSort('code')">
-                <div class="flex items-center gap-1">
+              <th class="cursor-pointer hover:text-primary transition-colors" @click="toggleSort('code')">
+                <div class="flex items-center gap-2">
                    ລະຫັດຈຸດເກັບ
                    <ArrowUpDown v-if="sortBy !== 'code'" class="w-3 h-3 opacity-30" />
                    <ChevronUp v-else-if="sortDirection === 'asc'" class="w-3 h-3 text-primary" />
                    <ChevronDown v-else class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-6 py-4 text-xs font-black text-gray-600 uppercase tracking-widest cursor-pointer hover:text-primary transition-colors" @click="toggleSort('name')">
-                <div class="flex items-center gap-1">
+              <th class="cursor-pointer hover:text-primary transition-colors" @click="toggleSort('name')">
+                <div class="flex items-center gap-2">
                    ຊື່ສະຖານທີ່ເກັບ
                    <ArrowUpDown v-if="sortBy !== 'name'" class="w-3 h-3 opacity-30" />
                    <ChevronUp v-else-if="sortDirection === 'asc'" class="w-3 h-3 text-primary" />
                    <ChevronDown v-else class="w-3 h-3 text-primary" />
                 </div>
               </th>
-              <th class="px-6 py-4 text-center text-xs font-black text-gray-600 uppercase tracking-widest w-24 shadow-inner">ຈັດການ</th>
+              <th class="text-center w-32">ຈັດການ</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody class="divide-y divide-gray-50">
             <template v-if="loading && locations.length === 0">
-              <UiSkeleton type="table-row" :count="perPage" />
+              <tr v-for="i in perPage" :key="i" class="animate-pulse">
+                <td colspan="5" class="px-5 py-4"><div class="h-10 bg-slate-50 rounded-2xl w-full"></div></td>
+              </tr>
             </template>
-            <tr v-for="loc in (locations as LocationItem[])" :key="loc.id ?? 0" class="hover:bg-primary/[0.01] transition-colors group">
-              <td class="px-6 py-4 font-black text-gray-600 tracking-tighter">{{ loc.id }}</td>
-              <td class="px-6 py-4">
-                <div class="flex items-center gap-2">
-                   <div class="p-2 bg-blue-50 text-blue-500 rounded-xl border border-blue-100 shadow-sm opacity-80">
-                     <Building class="w-3.5 h-3.5" />
+            <tr v-for="loc in (locations as LocationItem[])" :key="loc.id ?? 0" class="hover:bg-primary/[0.01] transition-colors group cursor-pointer" @click="openEdit(loc.id!)">
+              <td class="px-5 py-4 text-xs font-black text-slate-400 tracking-tighter tabular-nums">{{ loc.id }}</td>
+              <td class="px-5 py-4">
+                <div class="flex items-center gap-3">
+                   <div class="w-10 h-10 bg-slate-50 text-slate-300 rounded-xl flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
+                     <Building class="w-4.5 h-4.5 shadow-sm" />
                    </div>
                    <div class="flex flex-col">
-                     <span class="font-black text-primary leading-none uppercase text-[11px]">{{ loc.warehouse?.name || '---' }}</span>
-                     <span class="text-[11px] text-gray-400 font-bold tracking-widest uppercase mt-1 italic opacity-60">{{ loc.warehouse?.code || 'NO-CODE' }}</span>
+                     <span class="font-black text-slate-900 leading-none uppercase text-xs group-hover:text-primary transition-colors">{{ loc.warehouse?.name || '---' }}</span>
+                     <span class="text-[10px] text-slate-400 font-black uppercase tracking-widest mt-1 opacity-60 leading-none italic">{{ loc.warehouse?.code || 'NO-CODE' }}</span>
                    </div>
                 </div>
               </td>
-              <td class="px-6 py-4">
-                <span class="px-2.5 py-1 bg-gray-50 text-gray-700 rounded-lg font-mono font-black text-[11px] uppercase tracking-widest border border-gray-200/50 shadow-sm opacity-80">
-                   {{ loc.code || '---' }}
-                </span>
+              <td class="px-5 py-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-100 rounded-xl shadow-sm leading-none group-hover:bg-white transition-colors">
+                   <Box class="w-3.5 h-3.5 text-primary/40" />
+                   <span class="text-[11px] font-black text-primary uppercase tracking-widest">{{ loc.code || '---' }}</span>
+                </div>
               </td>
-              <td class="px-6 py-4">
+              <td class="px-5 py-4">
                  <div class="flex items-center gap-2">
-                    <Box class="w-3 h-3 text-gray-300 opacity-60" />
-                    <span class="font-bold text-gray-900 tracking-tight text-xs uppercase">{{ loc.name }}</span>
+                    <span class="font-black text-slate-900 tracking-tight text-xs uppercase group-hover:text-primary transition-colors">{{ loc.name }}</span>
                  </div>
               </td>
-              <td class="px-6 py-4 text-center">
-                <div class="flex items-center justify-center gap-1">
-                  <button @click="openEdit(loc.id!)" class="p-2 bg-gray-50 text-gray-600 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm transform active:scale-95"><Edit3 class="w-4 h-4" /></button>
-                  <button @click="confirmDelete(loc.id!)" class="p-2 bg-gray-50 text-gray-600 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all shadow-sm transform active:scale-95"><Trash2 class="w-4 h-4" /></button>
+              <td class="px-5 py-4 text-center border-l border-slate-50/50" @click.stop>
+                <div class="flex items-center justify-center gap-2">
+                  <button @click="openEdit(loc.id!)" class="p-2.5 bg-slate-50 text-slate-400 hover:text-primary hover:bg-primary/10 rounded-xl transition-all shadow-sm border border-transparent hover:border-primary/20 transform active:scale-95"><Edit3 class="w-4 h-4 shadow-sm" /></button>
+                  <button @click="confirmDelete(loc.id!)" class="p-2.5 bg-slate-50 text-slate-400 hover:text-rose-500 hover:bg-rose-50 rounded-xl transition-all shadow-sm border border-transparent hover:border-rose-200 transform active:scale-95"><Trash2 class="w-4 h-4 shadow-sm" /></button>
                 </div>
               </td>
             </tr>
             <tr v-if="locations.length === 0 && !loading">
-              <td colspan="5" class="px-6 py-24 text-center">
-                <div class="flex flex-col items-center gap-3 opacity-20 group hover:opacity-100 transition-opacity">
-                  <Box class="w-12 h-12 mb-2 group-hover:scale-110 transition-transform duration-700" />
-                  <p class="text-[11px] font-black uppercase tracking-widest">ບໍ່ພົບຂໍ້ມູນສະຖານທີ່ເກັບມ້ຽນ</p>
+              <td colspan="5" class="px-5 py-24 text-center">
+                <div class="flex flex-col items-center gap-4 opacity-20 group hover:opacity-100 transition-opacity">
+                  <MapPin class="w-20 h-20 text-slate-300 group-hover:scale-110 transition-transform duration-700" />
+                  <p class="text-[11px] font-black uppercase tracking-[0.4em] italic leading-none">ບໍ່ພົບຂໍ້ມູນສະຖານທີ່ເກັບມ້ຽນ</p>
                 </div>
               </td>
             </tr>
@@ -366,7 +372,7 @@ onMounted(() => {
       </div>
 
       <!-- Pagination -->
-      <div v-if="totalItems > 0" class="border-t border-gray-50 px-6 py-4 bg-gray-50/20">
+      <div v-if="totalItems > 0" class="border-t border-slate-100 px-5 py-3 bg-slate-50/20">
         <UiPagination
           :current-page="currentPage"
           :total-pages="totalPages"
@@ -378,22 +384,17 @@ onMounted(() => {
       </div>
     </div>
 
-    <!-- Modals -->
-    <LocationModal 
-      :show="showModal" 
-      :id="selectedLocationId" 
-      @close="showModal = false" 
-      @saved="fetchLocations" 
-    />
+    <!-- Location Modal -->
+    <LocationModal :show="showModal" :id="selectedLocationId" @close="showModal = false" @saved="fetchLocations" />
   </div>
 </template>
 
 <style scoped>
 .custom-scrollbar::-webkit-scrollbar {
-  width: 3px;
+  height: 4px;
 }
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.05);
+  background: rgba(var(--primary-rgb), 0.1);
   border-radius: 10px;
 }
 </style>

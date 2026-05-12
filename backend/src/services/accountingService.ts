@@ -14,7 +14,7 @@ import {
   materialRequisitions,
   purchaseOrders,
   units,
-  locations
+  locations, inventoryAdjustments, adjustmentItems
 } from '../db/schema';
 import { eq, inArray, sql } from 'drizzle-orm';
 
@@ -266,6 +266,90 @@ export class AccountingService {
         { accountId: receivableAccs[0].id, debit: totalAmount.toString(), credit: '0', description: `Accounts Receivable for SO ${so.orderNumber}` },
         { accountId: revenueAccs[0].id, debit: '0', credit: totalAmount.toString(), description: `Sales Revenue for SO ${so.orderNumber}` }
       ]
+    });
+  }
+
+  /**
+   * Post entry for Inventory Adjustment (ADJ)
+   */
+  static async postAdjustmentEntry(tx: any, adjustmentId: number) {
+    const adjData = await tx.select().from(inventoryAdjustments).where(eq(inventoryAdjustments.id, adjustmentId)).limit(1);
+    if (!adjData.length) return null;
+    const adj = adjData[0];
+
+    const items = await tx.select({
+      variance: adjustmentItems.variance,
+      materialId: adjustmentItems.materialId,
+      assetAccountId: categories.accountId,
+      avgCost: materials.avgCost
+    })
+    .from(adjustmentItems)
+    .leftJoin(materials, eq(adjustmentItems.materialId, materials.id))
+    .leftJoin(categories, eq(materials.categoryId, categories.id))
+    .where(eq(adjustmentItems.adjustmentId, adjustmentId));
+
+    let totalGain = 0;
+    let totalLoss = 0;
+    const inventoryLines: Record<number, number> = {}; // AccountID -> NetAmount
+    const defaultAssetAccount = await this.getDefaultInventoryAccount(tx);
+
+    for (const item of items) {
+      const assetAccountId = item.assetAccountId || defaultAssetAccount;
+      const lineAmount = Number(item.variance) * Number(item.avgCost || 0);
+
+      if (lineAmount > 0) totalGain += lineAmount;
+      else if (lineAmount < 0) totalLoss += Math.abs(lineAmount);
+
+      if (assetAccountId) {
+        inventoryLines[assetAccountId] = (inventoryLines[assetAccountId] || 0) + lineAmount;
+      }
+    }
+
+    const journalItems: any[] = [];
+
+    // 1. Inventory Lines
+    for (const [accId, amt] of Object.entries(inventoryLines)) {
+      if (amt === 0) continue;
+      journalItems.push({
+        accountId: Number(accId),
+        debit: amt > 0 ? amt.toString() : '0',
+        credit: amt < 0 ? Math.abs(amt).toString() : '0',
+        description: amt > 0 ? 'Inventory Adjustment (Gain)' : 'Inventory Adjustment (Loss)'
+      });
+    }
+
+    // 2. Contra Accounts (Gain/Loss)
+    if (totalGain > 0) {
+      const gainAccountId = await this.getSettingAccountId(tx, 'inventory_adjustment_gain_account');
+      if (gainAccountId) {
+        journalItems.push({
+          accountId: gainAccountId,
+          debit: '0',
+          credit: totalGain.toString(),
+          description: 'Inventory Adjustment Gain Revenue'
+        });
+      }
+    }
+
+    if (totalLoss > 0) {
+      const lossAccountId = await this.getSettingAccountId(tx, 'inventory_adjustment_loss_account');
+      if (lossAccountId) {
+        journalItems.push({
+          accountId: lossAccountId,
+          debit: totalLoss.toString(),
+          credit: '0',
+          description: 'Inventory Adjustment Loss Expense'
+        });
+      }
+    }
+
+    if (journalItems.length === 0) return null;
+
+    return await this.postJournalEntry(tx, {
+      date: adj.adjustDate,
+      referenceNo: adj.adjustmentNumber,
+      description: `Auto-generated from Adjustment #${adj.adjustmentNumber}`,
+      items: journalItems
     });
   }
 

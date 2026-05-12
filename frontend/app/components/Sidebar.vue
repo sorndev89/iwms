@@ -30,10 +30,7 @@ const filteredMenuGroups = computed(() => {
       // Check item with children (Dropdown)
       // Show if at least one child is accessible
       const visibleChildren = item.children.filter((child: any) => !child.permission || can(child.permission))
-      if (visibleChildren.length > 0) {
-        return { ...item, children: visibleChildren }
-      }
-      return false
+      return visibleChildren.length > 0
     }).map(item => {
        // If it has children, we need to return the version with filtered children
        if (item.children) {
@@ -70,6 +67,18 @@ watch(() => route.path, () => {
 })
 
 const toggleSubmenu = (title: string) => {
+  // If sidebar is collapsed, expand it first
+  if (isCollapsed.value) {
+    uiStore.setSidebarCollapsed(false)
+    // Small delay to allow sidebar to expand before opening submenu
+    setTimeout(() => {
+      if (!openSubmenus.value.includes(title)) {
+        openSubmenus.value.push(title)
+      }
+    }, 100)
+    return
+  }
+
   const index = openSubmenus.value.indexOf(title)
   if (index > -1) {
     openSubmenus.value.splice(index, 1)

@@ -17,6 +17,7 @@ import { eq, desc, like, and, sql, asc, aliasedTable, or, gte, lte } from 'drizz
 import { success, error, created, notFound } from '../../utils/response';
 import { AuditService } from '../../utils/audit';
 import { InventoryService } from '../../services/inventoryService';
+import { AccountingService } from '../../services/accountingService';
 
 const users_requester = aliasedTable(users, 'users_requester');
 
@@ -196,6 +197,9 @@ export class GoodsIssueNoteController {
           .set({ status: 'issued' })
           .where(eq(materialRequisitions.id, mrId));
 
+        // 4. Post Accounting Entry
+        await AccountingService.postGinEntry(tx, ginId);
+
         return ginId;
       });
 
@@ -307,6 +311,9 @@ export class GoodsIssueNoteController {
             remainingQty -= takeQty;
           }
         }
+
+        // 4. Post Accounting Entry
+        await AccountingService.postGinEntry(tx, id);
       });
 
       // Get new values
