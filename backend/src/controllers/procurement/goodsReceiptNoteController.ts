@@ -112,6 +112,11 @@ export class GoodsReceiptNoteController {
     const transaction = await db.transaction(async (tx) => {
       try {
         const { poId, warehouseId, receiptDate, notes, items, receivedBy } = req.body;
+        const receivedByUserId = Number(receivedBy || (req as any).user?.id);
+
+        if (!receivedByUserId) {
+          throw new Error('Missing receiver user');
+        }
 
         // 1. Generate Formatted GRN Number (GRN-YYYYMM-XXXX)
         const date = new Date();
@@ -142,7 +147,7 @@ export class GoodsReceiptNoteController {
           receiptDate: new Date(receiptDate),
           status: 'completed',
           notes,
-          receivedBy
+          receivedBy: receivedByUserId
         });
 
         const grnId = grnResult.insertId;
@@ -209,7 +214,7 @@ export class GoodsReceiptNoteController {
             referenceType: 'GRN',
             referenceId: grnId,
             referenceNumber: grnNumber,
-            userId: receivedBy,
+            userId: receivedByUserId,
             transactionDatetime: new Date()
           });
         }
@@ -321,6 +326,11 @@ export class GoodsReceiptNoteController {
     const result = await db.transaction(async (tx) => {
       try {
         const { poId, warehouseId, receiptDate, notes, items, receivedBy } = req.body;
+        const receivedByUserId = Number(receivedBy || (req as any).user?.id);
+
+        if (!receivedByUserId) {
+          throw new Error('Missing receiver user');
+        }
 
         // Get old values
         const oldGrnHeaderRows = await tx.select().from(goodsReceiptNotes).where(eq(goodsReceiptNotes.id, grnId)).limit(1);
@@ -358,7 +368,7 @@ export class GoodsReceiptNoteController {
               referenceType: 'GRN',
               referenceId: grnId,
               referenceNumber: `${oldGrnHeader.grnNumber}-REV`,
-              userId: receivedBy,
+              userId: receivedByUserId,
               transactionDatetime: new Date()
             });
           }
@@ -372,7 +382,7 @@ export class GoodsReceiptNoteController {
             warehouseId,
             receiptDate: new Date(receiptDate),
             notes,
-            receivedBy,
+            receivedBy: receivedByUserId,
             updatedAt: new Date()
           })
           .where(eq(goodsReceiptNotes.id, grnId));
@@ -434,7 +444,7 @@ export class GoodsReceiptNoteController {
             referenceType: 'GRN',
             referenceId: grnId,
             referenceNumber: oldGrnHeader.grnNumber,
-            userId: receivedBy,
+            userId: receivedByUserId,
             transactionDatetime: new Date()
           });
         }

@@ -3,7 +3,6 @@ import { ref, onMounted } from 'vue'
 import { 
   Landmark, 
   Save, 
-  RefreshCcw, 
   Settings2,
   Info,
   ChevronRight
@@ -111,9 +110,6 @@ onMounted(fetchData)
         </div>
       </div>
       <div class="flex items-center gap-3">
-        <button @click="fetchData" class="p-3 text-gray-300 hover:text-primary transition-all hover:rotate-180 duration-500 rounded-xl hover:bg-primary/5 border border-gray-100 bg-white shadow-sm">
-          <RefreshCcw class="w-4 h-4" />
-        </button>
         <button 
           @click="saveSettings" 
           :disabled="isSaving"

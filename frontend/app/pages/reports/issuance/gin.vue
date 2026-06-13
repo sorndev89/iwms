@@ -153,7 +153,6 @@ onMounted(fetchData)
           <p class="text-[11px] font-black text-rose-400 uppercase tracking-widest mb-2">Total Issued Value</p>
           <div class="flex items-end gap-2">
             <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ formatCurrency(metrics.totalVal) }}</p>
-            <span class="text-xs font-black text-slate-300 mb-1.5 uppercase tracking-widest">KIP</span>
           </div>
         </div>
         <div class="px-5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
@@ -230,7 +229,6 @@ onMounted(fetchData)
               <td class="py-4 text-right pr-6">
                 <div class="flex flex-col items-end">
                    <span class="font-black text-rose-600 text-sm tabular-nums tracking-tighter">{{ formatCurrency(row.totalValue || 0) }}</span>
-                   <span class="text-[11px] font-black text-slate-300 uppercase tracking-widest mt-0.5 leading-none">KIP</span>
                 </div>
               </td>
               <td class="py-4 text-center">

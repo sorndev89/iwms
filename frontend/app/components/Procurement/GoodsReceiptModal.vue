@@ -99,9 +99,9 @@ const fetchData = async () => {
 
   try {
     const [poRes, locRes, whRes] = await Promise.all([
-      api.get('/procurement/purchase-orders', { status: 'approved,partial', page: 1, per_page: 200 }),
-      api.get('/locations', { page: 1, per_page: 500 }),
-      api.get('/warehouses', { page: 1, per_page: 100 })
+      api.get('/procurement/purchase-orders', { status: 'approved,partial,pending', page: 1, limit: 200 }),
+      api.get('/locations', { page: 1, limit: 500 }),
+      api.get('/warehouses', { page: 1, limit: 100 })
     ])
 
     pendingPOs.value = poRes.data || poRes

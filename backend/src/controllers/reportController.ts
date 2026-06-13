@@ -146,33 +146,62 @@ export class ReportController {
     } catch (err: any) { return error(res, err.message); }
   }
 
-  // 5. Accounting: Expense Summary (by Job)
+  // 5. Accounting: Expense Summary (Material Balance style)
   static async expenseSummary(req: Request, res: Response) {
     try {
-      const results = await db.select({
-        jobId: projectJobs.id,
-        jobName: sql<string>`IFNULL(${projectJobs.name}, 'ທົ່ວໄປ (General)')`,
-        jobNumber: sql<string>`IFNULL(${projectJobs.jobNumber}, 'N/A')`,
-        totalExpense: sql<number>`SUM(ABS(inventory_transactions.quantity) * 
-          COALESCE(
-            NULLIF(CAST(inventory_transactions.cost_at_time AS DECIMAL(15,2)), 0), 
-            NULLIF(CAST(materials.avg_cost AS DECIMAL(15,2)), 0), 
-            0
-          )
-        )`
-      })
-      .from(inventoryTransactions)
-      .innerJoin(materials, eq(inventoryTransactions.materialId, materials.id))
-      .innerJoin(goodsIssueNotes, eq(inventoryTransactions.referenceId, goodsIssueNotes.id))
-      .leftJoin(materialRequisitions, eq(goodsIssueNotes.mrId, materialRequisitions.id))
-      .leftJoin(projectJobs, eq(materialRequisitions.jobId, projectJobs.id))
-      .where(eq(inventoryTransactions.transactionType, 'OUT'))
-      .groupBy(projectJobs.id, projectJobs.name, projectJobs.jobNumber);
-      
-      const data = results.map(row => ({
-        ...row,
-        totalExpense: Number(row.totalExpense || 0)
-      }));
+      const { startDate, endDate } = req.query;
+      if (!startDate || !endDate) return error(res, 'ກະລຸນາເລືອກໄລຍະເວລາ');
+
+      const targetCodes = ['1311.1', '1311.2', '1311.3', '1311.4', '1312', '1311.6'];
+      const targetAccounts = await db.select()
+        .from(accounts)
+        .where(sql`${accounts.code} IN (${sql.join(targetCodes.map(c => sql`${c}`), sql`, `)})`);
+
+      const orderedAccounts = targetAccounts.sort((a, b) => targetCodes.indexOf(a.code) - targetCodes.indexOf(b.code));
+      const data = [];
+
+      for (const acc of orderedAccounts) {
+        const [beginningResult] = await db.select({ balance: sql<number>`SUM(debit) - SUM(credit)` })
+          .from(journalEntryLines)
+          .innerJoin(sql`journal_entries as je`, eq(journalEntryLines.journalEntryId, sql`je.id`))
+          .where(and(
+            eq(journalEntryLines.accountId, acc.id),
+            sql`je.date < ${new Date(startDate as string)}`
+          ));
+
+        const [receivedResult] = await db.select({ total: sql<number>`SUM(debit)` })
+          .from(journalEntryLines)
+          .innerJoin(sql`journal_entries as je`, eq(journalEntryLines.journalEntryId, sql`je.id`))
+          .where(and(
+            eq(journalEntryLines.accountId, acc.id),
+            gte(sql`je.date`, new Date(startDate as string)),
+            lte(sql`je.date`, new Date(endDate as string))
+          ));
+
+        const [issuedResult] = await db.select({ total: sql<number>`SUM(credit)` })
+          .from(journalEntryLines)
+          .innerJoin(sql`journal_entries as je`, eq(journalEntryLines.journalEntryId, sql`je.id`))
+          .where(and(
+            eq(journalEntryLines.accountId, acc.id),
+            gte(sql`je.date`, new Date(startDate as string)),
+            lte(sql`je.date`, new Date(endDate as string))
+          ));
+
+        const beginningBalance = Number(beginningResult?.balance || 0);
+        const received = Number(receivedResult?.total || 0);
+        const issued = Number(issuedResult?.total || 0);
+
+        data.push({
+          account_id: acc.id,
+          account_code: acc.code,
+          account_name: acc.nameLa,
+          beginning_balance: beginningBalance,
+          received,
+          issued,
+          ending_balance: beginningBalance + received - issued,
+          note: '-'
+        });
+      }
 
       return success(res, data);
     } catch (err: any) { 

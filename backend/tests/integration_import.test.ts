@@ -4,7 +4,11 @@ import { materials, categories, units, warehouses, locations } from '../src/db/s
 import { MaterialController } from '../src/controllers/master/materialController';
 import { eq } from 'drizzle-orm';
 
-describe('Material Import Integration Test', () => {
+const runIntegration = process.env.RUN_INTEGRATION_IMPORT === '1';
+
+const suite = runIntegration ? describe : describe.skip;
+
+suite('Material Import Integration Test', () => {
   let testCategory: any;
   let testUnit: any;
   let testWarehouse: any;

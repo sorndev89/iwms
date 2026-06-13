@@ -8,8 +8,10 @@ export async function seedWarehouses() {
     await truncateTable(connection, 'warehouses');
 
     const warehouses = [
-      ['ສາງກາງ (Main Warehouse)', 'WH-MAIN', 'ນະຄອນຫຼວງວຽງຈັນ', 1, null],
-      ['ສາງຂົວໄຊ (Extension)', 'WH-XTN', 'ເມືອງ ໄຊທານີ', 1, null],
+      ['ສາງກາງ ສຳນັກງານໃຫຍ່', 'WH-MAIN', 'ເມືອງໄຊ, ແຂວງອຸດົມໄຊ', 1, null],
+      ['ສາງຍ່ອຍ ໜ່ວຍບໍລິການເມືອງໄຊ', 'WH-XTN', 'ເມືອງໄຊ, ແຂວງອຸດົມໄຊ', 1, null],
+      ['ສາງຍ່ອຍ ໜ່ວຍບໍລິການເມືອງຫຼາ', 'WH-CTB', 'ເມືອງຫຼາ, ແຂວງອຸດົມໄຊ', 1, null],
+      ['ສາງຍ່ອຍ ໜ່ວຍບໍລິການເມືອງງາ', 'WH-EMG', 'ເມືອງງາ, ແຂວງອຸດົມໄຊ', 1, null],
     ];
 
     await connection.query(

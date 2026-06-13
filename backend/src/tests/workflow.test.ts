@@ -10,6 +10,7 @@ import { eq, and } from 'drizzle-orm';
 // Detailed Mocks for the whole workflow
 const mockQueryBuilder = {
   from: vi.fn().mockReturnThis(),
+  innerJoin: vi.fn().mockReturnThis(),
   leftJoin: vi.fn().mockReturnThis(),
   where: vi.fn().mockReturnThis(),
   orderBy: vi.fn().mockReturnThis(),

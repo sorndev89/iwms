@@ -3,21 +3,17 @@ import { ref, onMounted } from 'vue'
 import { formatCurrency, formatDate } from '~/utils/formatter'
 import { useApiStore } from '~/stores/api'
 import { 
-  Database, 
   Package, 
   AlertTriangle, 
   ArrowRightLeft, 
-  TrendingUp, 
-  TrendingDown, 
-  History, 
+  TrendingUp,
   Warehouse,
   BarChart3,
   Wallet,
-  ArrowRight,
   Clock,
   ArrowUpRight,
   ChevronRight,
-  Loader2
+  ChevronLeft
 } from 'lucide-vue-next'
 
 definePageMeta({
@@ -43,12 +39,35 @@ const summary = ref<Summary>({
   warehouseSummary: [],
   recentTransactions: []
 })
+const stockItems = ref<any[]>([])
+const stockPage = ref(1)
+const stockPerPage = ref(10)
+const stockTotal = ref(0)
+const stockLastPage = ref(1)
+
+const unwrapData = <T = any>(response: any): T => {
+  return response?.success !== undefined && response?.data !== undefined ? response.data : response
+}
 
 const fetchData = async () => {
   loading.value = true
   try {
-    const res = await api.get<Summary>('/inventory/summary')
-    if (res) summary.value = res
+    const [summaryRes, stockRes] = await Promise.all([
+      api.get('/inventory/summary'),
+      api.get('/inventory/stock', {
+        isGrouped: true,
+        page: stockPage.value,
+        perPage: stockPerPage.value,
+        sortBy: 'updatedAt',
+        sortDirection: 'desc'
+      })
+    ])
+
+    const summaryData = unwrapData<Summary>(summaryRes)
+    if (summaryData) summary.value = { ...summary.value, ...summaryData }
+    stockItems.value = Array.isArray((stockRes as any)?.data) ? (stockRes as any).data : []
+    stockTotal.value = Number((stockRes as any)?.meta?.total || 0)
+    stockLastPage.value = Number((stockRes as any)?.meta?.lastPage || 1)
   } catch (err) {
     console.error('Fetch dashboard error:', err)
   } finally {
@@ -56,12 +75,19 @@ const fetchData = async () => {
   }
 }
 
+const changeStockPage = (page: number) => {
+  if (page < 1 || page > stockLastPage.value || page === stockPage.value || loading.value) return
+  stockPage.value = page
+  fetchData()
+}
 
+const getStockStatus = (item: any) => {
+  const qty = Number(item.currentQuantity || 0)
+  const reorder = Number(item.material?.reorderPoint || 0)
 
-const getTransactionIcon = (type: string) => {
-  if (['IN', 'GRN', 'PURCHASE'].includes(type)) return { icon: TrendingUp, class: 'text-emerald-500 bg-emerald-50' }
-  if (['OUT', 'GIN', 'ISSUANCE', 'SALE'].includes(type)) return { icon: TrendingDown, class: 'text-rose-500 bg-rose-50' }
-  return { icon: ArrowRightLeft, class: 'text-blue-500 bg-blue-50' }
+  if (qty <= 0) return { label: 'ສິນຄ້າໝົດ', class: 'border-rose-100 bg-rose-50 text-rose-600' }
+  if (qty <= reorder) return { label: 'ສະຕ໋ອກຕໍ່າ', class: 'border-amber-100 bg-amber-50 text-amber-600' }
+  return { label: 'ປົກກະຕິ', class: 'border-emerald-100 bg-emerald-50 text-emerald-600' }
 }
 
 onMounted(fetchData)
@@ -177,7 +203,7 @@ onMounted(fetchData)
                     </div>
                  </div>
                  <div class="text-right">
-                    <p class="text-xs font-black text-gray-900 tracking-tighter">{{ formatCurrency(w.totalValue) }} <span class='text-[10px] opacity-60 ml-0.5'>LAK</span></p>
+                    <p class="text-xs font-black text-gray-900 tracking-tighter">{{ formatCurrency(w.totalValue) }}</p>
                     <div class="w-16 h-1 bg-gray-100 rounded-full mt-2 overflow-hidden">
                        <div class="h-full bg-primary" :style="{ width: (w.totalValue / (summary?.totalStockValue || 1) * 100) + '%' }"></div>
                     </div>
@@ -186,16 +212,16 @@ onMounted(fetchData)
            </div>
         </div>
 
-        <!-- Recent Transactions Table -->
+        <!-- Stock Table -->
         <div class="table-container transition-all hover:shadow-xl">
            <div class="px-8 py-6 border-b border-gray-50 flex items-center justify-between bg-white">
               <h3 class="text-[10px] font-black text-primary uppercase tracking-[0.2em] flex items-center gap-3 leading-none italic">
                  <div class="w-8 h-8 bg-primary/5 rounded-xl flex items-center justify-center">
-                    <History class="w-4 h-4 text-primary" />
+                    <Package class="w-4 h-4 text-primary" />
                  </div>
-                 ລາຍການເຄື່ອນໄຫວຫຼ້າສຸດ (Recent Transactions)
+                 ລາຍການສະຕ໋ອກຫຼ້າສຸດ (Current Stock)
               </h3>
-              <NuxtLink to="/inventory/transactions" class="px-5 py-2 bg-gray-50 text-[10px] font-black text-gray-400 rounded-xl uppercase tracking-widest hover:bg-primary hover:text-white transition-all shadow-sm italic">
+              <NuxtLink to="/inventory/stock" class="px-5 py-2 bg-gray-50 text-[10px] font-black text-gray-400 rounded-xl uppercase tracking-widest hover:bg-primary hover:text-white transition-all shadow-sm italic">
                  ເບິ່ງທັງໝົດ
               </NuxtLink>
            </div>
@@ -205,40 +231,99 @@ onMounted(fetchData)
                  <thead>
                     <tr class="italic">
                        <th class="px-8 py-5">ວັດສະດຸ (Material)</th>
-                       <th class="px-8 py-5">ປະເພດ (Type)</th>
+                       <th class="px-8 py-5">ໝວດໝູ່ (Category)</th>
                        <th class="px-8 py-5 text-center">ຈຳນວນ (Qty)</th>
-                       <th class="px-8 py-5">ອ້າງອີງ (Ref)</th>
-                       <th class="px-8 py-5 text-right">ວັນທີ (Date)</th>
+                       <th class="px-8 py-5">ສະຖານະ (Status)</th>
+                       <th class="px-8 py-5 text-right">ອັບເດດ (Updated)</th>
                     </tr>
                  </thead>
                  <tbody class="divide-y divide-gray-50/50 bg-white">
-                    <tr v-if="loading" v-for="i in 5" :key="i" class="animate-pulse">
-                       <td colspan="5" class="px-8 py-5"><div class="h-8 bg-gray-50 rounded-xl w-full"></div></td>
-                    </tr>
-                    <tr v-for="tx in summary.recentTransactions" :key="tx.id" class="group">
-                       <td class="px-8 py-5">
-                          <span class="text-xs font-black text-gray-800 leading-none group-hover:text-primary transition-colors uppercase">{{ tx.materialName }}</span>
-                       </td>
-                       <td class="px-8 py-5">
-                          <div :class="['inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border', getTransactionIcon(tx.type).class.split(' ')[0] === 'text-emerald-500' ? 'border-emerald-100 bg-emerald-50 text-emerald-600' : (getTransactionIcon(tx.type).class.split(' ')[0] === 'text-rose-500' ? 'border-rose-100 bg-rose-50 text-rose-600' : 'border-blue-100 bg-blue-50 text-blue-600')]">
-                             <component :is="getTransactionIcon(tx.type).icon" class="w-3.5 h-3.5" />
-                             {{ tx.type }}
+                    <template v-if="loading">
+                       <tr v-for="i in 5" :key="i" class="animate-pulse">
+                          <td colspan="5" class="px-8 py-5"><div class="h-8 bg-gray-50 rounded-xl w-full"></div></td>
+                       </tr>
+                    </template>
+                    <tr v-else-if="stockItems.length === 0">
+                       <td colspan="5" class="px-8 py-12 text-center">
+                          <div class="flex flex-col items-center justify-center gap-3 text-gray-400">
+                             <Package class="w-8 h-8 opacity-40" />
+                             <p class="text-[11px] font-black uppercase tracking-widest italic">ບໍ່ພົບຂໍ້ມູນສະຕ໋ອກ</p>
                           </div>
                        </td>
-                       <td class="px-8 py-5 text-center">
-                          <span :class="['text-xs font-black font-mono tracking-tighter', Number(tx.quantity) > 0 ? 'text-emerald-500' : 'text-rose-500']">
-                             {{ Number(tx.quantity) > 0 ? '+' : '' }}{{ formatCurrency(tx.quantity) }}
-                          </span>
-                       </td>
-                       <td class="px-8 py-5">
-                          <span class="text-[10px] font-bold text-gray-400 font-mono italic opacity-70 leading-none">{{ tx.refNumber }}</span>
-                       </td>
-                       <td class="px-8 py-5 text-right">
-                          <span class="text-[10px] font-black text-gray-400 uppercase tracking-tighter leading-none">{{ formatDate(tx.date) }}</span>
-                       </td>
                     </tr>
+                    <template v-else>
+                       <tr v-for="item in stockItems" :key="item.id" class="group">
+                          <td class="px-8 py-5">
+                             <div class="flex flex-col gap-1">
+                                <span class="text-xs font-black text-gray-800 leading-none group-hover:text-primary transition-colors uppercase">{{ item.material?.nameLa || '-' }}</span>
+                                <span class="text-[10px] font-bold text-gray-400 font-mono italic opacity-70 leading-none">{{ item.material?.barcode || '-' }}</span>
+                             </div>
+                          </td>
+                          <td class="px-8 py-5">
+                             <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest italic">{{ item.material?.category?.name || '-' }}</span>
+                          </td>
+                          <td class="px-8 py-5 text-center">
+                             <span class="text-xs font-black font-mono tracking-tighter text-gray-900">
+                                {{ Number(item.currentQuantity || 0).toLocaleString() }}
+                                <span class="text-[10px] text-gray-400 ml-1">{{ item.material?.unit?.abbreviation || item.material?.unit?.name || '' }}</span>
+                             </span>
+                          </td>
+                          <td class="px-8 py-5">
+                             <span :class="['inline-flex items-center px-3 py-1.5 rounded-xl text-[10px] font-black uppercase tracking-widest border', getStockStatus(item).class]">
+                                {{ getStockStatus(item).label }}
+                             </span>
+                          </td>
+                          <td class="px-8 py-5 text-right">
+                             <span class="text-[10px] font-black text-gray-400 uppercase tracking-tighter leading-none">{{ formatDate(item.updatedAt) }}</span>
+                          </td>
+                       </tr>
+                    </template>
                  </tbody>
               </table>
+           </div>
+
+           <div class="px-8 py-5 border-t border-gray-50 bg-white flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+              <div class="text-[10px] font-black text-gray-400 uppercase tracking-widest italic">
+                 ສະແດງ {{ stockItems.length }} ຈາກ {{ stockTotal.toLocaleString() }} ລາຍການ
+                 <span class="mx-2 text-gray-200">/</span>
+                 ໜ້າ {{ stockPage }} ຈາກ {{ stockLastPage }}
+              </div>
+              <div class="flex items-center gap-2">
+                 <button
+                   type="button"
+                   :disabled="loading || stockPage <= 1"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-100 bg-gray-50 text-[10px] font-black text-gray-500 uppercase tracking-widest transition-all hover:bg-primary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-gray-50 disabled:hover:text-gray-500"
+                   @click="changeStockPage(stockPage - 1)"
+                 >
+                   <ChevronLeft class="w-3.5 h-3.5" />
+                   ກ່ອນໜ້າ
+                 </button>
+                 <div class="flex items-center gap-1">
+                    <button
+                      v-for="page in stockLastPage"
+                      :key="page"
+                      v-show="stockLastPage <= 5 || page === 1 || page === stockLastPage || Math.abs(page - stockPage) <= 1"
+                      type="button"
+                      :disabled="loading"
+                      :class="[
+                        'w-9 h-9 rounded-xl text-[10px] font-black transition-all disabled:cursor-not-allowed',
+                        page === stockPage ? 'bg-primary text-white shadow-sm' : 'bg-gray-50 text-gray-400 hover:bg-primary/10 hover:text-primary'
+                      ]"
+                      @click="changeStockPage(page)"
+                    >
+                      {{ page }}
+                    </button>
+                 </div>
+                 <button
+                   type="button"
+                   :disabled="loading || stockPage >= stockLastPage"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-100 bg-gray-50 text-[10px] font-black text-gray-500 uppercase tracking-widest transition-all hover:bg-primary hover:text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-gray-50 disabled:hover:text-gray-500"
+                   @click="changeStockPage(stockPage + 1)"
+                 >
+                   ຕໍ່ໄປ
+                   <ChevronRight class="w-3.5 h-3.5" />
+                 </button>
+              </div>
            </div>
         </div>
       </div>

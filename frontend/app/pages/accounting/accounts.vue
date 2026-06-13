@@ -7,7 +7,6 @@ import {
   Search, 
   Edit3, 
   Trash2, 
-  RefreshCcw,
   ChevronDown,
   ArrowRight
 } from 'lucide-vue-next'
@@ -238,7 +237,7 @@ const handlePageChange = (page: number) => {
                  <Landmark class="w-8 h-8 text-blue-300 opacity-30 group-hover:rotate-12 transition-transform" />
                  <span class="text-[11px] font-black uppercase tracking-[0.2em] opacity-40">Total Assets</span>
               </div>
-              <p class="text-2xl font-black mt-6 tracking-tighter">{{ formatCurrency(summaryData.totalAssets) }} <span class="text-[11px] opacity-40 uppercase ml-1 font-black leading-none">KIP</span></p>
+              <p class="text-2xl font-black mt-6 tracking-tighter">{{ formatCurrency(summaryData.totalAssets) }}</p>
            </div>
         </div>
         
@@ -249,7 +248,7 @@ const handlePageChange = (page: number) => {
                  <TrendingDown class="w-8 h-8 text-red-100 group-hover:rotate-12 transition-transform" />
                  <span class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] leading-none">Total Liabilities</span>
               </div>
-              <p class="text-2xl font-black text-primary mt-6 tracking-tighter">{{ formatCurrency(summaryData.totalLiabilities) }} <span class="text-[11px] text-gray-300 uppercase ml-1 font-black leading-none">KIP</span></p>
+              <p class="text-2xl font-black text-primary mt-6 tracking-tighter">{{ formatCurrency(summaryData.totalLiabilities) }}</p>
            </div>
         </div>
  
@@ -260,7 +259,7 @@ const handlePageChange = (page: number) => {
                  <PieChart class="w-8 h-8 text-amber-100 group-hover:rotate-12 transition-transform" />
                  <span class="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em] leading-none">Expense Month</span>
               </div>
-              <p class="text-2xl font-black text-amber-600 mt-6 tracking-tighter">{{ formatCurrency(summaryData.expenseMonth) }} <span class="text-[11px] text-gray-300 uppercase ml-1 font-black leading-none">KIP</span></p>
+              <p class="text-2xl font-black text-amber-600 mt-6 tracking-tighter">{{ formatCurrency(summaryData.expenseMonth) }}</p>
            </div>
         </div>
      </div>
@@ -276,11 +275,6 @@ const handlePageChange = (page: number) => {
             placeholder="ຄົ້ນຫາລະຫັດບັນຊີ, ຊື່ບັນຊີ..."
             class="w-full pl-10 pr-4 py-3 bg-gray-50/50 border border-gray-100 rounded-xl text-xs font-black text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-4 focus:ring-primary/5 transition-all outline-none"
           />
-        </div>
-        <div class="flex items-center gap-2">
-           <button @click="fetchData" class="p-3 text-gray-300 hover:text-primary transition-all hover:rotate-180 duration-500 rounded-xl hover:bg-primary/5 border border-gray-100">
-             <RefreshCcw class="w-4 h-4" />
-           </button>
         </div>
       </div>
     </div>
@@ -339,7 +333,6 @@ const handlePageChange = (page: number) => {
               <td class="px-6 py-5 text-right font-black">
                 <div class="flex items-center justify-end gap-1.5">
                    <span class="text-gray-800 text-xs tracking-tight">{{ formatNumber(acc.balance || 0) }}</span>
-                   <span class="text-[11px] text-gray-400 uppercase tracking-widest opacity-50">KIP</span>
                    <ArrowRight class="w-3 h-3 text-emerald-400 opacity-0 group-hover:opacity-100 translate-x-1 transition-all" />
                 </div>
               </td>
@@ -384,4 +377,3 @@ const handlePageChange = (page: number) => {
   border-radius: 10px;
 }
 </style>
-

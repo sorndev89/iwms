@@ -2,9 +2,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { CycleCountController } from '../src/controllers/inventory/cycleCountController';
 import { db } from '../src/db';
 import { InventoryService } from '../src/services/inventoryService';
+import { AuditService } from '../src/utils/audit';
 
 vi.mock('../src/db', () => ({
   db: {
+    insert: vi.fn(() => ({ values: vi.fn().mockResolvedValue([{ insertId: 1 }]) })),
     select: vi.fn().mockReturnThis(),
     from: vi.fn().mockReturnThis(),
     leftJoin: vi.fn().mockReturnThis(),
@@ -26,6 +28,12 @@ vi.mock('../src/db', () => ({
 vi.mock('../src/services/inventoryService', () => ({
   InventoryService: {
     recordMovement: vi.fn()
+  }
+}));
+
+vi.mock('../src/utils/audit', () => ({
+  AuditService: {
+    log: vi.fn().mockResolvedValue(undefined)
   }
 }));
 
@@ -95,10 +103,28 @@ describe('CycleCountController', () => {
 
       (db.transaction as any).mockImplementation(async (cb: any) => {
         const tx = {
-          select: vi.fn().mockReturnValue({ from: vi.fn().mockResolvedValue([{ count: 0 }]) }),
+          select: vi.fn().mockReturnValue({
+            from: vi.fn().mockResolvedValue([{ count: 0 }])
+          }),
           insert: vi.fn().mockReturnValue({ values: vi.fn().mockResolvedValue([{ insertId: 1 }]) })
         };
         return cb(tx);
+      });
+
+      (db.select as any).mockReturnValueOnce({
+        from: vi.fn().mockReturnThis(),
+        where: vi.fn().mockReturnThis(),
+        limit: vi.fn().mockResolvedValue([{
+          id: 1,
+          countCode: 'CC-202310-0001',
+          countDate: '2023-10-15',
+          scope: 'full',
+          status: 'pending',
+          notes: 'Test',
+          createdAt: new Date(),
+          warehouse: { id: 1, name: 'Main' },
+          user: { username: 'admin' }
+        }])
       });
 
       await CycleCountController.store(req, res);

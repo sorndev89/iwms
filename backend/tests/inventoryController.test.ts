@@ -63,6 +63,7 @@ describe('InventoryController', () => {
       // Override mock for second call (total count)
       const countChained = {
         from: vi.fn().mockReturnThis(),
+        leftJoin: vi.fn().mockReturnThis(),
         where: vi.fn().mockResolvedValue([{ count: 1 }])
       };
       
@@ -94,21 +95,67 @@ describe('InventoryController', () => {
     it('should return transactions with date and search filters', async () => {
       req.query = { search: 'REF', dateFrom: '2023-01-01', dateTo: '2023-12-31' };
       
-      const mockResult = [{ id: 1, referenceNumber: 'REF123', transactionType: 'IN' }];
-      (db.query.inventoryTransactions.findMany as any).mockResolvedValue(mockResult);
-
+      const mockResult = [{
+        id: 1,
+        stockId: 10,
+        materialId: 1,
+        warehouseId: 1,
+        transactionType: 'IN',
+        quantity: 5,
+        costAtTime: '10',
+        referenceType: 'GIN',
+        referenceId: 1,
+        referenceNumber: 'REF123',
+        userId: 1,
+        transactionDatetime: new Date('2023-10-10T00:00:00Z'),
+        createdAt: new Date('2023-10-10T00:00:00Z'),
+        updatedAt: new Date('2023-10-10T00:00:00Z'),
+        materialNameLa: 'Material A',
+        materialBarcode: 'BAR-1',
+        username: 'admin',
+        warehouseName: 'Main'
+      }];
+      const mainChained = {
+        from: vi.fn().mockReturnThis(),
+        leftJoin: vi.fn().mockReturnThis(),
+        where: vi.fn().mockReturnThis(),
+        limit: vi.fn().mockReturnThis(),
+        offset: vi.fn().mockReturnThis(),
+        orderBy: vi.fn().mockResolvedValue(mockResult)
+      };
       const countChained = {
         from: vi.fn().mockReturnThis(),
+        leftJoin: vi.fn().mockReturnThis(),
         where: vi.fn().mockResolvedValue([{ count: 1 }])
       };
-      (db.select as any).mockReturnValue(countChained);
+      (db.select as any)
+        .mockReturnValueOnce(mainChained)
+        .mockReturnValueOnce(countChained);
 
       await InventoryController.getTransactions(req, res);
 
       expect(res.status).toHaveBeenCalledWith(200);
       expect(res.json).toHaveBeenCalledWith(expect.objectContaining({
         success: true,
-        data: mockResult,
+        data: expect.arrayContaining([
+          expect.objectContaining({
+            id: 1,
+            referenceNumber: 'REF123',
+            transactionType: 'IN',
+            material: expect.objectContaining({
+              nameLa: 'Material A',
+              barcode: 'BAR-1'
+            }),
+            user: expect.objectContaining({
+              username: 'admin'
+            }),
+            stock: expect.objectContaining({
+              warehouse: expect.objectContaining({
+                name: 'Main'
+              })
+            })
+          })
+        ]),
         meta: expect.objectContaining({ total: 1 })
       }));
     });

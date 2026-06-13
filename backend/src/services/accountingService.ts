@@ -14,7 +14,10 @@ import {
   materialRequisitions,
   purchaseOrders,
   units,
-  locations, inventoryAdjustments, adjustmentItems
+  locations,
+  inventoryAdjustments,
+  adjustmentItems,
+  accountingSettings
 } from '../db/schema';
 import { eq, inArray, sql } from 'drizzle-orm';
 
@@ -354,7 +357,6 @@ export class AccountingService {
   }
 
   private static async getSettingAccountId(tx: any, key: string) {
-    const { accountingSettings } = require('../db/schema');
     const data = await tx.select().from(accountingSettings).where(eq(accountingSettings.settingKey, key)).limit(1);
     return data[0]?.accountId;
   }

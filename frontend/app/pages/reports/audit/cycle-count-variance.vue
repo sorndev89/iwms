@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, watch, computed } from 'vue'
-import { ClipboardList, Search, Download, ChevronDown, Warehouse, AlertTriangle, FileSpreadsheet, RefreshCw, ClipboardCheck, Scale, History } from 'lucide-vue-next'
+import { ClipboardList, Search, Download, ChevronDown, Warehouse, AlertTriangle, FileSpreadsheet, ClipboardCheck, Scale, History } from 'lucide-vue-next'
 import { useApiStore } from '~/stores/api'
 import { formatDate } from '~/utils/formatter'
 import { exportReport } from '~/utils/export'
@@ -156,10 +156,6 @@ onMounted(fetchData)
              <span class="text-slate-300">ຫາ</span>
              <input type="date" v-model="endDate" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold outline-none focus:border-indigo-500 focus:bg-white transition-all" />
           </div>
-          
-          <button @click="fetchData" class="p-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-400 hover:text-indigo-500 transition-colors">
-            <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': isLoading }" />
-          </button>
         </div>
         
         <div class="flex items-center gap-3">

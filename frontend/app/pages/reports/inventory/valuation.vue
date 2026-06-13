@@ -97,7 +97,7 @@ const exportExcel = async () => {
       ],
       options: {
         title: 'ບົດສະຫຼຸບມູນຄ່າສິນຄ້າຄົງຄັງ (Inventory Valuation Summary)',
-        subtitle: `ຍອດລວມທັງໝົດ: ${formatCurrency(grandTotal)} KIP`,
+        subtitle: `ຍອດລວມທັງໝົດ: ${formatCurrency(grandTotal)}`,
         footer: ['ລວມທັງໝົດ (Grand Total)', '', grandTotal]
       }
     })
@@ -194,7 +194,6 @@ const exportExcel = async () => {
           </div>
           <div class="flex items-end gap-3">
             <p class="text-3xl font-black tabular-nums tracking-tight text-emerald-600">{{ formatCurrency(totalValue) }}</p>
-            <span class="text-[11px] font-black text-slate-300 mb-1.5 uppercase tracking-widest">KIP</span>
           </div>
         </div>
         <div class="px-8 py-4 bg-slate-50/50 border-t border-slate-100 flex items-center justify-between">
@@ -308,7 +307,6 @@ const exportExcel = async () => {
                    <span class="text-sm font-black text-emerald-600 tabular-nums tracking-tighter">
                       {{ formatCurrency(item.totalValue) }}
                    </span>
-                   <span class="text-[11px] font-black text-slate-300 uppercase tracking-widest mt-0.5">KIP</span>
                 </div>
               </td>
             </tr>

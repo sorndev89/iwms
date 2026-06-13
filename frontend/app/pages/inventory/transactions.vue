@@ -102,13 +102,6 @@ onMounted(fetchTransactions)
         </h1>
         <p class="text-gray-600 text-xs mt-1.5 font-medium italic">Comprehensive inventory movement ledger</p>
       </div>
-      <button
-        @click="fetchTransactions"
-        class="inline-flex items-center gap-1.5 px-4 py-2 bg-white border border-gray-200 text-gray-600 text-xs font-black rounded-xl hover:bg-gray-50 transition-all shadow-sm hover:shadow-md hover:-translate-y-0.5 uppercase tracking-widest"
-      >
-        <RefreshCcw class="w-4 h-4" />
-        ໂຫຼດຂໍ້ມູນໃໝ່ (Refresh)
-      </button>
     </div>
 
     <!-- Filters Section -->

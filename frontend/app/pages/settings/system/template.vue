@@ -12,8 +12,7 @@ import {
   LayoutGrid,
   Save,
   Type,
-  Layers,
-  RefreshCcw
+  Layers
 } from 'lucide-vue-next'
 import { useUiStore } from '../../../stores/ui'
 import { storeToRefs } from 'pinia'
@@ -98,11 +97,6 @@ const updateSetting = (key: string, value: any) => {
           <h1 class="text-lg font-black text-primary tracking-tight leading-tight uppercase">ປັບແຕ່ງ Template (UI Settings)</h1>
           <p class="text-gray-400 text-[10px] mt-1 font-black italic opacity-80 uppercase tracking-[0.2em] leading-none">ປັບແຕ່ງໂທນສີ ແລະ ຮູບແບບການສະແດງຜົນຂອງລະບົບ</p>
         </div>
-      </div>
-      <div class="flex items-center gap-3">
-        <button @click="uiStore.resetThemeSettings" class="p-3 text-gray-300 hover:text-primary transition-all hover:rotate-180 duration-500 rounded-xl hover:bg-primary/5 border border-gray-100 bg-white shadow-sm">
-          <RefreshCcw class="w-4 h-4" />
-        </button>
       </div>
     </div>
 

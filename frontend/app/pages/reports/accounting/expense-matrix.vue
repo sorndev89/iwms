@@ -7,7 +7,6 @@ import {
   Table as TableIcon,
   ChevronRight,
   ChevronDown,
-  RefreshCw,
   FileSpreadsheet,
   Activity,
   Layers,
@@ -139,7 +138,6 @@ onMounted(fetchMatrix)
           <p class="text-[11px] font-black text-indigo-400 uppercase tracking-widest mb-2">Grand Total Reconciliation</p>
           <div class="flex items-end gap-2">
             <p class="text-3xl font-black text-slate-900 tabular-nums tracking-tighter">{{ formatCurrency(metrics.total) }}</p>
-            <span class="text-xs font-black text-slate-300 mb-1.5 uppercase tracking-widest">KIP</span>
           </div>
         </div>
         <div class="px-5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
@@ -159,10 +157,6 @@ onMounted(fetchMatrix)
              <span class="text-slate-300">ຫາ</span>
              <input type="date" v-model="endDate" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold outline-none focus:border-indigo-500 focus:bg-white transition-all" />
           </div>
-          
-          <button @click="fetchMatrix" class="p-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-400 hover:text-indigo-500 transition-colors">
-            <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': isLoading }" />
-          </button>
         </div>
         
         <div class="flex items-center gap-3">

@@ -47,8 +47,8 @@ const fetchInitialData = async () => {
   loading.value = true
   try {
     const [poRes, locRes] = await Promise.all([
-      api.get('/procurement/purchase-orders', { params: { status: 'pending', limit: 100 } }),
-      api.get('/locations', { params: { limit: 500 } })
+      api.get('/procurement/purchase-orders', { status: 'approved,partial,pending', limit: 100 }),
+      api.get('/locations', { limit: 500 })
     ])
     // Note: poRes.data.data depends on how your paginated response is structured
     pendingPOs.value = poRes.data.data || poRes.data

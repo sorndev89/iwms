@@ -4,7 +4,6 @@ import {
   Download, 
   Search, 
   ArrowRight,
-  RefreshCw,
   TrendingUp,
   TrendingDown,
   Equal,
@@ -124,7 +123,6 @@ onMounted(fetchReport)
           <p class="text-[11px] font-black text-emerald-400 uppercase tracking-widest mb-2">Ending Balance</p>
           <div class="flex items-end gap-2">
             <p class="text-2xl font-black text-slate-900 tabular-nums tracking-tighter">{{ formatCurrency(metrics.ending) }}</p>
-            <span class="text-[11px] font-black text-slate-300 mb-1 uppercase tracking-widest leading-none">KIP</span>
           </div>
         </div>
         <div class="px-5 py-2 bg-slate-50 border-t border-slate-100 flex items-center justify-between">
@@ -144,10 +142,6 @@ onMounted(fetchReport)
              <span class="text-slate-300">ຫາ</span>
              <input type="date" v-model="endDate" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold outline-none focus:border-emerald-500 focus:bg-white transition-all" />
           </div>
-          
-          <button @click="fetchReport" class="p-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-400 hover:text-emerald-500 transition-colors">
-            <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': isLoading }" />
-          </button>
         </div>
         
         <div class="flex items-center gap-3">
@@ -189,7 +183,6 @@ onMounted(fetchReport)
               <td class="py-4 text-right pr-6 bg-slate-50/50">
                 <div class="flex flex-col items-end">
                    <span class="font-black text-slate-900 text-[13px] tabular-nums tracking-tighter">{{ formatCurrency(row.endingBalance) }}</span>
-                   <span class="text-[10px] font-black text-slate-300 uppercase tracking-widest mt-0.5 leading-none">KIP</span>
                 </div>
               </td>
             </tr>

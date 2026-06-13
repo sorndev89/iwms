@@ -18,5 +18,5 @@ export const formatDate = (date: string | Date | null, format: 'DD/MM/YYYY' | 'H
 
 export const formatCurrency = (amount: number | string | null) => {
   if (amount === null || amount === undefined) return '0'
-  return Number(amount).toLocaleString()
+  return `${Number(amount).toLocaleString(undefined, { maximumFractionDigits: 0 })} LAK`
 }

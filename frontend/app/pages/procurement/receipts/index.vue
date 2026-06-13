@@ -3,8 +3,9 @@ import { ref, watch, onMounted, computed } from 'vue'
 import { useApiStore } from '../../../stores/api'
 import { useToastStore } from '../../../stores/toast'
 import { useAlertStore } from '~/stores/alert'
-import { Plus, Search, FileCheck, Calendar, Warehouse, User, Eye, Edit, Trash2, MoreHorizontal, ChevronDown, Filter, ArrowRight } from 'lucide-vue-next'
+import { Plus, Search, FileCheck, Calendar, Warehouse, User, Eye, Edit, Trash2, ArrowRight, BarChart3 } from 'lucide-vue-next'
 import { usePermission } from '~/composables/usePermission'
+import GoodsReceiptModal from '~/components/Procurement/GoodsReceiptModal.vue'
 
 definePageMeta({
   layout: 'default'
@@ -41,14 +42,13 @@ const fetchData = async () => {
   loading.value = true
   try {
     const response = await api.get('/procurement/receipts', {
-      params: {
-        page: currentPage.value,
-        limit: perPage.value,
-        search: search.value
-      }
+      page: currentPage.value,
+      limit: perPage.value,
+      search: search.value
     })
-    items.value = response.data.data || response.data
-    totalItems.value = response.data.meta?.total || items.value.length
+    const payload: any = response
+    items.value = Array.isArray(payload.data) ? payload.data : []
+    totalItems.value = Number(payload.meta?.total || items.value.length)
   } catch (error: any) {
     toast.error('ບໍ່ສາມາດໂຫຼດຂໍ້ມູນໃບຮັບສິນຄ້າໄດ້')
   } finally {
@@ -96,6 +96,14 @@ const handleDelete = (id: number) => {
         </div>
       </div>
       <div class="flex items-center gap-3">
+        <NuxtLink
+          v-if="can('reports.procurement')"
+          to="/reports/procurement/grn"
+          class="flex items-center gap-2 bg-white text-emerald-700 border border-emerald-100 px-5 py-3 rounded-xl font-black text-xs shadow-sm hover:bg-emerald-50 active:scale-95 transition-all uppercase tracking-widest"
+        >
+          <BarChart3 class="w-4.5 h-4.5" />
+          ເບິ່ງລາຍງານ GRN
+        </NuxtLink>
         <button 
           v-if="can('receipts.create')"
           @click="openModal()"
@@ -238,7 +246,7 @@ const handleDelete = (id: number) => {
     </div>
 
     <!-- Modals -->
-    <ReceiptModal :show="showModal" :id="selectedId" :readonly="readonly" @close="showModal = false" @saved="fetchData" />
+    <GoodsReceiptModal :show="showModal" :id="selectedId" :readonly="isReadonly" @close="showModal = false" @saved="fetchData" />
   </div>
 </template>
 

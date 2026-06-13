@@ -51,7 +51,7 @@ export const useFormatter = () => {
    * Format currency (shorthand)
    */
   const formatCurrency = (value: number | string | null | undefined) => {
-    return formatNumber(value, { showCurrency: true })
+    return `${formatNumber(value, { decimals: 0 })} LAK`
   }
 
   /**

@@ -1,7 +1,7 @@
 {
   "name": "wms-backend",
   "version": "1.0.0",
-  "main": "dist/index.js",
+  "main": "dist/index.cjs",
   "scripts": {
     "dev": "npm run doctor && concurrently -n api,web -c blue,green \"nodemon --exec tsx src/index.ts\" \"cd ../frontend && npm run dev\"",
     "sync": "npm run db:sync",
@@ -19,7 +19,8 @@
     "db:baseline": "node dist/baseline.cjs || tsx src/db/baseline.ts",
     "db:sync": "npm run db:generate && npm run db:migrate",
     "db:seed": "node dist/seed.cjs || tsx src/db/seed-all.ts",
-    "seed:all": "tsx src/db/seed-all.ts",
+    "seed:all": "node dist/seed.cjs || tsx src/db/seed-all.ts",
+    "seed:users-branches-services": "tsx src/db/seed-users-branches-services.ts",
     "test": "vitest run"
   },
   "dependencies": {

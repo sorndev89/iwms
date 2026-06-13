@@ -8,6 +8,7 @@ import { seedCategories } from './seeders/categories.seeder';
 import { seedMaterials } from './seeders/materials.seeder';
 import { seedSuppliers } from './seeders/suppliers.seeder';
 import { seedCustomers } from './seeders/customers.seeder';
+import { seedFullDemoData } from './seeders/full-demo.seeder';
 
 async function seedAll() {
   console.log('🚀 Starting Full Database Seeding...');
@@ -28,6 +29,9 @@ async function seedAll() {
     await seedMaterials();
     await seedSuppliers();
     await seedCustomers();
+
+    // 4. Complete demo workflow data (depends on all master data)
+    await seedFullDemoData();
 
     console.log('⭐ Full Seeding Completed Successfully!');
     process.exit(0);

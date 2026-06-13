@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
-import { Sliders, Plus, Search, Filter, AlertTriangle, Trash2, Eye, Calendar, User, Warehouse, RefreshCcw, MapPin, ChevronUp, ChevronDown, Settings2 } from 'lucide-vue-next'
+import { Sliders, Plus, Search, Filter, AlertTriangle, Trash2, Eye, Calendar, User, Warehouse, MapPin, ChevronUp, ChevronDown, Settings2 } from 'lucide-vue-next'
 import { useApiStore } from '~/stores/api'
 import { useToastStore } from '~/stores/toast'
 import { useAlertStore } from '~/stores/alert'

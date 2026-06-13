@@ -44,6 +44,7 @@ src/
     seed-master.ts        # Wrapper for master-data seed
     seed-master-entities.ts # Wrapper for entities seed
     seed-all.ts           # Unified runner for all seeders
+    seed-users-branches-services.ts # Seed only users, branches, and service units
     seeders/
       seed-foundation.ts  # Foundation tables seed (db + admin + main warehouse)
       seed-master-data.ts # Master data seed (units/categories/materials)
@@ -235,12 +236,49 @@ npm run db:push
 
 ### Seed Commands
 
+Before running seed commands, make sure database tables already exist:
+
+```bash
+npm run db:push
+```
+
 ```bash
 npm run db:seed
+npm run seed:all
+npm run seed:users-branches-services
 ```
 
 - `npm run db:seed`: ສ້າງຂໍ້ມູນພື້ນຖານ (Seed data) ທັງໝົດ (ເໝາະສຳລັບ Production).
+- `npm run seed:all`: ສ້າງຂໍ້ມູນ seed ທັງໝົດ. ຖ້າມີ `dist/seed.cjs` ຈະໃຊ້ build ລ່າສຸດກ່ອນ, ຫາກບໍ່ພົບຈຶ່ງຕົກກັບ source TypeScript.
+- `npm run seed:users-branches-services`: ສ້າງ/ອັບເດດສະເພາະ user, ສາຂາ, ແລະ ໜ່ວຍບໍລິການ. ຄຳສັ່ງນີ້ບໍ່ສ້າງຂໍ້ມູນວັດສະດຸ ແລະບໍ່ truncate table.
 - Use individual commands only when you want to seed specific data groups.
+
+ສຳລັບ server/production ແນະນຳໃຫ້ build backend ກ່ອນແລ້ວຈຶ່ງ seed:
+
+```bash
+npm run build:backend
+npm run db:seed
+```
+
+ຫຼືຖ້າຕ້ອງການ run source seeder ໂດຍກົງ:
+
+```bash
+npm run build:backend
+npm run seed:all
+```
+
+For a new empty database, run:
+
+```bash
+npm run db:push
+npm run seed:users-branches-services
+```
+
+Default password ຂອງ user ທີ່ສ້າງດ້ວຍ seeder ສະເພາະແມ່ນ `password`. ຖ້າຕ້ອງການກຳນົດ password ເອງ:
+
+```bash
+SEED_DEFAULT_PASSWORD='your-password' npm run seed:users-branches-services
+```
 
 ### Test
 

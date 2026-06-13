@@ -3,7 +3,6 @@ import { ref, onMounted, watch } from 'vue'
 import { 
   History, 
   Search, 
-  RefreshCcw, 
   User, 
   Database,
   Info,
@@ -94,9 +93,6 @@ watch(search, () => {
         </h1>
         <p class="text-gray-400 text-[11px] mt-1 font-medium italic opacity-80 uppercase tracking-widest">ຕິດຕາມທຸກການປ່ຽນແປງຂໍ້ມູນ ແລະ ການເຂົ້າໃຊ້ງານລະບົບ</p>
       </div>
-      <button @click="fetchData" class="p-3 text-gray-300 hover:text-primary transition-all hover:rotate-180 duration-500 rounded-xl hover:bg-primary/5 border border-gray-100 bg-white">
-        <RefreshCcw class="w-4 h-4" />
-      </button>
     </div>
 
     <!-- Filters -->

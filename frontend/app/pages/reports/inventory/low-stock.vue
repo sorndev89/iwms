@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, watch, computed } from 'vue'
-import { Search, AlertCircle, Warehouse, ChevronUp, ChevronDown, Download, Filter, FileSpreadsheet, RefreshCw, AlertTriangle, Layers, Activity } from 'lucide-vue-next'
+import { Search, AlertCircle, Warehouse, ChevronUp, ChevronDown, Download, Filter, FileSpreadsheet, AlertTriangle, Layers, Activity } from 'lucide-vue-next'
 import { useApiStore } from '~/stores/api'
 import { formatDate } from '~/utils/formatter'
 import { exportReport } from '~/utils/export'
@@ -172,10 +172,6 @@ onMounted(fetchData)
             </select>
             <ChevronDown class="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
           </div>
-          
-          <button @click="fetchData" class="p-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-400 hover:text-rose-500 transition-colors">
-            <RefreshCw class="w-4 h-4" :class="{ 'animate-spin': isLoading }" />
-          </button>
         </div>
         
         <div class="flex items-center gap-3">

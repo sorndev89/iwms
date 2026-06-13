@@ -121,7 +121,7 @@ watch(() => props.show, (newVal) => {
                   </div>
                   <div class="space-y-2">
                      <span class="text-[11px] font-black text-gray-400 uppercase tracking-[0.1em] block leading-none">ຕົ້ນທຶນສະເລ່ຍ</span>
-                     <p class="text-xs font-black text-primary tabular-nums leading-none">{{ formatCurrency(props.stock.material?.avgCost || props.stock.material?.avg_cost || 0) }} LAK</p>
+                     <p class="text-xs font-black text-primary tabular-nums leading-none">{{ formatCurrency(props.stock.material?.avgCost || props.stock.material?.avg_cost || 0) }}</p>
                   </div>
                   <div class="space-y-2">
                      <span class="text-[11px] font-black text-amber-500 uppercase tracking-[0.1em] block leading-none">Reorder Point</span>

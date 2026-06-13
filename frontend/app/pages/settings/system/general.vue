@@ -428,7 +428,7 @@ onMounted(fetchCompany)
                     <label class="text-[11px] font-black text-slate-400 uppercase tracking-widest block mb-2 ml-1">ສະກຸນເງິນ</label>
                     <BaseInput 
                       v-model="formatting.currencyCode" 
-                      placeholder="LAK, KIP, USD..."
+                      placeholder="LAK, USD..."
                     >
                       <template #prefix><ImageIcon class="w-4 h-4" /></template>
                     </BaseInput>
